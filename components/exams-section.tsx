@@ -3,8 +3,6 @@ import AgencyLogo from "@/components/agency-logo"
 import Link from "next/link"
 import { ArrowUpRight } from "lucide-react"
 
-// Homepage category cards link to the exact tab on /mock-test.
-// Do not link these cards to the exam information pages when the action is "Start mock tests".
 const examCategories = [
   { name: "Haryana Exams", label: "HSSC CET, Haryana Police", key: "haryana", logo: "/exam-logos/hssc.svg" },
   { name: "Uttarakhand Exams", label: "UKSSSC, VDO, Patwari", key: "uttarakhand", logo: "/exam-logos/uksssc.svg" },
