@@ -71,9 +71,10 @@ export default function MockTestClient({ initialCategories = [] }: { initialCate
     const [loading, setLoading] = useState(false)
     const [error, setError] = useState<string | null>(null)
     const [search, setSearch] = useState("")
+    const [categorySearch, setCategorySearch] = useState("")
     const [refreshKey, setRefreshKey] = useState(0)
     const [completed, setCompleted] = useState<Record<string, boolean>>({})
-    const screen: Screen = !category ? "categories" : !exam ? "exams" : "tests"
+    const screen: Screen = !exam ? "categories" : "tests"
 
     useEffect(() => {
         try {
@@ -129,7 +130,7 @@ export default function MockTestClient({ initialCategories = [] }: { initialCate
         if (exam) { setExam(null); setTests([]) }
         else { setCategory(null); setExams([]) }
     }, [exam])
-    const displayedCategories = useMemo(() => categories.filter((item) => `${item.name} ${item.description || ""}`.toLowerCase().includes(search.toLowerCase())), [categories, search])
+    const displayedCategories = useMemo(() => categories.filter((item) => `${item.name} ${item.description || ""}`.toLowerCase().includes(categorySearch.toLowerCase())), [categories, categorySearch])
     const displayedExams = useMemo(() => exams.filter((item) => `${item.name} ${item.description || ""}`.toLowerCase().includes(search.toLowerCase())), [exams, search])
     const displayedTests = useMemo(() => tests.map((item, index) => ({ ...item, isFree: index === 0 })).filter((item) => item.title.toLowerCase().includes(search.toLowerCase())), [tests, search])
 
@@ -165,12 +166,21 @@ export default function MockTestClient({ initialCategories = [] }: { initialCate
                             <div className="mx-auto max-w-6xl">
                                 <div className="mb-8 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
                                     <div><p className="mb-2 text-xs font-bold uppercase tracking-widest text-primary">Find your exam</p><h2 className="text-2xl font-bold tracking-tight sm:text-3xl">Choose an exam category</h2><p className="mt-2 max-w-xl text-sm leading-6 text-muted-foreground">Select your exam to explore available practice tests.</p></div>
-                                    <SearchInput value={search} onChange={setSearch} placeholder="Search exam categories" />
+                                    <SearchInput value={categorySearch} onChange={setCategorySearch} placeholder="Search exam categories" />
                                 </div>
-                                {error ? <EmptyState title="Unable to load categories" description={error} retry={retry} /> : loading ? <SkeletonCards /> : displayedCategories.length ? (
-                                    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                                        {displayedCategories.map((item) => <button type="button" key={item.id} onClick={() => chooseCategory(item)} className="group flex min-h-56 flex-col items-start rounded-2xl border border-border bg-card p-6 text-left shadow-sm transition-all hover:-translate-y-0.5 hover:border-primary/35 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"><div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary"><GraduationCap className="h-6 w-6" /></div><h3 className="text-lg font-bold">{item.name}</h3><p className="mt-2 flex-1 text-sm leading-6 text-muted-foreground">{item.description || "Browse available exam sections and mock tests."}</p><span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-primary">Explore exams <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></span></button>)}
-                                    </div>
+                                {error && !category ? <EmptyState title="Unable to load categories" description={error} retry={retry} /> : loading && !categories.length ? <SkeletonCards /> : displayedCategories.length ? (
+                                    <>
+                                        <div role="tablist" aria-label="Exam categories" className="-mx-4 flex gap-3 overflow-x-auto rounded-2xl border border-border/70 bg-card p-3 shadow-sm sm:mx-0 sm:gap-4 sm:p-4">
+                                            {displayedCategories.map((item) => <button type="button" role="tab" aria-selected={category?.id === item.id} key={item.id} onClick={() => chooseCategory(item)} className={`min-h-11 shrink-0 rounded-full border px-5 py-2.5 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:px-6 sm:text-base ${category?.id === item.id ? "border-primary bg-primary text-primary-foreground" : "border-border bg-background text-foreground hover:border-primary/50 hover:bg-primary/5"}`}>{item.name}</button>)}
+                                        </div>
+                                        <div className="mt-9 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+                                            <div><h3 className="text-xl font-bold tracking-tight">{category ? `Exams in ${category.name}` : "Choose a category to see exams"}</h3><p className="mt-1 text-sm text-muted-foreground">Select an exam to see its available mock tests.</p></div>
+                                            {category && <SearchInput value={search} onChange={setSearch} placeholder="Search exams" />}
+                                        </div>
+                                        <div className="mt-5" aria-live="polite">
+                                            {!category ? <div className="rounded-xl border border-dashed border-border px-5 py-10 text-center text-sm text-muted-foreground">Choose an exam category above to browse exams.</div> : error ? <EmptyState title="Unable to load exams" description={error} retry={retry} /> : loading ? <SkeletonCards /> : displayedExams.length ? <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{displayedExams.map((item) => <button type="button" key={item.id} onClick={() => chooseExam(item)} className="group flex min-h-[104px] items-center gap-4 rounded-xl border border-border bg-card px-5 py-4 text-left shadow-sm transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"><span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary"><GraduationCap className="h-6 w-6" /></span><span className="min-w-0 flex-1"><span className="block text-base font-semibold leading-snug text-foreground">{item.name}</span>{item.description && <span className="mt-1 line-clamp-1 block text-xs text-muted-foreground">{item.description}</span>}</span><ChevronRight className="h-5 w-5 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-primary" /></button>)}</div> : search.trim() ? <EmptyState title="No matching exams" description="Try another search term." /> : <EmptyState title="No exams available" description="There are no exams listed in this category right now." retry={retry} />}
+                                        </div>
+                                    </>
                                 ) : search.trim() ? (
                                     <EmptyState title="No matching categories" description="Try another search term." />
                                 ) : (
