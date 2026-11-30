@@ -62,7 +62,7 @@ export default function HeroSection({ stats, topStudents }: { stats: HeroStats; 
 
             {/* Description */}
             <p className="text-lg text-muted-foreground max-w-xl leading-relaxed">
-              Use focused practice for Haryana CET, HSSC, SSC, Railway, and Uttarakhand exams. Choose a test, review every explanation, and use your results to decide what to study next.
+              Use focused practice for Haryana CET, SSC, Railway, and Uttarakhand exams. Choose a test, review every explanation, and use your results to decide what to study next.
             </p>
 
             {/* Features List */}

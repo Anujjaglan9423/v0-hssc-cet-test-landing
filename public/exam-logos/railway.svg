@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+<title id="title">Railway RRB category mark</title>
+<circle cx="64" cy="64" r="60" fill="#fef2f2" stroke="#fecaca" stroke-width="3"/>
+<circle cx="64" cy="60" r="44" fill="#dc2626" stroke="#f87171" stroke-width="4"/>
+<path d="M43 44c0-8 7-13 21-13s21 5 21 13v29c0 6-4 10-10 10H53c-6 0-10-4-10-10z" fill="#fff"/>
+<rect x="49" y="39" width="30" height="22" rx="4" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+<path d="M64 40v20M50 51h28" stroke="#dc2626" stroke-width="2"/>
+<circle cx="54" cy="73" r="4" fill="#dc2626"/><circle cx="74" cy="73" r="4" fill="#dc2626"/>
+<path d="M53 83l-7 9m29-9 7 9M49 88h30" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+<rect x="32" y="96" width="64" height="21" rx="10.5" fill="#b91c1c"/>
+<text x="64" y="111" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="white" text-anchor="middle">RRB</text>
+</svg>

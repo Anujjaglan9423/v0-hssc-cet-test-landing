@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+<title id="title">UKSSSC category mark</title>
+<defs><linearGradient id="sky" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#c4eafa"/><stop offset="1" stop-color="#effcf9"/></linearGradient></defs>
+<circle cx="64" cy="64" r="60" fill="#eff6ff" stroke="#bfdbfe" stroke-width="3"/>
+<circle cx="64" cy="60" r="43" fill="url(#sky)" stroke="#0f766e" stroke-width="5"/>
+<circle cx="87" cy="34" r="9" fill="#fbbf24"/>
+<path d="M24 76l23-29 13 16 14-24 30 37z" fill="#0d9488"/>
+<path d="M41 55l6-8 6 7 7 9 14-24 12 17-12-10-14 27-13-18z" fill="#fff" opacity=".95"/>
+<rect x="17" y="84" width="94" height="24" rx="12" fill="#0f766e"/>
+<text x="64" y="101" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">UKSSSC</text>
+</svg>

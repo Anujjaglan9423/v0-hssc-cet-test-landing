@@ -1,110 +1,46 @@
-'use client'
-
-import { Button } from "@/components/ui/button"
+import { Card, CardContent } from "@/components/ui/card"
+import AgencyLogo from "@/components/agency-logo"
 import Link from "next/link"
-import { ArrowRight } from "lucide-react"
-import { BarChart3, Train, Landmark, Mountain } from "lucide-react";
+import { ArrowUpRight } from "lucide-react"
+
+// Homepage category cards link to the exact tab on /mock-test.
+// Do not link these cards to the exam information pages when the action is "Start mock tests".
+const examCategories = [
+  { name: "Haryana Exams", label: "HSSC CET, Haryana Police", key: "haryana", logo: "/exam-logos/hssc.svg" },
+  { name: "Uttarakhand Exams", label: "UKSSSC, VDO, Patwari", key: "uttarakhand", logo: "/exam-logos/uksssc.svg" },
+  { name: "SSC Exams", label: "CGL, CHSL, MTS", key: "ssc", logo: "/exam-logos/ssc.svg" },
+  { name: "Railway Exams", label: "RRB NTPC, Group D, ALP", key: "railway", logo: "/exam-logos/railway.svg" },
+  { name: "Banking Exams", label: "IBPS, SBI, RBI", key: "bank", logo: "/exam-logos/bank.svg" },
+] as const
 
 export default function ExamsSection() {
-
-  const examCategories = [
-     {
-      name: "Haryana Exams",
-      description: "HSSC CET, HTET, Haryana Police and state recruitment exams",
-      link: "/exams/haryana",
-      icon: Landmark,
-      color: "green",
-    },
-    {
-      name: "Uttarakhand Exams",
-      description: "UKSSSC VDO, Patwari, Police and Uttarakhand state exams",
-      link: "/exams/uksssc",
-      icon: Mountain,
-      color: "purple",
-    },
-    {
-      name: "SSC Exams",
-      description: "CGL, CHSL, MTS, JE and other SSC recruitment exams",
-      link: "/exams/ssc",
-      icon: BarChart3,
-      color: "blue",
-    },
-    {
-      name: "Railway Exams",
-      description: "RRB NTPC, JE, ASM, Group D and other RRB exams",
-      link: "/exams/railway",
-      icon: Train,
-      color: "red",
-    },
-   
-  ];
-
   return (
-    <section id="exams" className="py-24 px-4 md:px-6 lg:px-8 bg-gradient-to-b from-white via-slate-50 to-white">
-      <div className="max-w-6xl mx-auto">
-
-        {/* Heading */}
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-gray-900">
-            Choose Your Exam Preparation
-          </h2>
-          <p className="mt-4 text-lg text-gray-500 max-w-2xl mx-auto">
-            Start your journey with structured mock tests designed for real exam success
-          </p>
+    <section id="exams" className="bg-gradient-to-b from-white via-slate-50 to-white px-4 py-14 sm:px-6 md:py-20">
+      <div className="mx-auto max-w-6xl">
+        <div className="mb-8 text-center">
+          <h2 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl md:text-4xl">Choose Your Exam Preparation</h2>
+          <p className="mx-auto mt-3 max-w-2xl text-sm leading-6 text-slate-600 sm:text-base">Select your exam category and open its available mock tests.</p>
         </div>
-
-        {/* Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {examCategories.map((exam, idx) => {
-            const Icon = exam.icon;
-
-            return (
-              <Link key={idx} href={exam.link}>
-                <div className="relative group h-full p-[1px] rounded-2xl bg-gradient-to-br from-gray-200 to-gray-100 hover:from-blue-500/40 hover:to-purple-500/40 ransition-all duration-500">
-                  {/* Inner Card */}
-                  <div className="rounded-2xl bg-white p-7 h-full shadow-sm hover:shadow-xl transition-all duration-500 flex flex-col justify-between">
-                    {/* Top */}
-                    <div>
-                      {/* Icon */}
-                      <div
-                        className={`
-                      w-12 h-12 rounded-xl flex items-center justify-center mb-5
-                      bg-${exam.color}-50 text-${exam.color}-600
-                      group-hover:scale-110 transition
-                    `}
-                      >
-                        <Icon size={22} strokeWidth={2} />
-                      </div>
-
-                      {/* Title */}
-                      <h3 className="text-xl font-semibold text-gray-900 mb-2 group-hover:text-blue-600 transition">
-                        {exam.name}
-                      </h3>
-
-                      {/* Description */}
-                      <p className="text-gray-500 text-sm leading-relaxed">
-                        {exam.description}
-                      </p>
-                    </div>
-
-                    {/* Bottom CTA */}
-                    <div className="mt-6 flex items-center justify-between">
-                      <span className="text-sm font-medium text-gray-700 group-hover:text-blue-600 transition">
-                        Explore Tests
-                      </span>
-
-                      <div className="w-8 h-8 flex items-center justify-center rounded-full bg-gray-100 group-hover:bg-blue-100 transition">
-                        →
-                      </div>
-                    </div>
-
-                    {/* Glow Effect */}
-                    <div className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition duration-500 bg-gradient-to-r from-blue-500/10 via-purple-500/10 to-pink-500/10 blur-xl" />
-                  </div>
-                </div>
-              </Link>
-            );
-          })}
+        <div className="flex gap-4 overflow-x-auto snap-x snap-mandatory py-3 px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          {examCategories.map((exam) => (
+            <Link
+              key={exam.key}
+              href={`/mock-test/${exam.key}`}
+              aria-label={`Open ${exam.name} mock tests`}
+              className="cursor-pointer group block w-max shrink-0 snap-start h-full rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            >
+              <Card className="h-full gap-0 rounded-2xl py-0 transition-all hover:-translate-y-0.5 hover:border-primary hover:shadow-md"><CardContent className="flex min-h-[100px] items-center gap-3 p-4 text-left">
+              <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-slate-50 p-1.5">
+                <AgencyLogo fallback={exam.logo} />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block whitespace-nowrap text-base font-bold text-slate-900 transition-colors group-hover:text-primary">{exam.name}</span>
+                <span className="mt-1 block whitespace-nowrap text-xs leading-5 text-slate-500">{exam.label}</span>
+              </span>
+              <ArrowUpRight aria-hidden="true" className="h-4 w-4 shrink-0 text-slate-400 group-hover:text-primary" />
+              </CardContent></Card>
+            </Link>
+          ))}
         </div>
       </div>
     </section>

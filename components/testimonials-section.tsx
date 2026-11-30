@@ -90,7 +90,7 @@ export default function TestimonialsSection({ testimonials, totalRatings = testi
         </div>
 
         {/* Testimonial Carousel */}
-        <div className="relative max-w-4xl mx-auto">
+        {/* <div className="relative max-w-4xl mx-auto">
           <div className="overflow-hidden rounded-3xl bg-card border border-border shadow-xl">
             <div
               className="flex transition-transform duration-500 ease-in-out"
@@ -135,36 +135,8 @@ export default function TestimonialsSection({ testimonials, totalRatings = testi
             </div>
           </div>
 
-          {/* Navigation */}
-          {/* <div className="flex items-center justify-center gap-4 mt-8">
-            <Button variant="outline" size="icon" onClick={goToPrev} className="rounded-full bg-transparent">
-              <ChevronLeft className="w-5 h-5" />
-            </Button>
-
-            <div className="flex gap-2">
-              {testimonials.map((_, index) => (
-                <button
-                  key={index}
-                  type="button"
-                  aria-label={`Show review ${index + 1}`}
-                  aria-current={index === currentIndex ? "true" : undefined}
-                  onClick={() => {
-                    setIsAutoPlaying(false)
-                    setCurrentIndex(index)
-                  }}
-                  className={`w-1.5 h-1.5 rounded-full transition-all ${
-                    index === currentIndex ? "bg-primary w-8" : "bg-primary/20 hover:bg-primary/40"
-                  }`}
-                />
-              ))}
-            </div>
-
-            <Button variant="outline" size="icon" onClick={goToNext} className="rounded-full bg-transparent">
-              <ChevronRight className="w-5 h-5" />
-            </Button>
-          </div> */}
           <div className="mt-8 flex w-full items-center justify-center gap-2 px-2 sm:gap-4">
-            {/* Previous Button */}
+
             <Button
               variant="outline"
               size="icon"
@@ -175,7 +147,6 @@ export default function TestimonialsSection({ testimonials, totalRatings = testi
               <ChevronLeft className="h-4 w-4 sm:h-5 sm:w-5" />
             </Button>
 
-            {/* Pagination Dots */}
             <div className="flex min-w-0 max-w-[180px] flex-1 items-center gap-2 overflow-x-auto scrollbar-hide sm:max-w-[300px]">
               {testimonials.map((_, index) => (
                 <button
@@ -195,7 +166,6 @@ export default function TestimonialsSection({ testimonials, totalRatings = testi
               ))}
             </div>
 
-            {/* Next Button */}
             <Button
               variant="outline"
               size="icon"
@@ -206,7 +176,7 @@ export default function TestimonialsSection({ testimonials, totalRatings = testi
               <ChevronRight className="h-4 w-4 sm:h-5 sm:w-5" />
             </Button>
           </div>
-        </div>
+        </div> */}
       </div>
     </section>
   )
