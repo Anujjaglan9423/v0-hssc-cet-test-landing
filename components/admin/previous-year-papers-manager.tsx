@@ -3,18 +3,19 @@
 import { useState, type FormEvent } from "react"
 import { deletePreviousYearPaper, listAdminPreviousYearPapers, savePreviousYearPaper, setPreviousYearPaperActive } from "@/lib/actions/previous-year-papers"
 import { PreviousYearPapersCsvImport } from "@/components/admin/previous-year-papers-csv-import"
+import { PreviousYearPaperDownloadTrends } from "@/components/admin/previous-year-paper-download-trends"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { FileText, Upload, Loader2, Trash2, Eye, EyeOff } from "lucide-react"
 
-type Paper = { id: string; title: string; exam_name: string; sub_exam_name: string | null; paper_type: "full" | "subject" | "topic"; subject: string | null; topic: string | null; exam_year: number; file_name: string; file_size_bytes: number; is_active: boolean; created_at: string }
+type Paper = { id: string; title: string; exam_name: string; sub_exam_name: string | null; paper_type: "full" | "subject" | "topic"; subject: string | null; topic: string | null; exam_year: number; file_name: string; file_size_bytes: number; download_count: number; is_active: boolean; created_at: string }
 type PaperForm = { title: string; exam_name: string; sub_exam_name: string; paper_type: "full" | "subject" | "topic"; subject: string; topic: string; exam_year: string }
 const initialForm: PaperForm = { title: "", exam_name: "", sub_exam_name: "", paper_type: "full", subject: "", topic: "", exam_year: String(new Date().getFullYear()) }
 const typeLabel = { full: "Full exam", subject: "Subject-wise", topic: "Topic-wise" }
 const formatSize = (bytes: number) => bytes >= 1024 * 1024 ? `${(bytes / 1024 / 1024).toFixed(1)} MB` : `${Math.max(1, Math.round(bytes / 1024))} KB`
 
-export function PreviousYearPapersManager({ initialPapers }: { initialPapers: Paper[] }) {
+export function PreviousYearPapersManager({ initialPapers, initialDownloadTrends }: { initialPapers: Paper[]; initialDownloadTrends: Array<{ month_start: string; download_count: number }> }) {
   const [papers, setPapers] = useState(initialPapers)
   const [form, setForm] = useState(initialForm)
   const [file, setFile] = useState<File | null>(null)
@@ -67,6 +68,7 @@ export function PreviousYearPapersManager({ initialPapers }: { initialPapers: Pa
   async function toggleActive(paper: Paper) { try { await setPreviousYearPaperActive(paper.id, !paper.is_active); await refreshList() } catch (actionError) { setError(actionError instanceof Error ? actionError.message : "Could not update paper.") } }
   async function removePaper(paper: Paper) { if (!window.confirm(`Delete “${paper.title}” and its PDF? This cannot be undone.`)) return; try { await deletePreviousYearPaper(paper.id); await refreshList() } catch (actionError) { setError(actionError instanceof Error ? actionError.message : "Could not delete paper.") } }
 
+  const totalDownloadRequests = papers.reduce((total, paper) => total + paper.download_count, 0)
   const inputClass = "mt-1 h-10 w-full rounded-lg border border-input bg-background px-3 text-sm outline-none focus:ring-2 focus:ring-ring"
   return <div className="space-y-7">
     <div><p className="text-sm font-medium text-primary">CONTENT LIBRARY</p><h1 className="mt-1 text-3xl font-bold tracking-tight">Previous year papers</h1><p className="mt-2 max-w-2xl text-muted-foreground">Upload PDFs and organize them by exam, sub-exam, subject and topic. Published papers are visible before student sign-in.</p></div>
@@ -86,8 +88,9 @@ export function PreviousYearPapersManager({ initialPapers }: { initialPapers: Pa
       </form>
     </Card>
     <PreviousYearPapersCsvImport onImported={refreshList} />
-    <section><div className="mb-4 flex items-end justify-between gap-4"><div><h2 className="text-xl font-semibold">Uploaded papers</h2><p className="mt-1 text-sm text-muted-foreground">{papers.length} total · {papers.filter((paper) => paper.is_active).length} published</p></div></div>
-      {papers.length === 0 ? <Card className="rounded-2xl border-dashed p-10 text-center text-sm text-muted-foreground">No question papers have been uploaded yet.</Card> : <div className="grid gap-3">{papers.map((paper) => <Card key={paper.id} className="flex flex-col gap-4 rounded-xl p-4 sm:flex-row sm:items-center sm:justify-between"><div className="flex min-w-0 items-start gap-3"><span className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary"><FileText /></span><div className="min-w-0"><p className="truncate font-semibold">{paper.title}</p><p className="mt-1 text-sm text-muted-foreground">{paper.exam_name}{paper.sub_exam_name ? ` · ${paper.sub_exam_name}` : ""} · {paper.exam_year} · {typeLabel[paper.paper_type]}</p><p className="mt-1 truncate text-xs text-muted-foreground">{paper.file_name} · {formatSize(paper.file_size_bytes)}</p></div></div><div className="flex shrink-0 items-center gap-2"><Badge variant={paper.is_active ? "default" : "secondary"}>{paper.is_active ? "Published" : "Hidden"}</Badge><Button type="button" variant="outline" size="sm" onClick={() => void toggleActive(paper)} aria-label={`${paper.is_active ? "Hide" : "Publish"} ${paper.title}`}>{paper.is_active ? <EyeOff /> : <Eye />}</Button><Button type="button" variant="outline" size="sm" className="text-destructive" onClick={() => void removePaper(paper)} aria-label={`Delete ${paper.title}`}><Trash2 /></Button></div></Card>)}</div>}
+    <PreviousYearPaperDownloadTrends initialTrends={initialDownloadTrends} />
+    <section><div className="mb-4 flex items-end justify-between gap-4"><div><h2 className="text-xl font-semibold">Uploaded papers</h2><p className="mt-1 text-sm text-muted-foreground">{papers.length} total · {papers.filter((paper) => paper.is_active).length} published · {totalDownloadRequests.toLocaleString()} download requests</p></div></div>
+      {papers.length === 0 ? <Card className="rounded-2xl border-dashed p-10 text-center text-sm text-muted-foreground">No question papers have been uploaded yet.</Card> : <div className="grid gap-3">{papers.map((paper) => <Card key={paper.id} className="flex flex-col gap-4 rounded-xl p-4 sm:flex-row sm:items-center sm:justify-between"><div className="flex min-w-0 items-start gap-3"><span className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary"><FileText /></span><div className="min-w-0"><p className="truncate font-semibold">{paper.title}</p><p className="mt-1 text-sm text-muted-foreground">{paper.exam_name}{paper.sub_exam_name ? ` · ${paper.sub_exam_name}` : ""} · {paper.exam_year} · {typeLabel[paper.paper_type]}</p><p className="mt-1 truncate text-xs text-muted-foreground">{paper.file_name} · {formatSize(paper.file_size_bytes)}</p><p className="mt-1 text-xs text-muted-foreground">{paper.download_count.toLocaleString()} download requests</p></div></div><div className="flex shrink-0 items-center gap-2"><Badge variant={paper.is_active ? "default" : "secondary"}>{paper.is_active ? "Published" : "Hidden"}</Badge><Button type="button" variant="outline" size="sm" onClick={() => void toggleActive(paper)} aria-label={`${paper.is_active ? "Hide" : "Publish"} ${paper.title}`}>{paper.is_active ? <EyeOff /> : <Eye />}</Button><Button type="button" variant="outline" size="sm" className="text-destructive" onClick={() => void removePaper(paper)} aria-label={`Delete ${paper.title}`}><Trash2 /></Button></div></Card>)}</div>}
     </section>
   </div>
 }

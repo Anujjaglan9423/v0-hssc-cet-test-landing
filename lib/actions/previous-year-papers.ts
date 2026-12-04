@@ -156,6 +156,14 @@ export async function getPreviousYearPaperUrl(id: string, disposition: "inline" 
   const { bucket, client } = getR2Config()
   const safeFileName = data.file_name.replace(/[^a-zA-Z0-9._-]/g, "_")
   const url = await getSignedUrl(client, new GetObjectCommand({ Bucket: bucket, Key: data.storage_key, ResponseContentDisposition: `${parsedDisposition}; filename="${safeFileName}"` }), { expiresIn: 900 })
+  if (parsedDisposition === "attachment") {
+    try {
+      const { error: trackingError } = await db.rpc("increment_previous_year_paper_download_count", { paper_id: parsedId })
+      if (trackingError) console.error("[previous-year-papers] Could not record a download request.", trackingError)
+    } catch (trackingError) {
+      console.error("[previous-year-papers] Could not record a download request.", trackingError)
+    }
+  }
   return { url }
 }
 
@@ -163,7 +171,7 @@ export async function listAdminPreviousYearPapers() {
   await requireAdmin()
   const db = createAdminClient()
   const { data, error } = await db.from("previous_year_papers")
-    .select("id, title, exam_name, sub_exam_name, paper_type, subject, topic, exam_year, file_name, file_size_bytes, is_active, created_at")
+    .select("id, title, exam_name, sub_exam_name, paper_type, subject, topic, exam_year, file_name, file_size_bytes, download_count, is_active, created_at")
     .order("created_at", { ascending: false })
   if (error) throw new Error("Could not load the question-paper list.")
   return data ?? []
@@ -191,4 +199,17 @@ export async function deletePreviousYearPaper(id: string) {
   revalidatePath("/previous-year-papers")
   revalidatePath("/admin/previous-year-papers")
   return { success: true }
+}
+
+export async function getPreviousYearPaperDownloadTrends() {
+  await requireAdmin()
+  const db = createAdminClient()
+  const { data, error } = await db.rpc("get_previous_year_paper_download_trends", { p_months: 12 })
+  if (error) throw new Error("Could not load monthly download trends.")
+
+  const trends = (data ?? []) as Array<{ month_start: string; download_count: number | string }>
+  return trends.map((trend) => ({
+    month_start: trend.month_start,
+    download_count: Number(trend.download_count),
+  }))
 }
