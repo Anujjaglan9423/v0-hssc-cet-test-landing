@@ -615,108 +615,6 @@ export default function UKSSSCPoliceForestGuardLayout({
                 }}
             />
 
-            {/* 8. JobPosting Schema - Police Constable */}
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{
-                    __html: JSON.stringify({
-                        "@context": "https://schema.org",
-                        "@type": "JobPosting",
-                        "@id": `${currentUrl}#police-job`,
-                        title: "UKSSSC Police Constable Recruitment 2026",
-                        description: "Recruitment for Constable positions in Uttarakhand Police Department. Written exam syllabus (same as Forest Guard): Computer Knowledge (5 Units), General Knowledge & Current Affairs (Uttarakhand GK focus), General Hindi, Reasoning Ability, Numerical Ability. Physical standards: Male 168cm/81cm, Female 147cm. Physical efficiency: Male 4.8 km/25 min, Female 2.4 km/18 min.",
-                        datePosted: "2026-01-01",
-                        validThrough: "2026-12-31",
-                        employmentType: "FULL_TIME",
-                        hiringOrganization: {
-                            "@type": "Organization",
-                            name: "Uttarakhand Subordinate Service Selection Commission (UKSSSC)",
-                            sameAs: "https://sssc.uk.gov.in",
-                        },
-                        jobLocation: {
-                            "@type": "Place",
-                            address: {
-                                "@type": "PostalAddress",
-                                addressLocality: "Uttarakhand",
-                                addressRegion: "UK",
-                                addressCountry: "India",
-                            },
-                        },
-                        qualifications: "10+2 (Intermediate) pass or equivalent from recognized board",
-                        physicalRequirements: "Male General/OBC: 168cm height, 81cm chest (5cm expansion). Male SC/ST: 162cm height, 79cm chest. Female General: 147cm height. Female SC/ST: 142cm height. Running: Male 4.8 km/25 min, Female 2.4 km/18 min.",
-                        estimatedSalary: {
-                            "@type": "MonetaryAmount",
-                            currency: "INR",
-                            value: {
-                                "@type": "QuantitativeValue",
-                                minValue: 30000,
-                                maxValue: 45000,
-                                unitText: "MONTH",
-                            },
-                        },
-                        baseSalary: {
-                            "@type": "MonetaryAmount",
-                            currency: "INR",
-                            value: 25500,
-                            unitText: "MONTH",
-                        },
-                        occupationalCategory: "Law Enforcement",
-                        responsibilities: "Maintaining law and order, crime prevention, patrolling, investigation, public safety, disaster response.",
-                    }),
-                }}
-            />
-
-            {/* 9. JobPosting Schema - Forest Guard */}
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{
-                    __html: JSON.stringify({
-                        "@context": "https://schema.org",
-                        "@type": "JobPosting",
-                        "@id": `${currentUrl}#forest-job`,
-                        title: "UKSSSC Forest Guard (Van Rakshak) Recruitment 2026",
-                        description: "Recruitment for Forest Guard / Van Rakshak positions in Uttarakhand Forest Department. Written exam syllabus (same as Police Constable): Computer Knowledge (5 Units), General Knowledge (Uttarakhand GK focus - National Parks, Wildlife), General Hindi, Reasoning, Numerical Ability. Physical standards: Male 168cm/81cm, Female 147cm.",
-                        datePosted: "2026-01-01",
-                        validThrough: "2026-12-31",
-                        employmentType: "FULL_TIME",
-                        hiringOrganization: {
-                            "@type": "Organization",
-                            name: "Uttarakhand Subordinate Service Selection Commission (UKSSSC)",
-                            sameAs: "https://sssc.uk.gov.in",
-                        },
-                        jobLocation: {
-                            "@type": "Place",
-                            address: {
-                                "@type": "PostalAddress",
-                                addressLocality: "Uttarakhand",
-                                addressRegion: "UK",
-                                addressCountry: "India",
-                            },
-                        },
-                        qualifications: "10+2 (Intermediate) pass or equivalent from recognized board",
-                        physicalRequirements: "Male: Minimum 168 cm height, 81 cm chest (with 5 cm expansion). Female: Minimum 147 cm height. Category-wise relaxations apply as per UKSSSC norms.",
-                        estimatedSalary: {
-                            "@type": "MonetaryAmount",
-                            currency: "INR",
-                            value: {
-                                "@type": "QuantitativeValue",
-                                minValue: 30000,
-                                maxValue: 45000,
-                                unitText: "MONTH",
-                            },
-                        },
-                        baseSalary: {
-                            "@type": "MonetaryAmount",
-                            currency: "INR",
-                            value: 25500,
-                            unitText: "MONTH",
-                        },
-                        occupationalCategory: "Forest Conservation",
-                        responsibilities: "Wildlife protection, forest conservation, anti-poaching operations, forest fire prevention, biodiversity conservation, eco-tourism management.",
-                    }),
-                }}
-            />
-
             {/* 11. SearchAction Schema (For Google SGE / Voice Search) */}
             <script
                 type="application/ld+json"
@@ -734,14 +632,6 @@ export default function UKSSSCPoliceForestGuardLayout({
                             name: "CET TEST",
                             email: email,
                             telephone: phone,
-                        },
-                        potentialAction: {
-                            "@type": "SearchAction",
-                            target: {
-                                "@type": "EntryPoint",
-                                urlTemplate: `${baseUrl}/search?q={search_term_string}`,
-                            },
-                            "query-input": "required name=search_term_string",
                         },
                     }),
                 }}

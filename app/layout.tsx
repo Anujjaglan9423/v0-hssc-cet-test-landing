@@ -391,7 +391,6 @@ const INSTAGRAM_HANDLE = "cet__test";
 const INSTAGRAM_URL = `https://instagram.com/${INSTAGRAM_HANDLE}`;
 const SUPPORT_EMAIL = "cettest.education@gmail.com";
 const SUPPORT_PHONE = "+917291849546";
-const SUPPORT_PHONE_DISPLAY = "7291849546";
 const GA_MEASUREMENT_ID = "G-W5ZGFTDCTP";
 
 // ============================================
@@ -408,23 +407,10 @@ export const metadata: Metadata = {
   description:
     "Practice free mock tests for HSSC CET, UKSSSC, SSC CGL, RRB NTPC and more. Prepare with exam-wise quizzes, study materials and detailed answer reviews.",
 
-  keywords: [
-    "Haryana CET preparation",
-    "HSSC CET practice tests",
-    "UKSSSC mock test",
-    "SSC CGL practice tests",
-    "RRB NTPC mock test",
-    "government exam study materials",
-    "Railway exam preparation",
-    "Haryana GK notes",
-    "Uttarakhand exam preparation",
-  ],
-
   authors: [{ name: "CET TEST", url: SITE_URL }],
   creator: "CET TEST",
   publisher: "CET TEST",
 
-  generator: "CET TEST Platform",
   manifest: "/manifest.json",
 
   openGraph: {
@@ -433,7 +419,7 @@ export const metadata: Metadata = {
     alternateLocale: ["hi_IN"],
     url: SITE_URL,
     title:
-      "CET TEST - Free Mock Tests for Haryana CET, HSSC, SSC, Railway, UKSSSC & All Govt Exams 2026",
+      "CET TEST - Free Mock Tests for Haryana CET, HSSC, SSC, Railway & UKSSSC Exams",
     description:
       "Free mock tests and study resources for Haryana CET, HSSC, SSC, Railway, UKSSSC and related government exams, with instant results and performance analytics.",
     siteName: SITE_NAME,
@@ -442,7 +428,7 @@ export const metadata: Metadata = {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "CET TEST - Free Mock Tests for All Government Exams 2026",
+        alt: "CET TEST - Free Mock Tests for Government Exams",
       },
     ],
     emails: [SUPPORT_EMAIL],
@@ -464,7 +450,6 @@ export const metadata: Metadata = {
   },
 
   category: "Education",
-  classification: "Government Exam Preparation, Mock Tests, Online Education",
 
   appleWebApp: {
     capable: true,
@@ -503,8 +488,8 @@ export default function RootLayout({
 }>) {
   // ============================================
   // SITEWIDE STRUCTURED DATA (identity only)
-  // Page-specific FAQ / Rating / Quiz / HowTo schema
-  // lives on the page that shows that content.
+  // Add page-specific schema only when it matches visible content and an
+  // eligible Google Search feature.
   // ============================================
   const structuredData = {
     "@context": "https://schema.org",
@@ -548,15 +533,7 @@ export default function RootLayout({
         name: SITE_NAME,
         url: SITE_URL,
         publisher: { "@id": `${SITE_URL}/#organization` },
-        inLanguage: ["en-IN", "hi-IN"],
-        potentialAction: {
-          "@type": "SearchAction",
-          target: {
-            "@type": "EntryPoint",
-            urlTemplate: `${SITE_URL}/search?q={search_term_string}`,
-          },
-          "query-input": "required name=search_term_string",
-        },
+        inLanguage: "en-IN",
       },
     ],
   };
@@ -567,46 +544,6 @@ export default function RootLayout({
       className={`${inter.variable} ${geistMono.variable} ${devanagari.variable}`}
     >
       <head>
-        {/* ===== BASE META TAGS ===== */}
-        <meta charSet="utf-8" />
-
-        {/* ===== GEO TARGETING ===== */}
-        <meta name="geo.country" content="IN" />
-        <meta name="geo.region" content="IN" />
-
-        {/* ===== LANGUAGE ===== */}
-        <meta name="language" content="English, Hindi" />
-        <meta name="target_country" content="India" />
-        <meta
-          name="audience"
-          content="students, government job aspirants, competitive exam candidates, graduates, postgraduates"
-        />
-        <meta name="rating" content="General" />
-        <meta name="distribution" content="Global" />
-
-        {/* ===== AUTHOR & OWNERSHIP ===== */}
-        <meta name="author" content="CET TEST" />
-        <meta name="owner" content="CET TEST" />
-        <meta
-          name="copyright"
-          content={`${new Date().getFullYear()} CET TEST`}
-        />
-
-        {/* ===== EXAM COVERAGE META ===== */}
-        <meta
-          name="exams-covered"
-          content="SSC CGL, SSC CHSL, SSC MTS, SSC GD, RRB NTPC, Railway Group D, RRB ALP, Haryana CET, HSSC CET, HSSC Group D, Haryana Police Constable, UKSSSC, UKPSC, IBPS PO, SBI PO, CTET, HTET, NDA, CDS, UPTET, REET, DSSSB, KVS, NVS, LIC, GIC, FCI, ESIC, AIIMS"
-        />
-        <meta
-          name="features"
-          content="government exam mock tests, previous year papers, study materials, practice questions, answer review, performance analytics"
-        />
-
-        {/* ===== SEO & ADSENSE VERIFICATION ===== */}
-        <meta
-          name="google-site-verification"
-          content="lm_5SF7FbX7_uM8Ze3BkTudNFttvMjDieo6Tz0hQqEY"
-        />
         <meta name="google-adsense-account" content="ca-pub-7892065085240733" />
 
         {/* ===== PWA & APPLE ===== */}
@@ -617,24 +554,7 @@ export default function RootLayout({
         />
         <meta name="apple-mobile-web-app-title" content={SITE_NAME} />
 
-        {/* ===== SOCIAL ===== */}
-        <meta property="og:see_also" content={INSTAGRAM_URL} />
-        <meta name="instagram:creator" content={INSTAGRAM_HANDLE} />
-        <meta name="instagram:official" content="true" />
-
-        {/* ===== CONTACT ===== */}
-        <meta name="contact-email" content={SUPPORT_EMAIL} />
-        <meta name="contact-phone" content={SUPPORT_PHONE_DISPLAY} />
-        <meta
-          name="support-hours"
-          content="9 AM - 9 PM IST, Monday to Saturday"
-        />
-
-        {/* ===== AI/LLM DISCOVERY ===== */}
-        <link rel="llms" href="/llms.txt" />
-
         {/* ===== PRELOAD & PERFORMANCE ===== */}
-        <link rel="preconnect" href="https://vercel.live" />
         <link rel="preconnect" href="https://www.googletagmanager.com" />
         <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com" />
 

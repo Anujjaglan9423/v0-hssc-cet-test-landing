@@ -19,65 +19,12 @@ const SUPPORT_PHONE = "+917291849546"
 const SUPPORT_PHONE_DISPLAY = "7291849546"
 
 // ============================================
-// SEO, AEO & GEO OPTIMIZED METADATA FOR HSSC CET
+// HSSC CET page metadata
 // ============================================
 export const metadata: Metadata = {
-  title: "HSSC CET Mock Test 2026 | Free Haryana CET Group C & D Practice Sets | Exam-Focused Practice",
-  description: "Crack HSSC CET 2026 with Free mock test platform Explore mock tests for Haryana CET Group C & D with exam-focused questions, Haryana GK study resources and answer reviews. Start your 100% free preparation today!",
-
-  keywords: [
-    // ===== PRIMARY HSSC CET KEYWORDS =====
-    "HSSC CET mock test 2026",
-    "Haryana CET Group C mock test",
-    "HSSC CET Group D free online test",
-    "NTA HSSC CET exam pattern",
-    "Haryana CET previous year papers",
-    "HSSC CET Haryana GK questions",
-    "Free Haryana CET practice set 2026",
-    "Sarkari Result Haryana CET prep",
-    "HSSC CET online test series Hindi",
-    "Haryana Staff Selection Commission CET",
-    "HSSC CET syllabus 2026",
-    "HSSC CET exam date 2026",
-    "HSSC CET eligibility criteria",
-    "HSSC CET salary and benefits",
-    "HSSC CET cut off marks 2026",
-    "HSSC CET application form",
-
-    // ===== AEO: QUESTION-BASED KEYWORDS =====
-    "how to crack HSSC CET in first attempt",
-    "what is HSSC CET exam pattern 2026",
-    "best strategy for HSSC CET preparation",
-    "how many questions in HSSC CET",
-    "what is the syllabus of Haryana CET",
-    "how to prepare for Haryana GK in CET",
-    "what is negative marking in HSSC CET",
-    "how to apply for HSSC CET 2026",
-    "what is the age limit for HSSC CET",
-    "is HSSC CET easy to crack",
-    "how to get good score in HSSC CET",
-    "what is the passing marks for HSSC CET",
-    "how many attempts for HSSC CET",
-    "HSSC CET Group C vs Group D difference",
-    "what is the salary of HSSC CET Group C",
-    "best books for HSSC CET preparation",
-
-    // ===== HARYANA GK FOR CET =====
-    "Haryana history for HSSC CET",
-    "Haryana culture and traditions CET",
-    "Haryana geography rivers and dams",
-    "Haryana welfare schemes Parivar Pehchan Patra",
-    "Haryana sports achievements CET",
-    "Haryana current affairs 2026",
-    "Haryana economy and agriculture",
-    "Haryana polity and governance",
-
-    // ===== GENERIC =====
-    "free mock test for Haryana CET",
-    "HSSC CET online coaching free",
-    "HSSC CET preparation 2026 Haryana",
-    "Haryana government job exam CET",
-  ],
+  title: "HSSC CET Mock Tests and Practice Sets | CET TEST",
+  description:
+    "Prepare for Haryana CET with free practice sets, Haryana GK study resources, previous-year papers, and answer reviews. Check each test’s coverage and confirm exam rules in the latest official notification.",
 
   alternates: {
     canonical: "https://cettest.site/exams/hssc-cet",
@@ -87,8 +34,9 @@ export const metadata: Metadata = {
   },
 
   openGraph: {
-    title: "HSSC CET Mock Test 2026 | Free Haryana CET Group C & D Practice | Practice Questions",
-    description: "Crack HSSC CET 2026 with free mock tests. Practice Haryana GK, previous year papers, exam-style practice questions, and get detailed analytics. Start your free preparation today!",
+    title: "HSSC CET Mock Tests and Practice Sets | CET TEST",
+    description:
+      "Prepare for Haryana CET with free practice sets, Haryana GK resources, previous-year papers, and answer reviews.",
     url: "https://cettest.site/exams/hssc-cet",
     siteName: "CET TEST",
     locale: "en_IN",
@@ -98,7 +46,7 @@ export const metadata: Metadata = {
       url: "/og-image-hssc-cet.png",
       width: 1200,
       height: 630,
-      alt: "HSSC CET Mock Test 2026 - Free Haryana CET Group C & D Preparation"
+      alt: "HSSC CET practice sets and Haryana exam preparation resources"
     }],
     emails: [SUPPORT_EMAIL],
     phoneNumbers: [SUPPORT_PHONE],
@@ -107,8 +55,9 @@ export const metadata: Metadata = {
 
   twitter: {
     card: "summary_large_image",
-    title: "HSSC CET Mock Test 2026 | Free Haryana CET Practice",
-    description: "Prepare for HSSC CET 2026 with free mock tests, PYQs, Haryana GK & detailed analytics. Start now!",
+    title: "HSSC CET Mock Tests and Practice Sets | CET TEST",
+    description:
+      "Prepare for Haryana CET with free practice sets, Haryana GK resources, previous-year papers, and answer reviews.",
     images: ["/og-image-hssc-cet.png"],
     site: INSTAGRAM_URL,
     creator: INSTAGRAM_HANDLE,

@@ -516,105 +516,7 @@ export default function UKSSSCExamSyllabusLayout({
                 }}
             />
 
-            {/* 8. JobPosting Schema with Complete Details (For Police Constable) */}
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{
-                    __html: JSON.stringify({
-                        "@context": "https://schema.org",
-                        "@type": "JobPosting",
-                        "@id": `${currentUrl}#police-job`,
-                        title: "UKSSSC Police Constable Recruitment 2026",
-                        description: "Recruitment for Police Constable positions in Uttarakhand Police. Selection based on written exam (5 subjects: Computer Knowledge, GK & Current Affairs, General Hindi, Reasoning, Numerical Ability), physical standards (Height: 168cm Male, 147cm Female, Chest: 81cm Male), physical efficiency test (4.8 km running in 25 min Male), and document verification.",
-                        datePosted: "2026-01-01",
-                        validThrough: "2026-12-31",
-                        employmentType: "FULL_TIME",
-                        hiringOrganization: {
-                            "@type": "Organization",
-                            name: "Uttarakhand Subordinate Service Selection Commission (UKSSSC)",
-                            sameAs: "https://sssc.uk.gov.in",
-                        },
-                        jobLocation: {
-                            "@type": "Place",
-                            address: {
-                                "@type": "PostalAddress",
-                                addressLocality: "Uttarakhand",
-                                addressRegion: "UK",
-                                addressCountry: "India",
-                            },
-                        },
-                        qualifications: "10+2 pass or equivalent from a recognized board",
-                        physicalRequirements: "Male General/OBC: 168cm height, 81cm chest (5cm expansion). Male SC/ST: 162cm height, 79cm chest. Female General: 147cm height. Female SC/ST: 142cm height. Running: Male 4.8 km/25 min, Female 2.4 km/18 min.",
-                        estimatedSalary: {
-                            "@type": "MonetaryAmount",
-                            currency: "INR",
-                            value: {
-                                "@type": "QuantitativeValue",
-                                minValue: 35000,
-                                maxValue: 45000,
-                                unitText: "MONTH",
-                            },
-                        },
-                        baseSalary: {
-                            "@type": "MonetaryAmount",
-                            currency: "INR",
-                            value: 35400,  // ✅ Direct number, not object
-                            unitText: "MONTH",
-                        },
-                        occupationalCategory: "Law Enforcement",
-                    }),
-                }}
-            />
 
-            {/* 9. JobPosting Schema (For VDO) */}
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{
-                    __html: JSON.stringify({
-                        "@context": "https://schema.org",
-                        "@type": "JobPosting",
-                        "@id": `${currentUrl}#vdo-job`,
-                        title: "UKSSSC VDO (Village Development Officer) Recruitment 2026",
-                        description: "Recruitment for Village Development Officer (VDO) positions in Uttarakhand. Selection based on written exam (4 subjects: GK & Current Affairs, General Hindi, Reasoning, Numerical Ability - Computer Knowledge NOT included). Focus on Uttarakhand GK, Panchayati Raj system, and rural development.",
-                        datePosted: "2026-01-01",
-                        validThrough: "2026-12-31",
-                        employmentType: "FULL_TIME",
-                        hiringOrganization: {
-                            "@type": "Organization",
-                            name: "Uttarakhand Subordinate Service Selection Commission (UKSSSC)",
-                            sameAs: "https://sssc.uk.gov.in",
-                        },
-                        jobLocation: {
-                            "@type": "Place",
-                            address: {
-                                "@type": "PostalAddress",
-                                addressLocality: "Uttarakhand",
-                                addressRegion: "UK",
-                                addressCountry: "India",
-                            },
-                        },
-                        qualifications: "Bachelor's degree from a recognized university",
-                        estimatedSalary: {
-                            "@type": "MonetaryAmount",
-                            currency: "INR",
-                            value: {
-                                "@type": "QuantitativeValue",
-                                minValue: 35000,
-                                maxValue: 45000,
-                                unitText: "MONTH",
-                            },
-                        },
-                        baseSalary: {
-                            "@type": "MonetaryAmount",
-                            currency: "INR",
-                            value: 35400,  // ✅ Direct number
-                            unitText: "MONTH",
-                        },
-                        occupationalCategory: "Rural Development",
-                        responsibilities: "Implementing government schemes at village level, Panchayati Raj coordination, rural development planning.",
-                    }),
-                }}
-            />
 
             {/* 10. SearchAction Schema (For Google SGE / Voice Search) */}
             <script
@@ -633,14 +535,6 @@ export default function UKSSSCExamSyllabusLayout({
                             name: "CET TEST",
                             email: email,
                             telephone: phone,
-                        },
-                        potentialAction: {
-                            "@type": "SearchAction",
-                            target: {
-                                "@type": "EntryPoint",
-                                urlTemplate: `${baseUrl}/search?q={search_term_string}`,
-                            },
-                            "query-input": "required name=search_term_string",
                         },
                     }),
                 }}

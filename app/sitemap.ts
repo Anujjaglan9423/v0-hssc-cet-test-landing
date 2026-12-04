@@ -1,6 +1,8 @@
 import { ukSitemapEntries } from "@/lib/data/uttarakhand-current-affairs-seo";
 import { MetadataRoute } from "next";
 import { staticBlogs } from "@/lib/blog-data";
+import { resources } from "@/lib/resource-catalog";
+import { canonicalUrl } from "@/lib/seo-metadata";
 
 const currentAffairsTopicSlugs = [
   "brics-summit-2026",
@@ -63,7 +65,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://cettest.site";
   // Only include lastModified when an actual content update date is known.
 
-  return [
+  const entries = [
     ...ukSitemapEntries(),
     // 🔥 Homepage
     {
@@ -469,9 +471,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
     ...staticBlogs.map((post) => ({
       url: `${baseUrl}/blog/${post.slug}`,
-      lastModified: post.date,
-      changeFrequency: "monthly" as const,
-      priority: 0.8,
+    })),
+    ...resources.map((resource) => ({
+      url: `${baseUrl}${resource.path}`,
     })),
   ];
+
+  const canonicalEntries = new Map<string, MetadataRoute.Sitemap[number]>();
+  for (const entry of entries) {
+    const parsedUrl = new URL(entry.url);
+    if (parsedUrl.origin !== baseUrl) continue;
+
+    const url = canonicalUrl(parsedUrl.pathname);
+    if (!canonicalEntries.has(url)) canonicalEntries.set(url, { url });
+  }
+
+  return [...canonicalEntries.values()];
 }

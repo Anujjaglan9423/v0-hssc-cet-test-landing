@@ -65,9 +65,7 @@ export function withPageMetadata(existing: Metadata, path: string): Metadata {
       absolute: /CET\s+TEST/i.test(title) ? title : `${title} | CET TEST`,
     },
     description,
-    keywords: Array.isArray(existing.keywords)
-      ? [...new Set(existing.keywords)].slice(0, 8)
-      : existing.keywords,
+    keywords: undefined,
     // Language toggles are not separate localized URLs. Do not fabricate hreflang variants.
     alternates: {
       ...existing.alternates,
