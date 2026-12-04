@@ -200,3 +200,16 @@ export async function deletePreviousYearPaper(id: string) {
   revalidatePath("/admin/previous-year-papers")
   return { success: true }
 }
+
+export async function getPreviousYearPaperDownloadTrends() {
+  await requireAdmin()
+  const db = createAdminClient()
+  const { data, error } = await db.rpc("get_previous_year_paper_download_trends", { p_months: 12 })
+  if (error) throw new Error("Could not load monthly download trends.")
+
+  const trends = (data ?? []) as Array<{ month_start: string; download_count: number | string }>
+  return trends.map((trend) => ({
+    month_start: trend.month_start,
+    download_count: Number(trend.download_count),
+  }))
+}

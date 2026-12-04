@@ -1,7 +1,11 @@
 import { PreviousYearPapersManager } from "@/components/admin/previous-year-papers-manager"
-import { listAdminPreviousYearPapers } from "@/lib/actions/previous-year-papers"
+import { getPreviousYearPaperDownloadTrends, listAdminPreviousYearPapers } from "@/lib/actions/previous-year-papers"
 
 export default async function AdminPreviousYearPapersPage() {
-  const papers = await listAdminPreviousYearPapers()
-  return <PreviousYearPapersManager initialPapers={papers} />
+  const [papers, downloadTrends] = await Promise.all([
+    listAdminPreviousYearPapers(),
+    getPreviousYearPaperDownloadTrends(),
+  ])
+
+  return <PreviousYearPapersManager initialPapers={papers} initialDownloadTrends={downloadTrends} />
 }
