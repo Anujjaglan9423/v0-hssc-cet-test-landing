@@ -1,13 +1,17 @@
 import type { Metadata } from "next"
+import { withPageMetadata } from "@/lib/seo-metadata"
 import Link from "next/link"
 import FooterLinkNavbar from "@/components/footer-link-navbar"
 import FooterLinkFooter from "@/components/footer-link-footer"
 
-export const metadata: Metadata = {
-  title: "Editorial Policy, Sources & Corrections",
-  description: "CET TEST's publishing standard for exam guides, current affairs, practice explanations, AI-assisted material, source attribution and corrections.",
-  alternates: { canonical: "https://cettest.site/editorial-policy" },
-}
+export const metadata: Metadata = withPageMetadata(
+  {
+    title: "Editorial Policy, Sources and Corrections",
+    description:
+      "Read CET TEST’s standards for sourcing, corrections, exam guidance and AI-assisted educational material.",
+  },
+  "/editorial-policy",
+);
 
 const sections = [
   ["Independent preparation, not official instructions", "CET TEST is an independent study platform. A recruiting authority's dated notice and later corrigenda take precedence over our summaries. Practice questions are not official previous-year questions unless the paper, year and source are identified."],

@@ -139,6 +139,7 @@
 // }
 
 import type { Metadata } from "next"
+import { withPageMetadata } from "@/lib/seo-metadata"
 import Link from "next/link"
 import {
   ArrowUpRight,
@@ -155,21 +156,15 @@ import FooterLinkFooter from "@/components/footer-link-footer"
 const SITE_URL = "https://cettest.site"
 const UPDATED_AT = "2026-10-15"
 
-export const metadata: Metadata = {
-  title: "Terms of Service | Free Exam Preparation",
-  description:
-    "Read CET TEST's terms for free government exam preparation, mock tests, study materials, exam alerts, accounts, content use and advertising.",
-  alternates: { canonical: `${SITE_URL}/terms-of-service` },
-  openGraph: {
-    title: "Terms of Service | CET TEST",
+export const metadata: Metadata = withPageMetadata(
+  {
+    title: "Terms of Service",
     description:
-      "Terms for using CET TEST's free mock tests, study resources and government exam alerts.",
-    url: `${SITE_URL}/terms-of-service`,
-    siteName: "CET TEST",
-    type: "website",
+      "Read the terms for using CET TEST practice tests, study materials, exam alerts, accounts and published content.",
+    openGraph: { type: "website" },
   },
-  robots: { index: true, follow: true },
-}
+  "/terms-of-service",
+);
 
 const sections = [
   { id: "acceptance", label: "Acceptance of terms" },

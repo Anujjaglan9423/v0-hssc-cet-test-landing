@@ -45,7 +45,6 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: blog.title,
     description: blog.excerpt,
-    keywords: blog.tags,
     authors: [{ name: blog.author, url: `${SITE_URL}/editorial-policy` }],
     category: blog.category,
     alternates: { canonical: url },

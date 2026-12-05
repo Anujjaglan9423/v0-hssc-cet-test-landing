@@ -1,4 +1,5 @@
 import { Metadata, Viewport } from "next"
+import { withPageMetadata } from "@/lib/seo-metadata"
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
 import { CheckCircle2, BookOpen, Users, Trophy, Train, Shield, TrendingUp, Brain, Clock, Target, Award, Calendar, Smartphone, FileText, Zap, GraduationCap, BarChart3, HelpCircle } from "lucide-react"
@@ -8,7 +9,7 @@ import FooterLinkFooter from "@/components/footer-link-footer"
 // ============================================
 // 1. ENHANCED METADATA (SEO + GEO OPTIMIZED)
 // ============================================
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   // Primary Title with Power Words & Numbers
   title: "Railway Exams Mock Tests 2026 | RRB NTPC, Group D, ALP, Technician Free Online Practice | CBT Stage 1 & 2",
 
@@ -116,6 +117,11 @@ export const metadata: Metadata = {
   archives: ["https://cettest.site/railway-previous-papers"],
   assets: ["https://cettest.site/assets/railway"],
 }
+
+export const metadata: Metadata = withPageMetadata(
+  baseMetadata,
+  "/exams/railway",
+);
 
 // Viewport configuration (Mobile SEO)
 export const viewport: Viewport = {

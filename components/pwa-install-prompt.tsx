@@ -119,6 +119,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
+import { usePathname } from "next/navigation"
 import { Download, X } from "lucide-react"
 
 interface BeforeInstallPromptEvent extends Event {
@@ -132,6 +133,7 @@ const VISIT_KEY = "pwaPromptVisits"
 const ONE_DAY = 24 * 60 * 60 * 1000
 
 export function PWAInstallPrompt() {
+  const pathname = usePathname()
   const [deferredPrompt, setDeferredPrompt] =
     useState<BeforeInstallPromptEvent | null>(null)
   const [showPrompt, setShowPrompt] = useState(false)
@@ -228,7 +230,7 @@ export function PWAInstallPrompt() {
     localStorage.setItem(DISMISS_KEY, Date.now().toString())
   }
 
-  if (!showPrompt || isInstalled) return null
+  if (!showPrompt || isInstalled || pathname.startsWith("/demo")) return null
 
   return (
     <div className="fixed bottom-4 left-4 right-4 md:bottom-6 md:left-auto md:right-6 md:w-96 bg-white dark:bg-slate-900 rounded-xl shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden z-50">

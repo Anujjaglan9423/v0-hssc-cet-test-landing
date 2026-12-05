@@ -5,6 +5,7 @@ import {
   ORGANIZATION_ID,
   WEBSITE_ID,
   jsonLd,
+  resolveSeoCopy,
 } from "@/lib/seo-metadata";
 
 /** Describes the actual study page, not a paid course or a certified qualification. */
@@ -12,6 +13,7 @@ export default function ResourceSchema({ path }: { path: string }) {
   const resource = resources.find((item) => item.path === path);
   if (!resource) return null;
   const url = canonicalUrl(path);
+  const copy = resolveSeoCopy(path, resource.title, resource.description);
   const bilingual =
     path.startsWith("/haryana-gk/") || path.startsWith("/current-affairs/");
   const parent = path.startsWith("/exams/")
@@ -28,8 +30,8 @@ export default function ResourceSchema({ path }: { path: string }) {
         "@type": "LearningResource",
         "@id": `${url}#resource`,
         url,
-        name: resource.title,
-        description: resource.description,
+        name: copy.title,
+        description: copy.description,
         learningResourceType: "Study notes",
         isAccessibleForFree: true,
         inLanguage: bilingual ? ["en-IN", "hi-IN"] : "en-IN",

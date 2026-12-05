@@ -1,4 +1,5 @@
 import { Metadata, Viewport } from "next"
+import { withPageMetadata } from "@/lib/seo-metadata"
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
 import { CheckCircle2, FileText, Clock, BarChart3, Train, Award, Zap, HelpCircle, GraduationCap, BookOpen, Users, Target, TrendingUp, Shield, Smartphone, Download, Calendar, Brain, Lightbulb } from "lucide-react"
@@ -8,7 +9,7 @@ import FooterLinkFooter from "@/components/footer-link-footer"
 // ============================================
 // 1. ENHANCED METADATA (SEO + GEO OPTIMIZED)
 // ============================================
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   // Primary Title with Power Words & Numbers
   title: "RRB NTPC, Group D, ALP & JE Mock Test 2026 | Free Railway Exam Prep | CBT Stage 1 & 2 Practice Sets",
 
@@ -116,6 +117,11 @@ export const metadata: Metadata = {
   archives: ["https://cettest.site/rrb-previous-papers"],
   assets: ["https://cettest.site/assets/rrb"],
 }
+
+export const metadata: Metadata = withPageMetadata(
+  baseMetadata,
+  "/exams/railway-rrb-ntpc",
+);
 
 // Viewport configuration
 export const viewport: Viewport = {

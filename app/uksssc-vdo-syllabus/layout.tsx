@@ -550,62 +550,6 @@ export default function UKSSSCVDOSyllabusLayout({
                 }}
             />
 
-            {/* 8. JobPosting Schema with Complete Details (For VDO) */}
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{
-                    __html: JSON.stringify({
-                        "@context": "https://schema.org",
-                        "@type": "JobPosting",
-                        "@id": `${currentUrl}#vdo-job`,
-                        title: "UKSSSC VDO (Gram Vikas Adhikari) Recruitment 2026",
-                        description: "Recruitment for Village Development Officer (VDO) / Gram Vikas Adhikari positions in Uttarakhand. Selection based on written examination (4 subjects: General Knowledge & Current Affairs, General Hindi, Reasoning Ability, Numerical Ability). Computer Knowledge NOT included. Exam: 100 questions, 120 minutes, 0.25 negative marking. Salary: ₹35,000-45,000 per month.",
-                        datePosted: "2026-01-01",
-                        validThrough: "2026-12-31",
-                        employmentType: "FULL_TIME",
-                        hiringOrganization: {
-                            "@type": "Organization",
-                            name: "Uttarakhand Subordinate Service Selection Commission (UKSSSC)",
-                            sameAs: "https://sssc.uk.gov.in",
-                        },
-                        jobLocation: {
-                            "@type": "Place",
-                            address: {
-                                "@type": "PostalAddress",
-                                addressLocality: "Uttarakhand",
-                                addressRegion: "UK",
-                                addressCountry: "India",
-                            },
-                        },
-                        qualifications: "Bachelor's degree from a recognized university",
-                        estimatedSalary: {
-                            "@type": "MonetaryAmount",
-                            currency: "INR",
-                            value: {
-                                "@type": "QuantitativeValue",
-                                minValue: 35000,
-                                maxValue: 45000,
-                                unitText: "MONTH",
-                            },
-                        },
-                        baseSalary: {
-                            "@type": "MonetaryAmount",
-                            currency: "INR",
-                            value: 35400,
-                            unitText: "MONTH",
-                        },
-                        occupationalCategory: "Rural Development",
-                        responsibilities: "Implementing government schemes at village level, Panchayati Raj coordination, rural development planning, monitoring MGNREGA, PMAY, maintaining village records, election duties, disaster management.",
-                        employmentUnit: {
-                            "@type": "Organization",
-                            name: "Government of Uttarakhand",
-                        },
-                        workHours: "Full-time",
-                        hiringHealth: "Medical Examination Required",
-                    }),
-                }}
-            />
-
             {/* 9. SearchAction Schema (For Google SGE / Voice Search) */}
             <script
                 type="application/ld+json"
@@ -623,14 +567,6 @@ export default function UKSSSCVDOSyllabusLayout({
                             name: "CET TEST",
                             email: email,
                             telephone: phone,
-                        },
-                        potentialAction: {
-                            "@type": "SearchAction",
-                            target: {
-                                "@type": "EntryPoint",
-                                urlTemplate: `${baseUrl}/search?q={search_term_string}`,
-                            },
-                            "query-input": "required name=search_term_string",
                         },
                     }),
                 }}
@@ -685,14 +621,6 @@ export default function UKSSSCVDOSyllabusLayout({
                         "@type": "WebSite",
                         name: "UKSSSC VDO Exam Complete Guide",
                         url: currentUrl,
-                        potentialAction: {
-                            "@type": "SearchAction",
-                            target: {
-                                "@type": "EntryPoint",
-                                urlTemplate: `${baseUrl}/search?q={search_term_string}`,
-                            },
-                            "query-input": "required name=search_term_string",
-                        },
                         sameAs: [
                             `https://www.instagram.com/${socialMedia}/`,
                             `https://twitter.com/${socialMedia}`,

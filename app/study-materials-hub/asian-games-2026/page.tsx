@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { withPageMetadata } from "@/lib/seo-metadata";
 import FooterLinkNavbar from "@/components/footer-link-navbar";
 import FooterLinkFooter from "@/components/footer-link-footer";
 import {
@@ -10,14 +11,14 @@ import {
   asianGamesQuestions,
 } from "@/lib/asian-games-2026";
 
-export const metadata: Metadata = {
-  title: "Asian Games 2026: India Medal Table, Revision Notes & Questions",
-  description:
-    "Source-linked Asian Games 2026 revision: India's 85 medals, complete sport breakdown, worked comparisons and explained practice questions.",
-  alternates: {
-    canonical: "https://cettest.site/study-materials-hub/asian-games-2026",
+export const metadata: Metadata = withPageMetadata(
+  {
+    title: "Asian Games 2026: India Results and Revision Notes",
+    description:
+      "Review the Asian Games 2026 results with source-linked medal data, sport breakdowns and explained practice questions.",
   },
-};
+  "/study-materials-hub/asian-games-2026",
+);
 
 export default function AsianGames2026Page() {
   return (

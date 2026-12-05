@@ -1,22 +1,18 @@
 import { Metadata } from "next"
+import { withPageMetadata } from "@/lib/seo-metadata"
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
 import { BookOpen, Users, Trophy, ArrowRight } from "lucide-react"
 import EditorialStandards, { ExamDisclaimer } from "@/components/editorial-standards"
 
-export const metadata: Metadata = {
-  title: "Government Exam Preparation Hub",
-  description:
-    "Browse practice tests and study resources for SSC, Railway, Haryana HSSC, and Uttarakhand UKSSSC exams.",
-  keywords: [
-    "free mock tests",
-    "exam preparation",
-    "SSC exams",
-    "Railway exams",
-    "Haryana exams",
-    "Uttarakhand exams",
-  ],
-}
+export const metadata: Metadata = withPageMetadata(
+  {
+    title: "Government Exam Preparation Resources",
+    description:
+      "Find exam guides and available practice resources for Haryana, Uttarakhand, SSC and railway recruitment. Verify current rules with the recruiting authority.",
+  },
+  "/exams",
+);
 
 export default function ExamsPage() {
   const examCategories = [
