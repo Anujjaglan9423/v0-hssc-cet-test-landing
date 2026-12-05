@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import { withPageMetadata } from "@/lib/seo-metadata";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import {
@@ -27,7 +28,7 @@ const SUPPORT_PHONE = "+917291849546";
 // ============================================
 // SEO, AEO & GEO OPTIMIZED METADATA FOR UKSSSC
 // ============================================
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   title:
     "UKSSSC & UKPSC Mock Tests 2026 | Uttarakhand Govt Exam Preparation Online | Free Practice",
   description:
@@ -139,6 +140,11 @@ export const metadata: Metadata = {
     },
   },
 };
+
+export const metadata: Metadata = withPageMetadata(
+  baseMetadata,
+  "/exams/uksssc",
+);
 
 export default function UKSSCSPage() {
   // ============================================

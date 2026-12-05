@@ -269,25 +269,20 @@ import type { DailyTopStudent } from "@/components/daily-top-students-popup";
 import { createAdminClient } from "@/lib/supabase/server";
 import { getPublicSiteStats } from "@/lib/public-site-stats";
 import type { Metadata } from "next";
+import { withPageMetadata } from "@/lib/seo-metadata";
 import type { Testimonial } from "@/components/testimonials-section";
 
 const SITE_URL = "https://cettest.site";
 
-export const metadata: Metadata = {
-  alternates: { canonical: SITE_URL },
-  title:
-    "Free Mock Tests for HSSC, UKSSSC, SSC & RRB | CET TEST",
-  description:
-    "Practice free mock tests for Haryana CET, HSSC, UKSSSC, SSC CGL, RRB NTPC and more. Answer reviews, previous year papers and performance analytics for government exam preparation.",
-  openGraph: {
-    url: SITE_URL,
-    title:
-      "CET TEST - Free Mock Tests for HSSC, UKSSSC, SSC & RRB Government Exams",
+export const metadata: Metadata = withPageMetadata(
+  {
+    title: "Haryana CET, UKSSSC and SSC Exam Practice",
     description:
-      "Free mock tests and study resources for Haryana CET, HSSC, SSC, Railway and Uttarakhand exams, with instant results and performance analytics.",
-    type: "website",
+      "Explore mock tests, exam guides, study materials and previous-year papers for Haryana CET, HSSC, UKSSSC, SSC and railway recruitment.",
+    openGraph: { type: "website" },
   },
-};
+  "/",
+);
 
 interface RelatedUser {
   full_name: string | null;

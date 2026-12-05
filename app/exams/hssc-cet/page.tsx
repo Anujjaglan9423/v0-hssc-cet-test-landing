@@ -1,4 +1,5 @@
 import { Metadata } from "next"
+import { withPageMetadata } from "@/lib/seo-metadata"
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
 import { CheckCircle2, FileText, Clock, ChevronDown, Target, Instagram, MapPin, Sparkles, TrendingUp } from "lucide-react"
@@ -21,7 +22,7 @@ const SUPPORT_PHONE_DISPLAY = "7291849546"
 // ============================================
 // HSSC CET page metadata
 // ============================================
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   title: "HSSC CET Mock Tests and Practice Sets | CET TEST",
   description:
     "Prepare for Haryana CET with free practice sets, Haryana GK study resources, previous-year papers, and answer reviews. Check each test’s coverage and confirm exam rules in the latest official notification.",
@@ -75,6 +76,11 @@ export const metadata: Metadata = {
     },
   },
 }
+
+export const metadata: Metadata = withPageMetadata(
+  baseMetadata,
+  "/exams/hssc-cet",
+);
 
 export default function HSCSCETPage() {
 

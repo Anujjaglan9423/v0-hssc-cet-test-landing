@@ -22,10 +22,219 @@ export function cleanTitle(title: string): string {
   return title.replace(/(?:\s*[|–—-]\s*CET\s*TEST)+\s*$/gi, "").trim();
 }
 
-/** Set explicit page-specific social metadata, without invented language URLs or dates. */
+const routeCopy: Record<string, { title: string; description: string }> = {
+  "/": {
+    title: "Haryana CET, UKSSSC and SSC Exam Practice",
+    description:
+      "Explore mock tests, exam guides, study materials and previous-year papers for Haryana CET, HSSC, UKSSSC, SSC and railway recruitment.",
+  },
+  "/blog": {
+    title: "Government Exam Preparation Guides",
+    description:
+      "Browse practical study plans, revision methods and exam-day guidance for Haryana CET, UKSSSC, SSC and railway recruitment exams.",
+  },
+  "/current-affairs": {
+    title: "Current Affairs for Competitive Exams",
+    description:
+      "Browse monthly and topic-wise current affairs with study notes, source links and revision questions. Check cited sources for facts that can change.",
+  },
+  "/current-affairs/september-2026": {
+    title: "September 2026 Current Affairs: Topic Notes and Revision",
+    description:
+      "Review September 2026 developments by topic, with key facts and practice questions for exam revision. Follow the linked sources for updates.",
+  },
+  "/exams": {
+    title: "Government Exam Preparation Resources",
+    description:
+      "Find exam guides and available practice resources for Haryana, Uttarakhand, SSC and railway recruitment. Verify current rules with the recruiting authority.",
+  },
+  "/exams/haryana": {
+    title: "Haryana CET and HSSC Exam Preparation",
+    description:
+      "Browse available Haryana CET, HSSC and police practice sets, Haryana GK resources and previous-year papers. Check HSSC notices for current stages and eligibility.",
+  },
+  "/exams/hssc-cet": {
+    title: "HSSC CET Mock Tests and Haryana GK Practice",
+    description:
+      "Explore available HSSC CET practice sets, Haryana GK study resources and previous-year papers. Confirm the current exam pattern and eligibility in the latest HSSC notice.",
+  },
+  "/exams/railway": {
+    title: "Railway Recruitment Exam Practice and Guides",
+    description:
+      "Browse available railway exam practice sets and preparation resources. Check the relevant RRB notification for current stages, subjects and marking rules.",
+  },
+  "/exams/railway-rrb-ntpc": {
+    title: "RRB NTPC and Railway Exam Preparation",
+    description:
+      "Find available RRB NTPC and railway practice sets with related study resources. Verify current exam stages, eligibility and pattern in the official RRB notice.",
+  },
+  "/exams/ssc": {
+    title: "SSC Exam Preparation: CGL, CHSL, MTS and GD",
+    description:
+      "Explore SSC exam guides and currently available practice sets for CGL, CHSL, MTS and GD. Use official SSC notices for current eligibility and exam patterns.",
+  },
+  "/exams/ssc-cgl": {
+    title: "SSC Exam Guides and Practice Resources",
+    description:
+      "Review guides for SSC CGL, CHSL, MTS, GD, CPO and other listed exams. Confirm current eligibility, stages and syllabus in the official SSC notification.",
+  },
+  "/exams/uksssc": {
+    title: "UKSSSC Exam Practice and Uttarakhand GK Resources",
+    description:
+      "Browse available UKSSSC practice sets, Uttarakhand GK resources and exam guides. Check the latest UKSSSC notification for post-wise subjects and selection rules.",
+  },
+  "/exam-alerts": {
+    title: "Government Exam Notices, Results and Admit Cards",
+    description:
+      "Browse recruitment notices, results and admit-card updates with source links when available. Confirm dates and eligibility with the recruiting authority.",
+  },
+  "/haryana-gk": {
+    title: "Haryana GK Notes and Revision Resources",
+    description:
+      "Study Haryana history, geography, polity, economy and culture through topic-based notes and practice questions for state recruitment exams.",
+  },
+  "/haryana-cet-group-c-syllabus": {
+    title: "Haryana CET Group C Syllabus and Preparation Guide",
+    description:
+      "Review Haryana CET Group C syllabus topics and preparation resources. Confirm the current subjects, marks and exam rules in the latest HSSC notification.",
+  },
+  "/haryana-cet-group-d-syllabus": {
+    title: "Haryana CET Group D Syllabus Reference",
+    description:
+      "Review the historical Haryana CET Group D syllabus reference and its subject coverage. Use the latest HSSC notice for current pattern, eligibility and corrections.",
+  },
+  "/haryana-exam-syllabus": {
+    title: "Haryana Recruitment Exam Syllabus Guides",
+    description:
+      "Browse syllabus references for Haryana recruitment exams, including Group C, Group D and listed posts. Verify each subject list and exam rule in the current notice.",
+  },
+  "/haryana-police-constable-syllabus": {
+    title: "Haryana Police Constable Syllabus and Selection Guide",
+    description:
+      "Review Haryana Police Constable syllabus and selection-stage guidance. Check the latest official notice for current subjects, marks and physical standards.",
+  },
+  "/mock-test": {
+    title: "Government Exam Mock Tests and Practice Sets",
+    description:
+      "Browse available practice tests by exam category. Review each test’s details and account requirements before starting.",
+  },
+  "/previous-year-papers": {
+    title: "Previous-Year Question Papers and Practice Resources",
+    description:
+      "Browse available previous-year papers by exam and topic, then preview or download listed files. Check the paper details and source before relying on them.",
+  },
+  "/study-materials-hub": {
+    title: "Government Exam Study Materials and Syllabus Guides",
+    description:
+      "Find syllabus guides, current-affairs notes, Haryana GK chapters and exam preparation resources in one place. Use official notices for current recruitment rules.",
+  },
+  "/study-materials-hub/asian-games-2026": {
+    title: "Asian Games 2026: India Results and Revision Notes",
+    description:
+      "Review the Asian Games 2026 results with source-linked medal data, sport breakdowns and explained practice questions.",
+  },
+  "/syllabus": {
+    title: "Haryana and Uttarakhand Exam Syllabus Guides",
+    description:
+      "Browse syllabus and exam-stage guides for HSSC and UKSSSC recruitment. Confirm post-specific subjects, eligibility and marking rules in official notices.",
+  },
+  "/uksssc-exam-syllabus": {
+    title: "UKSSSC Exam Syllabus and Recruitment Guides",
+    description:
+      "Review syllabus references for UKSSSC recruitment. Verify post-wise subjects, eligibility, stages and marking rules in the latest official notification.",
+  },
+  "/uksssc-police-constable-syllabus": {
+    title: "UKSSSC Police Constable Syllabus Guide",
+    description:
+      "Review UKSSSC Police Constable syllabus and selection guidance. Check the latest official notice for current subjects, physical standards and marking rules.",
+  },
+  "/uksssc-vdo-syllabus": {
+    title: "UKSSSC VDO Syllabus and Selection Guide",
+    description:
+      "Review the UKSSSC VDO syllabus and selection-process reference. Confirm current subjects, eligibility and exam rules in the official recruitment notice.",
+  },
+};
+
+function currentAffairsDescription(value: string): string {
+  const cleaned = value
+    .replace(/\s*Read important facts, quick revision takeaway and exam practice question on CET TEST\.?$/i, "")
+    .replace(/\s*(?:Free )?(?:Hindi[-–]English|Hindi and English|bilingual)(?: notes)? and (?:free )?MCQs? for [^.]*\.?$/i, "")
+    .replace(/\s*(?:Free )?(?:Hindi[-–]English|bilingual) notes and MCQs?\.?$/i, "")
+    .replace(/\s+for (?:UKPSC|UKSSSC|UPSC|SSC|HSSC|Haryana CET|competitive exams)[^.]*\.?$/i, "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .replace(/[\s,;:]+$/, "");
+
+  return cleaned.length >= 70
+    ? /[.!?]$/.test(cleaned)
+      ? cleaned
+      : `${cleaned}.`
+    : `${cleaned}${cleaned ? ". " : ""}Includes key facts and practice questions for revision.`;
+}
+
+function chapterLabel(path: string, title?: string): string {
+  const fromTitle = title?.split("|")[0]?.trim();
+  if (fromTitle) return cleanTitle(fromTitle).replace(/^Haryana GK\s*:?[\s]*/i, "");
+  return path
+    .split("/")
+    .at(-1)
+    ?.split("-")
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(" ") || "Haryana GK";
+}
+
+function pageDescription(
+  path: string,
+  fallbackDescription?: string | null,
+  item?: (typeof catalog)[number],
+): string {
+  const override = routeCopy[path];
+  if (override) return override.description;
+  if (item?.group === "Haryana GK chapters") {
+    const topic = chapterLabel(path, item.title);
+    return `Review ${topic.toLowerCase()} in Haryana GK with chapter notes and practice questions for state exam preparation. Check official sources for changing data.`;
+  }
+  const source = item?.description || fallbackDescription;
+  if (item?.group === "Current affairs topics" && source) {
+    return currentAffairsDescription(source);
+  }
+  if (item?.group === "Monthly current affairs") {
+    const month = item.title.split("|")[0].trim();
+    return `Review ${month} current affairs with topic-wise notes and practice questions for exam revision. Check linked sources for details that may change.`;
+  }
+  if (item?.group === "Syllabus guides") {
+    return "Review syllabus topics and recruitment-stage guidance. Confirm current subjects, eligibility and exam rules in the latest official notification.";
+  }
+  return (
+    source ||
+    "Explore exam preparation resources, study notes and practice materials from CET TEST."
+  );
+}
+
+export function resolveSeoCopy(
+  path: string,
+  fallbackTitle = "CET TEST resources",
+  fallbackDescription?: string | null,
+): { title: string; description: string } {
+  const pathname = new URL(canonicalUrl(path)).pathname;
+  const item = catalog.find((resource) => resource.path === pathname);
+  const override = routeCopy[pathname];
+  const title = cleanTitle(
+    override?.title ||
+      (item?.group === "Haryana GK chapters"
+        ? `Haryana GK: ${chapterLabel(pathname, item.title)} Notes`
+        : item?.title || fallbackTitle),
+  );
+  return {
+    title,
+    description: pageDescription(pathname, fallbackDescription, item),
+  };
+}
+
+/** Emits accurate page metadata without search-engine-only keyword or GEO tags. */
 export function withPageMetadata(existing: Metadata, path: string): Metadata {
   const url = canonicalUrl(path);
-  const item = catalog.find((r) => r.path === path);
+  const pathname = new URL(url).pathname;
   const rawTitle =
     typeof existing.title === "string"
       ? existing.title
@@ -34,25 +243,11 @@ export function withPageMetadata(existing: Metadata, path: string): Metadata {
         : existing.title && "default" in existing.title
           ? existing.title.default
           : undefined;
-  const conciseTitles: Record<string, string> = {
-    "/exams/railway": "Railway Exam Preparation: RRB NTPC, ALP & Group D",
-    "/exams/railway-rrb-ntpc":
-      "RRB NTPC Preparation: Syllabus, Stages & Practice",
-    "/uksssc-vdo-syllabus": "UKSSSC VDO Syllabus & Exam Preparation",
-    "/current-affairs/september-2026/fintech-india-2026":
-      "Fintech India 2026: Key Facts & Exam Practice",
-  };
-  const title =
-    conciseTitles[new URL(url).pathname] ||
-    cleanTitle(rawTitle || item?.title || "CET TEST resources");
-  const description =
-    existing.description ||
-    item?.description ||
-    "Independent government exam preparation resources, practice tests and explanations from CET TEST.";
-  const isArticle =
-    /^\/(blog\/|haryana-gk\/|current-affairs\/|study-materials-hub\/)/.test(
-      path,
-    );
+  const { title, description } = resolveSeoCopy(
+    pathname,
+    rawTitle || "CET TEST resources",
+    existing.description,
+  );
   const image = {
     url: `${SITE_URL}/og-image.png`,
     width: 1200,
@@ -61,27 +256,25 @@ export function withPageMetadata(existing: Metadata, path: string): Metadata {
   };
   return {
     ...existing,
-    title: {
-      absolute: /CET\s+TEST/i.test(title) ? title : `${title} | CET TEST`,
-    },
+    title: { absolute: `${title} | CET TEST` },
     description,
     keywords: undefined,
-    // Language toggles are not separate localized URLs. Do not fabricate hreflang variants.
+    other: undefined,
     alternates: {
       ...existing.alternates,
       canonical: url,
       languages: undefined,
-      types: {
-        "application/rss+xml": `${SITE_URL}/feed.xml`,
-        ...existing.alternates?.types,
-      },
+      types: undefined,
     },
     authors: existing.authors || [
       { name: "CET TEST Editorial Team", url: `${SITE_URL}/editorial-policy` },
     ],
     openGraph: {
       ...existing.openGraph,
-      type: isArticle ? "article" : "website",
+      type:
+        existing.openGraph && "type" in existing.openGraph
+          ? existing.openGraph.type
+          : "website",
       title,
       description,
       url,

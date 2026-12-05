@@ -1,4 +1,5 @@
 import { Metadata } from "next"
+import { withPageMetadata } from "@/lib/seo-metadata"
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
 import { CheckCircle2, BookOpen, Users, Trophy, Target, Zap, HelpCircle, ChevronDown, Phone, Mail, Instagram, Clock, MapPin, Award, BarChart3, Brain, Sparkles } from "lucide-react"
@@ -20,7 +21,7 @@ const SUPPORT_PHONE_DISPLAY = "7291849546"
 // ============================================
 // SEO, AEO & GEO OPTIMIZED METADATA FOR HARYANA
 // ============================================
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   title: "Haryana CET & HSSC Mock Tests 2026 | Group C, D & Police",
   description: "Free platform for Haryana government exam preparation. Explore available mock tests for HSSC CET (Group C & D), Haryana Police Constable, HSSC Group D, Patwari and other Haryana state exams. Practice latest HSSC pattern, previous year papers (PYQs), Haryana GK, and section-wise tests with instant results, detailed solutions, and all-India rank. Start practicing with a free account.",
 
@@ -142,6 +143,11 @@ export const metadata: Metadata = {
     },
   },
 }
+
+export const metadata: Metadata = withPageMetadata(
+  baseMetadata,
+  "/exams/haryana",
+);
 
 export default function HaryanaExamsPage() {
 

@@ -1,36 +1,19 @@
 import { Metadata } from "next"
+import { withPageMetadata } from "@/lib/seo-metadata"
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
 import { CheckCircle2, BookOpen, Users, Trophy, ChevronDown, HelpCircle, Star } from "lucide-react"
 import FooterLinkNavbar from "@/components/footer-link-navbar"
 import FooterLinkFooter from "@/components/footer-link-footer"
 
-export const metadata: Metadata = {
-  title: "SSC Exam Preparation 2026 | CGL, CHSL, MTS Guides & Available Tests",
-  description:
-    "Explore SSC CGL, CHSL, MTS and GD exam guides; check the live test catalog for currently available practice tests and past papers. Consult official SSC notices for 2026 eligibility and patterns.",
-  keywords: [
-    "SSC CGL mock test 2026",
-    "SSC CHSL free online test series",
-    "SSC MTS exam preparation 2026",
-    "SSC GD Constable practice set",
-    "Staff Selection Commission previous year papers",
-    "SSC CGL Tier 1 Tier 2 online coaching",
-    "SSC Stenographer mock test",
-    "best free website for SSC preparation",
-    "SSC exam syllabus and pattern 2026",
-    "SSC CPO mock test series",
-  ],
-  alternates: {
-    canonical: "https://cettest.site/exams/ssc",
+export const metadata: Metadata = withPageMetadata(
+  {
+    title: "SSC Exam Preparation: CGL, CHSL, MTS and GD",
+    description:
+      "Explore SSC exam guides and currently available practice sets for CGL, CHSL, MTS and GD. Use official SSC notices for current eligibility and exam patterns.",
   },
-  openGraph: {
-    title: "SSC Exam Preparation 2026 | Check Available Practice Tests",
-    description: "Prepare for all SSC exams with practice questions, detailed solutions, and answer reviews.",
-    url: "https://cettest.site/exams/ssc",
-    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "SSC Exams Free Mock Test Series" }],
-  },
-}
+  "/exams/ssc",
+);
 
 export default function SSCExamsPage() {
   const exams = [

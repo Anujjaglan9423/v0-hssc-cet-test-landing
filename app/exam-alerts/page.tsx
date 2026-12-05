@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { withPageMetadata } from "@/lib/seo-metadata"
 import Link from "next/link"
 import { BellRing, ExternalLink, ShieldCheck } from "lucide-react"
 import { getExamAlerts } from "@/lib/exam-alerts"
@@ -17,18 +18,14 @@ export const dynamic = "force-dynamic"
 const SITE_URL = "https://cettest.site"
 const PAGE_URL = `${SITE_URL}/exam-alerts`
 
-export const metadata: Metadata = {
-  title: "Government Exam Notifications | HSSC, SSC, RRB, UKSSSC",
-  description: "Browse government exam notices for HSSC, HPSC, SSC, Railway RRB, UKSSSC and UKPSC. Find recruitment updates, results, admit cards and links to available official sources.",
-  alternates: { canonical: PAGE_URL },
-  openGraph: {
-    title: "Government Exam Notifications | CET TEST",
-    description: "Find recruitment notices, results, admit cards and exam updates with source links when available.",
-    url: PAGE_URL, type: "website", siteName: "CET TEST", locale: "en_IN",
+export const metadata: Metadata = withPageMetadata(
+  {
+    title: "Government Exam Notices, Results and Admit Cards",
+    description:
+      "Browse recruitment notices, results and admit-card updates with source links when available. Confirm dates and eligibility with the recruiting authority.",
   },
-  twitter: { card: "summary", title: "Government Exam Notifications | CET TEST", description: "Browse recruitment notices, results, admit cards and exam updates." },
-  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
-}
+  "/exam-alerts",
+);
 
 function safeJsonLd(value: unknown) {
   return JSON.stringify(value).replace(/</g, "\\u003c")

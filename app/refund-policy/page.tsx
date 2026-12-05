@@ -1,12 +1,16 @@
 import type { Metadata } from "next"
+import { withPageMetadata } from "@/lib/seo-metadata"
 import FooterLinkNavbar from "@/components/footer-link-navbar"
 import FooterLinkFooter from "@/components/footer-link-footer"
 
-export const metadata: Metadata = {
-  title: "Refund Policy and Free Resources",
-  description: "CET TEST currently offers its listed preparation resources without subscription fees. Read the policy and contact support about unexpected charges.",
-  alternates: { canonical: "https://cettest.site/refund-policy" },
-}
+export const metadata: Metadata = withPageMetadata(
+  {
+    title: "Refund Policy",
+    description:
+      "Read CET TEST’s current refund terms, including how to contact support about an unexpected charge.",
+  },
+  "/refund-policy",
+);
 
 export default function RefundPolicyPage() {
   return (

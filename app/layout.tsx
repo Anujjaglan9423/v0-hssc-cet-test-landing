@@ -394,18 +394,19 @@ const SUPPORT_PHONE = "+917291849546";
 const GA_MEASUREMENT_ID = "G-W5ZGFTDCTP";
 
 // ============================================
-// SEO, AEO & GEO OPTIMIZED METADATA
+// Search metadata is route-specific; this is only the safe fallback for pages
+// that do not define their own public title and description.
 // ============================================
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
 
   title: {
-    default: "Free Mock Tests for HSSC, UKSSSC, SSC & RRB | CET TEST",
+    default: "Government Exam Practice and Study Materials | CET TEST",
     template: "%s | CET TEST",
   },
 
   description:
-    "Practice free mock tests for HSSC CET, UKSSSC, SSC CGL, RRB NTPC and more. Prepare with exam-wise quizzes, study materials and detailed answer reviews.",
+    "Find exam guides, available mock tests, current-affairs notes and study resources for Haryana, Uttarakhand and national recruitment exams.",
 
   authors: [{ name: "CET TEST", url: SITE_URL }],
   creator: "CET TEST",
@@ -416,19 +417,17 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_IN",
-    alternateLocale: ["hi_IN"],
     url: SITE_URL,
-    title:
-      "CET TEST - Free Mock Tests for Haryana CET, HSSC, SSC, Railway & UKSSSC Exams",
+    title: "CET TEST | Government Exam Practice and Study Materials",
     description:
-      "Free mock tests and study resources for Haryana CET, HSSC, SSC, Railway, UKSSSC and related government exams, with instant results and performance analytics.",
+      "Browse exam guides, practice resources and study materials for government recruitment exams in India.",
     siteName: SITE_NAME,
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "CET TEST - Free Mock Tests for Government Exams",
+        alt: "CET TEST government exam preparation resources",
       },
     ],
     emails: [SUPPORT_EMAIL],
@@ -436,12 +435,12 @@ export const metadata: Metadata = {
     countryName: "India",
   },
 
+
   twitter: {
     card: "summary_large_image",
-    title:
-      "CET TEST - Free Mock Tests for HSSC, UKSSSC, SSC & RRB | CET TEST",
+    title: "CET TEST | Government Exam Practice and Study Materials",
     description:
-      "Explore government exam practice tests and study resources. Review test answers and track your progress on CET TEST.",
+      "Browse exam guides, practice resources and study materials for government recruitment exams in India.",
     images: ["/og-image.png"],
   },
 
@@ -488,8 +487,7 @@ export default function RootLayout({
 }>) {
   // ============================================
   // SITEWIDE STRUCTURED DATA (identity only)
-  // Add page-specific schema only when it matches visible content and an
-  // eligible Google Search feature.
+  // Add page-specific schema only when it accurately matches visible content.
   // ============================================
   const structuredData = {
     "@context": "https://schema.org",
