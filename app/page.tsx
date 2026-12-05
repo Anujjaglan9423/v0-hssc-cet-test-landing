@@ -275,8 +275,7 @@ const SITE_URL = "https://cettest.site";
 
 export const metadata: Metadata = {
   alternates: { canonical: SITE_URL },
-  title:
-    "Free Mock Tests for HSSC, UKSSSC, SSC & RRB | CET TEST",
+  title: { absolute: "Free Mock Tests for HSSC, UKSSSC, SSC & RRB | CET TEST" },
   description:
     "Practice free mock tests for Haryana CET, HSSC, UKSSSC, SSC CGL, RRB NTPC and more. Answer reviews, previous year papers and performance analytics for government exam preparation.",
   openGraph: {
