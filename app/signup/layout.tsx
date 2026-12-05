@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "Create an account | CET TEST",
+  title: "Create an account",
   description: "Create a CET TEST account to save your practice progress and access your study dashboard.",
   robots: { index: false, follow: false },
   alternates: { canonical: "https://cettest.site/signup" },
