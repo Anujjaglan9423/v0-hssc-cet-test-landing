@@ -5,20 +5,28 @@ import { ArrowLeft, ArrowRight, BookOpen, ChevronRight, CircleCheck, FileText, G
 import FooterLinkNavbar from '@/components/footer-link-navbar'
 import FooterLinkFooter from '@/components/footer-link-footer'
 import { articleBySlug, articles, categories } from '@/lib/september-2026-data'
+import { withPageMetadata } from '@/lib/seo-metadata'
 
 type Props = { params: Promise<{ slug: string }> }
 const rootUrl = 'https://cettest.site/current-affairs/september-2026'
 export function generateStaticParams() { return articles.map(a=>({slug:a.slug})) }
-export async function generateMetadata({params}: Props): Promise<Metadata> {
-  const {slug} = await params
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params
   const article = articleBySlug(slug)
-  if(!article) return { title:'Topic not found', robots:{index:false,follow:false} }
-  return {
-    title: `${article.title} – September 2026 Current Affairs`,
-    description: `${article.summary} Read important facts, quick revision takeaway and exam practice question on CET TEST.`,
-    alternates:{canonical:`${rootUrl}/${slug}`},
-    openGraph:{title:article.title,description:article.summary,type:'article',url:`${rootUrl}/${slug}`},
+  if (!article) {
+    return { title: 'Topic not found', robots: { index: false, follow: false } }
   }
+
+  const description = `${article.summary} Read important facts, quick revision takeaway and exam practice question on CET TEST.`
+
+  return withPageMetadata(
+    {
+      title: `${article.title} – September 2026 Current Affairs`,
+      description,
+      openGraph: { type: 'article' },
+    },
+    `/current-affairs/september-2026/${slug}`,
+  )
 }
 export default async function SeptemberArticlePage({params}: Props) {
   const {slug}=await params

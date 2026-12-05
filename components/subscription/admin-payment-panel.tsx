@@ -160,6 +160,7 @@ export function AdminPaymentPanel() {
               {selectedPayment.screenshot_url && (
                 <div className="relative w-full h-96 bg-muted rounded-lg overflow-hidden">
                   <Image
+                    unoptimized
                     src={selectedPayment.screenshot_url || "/placeholder.svg"}
                     alt="Payment screenshot"
                     fill
