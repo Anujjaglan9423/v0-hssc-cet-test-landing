@@ -269,22 +269,33 @@ import type { DailyTopStudent } from "@/components/daily-top-students-popup";
 import { createAdminClient } from "@/lib/supabase/server";
 import { getPublicSiteStats } from "@/lib/public-site-stats";
 import type { Metadata } from "next";
+import { jsonLd } from "@/lib/seo-metadata";
 import type { Testimonial } from "@/components/testimonials-section";
 
 const SITE_URL = "https://cettest.site";
 
+const HOME_TITLE = "Government Exam Preparation: HSSC, UKSSSC, SSC & RRB | CET TEST";
+const HOME_DESCRIPTION =
+  "Prepare for Haryana CET, UKSSSC, SSC, Railway and Banking exams with free practice tests, study notes, syllabus guides, and HSSC and UKSSSC previous-year papers.";
+
 export const metadata: Metadata = {
+  title: { absolute: HOME_TITLE },
+  description: HOME_DESCRIPTION,
   alternates: { canonical: SITE_URL },
-  title: { absolute: "Free Mock Tests for HSSC, UKSSSC, SSC & RRB | CET TEST" },
-  description:
-    "Practice free mock tests for Haryana CET, HSSC, UKSSSC, SSC CGL, RRB NTPC and more. Answer reviews, previous year papers and performance analytics for government exam preparation.",
   openGraph: {
-    url: SITE_URL,
-    title:
-      "CET TEST - Free Mock Tests for HSSC, UKSSSC, SSC & RRB Government Exams",
-    description:
-      "Free mock tests and study resources for Haryana CET, HSSC, SSC, Railway and Uttarakhand exams, with instant results and performance analytics.",
     type: "website",
+    url: SITE_URL,
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+    siteName: "CET TEST",
+    locale: "en_IN",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "CET TEST government exam preparation" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+    images: ["/og-image.png"],
   },
 };
 
@@ -461,36 +472,6 @@ async function getPublicReviews(): Promise<PublicReviews> {
   }
 }
 
-// ============================================
-// STATIC FAQ CONTENT (must match visible FAQSection)
-// Update both together to keep schema valid.
-// ============================================
-const HOMEPAGE_FAQS = [
-  {
-    q: "What exams does CET TEST cover?",
-    a: "CET TEST offers government-exam preparation resources, including topic guides, mock tests, answer reviews, and study materials for Haryana CET, HSSC, SSC, Railway and Uttarakhand exams.",
-  },
-  {
-    q: "How do the mock tests work?",
-    a: "Our mock tests are grouped by exam and show their questions and time limits before you start. After submitting a free test, you can review which answers were correct, which were incorrect, and any available explanations. Always verify exam rules against the latest official notification.",
-  },
-  {
-    q: "Is CET TEST mobile friendly?",
-    a: "Yes! Our platform is fully responsive and optimized for all devices. You can practice tests, review solutions, and track your progress seamlessly on your smartphone, tablet, or computer.",
-  },
-  {
-    q: "Which exam categories are available?",
-    a: "We cover multiple exam categories including Haryana Exams (CET, Police, Group D), SSC Exams (CGL, CHSL, MTS, GD), Railway Exams (NTPC, Group D, ALP), and Uttarakhand Exams (UKPSC, UKSSSC).",
-  },
-  {
-    q: "Are the tests really free?",
-    a: "Free mock tests and study resources are available; some tests require a free account. You can preview available tests and their duration before starting.",
-  },
-] as const;
-
-// ============================================
-// HOMEPAGE
-// ============================================
 export default async function Home() {
   const [publicReviews, dailyTopStudents] = await Promise.all([
     getPublicReviews(),
@@ -501,193 +482,26 @@ export default async function Home() {
 
   const stats = await getPublicSiteStats();
 
-  // ============================================
-  // PAGE-LEVEL STRUCTURED DATA
-  // Kept in <body> to mirror layout approach and avoid
-  // hydration disruption from head-injected scripts.
-  // ============================================
-
-  // 1) FAQPage — for AEO / "People Also Ask"
-  const faqSchema = {
+  // Describe the homepage itself. The visible FAQ, reviews, and quiz remain
+  // available, without duplicate or self-serving review/placeholder markup.
+  const homeSchema = {
     "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "@id": `${SITE_URL}/#faq`,
-    mainEntity: HOMEPAGE_FAQS.map((item) => ({
-      "@type": "Question",
-      name: item.q,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: item.a,
-      },
-    })),
-  };
-
-  // 2) AggregateRating — star rich snippet
-  // Only emitted when we actually have ratings displayed.
-  const ratingSchema =
-    totalRatings > 0 && averageRating
-      ? {
-          "@context": "https://schema.org",
-          "@type": "EducationalOrganization",
-          "@id": `${SITE_URL}/#organization`,
-          name: "CET TEST",
-          url: SITE_URL,
-          aggregateRating: {
-            "@type": "AggregateRating",
-            ratingValue: Number(averageRating.toFixed(2)),
-            ratingCount: totalRatings,
-            bestRating: 5,
-            worstRating: 1,
-          },
-        }
-      : null;
-
-  // 3) Review schema (top 10 testimonials only, to keep payload small)
-  const reviewSchema =
-    testimonials.length > 0 && averageRating
-      ? {
-          "@context": "https://schema.org",
-          "@type": "EducationalOrganization",
-          "@id": `${SITE_URL}/#organization-reviews`,
-          name: "CET TEST",
-          url: SITE_URL,
-          aggregateRating: {
-            "@type": "AggregateRating",
-            ratingValue: Number(averageRating.toFixed(2)),
-            ratingCount: totalRatings,
-            bestRating: 5,
-            worstRating: 1,
-          },
-          review: testimonials.slice(0, 10).map((t) => ({
-            "@type": "Review",
-            author: { "@type": "Person", name: t.name },
-            datePublished: t.datePublished,
-            reviewBody: t.content,
-            reviewRating: {
-              "@type": "Rating",
-              ratingValue: t.rating,
-              bestRating: 5,
-              worstRating: 1,
-            },
-            itemReviewed: {
-              "@type": "EducationalOrganization",
-              name: "CET TEST",
-            },
-          })),
-        }
-      : null;
-
-  // 4) HowTo schema — mirrors the visible "practice cycle"
-  const howToSchema = {
-    "@context": "https://schema.org",
-    "@type": "HowTo",
-    name: "How to prepare for HSSC, UKSSSC, SSC and RRB exams on CET TEST",
-    description:
-      "A four-step practice cycle to prepare for government competitive exams: choose a test, attempt carefully, review performance, and repeat with purpose.",
-    totalTime: "PT30M",
-    step: [
-      {
-        "@type": "HowToStep",
-        position: 1,
-        name: "Choose a test",
-        text: "Select an exam or topic that matches your current study goal from the live mock-test directory.",
-        url: `${SITE_URL}/exams`,
-      },
-      {
-        "@type": "HowToStep",
-        position: 2,
-        name: "Attempt carefully",
-        text: "Practise with timed questions and read the explanation after submitting.",
-      },
-      {
-        "@type": "HowToStep",
-        position: 3,
-        name: "Review performance",
-        text: "Use accuracy and time indicators to find topics that need attention.",
-      },
-      {
-        "@type": "HowToStep",
-        position: 4,
-        name: "Repeat with purpose",
-        text: "Return to difficult topics and measure progress through another attempt.",
-      },
-    ],
-  };
-
-  // 5) Quiz schema — describes the daily AI-powered quiz entry point.
-  // Question text is intentionally generic here because the actual
-  // question is randomized client-side; the schema signals intent only.
-  const quizSchema = {
-    "@context": "https://schema.org",
-    "@type": "Quiz",
-    name: "AI-Powered Daily Quiz for Government Exams",
-    description:
-      "India-focused daily quiz on Current Affairs, Reasoning, Mathematics and General Knowledge for HSSC, UKSSSC, SSC and RRB aspirants.",
-    educationalLevel: "Competitive exam preparation",
-    learningResourceType: "Quiz",
-    inLanguage: ["en-IN", "hi-IN"],
-    about: [
-      "Current Affairs",
-      "Reasoning",
-      "Mathematics",
-      "General Knowledge",
-    ],
+    "@type": "WebPage",
+    "@id": `${SITE_URL}/#webpage`,
+    url: SITE_URL,
+    name: HOME_TITLE,
+    description: HOME_DESCRIPTION,
     isPartOf: { "@id": `${SITE_URL}/#website` },
-    provider: { "@id": `${SITE_URL}/#organization` },
-    hasPart: {
-      "@type": "Question",
-      eduQuestionType: "Multiple choice",
-      learningResourceType: "Practice problem",
-      name: "Daily practice question",
-      text: "Attempt the daily quiz to test current affairs, reasoning, mathematics and general knowledge.",
-      suggestedAnswer: {
-        "@type": "Answer",
-        text: "Visit the daily quiz section to attempt the current question.",
-      },
-    },
+    about: { "@id": `${SITE_URL}/#organization` },
+    inLanguage: "en-IN",
   };
 
   return (
     <main className="min-h-screen">
-      {/* ===== PAGE-LEVEL STRUCTURED DATA ===== */}
       <script
-        id="structured-data-faq"
+        id="structured-data-homepage"
         type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(faqSchema).replace(/</g, "\\u003c"),
-        }}
-      />
-      {ratingSchema && (
-        <script
-          id="structured-data-rating"
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(ratingSchema).replace(/</g, "\\u003c"),
-          }}
-        />
-      )}
-      {reviewSchema && (
-        <script
-          id="structured-data-review"
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(reviewSchema).replace(/</g, "\\u003c"),
-          }}
-        />
-      )}
-      <script
-        id="structured-data-howto"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(howToSchema).replace(/</g, "\\u003c"),
-        }}
-      />
-      <script
-        id="structured-data-quiz"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(quizSchema).replace(/</g, "\\u003c"),
-        }}
+        dangerouslySetInnerHTML={{ __html: jsonLd(homeSchema) }}
       />
 
       <Navbar />
