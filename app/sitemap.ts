@@ -120,13 +120,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.95,
     },
 
-    // 🔔 Live exam alerts
-    // {
-    //   url: `${baseUrl}/exam-alerts`,
-    //   lastModified: now,
-    //   changeFrequency: 'daily',
-    //   priority: 1.0,
-    // },
+    { url: `${baseUrl}/exam-alerts` },
 
     // 📄 Informational
     {
@@ -169,13 +163,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     //   priority: 0.4,
     // },
 
-    // 📚 Exams Pages
-    // {
-    //   url: `${baseUrl}/exams`,
-    //   lastModified: now,
-    //   changeFrequency: 'daily',
-    //   priority: 0.95,
-    // },
+    // Exam guides
+    { url: `${baseUrl}/exams` },
     {
       url: `${baseUrl}/exams/ssc`,
       changeFrequency: "daily",
@@ -469,7 +458,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
     ...staticBlogs.map((post) => ({
       url: `${baseUrl}/blog/${post.slug}`,
-      lastModified: post.date,
+      lastModified: post.updatedAt || post.date,
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),
