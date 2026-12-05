@@ -401,18 +401,17 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
 
   title: {
-    default: "Free Mock Tests for HSSC, UKSSSC, SSC & RRB | CET TEST",
+    default: "CET TEST | Government Exam Preparation",
     template: "%s | CET TEST",
   },
 
   description:
-    "Practice free mock tests for HSSC CET, UKSSSC, SSC CGL, RRB NTPC and more. Prepare with exam-wise quizzes, study materials and detailed answer reviews.",
+    "Independent preparation resources for Haryana CET, HSSC, UKSSSC, SSC, Railway and Banking exams, including practice tests, study notes and answer reviews.",
 
   authors: [{ name: "CET TEST", url: SITE_URL }],
   creator: "CET TEST",
   publisher: "CET TEST",
 
-  generator: "CET TEST Platform",
   manifest: "/manifest.json",
 
   openGraph: {
@@ -420,7 +419,7 @@ export const metadata: Metadata = {
     locale: "en_IN",
     alternateLocale: ["hi_IN"],
     title:
-      "CET TEST - Free Mock Tests for Haryana CET, HSSC, SSC, Railway, UKSSSC & All Govt Exams 2026",
+      "CET TEST | Government Exam Preparation",
     description:
       "Free mock tests and study resources for Haryana CET, HSSC, SSC, Railway, UKSSSC and related government exams, with instant results and performance analytics.",
     siteName: SITE_NAME,
@@ -429,7 +428,7 @@ export const metadata: Metadata = {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "CET TEST - Free Mock Tests for All Government Exams 2026",
+        alt: "CET TEST government exam preparation",
       },
     ],
     emails: [SUPPORT_EMAIL],
@@ -440,7 +439,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title:
-      "CET TEST - Free Mock Tests for HSSC, UKSSSC, SSC & RRB | CET TEST",
+      "CET TEST | Government Exam Preparation",
     description:
       "Explore government exam practice tests and study resources. Review test answers and track your progress on CET TEST.",
     images: ["/og-image.png"],
@@ -500,7 +499,7 @@ export default function RootLayout({
         "@type": "EducationalOrganization",
         "@id": `${SITE_URL}/#organization`,
         name: SITE_NAME,
-        alternateName: ["CET TEST", "CETTEST"],
+        alternateName: "CETTEST",
         url: SITE_URL,
         logo: `${SITE_URL}/seasonal-icon`,
         image: `${SITE_URL}/og-image.png`,
@@ -536,6 +535,13 @@ export default function RootLayout({
         url: SITE_URL,
         publisher: { "@id": `${SITE_URL}/#organization` },
         inLanguage: ["en-IN", "hi-IN"],
+      },
+      {
+        "@type": "Organization",
+        "@id": `${SITE_URL}/#editorial-team`,
+        name: "CET TEST Editorial Team",
+        url: `${SITE_URL}/editorial-policy`,
+        parentOrganization: { "@id": `${SITE_URL}/#organization` },
       },
     ],
   };
