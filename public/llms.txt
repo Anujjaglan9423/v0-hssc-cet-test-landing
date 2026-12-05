@@ -1,15 +1,43 @@
 # CET TEST
 
-> Independent government exam preparation resources for Haryana, Uttarakhand, SSC, Railway and Banking recruitment. Practice mock tests, revise study notes and consult official recruiting authorities for exam instructions.
+> Independent Indian government exam preparation resources. CET TEST provides exam-wise practice tests, answer review, syllabus guides, state general knowledge, current affairs and selected previous-year papers. It is not a recruiting authority.
 
-## Preparation resources
-- [Mock tests](https://cettest.site/mock-test): Exam-wise practice sets and answer review.
+## Practice tests
+- [Mock-test directory](https://cettest.site/mock-test): Choose a recruitment exam and available test; the first test in each exam is available without signup. Additional tests require a free account.
 - [Haryana CET and HSSC mock tests](https://cettest.site/mock-test/haryana)
 - [UKSSSC and Uttarakhand mock tests](https://cettest.site/mock-test/uttarakhand)
-- [Study materials](https://cettest.site/study-materials-hub): Syllabus, state general knowledge and current affairs.
-- [Haryana GK](https://cettest.site/haryana-gk)
+- [SSC mock tests](https://cettest.site/mock-test/ssc)
+- [Railway RRB mock tests](https://cettest.site/mock-test/railway)
+- [Banking exam mock tests](https://cettest.site/mock-test/bank)
+
+## Exam guides and syllabi
+- [Exam preparation guides](https://cettest.site/exams)
+- [HSSC CET exam guide](https://cettest.site/exams/hssc-cet)
+- [UKSSSC exam guide](https://cettest.site/exams/uksssc)
+- [SSC CGL exam guide](https://cettest.site/exams/ssc-cgl)
+- [RRB NTPC exam guide](https://cettest.site/exams/railway-rrb-ntpc)
+- [Syllabus directory](https://cettest.site/syllabus)
+- [Haryana CET Group C syllabus](https://cettest.site/haryana-cet-group-c-syllabus)
+- [Haryana CET Group D syllabus](https://cettest.site/haryana-cet-group-d-syllabus)
+- [UKSSSC VDO syllabus](https://cettest.site/uksssc-vdo-syllabus)
+- [UKSSSC Police Constable syllabus](https://cettest.site/uksssc-police-constable-syllabus)
+
+## Study resources and previous-year papers
+- [Study materials hub](https://cettest.site/study-materials-hub)
+- [Haryana GK](https://cettest.site/haryana-gk): State history, geography, administration and culture.
+- [Current affairs](https://cettest.site/current-affairs)
+- [September 2026 current affairs](https://cettest.site/current-affairs/september-2026)
 - [Uttarakhand current affairs 2026](https://cettest.site/current-affairs/uttarakhand-current-affairs-2026)
 - [HSSC and UKSSSC previous-year papers](https://cettest.site/previous-year-papers)
-- [Exam alerts](https://cettest.site/exam-alerts): Recruitment notices and available source links; confirm details with the recruiting authority.
-- [Editorial policy and corrections](https://cettest.site/editorial-policy)
+- [Preparation articles](https://cettest.site/blog)
+
+## Sources, accuracy and corrections
+- [Exam alerts](https://cettest.site/exam-alerts): Recruitment notices and available source links.
+- [Editorial policy](https://cettest.site/editorial-policy): Publishing standards, source attribution and correction process.
+- [About CET TEST](https://cettest.site/about)
 - [Contact](https://cettest.site/contact)
+
+For eligibility, deadlines, marking rules and results, consult the relevant recruiting authority's official notice and any corrigenda. Use the individual resource page for its scope, publication details and cited sources.
+
+## Site index
+- [XML sitemap](https://cettest.site/sitemap.xml)
