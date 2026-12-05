@@ -25,7 +25,8 @@ export function cleanTitle(title: string): string {
 /** Set explicit page-specific social metadata, without invented language URLs or dates. */
 export function withPageMetadata(existing: Metadata, path: string): Metadata {
   const url = canonicalUrl(path);
-  const item = catalog.find((r) => r.path === path);
+  const pathname = new URL(url).pathname;
+  const item = catalog.find((r) => r.path === pathname);
   const rawTitle =
     typeof existing.title === "string"
       ? existing.title
@@ -43,21 +44,17 @@ export function withPageMetadata(existing: Metadata, path: string): Metadata {
       "Fintech India 2026: Key Facts & Exam Practice",
   };
   const title =
-    conciseTitles[new URL(url).pathname] ||
+    conciseTitles[pathname] ||
     cleanTitle(rawTitle || item?.title || "CET TEST resources");
   const description =
-    existing.description ||
+    existing.description?.trim() ||
     item?.description ||
     "Independent government exam preparation resources, practice tests and explanations from CET TEST.";
-  const isArticle =
-    /^\/(blog\/|haryana-gk\/|current-affairs\/|study-materials-hub\/)/.test(
-      path,
-    );
   const image = {
     url: `${SITE_URL}/og-image.png`,
     width: 1200,
     height: 630,
-    alt: `${title} — CET TEST`,
+    alt: "CET TEST government exam preparation",
   };
   return {
     ...existing,
@@ -78,7 +75,8 @@ export function withPageMetadata(existing: Metadata, path: string): Metadata {
     ],
     openGraph: {
       ...existing.openGraph,
-      type: isArticle ? "article" : "website",
+      // A URL alone does not establish that the content is an article.
+      type: existing.openGraph?.type || "website",
       title,
       description,
       url,
