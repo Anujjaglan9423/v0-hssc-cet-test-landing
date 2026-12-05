@@ -408,18 +408,6 @@ export const metadata: Metadata = {
   description:
     "Practice free mock tests for HSSC CET, UKSSSC, SSC CGL, RRB NTPC and more. Prepare with exam-wise quizzes, study materials and detailed answer reviews.",
 
-  keywords: [
-    "Haryana CET preparation",
-    "HSSC CET practice tests",
-    "UKSSSC mock test",
-    "SSC CGL practice tests",
-    "RRB NTPC mock test",
-    "government exam study materials",
-    "Railway exam preparation",
-    "Haryana GK notes",
-    "Uttarakhand exam preparation",
-  ],
-
   authors: [{ name: "CET TEST", url: SITE_URL }],
   creator: "CET TEST",
   publisher: "CET TEST",
@@ -431,7 +419,6 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_IN",
     alternateLocale: ["hi_IN"],
-    url: SITE_URL,
     title:
       "CET TEST - Free Mock Tests for Haryana CET, HSSC, SSC, Railway, UKSSSC & All Govt Exams 2026",
     description:
@@ -549,14 +536,6 @@ export default function RootLayout({
         url: SITE_URL,
         publisher: { "@id": `${SITE_URL}/#organization` },
         inLanguage: ["en-IN", "hi-IN"],
-        potentialAction: {
-          "@type": "SearchAction",
-          target: {
-            "@type": "EntryPoint",
-            urlTemplate: `${SITE_URL}/search?q={search_term_string}`,
-          },
-          "query-input": "required name=search_term_string",
-        },
       },
     ],
   };
@@ -570,43 +549,7 @@ export default function RootLayout({
         {/* ===== BASE META TAGS ===== */}
         <meta charSet="utf-8" />
 
-        {/* ===== GEO TARGETING ===== */}
-        <meta name="geo.country" content="IN" />
-        <meta name="geo.region" content="IN" />
-
-        {/* ===== LANGUAGE ===== */}
-        <meta name="language" content="English, Hindi" />
-        <meta name="target_country" content="India" />
-        <meta
-          name="audience"
-          content="students, government job aspirants, competitive exam candidates, graduates, postgraduates"
-        />
-        <meta name="rating" content="General" />
-        <meta name="distribution" content="Global" />
-
-        {/* ===== AUTHOR & OWNERSHIP ===== */}
-        <meta name="author" content="CET TEST" />
-        <meta name="owner" content="CET TEST" />
-        <meta
-          name="copyright"
-          content={`${new Date().getFullYear()} CET TEST`}
-        />
-
-        {/* ===== EXAM COVERAGE META ===== */}
-        <meta
-          name="exams-covered"
-          content="SSC CGL, SSC CHSL, SSC MTS, SSC GD, RRB NTPC, Railway Group D, RRB ALP, Haryana CET, HSSC CET, HSSC Group D, Haryana Police Constable, UKSSSC, UKPSC, IBPS PO, SBI PO, CTET, HTET, NDA, CDS, UPTET, REET, DSSSB, KVS, NVS, LIC, GIC, FCI, ESIC, AIIMS"
-        />
-        <meta
-          name="features"
-          content="government exam mock tests, previous year papers, study materials, practice questions, answer review, performance analytics"
-        />
-
         {/* ===== SEO & ADSENSE VERIFICATION ===== */}
-        <meta
-          name="google-site-verification"
-          content="lm_5SF7FbX7_uM8Ze3BkTudNFttvMjDieo6Tz0hQqEY"
-        />
         <meta name="google-adsense-account" content="ca-pub-7892065085240733" />
 
         {/* ===== PWA & APPLE ===== */}
