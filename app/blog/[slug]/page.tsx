@@ -102,7 +102,7 @@ export default async function BlogPostPage({ params }: PageProps) {
         ...(image ? { image: [image] } : {}),
         datePublished: blog.date,
         ...(blog.updatedAt ? { dateModified: blog.updatedAt } : {}),
-        author: { "@id": `${SITE_URL}/#editorial-team` },
+        author: { "@type": "Organization", "@id": `${SITE_URL}/#editorial-team`, name: blog.author, url: `${SITE_URL}/editorial-policy` },
         publisher: { "@id": `${SITE_URL}/#organization` },
         inLanguage: "en-IN", articleSection: blog.category,
         keywords: blog.tags.join(", "), isAccessibleForFree: true,
