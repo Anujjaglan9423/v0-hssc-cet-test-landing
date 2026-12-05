@@ -74,9 +74,8 @@ export function withPageMetadata(existing: Metadata, path: string): Metadata {
       { name: "CET TEST Editorial Team", url: `${SITE_URL}/editorial-policy` },
     ],
     openGraph: {
-      ...existing.openGraph,
-      // A URL alone does not establish that the content is an article.
-      type: existing.openGraph?.type || "website",
+      // Preserve explicitly declared article metadata; default to website only when absent.
+      ...(existing.openGraph ?? { type: "website" as const }),
       title,
       description,
       url,
