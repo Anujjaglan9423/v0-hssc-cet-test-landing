@@ -45,7 +45,6 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: blog.title,
     description: blog.excerpt,
-    keywords: blog.tags,
     authors: [{ name: blog.author, url: `${SITE_URL}/editorial-policy` }],
     category: blog.category,
     alternates: { canonical: url },
@@ -92,13 +91,22 @@ export default async function BlogPostPage({ params }: PageProps) {
   const url = `${SITE_URL}/blog/${blog.slug}`
   const image = blog.image ? absoluteUrl(blog.image) : undefined
   const articleId = `${url}#article`
+  const pageId = `${url}#webpage`
   const structuredData = {
     "@context": "https://schema.org",
     "@graph": [
       {
+        "@type": "WebPage", "@id": pageId,
+        url, name: blog.title, description: blog.excerpt,
+        isPartOf: { "@id": `${SITE_URL}/#website` },
+        mainEntity: { "@id": articleId },
+        breadcrumb: { "@id": `${url}#breadcrumb` },
+        inLanguage: "en-IN",
+      },
+      {
         "@type": "BlogPosting", "@id": articleId,
         headline: blog.title, description: blog.excerpt,
-        mainEntityOfPage: { "@type": "WebPage", "@id": url },
+        mainEntityOfPage: { "@id": pageId },
         ...(image ? { image: [image] } : {}),
         datePublished: blog.date,
         ...(blog.updatedAt ? { dateModified: blog.updatedAt } : {}),
@@ -137,7 +145,7 @@ export default async function BlogPostPage({ params }: PageProps) {
               <h1 className="text-balance text-3xl font-bold leading-tight tracking-tight text-foreground sm:text-4xl lg:text-5xl">{blog.title}</h1>
               <p className="mt-5 max-w-2xl text-base leading-8 text-muted-foreground sm:text-lg">{blog.excerpt}</p>
               <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm text-muted-foreground">
-                <span className="font-medium text-foreground">By {blog.author}</span>
+                <span className="font-medium text-foreground">By <Link href="/editorial-policy" className="underline-offset-4 hover:underline">{blog.author}</Link></span>
                 <span className="inline-flex items-center gap-2"><CalendarDays className="size-4" aria-hidden="true" /><time dateTime={blog.date}>{formatDate(blog.date)}</time></span>
                 <span className="inline-flex items-center gap-2"><Clock3 className="size-4" aria-hidden="true" />{getBlogReadTime(blog)}</span>
               </div>
