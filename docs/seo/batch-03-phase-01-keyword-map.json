@@ -1,0 +1,1170 @@
+{
+  "checkedOn": "2026-12-06",
+  "paaStatus": "Live Google PAA unavailable. Each bilingual question is an editorial candidate.",
+  "sources": {
+    "gk24": "https://gk24.in/state-exams/haryana/gk/",
+    "haryanaDbt": "https://www.dbtharyana.gov.in/scheme/schemelist",
+    "haryanaNotifications": "https://socialjusticehry.gov.in/document-category/notifications-and-government-orders/",
+    "haryanaSewa": "https://sewa.haryana.gov.in/deen-dayal-lado-lakshmi-yojana-ddlly/",
+    "testbookMonthly": "https://testbook.com/current-affairs/monthly-current-affairs",
+    "trickySsc": "https://trickyssc.com/current-affairs-topic-wise.html",
+    "googleHelpful": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content",
+    "samveg": "https://samvegias.com/uttarakhand-current-affairs/",
+    "eduRev": "https://edurev.in/courses/92398_ukpsc-monthly-current-affairs",
+    "jardhari": "https://jardhariclasses.in/product/uttarakhand-current-affairs-2026-uksssc-ukpsc-january-2026-july-2026/",
+    "shiksha": "https://www.shikshatown.in/courses/Uttarakhand-Current-Affairs-E-Book-69f3445b8af9e665509c4262",
+    "studyGs": "https://studyforgs.com/current-affairs/ukpsc/monthly/2026-10.html",
+    "alaggyan": "https://alaggyan.in/uttarakhand-current-affairs-october-2026-in-hindi-monthly-notes-mcq/",
+    "samvegSample": "https://samvegias.com/wp-content/uploads/samveg-shop/public/Samveg_SAAR_Uttarakhand_CA_2026_English_Free_Sample.pdf",
+    "uttarakhandCm": "https://cm.uk.gov.in/",
+    "lokBhavan": "https://governoruk.gov.in/19-10-2026dr-dhal-singh-bisen-governor-designate-of-uttarakhand-took-oath-as-the-governor-of-uttarakhand-at-lok-bhavan-on-monday/",
+    "pibCorridor": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2251528&lang=1&reg=3",
+    "mei": "https://mei.edu/backgrounder/abraham-accords/",
+    "roomPeace": "https://www.roomforpeace.org/en/agreements/abraham-accords-2020.html?j=history&s=13",
+    "usState": "https://2017-2021.state.gov/the-abraham-accords/",
+    "untc": "https://treaties.un.org/Pages/showDetails.aspx?objid=08000002805a7d1f",
+    "testbookAdi": "https://testbook.com/ias-preparation/adi-shankaracharya",
+    "ekatma": "https://oneness.mp.gov.in/ekatma",
+    "ieArtemis": "https://indianexpress.com/article/explained/explained-sci-tech/artemis-ii-mission-return-explained-10630285/",
+    "nasaArtemis": "https://www.nasa.gov/mission/artemis-ii/",
+    "nasaReturn": "https://www.nasa.gov/news-release/NASA-welcomes-record-setting-artemis-ii-moonfarers-back-to-earth/",
+    "blackbook": "https://blackbook.co.in/current-affairs/awards-honours",
+    "caAiAwards": "https://currentaffairsai.com/current-affairs/september-2026/awards",
+    "filmGazette": "https://egazette.gov.in/WriteReadData/2026/276581.pdf",
+    "pibFilm": "https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=2313647&lang=2&reg=48",
+    "gkTodayKunming": "https://www.gktoday.in/mains-question/discuss-the-aim-and-goals-of-the-kunming-montreal-global-biodiversity-framework-mention-indias-commitments-and-initiatives-to-achieve-the-goals-and-targets-of-this-framework-giving-suitable/",
+    "gefProject": "https://www.thegef.org/projects-operations/projects/11784",
+    "gefHistory": "https://www.thegef.org/events/70th-gef-council-meeting",
+    "unepHistory": "https://www.unep.org/en/news-and-stories/speech/gef-and-unep-enabling-environmental-action",
+    "ieBrics": "https://indianexpress.com/article/upsc-current-affairs/upsc-essentials/knowledge-nugget-brics-summit-2026-new-delhi-declaration-upsc-10877414/",
+    "pmoBrics": "https://www.pmindia.gov.in/en/news_updates/brics-new-delhi-declaration-building-for-resilience-innovation-cooperation-and-sustainability-september-12-2026/",
+    "embassyBrics": "https://www.eoiriyadh.gov.in/section/press-releases/18th-brics-summit-2026-new-delhi/",
+    "prsCapf": "https://prsindia.org/billtrack/the-central-armed-police-forces-general-administration-bill-2026",
+    "ieCapf": "https://indianexpress.com/article/india/centre-notifies-capf-act-after-presidents-assent-10628510/",
+    "indiaCodeCapf": "https://indiacode.gov.in/server/api/core/bitstreams/d724393c-3251-45f7-91b9-0ca4be6311f0/content",
+    "airCapf": "https://newsonair.gov.in/capf-act-2026-takes-effect-today/",
+    "gazetteCapf": "https://egazette.gov.in/WriteReadData/2026/271668.pdf",
+    "ieCoal": "https://indianexpress.com/article/business/cabinet-rs-37500-cr-scheme-coal-lignite-gasification-promotes-indigenous-tech-10687877/",
+    "forumCoal": "https://forumias.com/blog/coal-gasification-financial-incentive-scheme/",
+    "minCoal": "https://coal.gov.in/press-release/cabinet-approves-scheme-promotion-surface-coallignite-gasification-projects-financial",
+    "pibCoal": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2260622&lang=1&reg=3",
+    "toiCwg": "https://timesofindia.indiatimes.com/sports/medal-tally",
+    "ioaCwg": "https://olympic.ind.in/cwg-2026/",
+    "glasgow": "https://www.glasgow2026.com/live-blog?blogId=612166",
+    "prs131": "https://prsindia.org/billtrack/the-constitution-131st-amendment-bill-2026",
+    "prs132": "https://prsindia.org/billtrack/the-constitution-132nd-amendment-bill-2026",
+    "ie132": "https://indianexpress.com/article/india/delimitation-women-quota-bill-clears-parliament-goes-to-states-10990353/",
+    "sansadLoksabha": "https://sansad.in/ls",
+    "cavalier": "https://www.cavalier.in/defence-gk/military-exercises/exercises-2026",
+    "padhaku": "https://padhaku.net/en/current-affairs/ca-defence",
+    "pibDefence": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2307890&lang=1&reg=3",
+    "mod": "https://mod.gov.in/",
+    "ukBudget": "https://budget.uk.gov.in/budget-2026-27/",
+    "ukBudgetGlance": "https://cdnbbsr.s3waas.gov.in/s3c65d7bd70fe3e5e3a2f3de681edc193d/uploads/2026/03/20260310576110463.pdf#page=2",
+    "ukPmay": "https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=2319398&lang=2&reg=48"
+  },
+  "keywords": [
+    {
+      "route": "/haryana-gk/welfare-schemes",
+      "intent": "informational",
+      "priority": "P1",
+      "primary": "Haryana government welfare schemes",
+      "hindi": "हरियाणा सरकार की कल्याणकारी योजनाएँ",
+      "hinglish": "Haryana sarkari yojana HSSC GK",
+      "secondary": [
+        "Haryana social security pension schemes",
+        "Bhavantar Bharpayee Haryana GK",
+        "Saksham Yuva scheme exam notes"
+      ],
+      "searchEvidence": {
+        "query": "Haryana welfare schemes and state DBT programme list",
+        "sourceIds": [
+          "gk24",
+          "haryanaDbt"
+        ],
+        "referenceIds": [
+          "haryanaNotifications",
+          "haryanaSewa"
+        ],
+        "observed": "GK24 uses exam-ready Haryana GK questions. The state DBT list directly serves scheme lookup."
+      },
+      "existing": "Large language-toggle chapter includes pensions, agriculture, and education and mixes historical and current rates. The old-age FAQ quotes 2018 amounts and historic income limits. Match each amount to the applicable notification date.",
+      "contentGap": "Build a dated scheme, department, beneficiary and effective-date table. Clearly distinguish Haryana and Union initiatives and make official application links identifiable.",
+      "suggestedQuestions": {
+        "en": "Which Haryana welfare schemes are important for HSSC CET?",
+        "hi": "HSSC CET के लिए हरियाणा की कौन-सी कल्याणकारी योजनाएँ महत्वपूर्ण हैं?",
+        "googlePaa": "unverified"
+      },
+      "snippet": "scheme-to-beneficiary comparison table",
+      "internalLinks": [
+        {
+          "label": "Haryana GK chapter index",
+          "route": "/haryana-gk"
+        },
+        {
+          "label": "Haryana GK education and health",
+          "route": "/haryana-gk/education-health"
+        }
+      ]
+    },
+    {
+      "route": "/current-affairs",
+      "intent": "navigational",
+      "priority": "P1",
+      "primary": "current affairs 2026 for competitive exams",
+      "hindi": "प्रतियोगी परीक्षाओं के लिए करेंट अफेयर्स 2026",
+      "hinglish": "government exams ke liye current affairs 2026",
+      "secondary": [
+        "topic wise current affairs 2026",
+        "bilingual current affairs for HSSC CET",
+        "national current affairs topics with MCQs"
+      ],
+      "searchEvidence": {
+        "query": "bilingual topic wise current affairs 2026 MCQ competitive exams",
+        "sourceIds": [
+          "testbookMonthly",
+          "trickySsc"
+        ],
+        "referenceIds": [
+          "googleHelpful"
+        ],
+        "observed": "Testbook organizes monthly downloads. TrickySSC organizes exam notes by topic and by coverage period."
+      },
+      "existing": "The hub links topic cards, the state study book and a single visible national monthly digest. Main-source metadata and open graph copy still pitch comprehensive monthly coverage. Cards repeat high-risk claims from their articles.",
+      "contentGap": "Make the intro describe the format and exact coverage. Add short bilingual route descriptions for navigation. Claim-check visible card summaries against their detail pages.",
+      "suggestedQuestions": {
+        "en": "Where can I study topic-wise Current Affairs 2026 in Hindi and English?",
+        "hi": "2026 के विषयवार करेंट अफेयर्स हिंदी और अंग्रेज़ी में कहाँ पढ़ें?",
+        "googlePaa": "unverified"
+      },
+      "snippet": "study options by scope and format table",
+      "internalLinks": [
+        {
+          "label": "Uttarakhand month-by-month study book",
+          "route": "/current-affairs/uttarakhand-current-affairs-2026"
+        },
+        {
+          "label": "National September 2026 digest",
+          "route": "/current-affairs/september-2026"
+        }
+      ]
+    },
+    {
+      "route": "/current-affairs/uttarakhand-current-affairs-2026",
+      "intent": "navigational",
+      "priority": "P1",
+      "primary": "Uttarakhand current affairs 2026",
+      "hindi": "उत्तराखंड करेंट अफेयर्स 2026",
+      "hinglish": "Uttarakhand current affairs 2026 ke MCQ PDF",
+      "secondary": [
+        "Uttarakhand current affairs 2026 PDF",
+        "UKSSSC current affairs Uttarakhand MCQs",
+        "Uttarakhand January to October current affairs 2026"
+      ],
+      "searchEvidence": {
+        "query": "Uttarakhand current affairs 2026 UKSSSC month-wise bilingual PDF",
+        "sourceIds": [
+          "samveg",
+          "eduRev"
+        ],
+        "referenceIds": [
+          "uttarakhandCm",
+          "lokBhavan"
+        ],
+        "observed": "Samveg offers separate language PDFs and a month index. EduRev organizes short state notes by month."
+      },
+      "existing": "Interactive book and eleven chapter links, with a 300-question Hindi–English dataset. The release baseline has no direct PDF download link on this hub. The question bank has source-page values without independently checkable source URLs.",
+      "contentGap": "Give readers the exact coverage and a clear choice between monthly reading and mixed practice. Use PDF variants as competitor intent evidence. Add a PDF promise only when a verified, authorized download is available.",
+      "suggestedQuestions": {
+        "en": "Which months does the Uttarakhand Current Affairs 2026 study book cover?",
+        "hi": "उत्तराखंड करेंट अफेयर्स 2026 अध्ययन पुस्तक में कौन-से महीने शामिल हैं?",
+        "googlePaa": "unverified"
+      },
+      "snippet": "period and navigation summary",
+      "internalLinks": [
+        {
+          "label": "Uttarakhand mixed revision",
+          "route": "/current-affairs/uttarakhand-current-affairs-2026/revision"
+        },
+        {
+          "label": "UKSSSC exam syllabus",
+          "route": "/uksssc-exam-syllabus"
+        }
+      ]
+    },
+    {
+      "route": "/current-affairs/uttarakhand-current-affairs-2026/january",
+      "intent": "informational",
+      "priority": "P2",
+      "primary": "Uttarakhand current affairs January 2026",
+      "hindi": "उत्तराखंड करेंट अफेयर्स जनवरी 2026",
+      "hinglish": "January 2026 Uttarakhand ke current affairs MCQ",
+      "secondary": [
+        "UKSSSC January 2026 Uttarakhand MCQs",
+        "जनवरी 2026 उत्तराखंड समसामयिकी प्रश्नोत्तरी",
+        "January 2026 Uttarakhand Green Hydrogen Policy and January appointments"
+      ],
+      "searchEvidence": {
+        "query": "Uttarakhand current affairs January 2026 UKSSSC MCQ PDF",
+        "sourceIds": [
+          "samveg",
+          "jardhari"
+        ],
+        "referenceIds": [
+          "uttarakhandCm"
+        ],
+        "observed": "January issue covers Green Hydrogen Policy and UCC observance. Jardhari groups January–July in one exam resource."
+      },
+      "existing": "20 bilingual questions. State policy targets, incentives and January award or appointment dates mixed with static background. Check the notification date against implementation.",
+      "contentGap": "Add a short bilingual brief for Green Hydrogen Policy and January appointments with dated primary sources and inline links to the relevant questions. Link back to the study book and keep file-format claims tied to available assets.",
+      "suggestedQuestions": {
+        "en": "What did Uttarakhand’s January 2026 Green Hydrogen Policy propose?",
+        "hi": "जनवरी 2026 की उत्तराखंड हरित हाइड्रोजन नीति में क्या प्रस्ताव था?",
+        "googlePaa": "unverified"
+      },
+      "snippet": "policy target and incentive table with dates",
+      "internalLinks": [
+        {
+          "label": "All Uttarakhand chapters",
+          "route": "/current-affairs/uttarakhand-current-affairs-2026"
+        },
+        {
+          "label": "January question 251",
+          "route": "/current-affairs/uttarakhand-current-affairs-2026/january#question-251"
+        },
+        {
+          "label": "Continue state current affairs practice",
+          "route": "/current-affairs/uttarakhand-current-affairs-2026/february"
+        }
+      ]
+    },
+    {
+      "route": "/current-affairs/uttarakhand-current-affairs-2026/february",
+      "intent": "informational",
+      "priority": "P2",
+      "primary": "Uttarakhand current affairs February 2026",
+      "hindi": "उत्तराखंड करेंट अफेयर्स फरवरी 2026",
+      "hinglish": "February 2026 Uttarakhand ke current affairs MCQ",
+      "secondary": [
+        "UKSSSC February 2026 Uttarakhand MCQs",
+        "फरवरी 2026 उत्तराखंड समसामयिकी प्रश्नोत्तरी",
+        "February 2026 Uttarakhand UCC changes and Nanda Gaura scheme"
+      ],
+      "searchEvidence": {
+        "query": "Uttarakhand current affairs February 2026 UKSSSC MCQ PDF",
+        "sourceIds": [
+          "samveg",
+          "eduRev"
+        ],
+        "referenceIds": [
+          "uttarakhandCm"
+        ],
+        "observed": "February issue has a state cabinet roundup and one-liners. EduRev offers month navigation and short exam notes."
+      },
+      "existing": "18 bilingual questions. Cabinet and judicial items, UCC and Nanda Gaura. Keep original commencement, amendment approval and later effect distinct. Verify disbursement by stage.",
+      "contentGap": "Add a short bilingual brief for UCC changes and Nanda Gaura scheme with dated primary sources and inline links to the relevant questions. Link back to the study book and keep file-format claims tied to available assets.",
+      "suggestedQuestions": {
+        "en": "When did the Uttarakhand UCC begin and what changed in February 2026?",
+        "hi": "उत्तराखंड में समान नागरिक संहिता कब लागू हुई और फरवरी 2026 में क्या बदला?",
+        "googlePaa": "unverified"
+      },
+      "snippet": "dated legal-status timeline",
+      "internalLinks": [
+        {
+          "label": "All Uttarakhand chapters",
+          "route": "/current-affairs/uttarakhand-current-affairs-2026"
+        },
+        {
+          "label": "February question 233",
+          "route": "/current-affairs/uttarakhand-current-affairs-2026/february#question-233"
+        },
+        {
+          "label": "Continue state current affairs practice",
+          "route": "/current-affairs/uttarakhand-current-affairs-2026/march"
+        }
+      ]
+    },
+    {
+      "route": "/current-affairs/uttarakhand-current-affairs-2026/march",
+      "intent": "informational",
+      "priority": "P1",
+      "primary": "Uttarakhand current affairs March 2026",
+      "hindi": "उत्तराखंड करेंट अफेयर्स मार्च 2026",
+      "hinglish": "March 2026 Uttarakhand ke current affairs MCQ",
+      "secondary": [
+        "UKSSSC March 2026 Uttarakhand MCQs",
+        "मार्च 2026 उत्तराखंड समसामयिकी प्रश्नोत्तरी",
+        "March 2026 Uttarakhand Uttarakhand budget 2026–27 and Gairsain"
+      ],
+      "searchEvidence": {
+        "query": "Uttarakhand current affairs March 2026 UKSSSC MCQ PDF",
+        "sourceIds": [
+          "samveg"
+        ],
+        "referenceIds": [
+          "uttarakhandCm",
+          "ukBudget",
+          "ukBudgetGlance"
+        ],
+        "observed": "March issue covers the budget, cabinet decisions and Economic Survey. It makes the finance topic easy to find."
+      },
+      "existing": "53 bilingual questions. Budget, Economic Survey, cabinet and district items. Label budget estimates, revised estimates and realised figures. Explain lakh versus crore in bilingual tables.",
+      "contentGap": "Add a short bilingual brief for Uttarakhand budget 2026–27 and Gairsain with dated primary sources and inline links to the relevant questions. Link back to the study book and keep file-format claims tied to available assets.",
+      "suggestedQuestions": {
+        "en": "Where was the Uttarakhand Budget 2026–27 presented?",
+        "hi": "उत्तराखंड बजट 2026–27 कहाँ प्रस्तुत किया गया?",
+        "googlePaa": "unverified"
+      },
+      "snippet": "budget measure and reference-period table",
+      "internalLinks": [
+        {
+          "label": "All Uttarakhand chapters",
+          "route": "/current-affairs/uttarakhand-current-affairs-2026"
+        },
+        {
+          "label": "March question 180",
+          "route": "/current-affairs/uttarakhand-current-affairs-2026/march#question-180"
+        },
+        {
+          "label": "Continue state current affairs practice",
+          "route": "/current-affairs/uttarakhand-current-affairs-2026/april"
+        }
+      ]
+    },
+    {
+      "route": "/current-affairs/uttarakhand-current-affairs-2026/april",
+      "intent": "informational",
+      "priority": "P1",
+      "primary": "Uttarakhand current affairs April 2026",
+      "hindi": "उत्तराखंड करेंट अफेयर्स अप्रैल 2026",
+      "hinglish": "April 2026 Uttarakhand ke current affairs MCQ",
+      "secondary": [
+        "UKSSSC April 2026 Uttarakhand MCQs",
+        "अप्रैल 2026 उत्तराखंड समसामयिकी प्रश्नोत्तरी",
+        "April 2026 Uttarakhand Delhi Dehradun Economic Corridor and Mana village"
+      ],
+      "searchEvidence": {
+        "query": "Uttarakhand current affairs April 2026 UKSSSC MCQ PDF",
+        "sourceIds": [
+          "samveg",
+          "shiksha"
+        ],
+        "referenceIds": [
+          "pibCorridor",
+          "uttarakhandCm"
+        ],
+        "observed": "April issue covers the corridor and Mana village alongside cabinet decisions. ShikshaTown packages issues as chapter PDFs."
+      },
+      "existing": "6 bilingual questions. Six MCQs cover the corridor, Mana and events. Add an original month-only summary and distinguish total corridor length, wildlife section and opening dates.",
+      "contentGap": "Add a short bilingual brief for Delhi Dehradun Economic Corridor and Mana village with dated primary sources and inline links to the relevant questions. Link back to the study book and keep file-format claims tied to available assets.",
+      "suggestedQuestions": {
+        "en": "How long is the Delhi–Dehradun Economic Corridor inaugurated in April 2026?",
+        "hi": "अप्रैल 2026 में उद्घाटित दिल्ली–देहरादून आर्थिक गलियारा कितना लंबा है?",
+        "googlePaa": "unverified"
+      },
+      "snippet": "one-sentence answer and route facts",
+      "internalLinks": [
+        {
+          "label": "All Uttarakhand chapters",
+          "route": "/current-affairs/uttarakhand-current-affairs-2026"
+        },
+        {
+          "label": "April question 175",
+          "route": "/current-affairs/uttarakhand-current-affairs-2026/april#question-175"
+        },
+        {
+          "label": "Continue state current affairs practice",
+          "route": "/current-affairs/uttarakhand-current-affairs-2026/may"
+        }
+      ]
+    },
+    {
+      "route": "/current-affairs/uttarakhand-current-affairs-2026/may",
+      "intent": "informational",
+      "priority": "P2",
+      "primary": "Uttarakhand current affairs May 2026",
+      "hindi": "उत्तराखंड करेंट अफेयर्स मई 2026",
+      "hinglish": "May 2026 Uttarakhand ke current affairs MCQ",
+      "secondary": [
+        "UKSSSC May 2026 Uttarakhand MCQs",
+        "मई 2026 उत्तराखंड समसामयिकी प्रश्नोत्तरी",
+        "May 2026 Uttarakhand Niti Ultra Run, Kedarnath and state environment"
+      ],
+      "searchEvidence": {
+        "query": "Uttarakhand current affairs May 2026 UKSSSC MCQ PDF",
+        "sourceIds": [
+          "samveg"
+        ],
+        "referenceIds": [
+          "uttarakhandCm"
+        ],
+        "observed": "May issue offers a month-at-a-glance view, categorized state news and a revision section."
+      },
+      "existing": "23 bilingual questions. Sports, policy, Kedarnath public services and cultural items. Add dated drill-downs by district, plus evidence for the hospital, its supporting entity and the festival venue.",
+      "contentGap": "Add a short bilingual brief for Niti Ultra Run, Kedarnath and state environment with dated primary sources and inline links to the relevant questions. Link back to the study book and keep file-format claims tied to available assets.",
+      "suggestedQuestions": {
+        "en": "In which district was the Niti Extreme Ultra Run held?",
+        "hi": "नीति एक्सट्रीम अल्ट्रा रन किस जिले में हुआ?",
+        "googlePaa": "unverified"
+      },
+      "snippet": "event, district and date table",
+      "internalLinks": [
+        {
+          "label": "All Uttarakhand chapters",
+          "route": "/current-affairs/uttarakhand-current-affairs-2026"
+        },
+        {
+          "label": "May question 151",
+          "route": "/current-affairs/uttarakhand-current-affairs-2026/may#question-151"
+        },
+        {
+          "label": "Continue state current affairs practice",
+          "route": "/current-affairs/uttarakhand-current-affairs-2026/june"
+        }
+      ]
+    },
+    {
+      "route": "/current-affairs/uttarakhand-current-affairs-2026/june",
+      "intent": "informational",
+      "priority": "P2",
+      "primary": "Uttarakhand current affairs June 2026",
+      "hindi": "उत्तराखंड करेंट अफेयर्स जून 2026",
+      "hinglish": "June 2026 Uttarakhand ke current affairs MCQ",
+      "secondary": [
+        "UKSSSC June 2026 Uttarakhand MCQs",
+        "जून 2026 उत्तराखंड समसामयिकी प्रश्नोत्तरी",
+        "June 2026 Uttarakhand Dehradun litchi export and Lipulekh pilgrimage"
+      ],
+      "searchEvidence": {
+        "query": "Uttarakhand current affairs June 2026 UKSSSC MCQ PDF",
+        "sourceIds": [
+          "samveg"
+        ],
+        "referenceIds": [
+          "uttarakhandCm"
+        ],
+        "observed": "June issue has a separate edition with dated briefings and short state news takeaways."
+      },
+      "existing": "14 bilingual questions. Trade or shipment, pilgrimage geography and awards. Confirm destination and date with exporter records. Recheck the false-altitude option and cite a government route source.",
+      "contentGap": "Add a short bilingual brief for Dehradun litchi export and Lipulekh pilgrimage with dated primary sources and inline links to the relevant questions. Link back to the study book and keep file-format claims tied to available assets.",
+      "suggestedQuestions": {
+        "en": "Where was Uttarakhand’s first reported litchi export to Europe sent in June 2026?",
+        "hi": "जून 2026 में यूरोप को उत्तराखंड की पहली रिपोर्ट की गई लीची खेप कहाँ भेजी गई?",
+        "googlePaa": "unverified"
+      },
+      "snippet": "shipment date, origin, destination and volume",
+      "internalLinks": [
+        {
+          "label": "All Uttarakhand chapters",
+          "route": "/current-affairs/uttarakhand-current-affairs-2026"
+        },
+        {
+          "label": "June question 137",
+          "route": "/current-affairs/uttarakhand-current-affairs-2026/june#question-137"
+        },
+        {
+          "label": "Continue state current affairs practice",
+          "route": "/current-affairs/uttarakhand-current-affairs-2026/july"
+        }
+      ]
+    },
+    {
+      "route": "/current-affairs/uttarakhand-current-affairs-2026/july",
+      "intent": "informational",
+      "priority": "P2",
+      "primary": "Uttarakhand current affairs July 2026",
+      "hindi": "उत्तराखंड करेंट अफेयर्स जुलाई 2026",
+      "hinglish": "July 2026 Uttarakhand ke current affairs MCQ",
+      "secondary": [
+        "UKSSSC July 2026 Uttarakhand MCQs",
+        "जुलाई 2026 उत्तराखंड समसामयिकी प्रश्नोत्तरी",
+        "July 2026 Uttarakhand Harela, Tapovan geothermal and minority education"
+      ],
+      "searchEvidence": {
+        "query": "Uttarakhand current affairs July 2026 UKSSSC MCQ PDF",
+        "sourceIds": [
+          "samveg",
+          "jardhari"
+        ],
+        "referenceIds": [
+          "uttarakhandCm"
+        ],
+        "observed": "July issue includes dated state announcements and one-line revision. Jardhari groups January–July for exam candidates."
+      },
+      "existing": "23 bilingual questions. Observances, Tapovan and minority education authority. Date festival editions and separate project proposal, developer and operating status. Review recurring authority questions for overlap.",
+      "contentGap": "Add a short bilingual brief for Harela, Tapovan geothermal and minority education with dated primary sources and inline links to the relevant questions. Link back to the study book and keep file-format claims tied to available assets.",
+      "suggestedQuestions": {
+        "en": "What did the 2025 Uttarakhand minority education law establish, and when was the authority constituted?",
+        "hi": "उत्तराखंड के 2025 के अल्पसंख्यक शिक्षा कानून में क्या प्रावधान था और प्राधिकरण कब गठित हुआ?",
+        "googlePaa": "unverified"
+      },
+      "snippet": "law and authority timeline",
+      "internalLinks": [
+        {
+          "label": "All Uttarakhand chapters",
+          "route": "/current-affairs/uttarakhand-current-affairs-2026"
+        },
+        {
+          "label": "July question 114",
+          "route": "/current-affairs/uttarakhand-current-affairs-2026/july#question-114"
+        },
+        {
+          "label": "Continue state current affairs practice",
+          "route": "/current-affairs/uttarakhand-current-affairs-2026/august"
+        }
+      ]
+    },
+    {
+      "route": "/current-affairs/uttarakhand-current-affairs-2026/august",
+      "intent": "informational",
+      "priority": "P2",
+      "primary": "Uttarakhand current affairs August 2026",
+      "hindi": "उत्तराखंड करेंट अफेयर्स अगस्त 2026",
+      "hinglish": "August 2026 Uttarakhand ke current affairs MCQ",
+      "secondary": [
+        "UKSSSC August 2026 Uttarakhand MCQs",
+        "अगस्त 2026 उत्तराखंड समसामयिकी प्रश्नोत्तरी",
+        "August 2026 Uttarakhand Uttarakhand Code on Wages Rules and independence day announcements"
+      ],
+      "searchEvidence": {
+        "query": "Uttarakhand current affairs August 2026 UKSSSC MCQ PDF",
+        "sourceIds": [
+          "samveg"
+        ],
+        "referenceIds": [
+          "uttarakhandCm"
+        ],
+        "observed": "August issue provides named cabinet dates and Independence Day announcements in its contents."
+      },
+      "existing": "26 bilingual questions. Rules, announcements and local arts or awards. Verify Gazette publication versus effective dates. Mark announcements by their implementation stage.",
+      "contentGap": "Add a short bilingual brief for Uttarakhand Code on Wages Rules and independence day announcements with dated primary sources and inline links to the relevant questions. Link back to the study book and keep file-format claims tied to available assets.",
+      "suggestedQuestions": {
+        "en": "What did the Uttarakhand Code on Wages Rules 2026 change?",
+        "hi": "उत्तराखंड मजदूरी संहिता नियम 2026 में क्या प्रावधान किए गए?",
+        "googlePaa": "unverified"
+      },
+      "snippet": "notification, commencement and applicability table",
+      "internalLinks": [
+        {
+          "label": "All Uttarakhand chapters",
+          "route": "/current-affairs/uttarakhand-current-affairs-2026"
+        },
+        {
+          "label": "August question 88",
+          "route": "/current-affairs/uttarakhand-current-affairs-2026/august#question-88"
+        },
+        {
+          "label": "Continue state current affairs practice",
+          "route": "/current-affairs/uttarakhand-current-affairs-2026/september"
+        }
+      ]
+    },
+    {
+      "route": "/current-affairs/uttarakhand-current-affairs-2026/september",
+      "intent": "informational",
+      "priority": "P2",
+      "primary": "Uttarakhand current affairs September 2026",
+      "hindi": "उत्तराखंड करेंट अफेयर्स सितंबर 2026",
+      "hinglish": "September 2026 Uttarakhand ke current affairs MCQ",
+      "secondary": [
+        "UKSSSC September 2026 Uttarakhand MCQs",
+        "सितंबर 2026 उत्तराखंड समसामयिकी प्रश्नोत्तरी",
+        "September 2026 Uttarakhand Yuva Bhavishya Nirman Scheme and Nanda Devi Badi Jat"
+      ],
+      "searchEvidence": {
+        "query": "Uttarakhand current affairs September 2026 UKSSSC MCQ PDF",
+        "sourceIds": [
+          "samveg"
+        ],
+        "referenceIds": [
+          "uttarakhandCm"
+        ],
+        "observed": "September issue has a stand-alone Hindi edition and a structured monthly roundup."
+      },
+      "existing": "31 bilingual questions. Youth scheme, Nanda Devi Badi Jat and campaigns. Separate target beneficiaries from delivery and Badi Jat from Raj Jat. Maintain state scope distinct from national September digest.",
+      "contentGap": "Add a short bilingual brief for Yuva Bhavishya Nirman Scheme and Nanda Devi Badi Jat with dated primary sources and inline links to the relevant questions. Link back to the study book and keep file-format claims tied to available assets.",
+      "suggestedQuestions": {
+        "en": "How is Nanda Devi Badi Jat different from Nanda Devi Raj Jat?",
+        "hi": "नंदा देवी बड़ी जात और नंदा देवी राज जात में क्या अंतर है?",
+        "googlePaa": "unverified"
+      },
+      "snippet": "two-column event comparison",
+      "internalLinks": [
+        {
+          "label": "All Uttarakhand chapters",
+          "route": "/current-affairs/uttarakhand-current-affairs-2026"
+        },
+        {
+          "label": "September question 57",
+          "route": "/current-affairs/uttarakhand-current-affairs-2026/september#question-57"
+        },
+        {
+          "label": "Continue state current affairs practice",
+          "route": "/current-affairs/uttarakhand-current-affairs-2026/october"
+        }
+      ]
+    },
+    {
+      "route": "/current-affairs/uttarakhand-current-affairs-2026/october",
+      "intent": "informational",
+      "priority": "P1",
+      "primary": "Uttarakhand current affairs October 2026",
+      "hindi": "उत्तराखंड करेंट अफेयर्स अक्टूबर 2026",
+      "hinglish": "October 2026 Uttarakhand ke current affairs MCQ",
+      "secondary": [
+        "UKSSSC October 2026 Uttarakhand MCQs",
+        "अक्टूबर 2026 उत्तराखंड समसामयिकी प्रश्नोत्तरी",
+        "October 2026 Uttarakhand Uttarakhand Governor oath and Haridwar Ardh Kumbh planning"
+      ],
+      "searchEvidence": {
+        "query": "Uttarakhand current affairs October 2026 UKSSSC MCQ PDF उत्तराखंड करेंट अफेयर्स",
+        "sourceIds": [
+          "samveg",
+          "studyGs",
+          "alaggyan"
+        ],
+        "referenceIds": [
+          "lokBhavan",
+          "uttarakhandCm",
+          "ukPmay"
+        ],
+        "observed": "October issue has English and Hindi editions. StudyForGS offers a month-specific PDF landing and Alaggyan combines notes and quizzes."
+      },
+      "existing": "56 bilingual questions. Appointments, planning, infrastructure and awards. Date oath separately from appointment. Mark 2027 bathing dates as provisional pending formal schedule.",
+      "contentGap": "Add a short bilingual brief for Uttarakhand Governor oath and Haridwar Ardh Kumbh planning with dated primary sources and inline links to the relevant questions. Link back to the study book and keep file-format claims tied to available assets.",
+      "suggestedQuestions": {
+        "en": "When did Dr. Dhal Singh Bisen take oath as Governor of Uttarakhand?",
+        "hi": "डॉ. ढाल सिंह बिसेन ने उत्तराखंड के राज्यपाल के रूप में कब शपथ ली?",
+        "googlePaa": "unverified"
+      },
+      "snippet": "dated appointment and oath definition",
+      "internalLinks": [
+        {
+          "label": "All Uttarakhand chapters",
+          "route": "/current-affairs/uttarakhand-current-affairs-2026"
+        },
+        {
+          "label": "October question 1",
+          "route": "/current-affairs/uttarakhand-current-affairs-2026/october#question-1"
+        },
+        {
+          "label": "Continue state current affairs practice",
+          "route": "/current-affairs/uttarakhand-current-affairs-2026/revision"
+        }
+      ]
+    },
+    {
+      "route": "/current-affairs/uttarakhand-current-affairs-2026/revision",
+      "intent": "informational",
+      "priority": "P2",
+      "primary": "Uttarakhand current affairs 2026 mixed revision MCQs",
+      "hindi": "उत्तराखंड करेंट अफेयर्स 2026 मिश्रित पुनरावृत्ति प्रश्न",
+      "hinglish": "Uttarakhand current affairs 2026 revision MCQ practice",
+      "secondary": [
+        "Uttarakhand current affairs mixed quiz",
+        "UKSSSC January to October 2026 revision test",
+        "bilingual Uttarakhand rapid revision 2026"
+      ],
+      "searchEvidence": {
+        "query": "Uttarakhand current affairs 2026 January to October quick revision UKSSSC",
+        "sourceIds": [
+          "samvegSample",
+          "jardhari"
+        ],
+        "referenceIds": [
+          "uttarakhandCm",
+          "lokBhavan",
+          "ukPmay"
+        ],
+        "observed": "Samveg samples January–October with short revision points. Jardhari bundles months for UKSSSC and UKPSC."
+      },
+      "existing": "The mixed chapter has 30 bilingual MCQs. Some ask October-specific school policy and provisional statistics. Compare the question concepts with the ten chapters before presenting it as mixed-period coverage.",
+      "contentGap": "Add a coverage and difficulty summary, group verified repeat concepts, and link to the original dated chapter for each retained review concept.",
+      "suggestedQuestions": {
+        "en": "Which topics are covered in the Uttarakhand 2026 mixed revision quiz?",
+        "hi": "उत्तराखंड 2026 मिश्रित पुनरावृत्ति क्विज़ में कौन-से विषय शामिल हैं?",
+        "googlePaa": "unverified"
+      },
+      "snippet": "revision coverage matrix",
+      "internalLinks": [
+        {
+          "label": "All monthly chapters",
+          "route": "/current-affairs/uttarakhand-current-affairs-2026"
+        },
+        {
+          "label": "October appointment and policy context",
+          "route": "/current-affairs/uttarakhand-current-affairs-2026/october"
+        }
+      ]
+    },
+    {
+      "route": "/current-affairs/by-topic/abraham-accords",
+      "intent": "informational",
+      "priority": "P3",
+      "primary": "Abraham Accords countries and signing date",
+      "hindi": "अब्राहम समझौते के देश और हस्ताक्षर की तारीख",
+      "hinglish": "Abraham Accords mein kaun kaun se desh hain",
+      "secondary": [
+        "Abraham Accords 2020 signatories",
+        "Israel UAE Bahrain normalization",
+        "Morocco and Sudan Abraham Accords timeline"
+      ],
+      "searchEvidence": {
+        "query": "Abraham Accords 2020 countries signatories Israel UAE Bahrain Morocco Sudan",
+        "sourceIds": [
+          "mei",
+          "roomPeace"
+        ],
+        "referenceIds": [
+          "usState",
+          "untc"
+        ],
+        "observed": "MEI organizes normalization by country. Room for Peace lists countries and their instruments."
+      },
+      "existing": "Existing bilingual explainer and MCQs combine signatories and later normalization participants. Review each instrument by country, signature date and legal status.",
+      "contentGap": "Anchor each country row to the relevant instrument and distinguish the September declaration and bilateral treaties from later instruments.",
+      "suggestedQuestions": {
+        "en": "Which countries signed the initial Abraham Accords in September 2020?",
+        "hi": "सितंबर 2020 में प्रारंभिक अब्राहम समझौतों पर किन देशों ने हस्ताक्षर किए?",
+        "googlePaa": "unverified"
+      },
+      "snippet": "country, instrument and signature date table",
+      "internalLinks": [
+        {
+          "label": "International relations in the topic hub",
+          "route": "/current-affairs"
+        },
+        {
+          "label": "BRICS summit exam notes",
+          "route": "/current-affairs/by-topic/brics-summit-2026"
+        }
+      ]
+    },
+    {
+      "route": "/current-affairs/by-topic/adi-shankaracharya",
+      "intent": "informational",
+      "priority": "P3",
+      "primary": "Adi Shankaracharya four mathas and Advaita Vedanta",
+      "hindi": "आदि शंकराचार्य के चार मठ और अद्वैत वेदांत",
+      "hinglish": "Adi Shankaracharya ke char math aur Advaita",
+      "secondary": [
+        "Adi Shankaracharya four mathas locations",
+        "Advaita Vedanta meaning for exams",
+        "Statue of Oneness Omkareshwar"
+      ],
+      "searchEvidence": {
+        "query": "Adi Shankaracharya four mathas Advaita Vedanta UPSC Ekatma Dham",
+        "sourceIds": [
+          "testbookAdi"
+        ],
+        "referenceIds": [
+          "ekatma"
+        ],
+        "observed": "Testbook explains Advaita and tests the four mathas in standalone questions."
+      },
+      "existing": "Bilingual notes mix traditional dates, philosophical terms, mathas and modern commemorations. Attribute debated dates and traditional institutional associations.",
+      "contentGap": "Add matha, direction and place table, a plain-language definition of Advaita, and a dated, sourced link to Ekatma Dham.",
+      "suggestedQuestions": {
+        "en": "What are the four mathas traditionally associated with Adi Shankaracharya?",
+        "hi": "आदि शंकराचार्य से परंपरागत रूप से जुड़े चार मठ कौन-से हैं?",
+        "googlePaa": "unverified"
+      },
+      "snippet": "matha and geography table",
+      "internalLinks": [
+        {
+          "label": "Culture topics in the current affairs hub",
+          "route": "/current-affairs"
+        },
+        {
+          "label": "Somnath Amrut Parv",
+          "route": "/current-affairs/by-topic/somnath-amrut-parv"
+        }
+      ]
+    },
+    {
+      "route": "/current-affairs/by-topic/artemis-ii",
+      "intent": "informational",
+      "priority": "P3",
+      "primary": "Artemis II mission 2026 crew and timeline",
+      "hindi": "आर्टेमिस II मिशन 2026 दल और समयरेखा",
+      "hinglish": "Artemis 2 crew aur splashdown date 2026",
+      "secondary": [
+        "Artemis 2 crew roles",
+        "Artemis II lunar flyby date",
+        "Artemis II launch and splashdown dates"
+      ],
+      "searchEvidence": {
+        "query": "NASA Artemis II mission 2026 crew launch lunar flyby splashdown explained",
+        "sourceIds": [
+          "ieArtemis"
+        ],
+        "referenceIds": [
+          "nasaArtemis",
+          "nasaReturn"
+        ],
+        "observed": "The Indian Express explains the mission sequence and recovery. NASA owns the exact mission event data."
+      },
+      "existing": "Existing notes describe successful launch, flyby and recovery. Align time zones and wording across the hub, visible notes and structured data.",
+      "contentGap": "Give a source-timed launch, flyby and recovery sequence with a compact crew table and explain the flight path in exam terms.",
+      "suggestedQuestions": {
+        "en": "Who were the four astronauts on Artemis II?",
+        "hi": "आर्टेमिस II पर सवार चार अंतरिक्ष यात्री कौन थे?",
+        "googlePaa": "unverified"
+      },
+      "snippet": "crew, agency and role table",
+      "internalLinks": [
+        {
+          "label": "Science and technology current affairs",
+          "route": "/current-affairs/by-topic/science-technology"
+        },
+        {
+          "label": "Current affairs topics",
+          "route": "/current-affairs"
+        }
+      ]
+    },
+    {
+      "route": "/current-affairs/by-topic/awards-honours-2026",
+      "intent": "informational",
+      "priority": "P1",
+      "primary": "awards and honours 2026 winners list",
+      "hindi": "पुरस्कार और सम्मान 2026 विजेताओं की सूची",
+      "hinglish": "2026 ke important awards winners ki list",
+      "secondary": [
+        "important awards winners 2026 for exams",
+        "Indian and international awards 2026 list",
+        "awards and honours 2026 MCQs Hindi English"
+      ],
+      "searchEvidence": {
+        "query": "awards and honours 2026 important awards winner list current affairs MCQ",
+        "sourceIds": [
+          "blackbook",
+          "caAiAwards"
+        ],
+        "referenceIds": [
+          "filmGazette",
+          "pibFilm"
+        ],
+        "observed": "Blackbook combines an award index with MCQs. CurrentAffairsAI uses a month-specific award listing."
+      },
+      "existing": "Long list of awards spans award years and announcement years. The contest, arts, government and sports entries need organizer-level verification. Preserve the distinct Padma route.",
+      "contentGap": "Put a verified, filterable winners table early with award cycle, announcement date, category and organizer. Source each row and group older award cycles announced in 2026.",
+      "suggestedQuestions": {
+        "en": "Which important awards and honours were announced in 2026?",
+        "hi": "2026 में किन प्रमुख पुरस्कारों और सम्मानों की घोषणा हुई?",
+        "googlePaa": "unverified"
+      },
+      "snippet": "award, recipient, year and category table",
+      "internalLinks": [
+        {
+          "label": "Padma Awards 2026 detail",
+          "route": "/current-affairs/by-topic/padma-awards-2026"
+        },
+        {
+          "label": "Defence awards and appointments",
+          "route": "/current-affairs/by-topic/defence"
+        }
+      ]
+    },
+    {
+      "route": "/current-affairs/by-topic/biodiversity-project",
+      "intent": "informational",
+      "priority": "P1",
+      "primary": "India CONSERVE biodiversity project 2025–2030",
+      "hindi": "भारत कंज़र्व जैव विविधता परियोजना 2025–2030",
+      "hinglish": "CONSERVE biodiversity project kya hai",
+      "secondary": [
+        "MoEFCC NBA biodiversity project",
+        "GEF project 11784 India",
+        "access and benefit sharing India biodiversity project"
+      ],
+      "searchEvidence": {
+        "query": "CONSERVE biodiversity project India GEF National Biodiversity Authority",
+        "sourceIds": [
+          "gkTodayKunming"
+        ],
+        "referenceIds": [
+          "gefProject",
+          "gefHistory",
+          "unepHistory"
+        ],
+        "observed": "GKToday answers an adjacent exam question on Kunming–Montreal targets. The exact project search surfaced the GEF registry, with no verified exact-match exam competitor in this sample."
+      },
+      "existing": "Exact-name searches surface the project registry. Adjacent exam results address the broader biodiversity framework. An existing MCQ explanation assigns GEF establishment to 1992 and rejects 1991, contradicting the official pilot history.",
+      "contentGap": "Define the exact project and distinguish agency, funder, domestic partner, timelines and intended outcomes. Correct the GEF chronology and revisit the MCQ key as a unit.",
+      "suggestedQuestions": {
+        "en": "Who is responsible for implementing India’s CONSERVE biodiversity project?",
+        "hi": "भारत की कंज़र्व जैव विविधता परियोजना लागू करने की ज़िम्मेदारी किसकी है?",
+        "googlePaa": "unverified"
+      },
+      "snippet": "project partner and role table",
+      "internalLinks": [
+        {
+          "label": "India IRCC access and benefit-sharing",
+          "route": "/current-affairs/by-topic/ircc-india"
+        },
+        {
+          "label": "Current affairs topics",
+          "route": "/current-affairs"
+        }
+      ]
+    },
+    {
+      "route": "/current-affairs/by-topic/brics-summit-2026",
+      "intent": "informational",
+      "priority": "P1",
+      "primary": "BRICS Summit 2026 New Delhi Declaration",
+      "hindi": "ब्रिक्स शिखर सम्मेलन 2026 नई दिल्ली घोषणा",
+      "hinglish": "BRICS summit 2026 kis desh ne host kiya",
+      "secondary": [
+        "18th BRICS summit host country",
+        "BRICS 2026 theme and declaration",
+        "BRICS full members and partner countries 2026"
+      ],
+      "searchEvidence": {
+        "query": "18th BRICS Summit 2026 New Delhi Declaration host country UPSC",
+        "sourceIds": [
+          "ieBrics"
+        ],
+        "referenceIds": [
+          "pmoBrics",
+          "embassyBrics"
+        ],
+        "observed": "The Indian Express separates declaration takeaways and unresolved issues for exam readers."
+      },
+      "existing": "Summit, membership and institution facts share one page. Government declaration and host details are available. Existing membership counts need a dated source and member/partner distinction.",
+      "contentGap": "Lead with host, venue, edition and declaration date. Add a compact summary of commitments, distinguish partners from members, and keep event and declaration dates separate.",
+      "suggestedQuestions": {
+        "en": "Which country hosted the 18th BRICS Summit and what was its declaration called?",
+        "hi": "18वें ब्रिक्स शिखर सम्मेलन की मेजबानी किस देश ने की और उसकी घोषणा का नाम क्या था?",
+        "googlePaa": "unverified"
+      },
+      "snippet": "host, date, venue and declaration fact box",
+      "internalLinks": [
+        {
+          "label": "Abraham Accords notes",
+          "route": "/current-affairs/by-topic/abraham-accords"
+        },
+        {
+          "label": "National and international current affairs",
+          "route": "/current-affairs/by-topic/national-international-current-affairs-2026"
+        }
+      ]
+    },
+    {
+      "route": "/current-affairs/by-topic/capf-act-2026",
+      "intent": "informational",
+      "priority": "P1",
+      "primary": "CAPF General Administration Act 2026 commencement and provisions",
+      "hindi": "केंद्रीय सशस्त्र पुलिस बल सामान्य प्रशासन अधिनियम 2026 लागू होने की तारीख",
+      "hinglish": "CAPF Act 2026 kab lagu hua aur IPS deputation",
+      "secondary": [
+        "CAPF Act 2026 commencement date",
+        "five forces covered under CAPF Act 2026",
+        "CAPF IPS deputation provisions Section 3"
+      ],
+      "searchEvidence": {
+        "query": "Central Armed Police Forces General Administration Act 2026 commencement IPS deputation",
+        "sourceIds": [
+          "prsCapf",
+          "ieCapf"
+        ],
+        "referenceIds": [
+          "indiaCodeCapf",
+          "airCapf",
+          "gazetteCapf"
+        ],
+        "observed": "PRS offers parliamentary milestones and provision analysis. The Indian Express reports the assent/notification news."
+      },
+      "existing": "The public card and topic discuss April notification and IPS deputation. India Code dates the Act to 9 April and commencement was 8 October. Reconcile timeline, rank and statutory language in notes, MCQs and schema.",
+      "contentGap": "Show introduction, passage, assent and commencement separately. Map percentages and ranks explicitly to the Act and keep exam recruitment intent separate.",
+      "suggestedQuestions": {
+        "en": "When did the CAPF General Administration Act 2026 come into force?",
+        "hi": "केंद्रीय सशस्त्र पुलिस बल सामान्य प्रशासन अधिनियम 2026 कब लागू हुआ?",
+        "googlePaa": "unverified"
+      },
+      "snippet": "legislative milestone timeline",
+      "internalLinks": [
+        {
+          "label": "Civil constitutional bill status comparison",
+          "route": "/current-affairs/by-topic/constitution-131st-amendment"
+        },
+        {
+          "label": "Defence current affairs",
+          "route": "/current-affairs/by-topic/defence"
+        }
+      ]
+    },
+    {
+      "route": "/current-affairs/by-topic/coal-gasification",
+      "intent": "informational",
+      "priority": "P2",
+      "primary": "coal gasification scheme 2026 India",
+      "hindi": "भारत कोयला गैसीकरण योजना 2026",
+      "hinglish": "coal gasification yojana 2026 37500 crore",
+      "secondary": [
+        "surface coal and lignite gasification scheme",
+        "₹37,500 crore gasification approval",
+        "India coal gasification target 2030"
+      ],
+      "searchEvidence": {
+        "query": "May 2026 37500 crore coal lignite gasification scheme India approval",
+        "sourceIds": [
+          "ieCoal",
+          "forumCoal"
+        ],
+        "referenceIds": [
+          "minCoal",
+          "pibCoal"
+        ],
+        "observed": "The Indian Express emphasizes Cabinet approval and the outlay. ForumIAS covers a later policy update under a related query."
+      },
+      "existing": "Existing notes cover a policy outlay and a physical process. Cabinet approval, earlier incentive schemes, later guidelines, project awards and commissioning are distinct.",
+      "contentGap": "Provide a dated stage-by-stage policy summary, then a simple coal-to-syngas definition and separate numerical target from achieved output.",
+      "suggestedQuestions": {
+        "en": "What is India’s 2026 surface coal and lignite gasification scheme?",
+        "hi": "भारत की 2026 सतही कोयला और लिग्नाइट गैसीकरण योजना क्या है?",
+        "googlePaa": "unverified"
+      },
+      "snippet": "policy milestones and outlay comparison",
+      "internalLinks": [
+        {
+          "label": "Science and technology topics",
+          "route": "/current-affairs/by-topic/science-technology"
+        },
+        {
+          "label": "Current affairs topics",
+          "route": "/current-affairs"
+        }
+      ]
+    },
+    {
+      "route": "/current-affairs/by-topic/commonwealth-games-2026",
+      "intent": "informational",
+      "priority": "P1",
+      "primary": "Commonwealth Games 2026 India medal tally",
+      "hindi": "राष्ट्रमंडल खेल 2026 भारत पदक तालिका",
+      "hinglish": "Commonwealth Games 2026 India ke medals kitne",
+      "secondary": [
+        "Glasgow 2026 India gold silver bronze",
+        "Commonwealth Games 2026 final medal table",
+        "Glasgow 2026 Indian winners by sport"
+      ],
+      "searchEvidence": {
+        "query": "Glasgow Commonwealth Games 2026 final India medal tally winners",
+        "sourceIds": [
+          "toiCwg"
+        ],
+        "referenceIds": [
+          "ioaCwg",
+          "glasgow"
+        ],
+        "observed": "Times of India uses a searchable medal table layout. IOA and the organizers supply official results."
+      },
+      "existing": "The page covers overall standings, Indian winners and gold medallists. Confirm totals, sport/disciplines and events against official final results. Keep the next host a secondary, independently sourced fact.",
+      "contentGap": "Use a final medal-total table and one verified winner per event row. Date the official table and link the sport-specific results.",
+      "suggestedQuestions": {
+        "en": "How many medals did India win at the Glasgow 2026 Commonwealth Games?",
+        "hi": "ग्लासगो 2026 राष्ट्रमंडल खेलों में भारत ने कितने पदक जीते?",
+        "googlePaa": "unverified"
+      },
+      "snippet": "gold, silver, bronze, total and standing table",
+      "internalLinks": [
+        {
+          "label": "Sports current affairs",
+          "route": "/current-affairs/by-topic/sports"
+        },
+        {
+          "label": "Awards and honours winners",
+          "route": "/current-affairs/by-topic/awards-honours-2026"
+        }
+      ]
+    },
+    {
+      "route": "/current-affairs/by-topic/constitution-131st-amendment",
+      "intent": "informational",
+      "priority": "P1",
+      "primary": "131st Amendment Bill 2026 status",
+      "hindi": "131वां संविधान संशोधन विधेयक 2026 स्थिति",
+      "hinglish": "131st amendment bill pass hua ya nahi 2026",
+      "secondary": [
+        "Constitution 131st Amendment Bill Lok Sabha vote",
+        "131st vs 132nd Amendment Bill 2026",
+        "women's reservation delimitation Article 368"
+      ],
+      "searchEvidence": {
+        "query": "Constitution 131st Amendment Bill 2026 Lok Sabha delimitation women reservation status",
+        "sourceIds": [
+          "prs131",
+          "prs132",
+          "ie132"
+        ],
+        "referenceIds": [
+          "sansadLoksabha"
+        ],
+        "observed": "PRS tracks each bill separately. The Indian Express reports the later bill's passage and ratification process."
+      },
+      "existing": "April Bill content includes women’s reservation, seat ceiling and delimitation. Related November legislation has a different bill number. Verify census wording against introduced text and record each stage of the later Bill separately.",
+      "contentGap": "Display the April outcome first. Compare April and November bills and distinguish the 2023 enactment, proposed seat ceiling, delimitation methodology and latest parliamentary stages.",
+      "suggestedQuestions": {
+        "en": "Did the Constitution (131st Amendment) Bill, 2026 pass the Lok Sabha?",
+        "hi": "क्या संविधान (131वां संशोधन) विधेयक, 2026 लोकसभा में पारित हुआ?",
+        "googlePaa": "unverified"
+      },
+      "snippet": "separate legislative status timeline for each bill",
+      "internalLinks": [
+        {
+          "label": "CAPF Act statutory timeline",
+          "route": "/current-affairs/by-topic/capf-act-2026"
+        },
+        {
+          "label": "Governance topics",
+          "route": "/current-affairs"
+        }
+      ]
+    },
+    {
+      "route": "/current-affairs/by-topic/defence",
+      "intent": "informational",
+      "priority": "P2",
+      "primary": "defence current affairs 2026 India military exercises",
+      "hindi": "भारत रक्षा करेंट अफेयर्स 2026 सैन्य अभ्यास",
+      "hinglish": "India military exercise 2026 list in Hindi",
+      "secondary": [
+        "India military exercises 2026 country wise",
+        "Indian defence appointments 2026 exam GK",
+        "defence current affairs 2026 bilingual MCQs"
+      ],
+      "searchEvidence": {
+        "query": "defence current affairs 2026 India joint military exercises and MCQs",
+        "sourceIds": [
+          "cavalier",
+          "padhaku"
+        ],
+        "referenceIds": [
+          "pibDefence",
+          "mod"
+        ],
+        "observed": "The Cavalier offers a date-based exercise list. Padhaku combines exercises and short MCQ answers."
+      },
+      "existing": "Large defence digest combines joint exercises, appointments, awards and technology. Several distinct news types need date, source and status per item. Existing standalone defence-related articles need unique ownership.",
+      "contentGap": "Add a partner, location, month and service table. Keep exam registration and schedules on their respective guides and link standalone agreements for legal detail.",
+      "suggestedQuestions": {
+        "en": "Which countries took part in India’s key joint military exercises in 2026?",
+        "hi": "2026 में भारत के प्रमुख संयुक्त सैन्य अभ्यासों में कौन-से देश शामिल हुए?",
+        "googlePaa": "unverified"
+      },
+      "snippet": "exercise, partner and date table",
+      "internalLinks": [
+        {
+          "label": "CAPF Act and service rules",
+          "route": "/current-affairs/by-topic/capf-act-2026"
+        },
+        {
+          "label": "India–Russia RELOS agreement",
+          "route": "/current-affairs/by-topic/relos"
+        }
+      ]
+    }
+  ]
+}
