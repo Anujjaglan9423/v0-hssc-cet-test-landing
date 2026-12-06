@@ -1,3 +1,4 @@
+import BatchOneSearchGuide from "@/components/batch-one-search-guide";
 import { Metadata, Viewport } from "next"
 import { withPageMetadata } from "@/lib/seo-metadata"
 import { Button } from "@/components/ui/button"
@@ -608,6 +609,7 @@ export default function RRBNTPCPage() {
           </div>
         </section>
 
+        <BatchOneSearchGuide path="/exams/railway-rrb-ntpc" />
         <FooterLinkFooter />
       </main>
     </>

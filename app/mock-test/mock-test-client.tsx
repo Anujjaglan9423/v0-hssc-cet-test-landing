@@ -1,5 +1,6 @@
 "use client"
 
+import BatchOneSearchGuide from "@/components/batch-one-search-guide";
 import { useCallback, useEffect, useMemo, useState } from "react"
 import { Card, CardContent } from "@/components/ui/card"
 import AgencyLogo from "@/components/agency-logo"
@@ -623,6 +624,7 @@ export default function MockTestClient({ initialCategories = [], initialKey = "h
             <a href="#exam-categories" className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-primary px-5 text-sm font-semibold text-primary-foreground hover:bg-primary/90">Browse mock tests <ArrowRight aria-hidden="true" className="h-4 w-4" /></a>
           </div>
         </section>
+        <BatchOneSearchGuide path={categoryPage ? `/mock-test/${initialKey}` : "/mock-test"} />
       </main>
       <FooterLinkFooter />
     </div>

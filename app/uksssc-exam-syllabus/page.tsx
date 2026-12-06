@@ -1,5 +1,6 @@
 "use client"
 
+import BatchOneSearchGuide from "@/components/batch-one-search-guide";
 import FooterLinkNavbar from "@/components/footer-link-navbar"
 import FooterLinkFooter from "@/components/footer-link-footer"
 import Link from "next/link"
@@ -453,6 +454,7 @@ export default function UKSSSCExamSyllabusPage() {
                 </div>
             </section>
 
+            <BatchOneSearchGuide path="/uksssc-exam-syllabus" />
             <FooterLinkFooter />
         </div>
     )

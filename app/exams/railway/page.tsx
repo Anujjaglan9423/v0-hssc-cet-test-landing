@@ -1,3 +1,4 @@
+import BatchOneSearchGuide from "@/components/batch-one-search-guide";
 import { Metadata, Viewport } from "next"
 import { withPageMetadata } from "@/lib/seo-metadata"
 import { Button } from "@/components/ui/button"
@@ -680,6 +681,7 @@ export default function RailwayExamsPage() {
           </div>
         </section>
 
+        <BatchOneSearchGuide path="/exams/railway" />
         <FooterLinkFooter />
       </main>
     </>

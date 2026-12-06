@@ -467,6 +467,7 @@
 //   );
 // }
 
+import BatchOneSearchGuide from "@/components/batch-one-search-guide";
 import type { Metadata } from "next";
 import { withPageMetadata } from "@/lib/seo-metadata";
 
@@ -658,6 +659,7 @@ export default async function PreviousPapersPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }}
       />
+      <BatchOneSearchGuide path="/previous-year-papers" />
       <FooterLinkFooter />
     </div>
   );
