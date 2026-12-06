@@ -1566,7 +1566,7 @@ export function PreviousYearPapersBrowser({ papers }: { papers: Paper[] }) {
               onClick={() => changeExam(value)}
               className={`rounded-full border px-5 py-2.5 text-sm font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-primary ${exam === value ? "border-primary bg-primary text-primary-foreground" : "border-border bg-background text-foreground hover:border-primary/60 hover:bg-primary/5"}`}
             >
-              {label} <span className={exam === value ? "text-primary-foreground/80" : "text-muted-foreground"}>({papers.filter((p) => belongsToExam(p, value)).length})</span>
+              {label} <span className={exam === value ? "text-primary-foreground" : "text-muted-foreground"}>({papers.filter((p) => belongsToExam(p, value)).length})</span>
             </button>
           ))}
         </div>

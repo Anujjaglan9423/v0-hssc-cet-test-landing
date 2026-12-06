@@ -301,7 +301,7 @@ code, pre { font-family: var(--font-geist-mono), ui-monospace, monospace; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
 /* Readable text on tinted cards and active controls in bilingual guides. */
-body:has(.batch-guidance) {
+.batch-guidance {
   --primary: oklch(0.42 0.18 260);
 }
 .gk-chapters :where(.grid > *, .flex > *) {
@@ -326,4 +326,92 @@ body:has(.batch-guidance) {
 }
 .batch-guidance:has(input[name="lesson-language"]:checked:not([value="both"])) .lesson-pair {
   grid-template-columns: minmax(0, 1fr);
+}
+
+/* Responsive guardrails for restored page-specific layouts. */
+#study :where(.grid > *, .flex > *) { min-width: 0; }
+#study :where([data-slot="button"], .inline-flex) { max-width: 100%; }
+#study [data-slot="button"] { min-height: 2.75rem; height: auto; white-space: normal; text-align: center; }
+#study :where(p, li, h1, h2, h3, h4) { overflow-wrap: anywhere; }
+
+/* Restore the homepage’s entrance motion without hiding its LCP content. */
+@keyframes legacy-hero-enter { from { transform: translateY(12px); } to { transform: translateY(0); } }
+@media (prefers-reduced-motion: no-preference) { .legacy-hero-entrance { animation: legacy-hero-enter 0.6s ease-out both; } .legacy-hero-secondary { animation-duration: 0.85s; } }
+
+/* Accessible interactive/text colors on Batch 1 routes. Keep the original brand token
+   for decorative gradients, illustrations, borders and background tints. */
+body:has(.batch-guidance) {
+  --batch-readable-blue: oklch(0.42 0.18 260);
+}
+/* Original brand text on plain surfaces; stronger contrast only on tinted
+   surfaces where the original small-text color can fall below 4.5:1. */
+body:has(.batch-guidance) :is(
+  [class~="bg-primary/5"], [class~="bg-primary/10"],
+  [class~="bg-primary/15"], [class~="bg-primary/20"],
+  [class~="bg-muted"], [class~="bg-muted/30"], [class~="bg-muted/50"],
+  [class~="border-primary/20"]
+).text-primary,
+body:has(.batch-guidance) :is(
+  [class~="bg-primary/5"], [class~="bg-primary/10"],
+  [class~="bg-primary/15"], [class~="bg-primary/20"],
+  [class~="bg-muted"], [class~="bg-muted/30"], [class~="bg-muted/50"],
+  [class~="border-primary/20"]
+) .text-primary {
+  color: var(--batch-readable-blue);
+}
+/* The original hue is suitable for large headings (3:1 threshold). */
+body:has(.batch-guidance) :is(h1, h2) .text-primary,
+body:has(.batch-guidance) :is(h1, h2).text-primary {
+  color: oklch(0.55 0.25 260);
+}
+/* Preserve the approved action styles even inside tinted containers. */
+body:has(.batch-guidance) [data-slot="button"].text-primary {
+  color: var(--batch-readable-blue);
+}
+body:has(.batch-guidance) .bg-primary.text-primary-foreground { background-color: var(--batch-readable-blue); }
+body:has(.batch-guidance) .bg-primary.text-primary-foreground:hover { background-color: var(--batch-readable-blue); }
+body:has(.batch-guidance) .bg-primary [class~="text-primary-foreground/80"] { color: var(--primary-foreground); }
+body:has(.batch-guidance) [data-slot="button"][class~="hover:bg-accent"]:hover { background-color: oklch(0.39 0.12 160); color: white; }
+body:has(.batch-guidance) .dark .text-primary { color: oklch(0.81 0.1 260); }
+
+/* Keep both foreground and background stable during pointer/viewport changes. */
+#study [data-slot="button"].exam-outline-control {
+  color: var(--foreground);
+  background-color: var(--background);
+  transition-property: none;
+}
+#study [data-slot="button"].exam-outline-control:hover,
+#study [data-slot="button"].exam-outline-control:focus-visible {
+  color: var(--foreground);
+  background-color: var(--muted);
+}
+
+/* Original CET TEST action palette. The readable-blue override above remains
+   on small text and non-interactive panels, not on primary buttons. */
+body:has(.batch-guidance) :is(a, button, [role="button"]).bg-primary.text-primary-foreground {
+  background-color: oklch(0.55 0.25 260);
+  color: white;
+  transition-property: transform, box-shadow;
+}
+body:has(.batch-guidance) :is(a, button, [role="button"]).bg-primary.text-primary-foreground:hover,
+body:has(.batch-guidance) :is(a, button, [role="button"]).bg-primary.text-primary-foreground:focus-visible {
+  background-color: oklch(0.55 0.25 260);
+  color: white;
+}
+body:has(.batch-guidance) :is(a, button, [role="button"]).bg-primary.text-primary-foreground [class~="text-primary-foreground/80"],
+body:has(.batch-guidance) :is(a, button, [role="button"]).bg-primary.text-primary-foreground .text-primary-foreground {
+  color: white;
+}
+/* Original accent green on outline controls; dark text provides contrast. */
+body:has(.batch-guidance) [data-slot="button"][class~="hover:bg-accent"] {
+  transition-property: transform, box-shadow;
+}
+body:has(.batch-guidance) [data-slot="button"][class~="hover:bg-accent"]:hover {
+  background-color: oklch(0.65 0.2 160);
+  color: oklch(0.15 0.02 250);
+}
+#study [data-slot="button"].exam-outline-control:hover,
+#study [data-slot="button"].exam-outline-control:focus-visible {
+  background-color: oklch(0.65 0.2 160);
+  color: oklch(0.15 0.02 250);
 }

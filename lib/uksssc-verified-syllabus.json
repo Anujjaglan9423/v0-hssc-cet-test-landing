@@ -1,0 +1,121 @@
+{
+  "sections": [
+    {
+      "title": "General Hindi",
+      "hi": "सामान्य हिंदी",
+      "marks": 20,
+      "icon": "hindi",
+      "topics": [
+        [
+          "Language, script and dialects",
+          "भाषा, लिपि और बोलियाँ",
+          "Hindi development, official language, Devanagari, vowels/consonants, Kumaoni, Garhwali and Jaunsari.",
+          "हिंदी का विकास, कार्यालयी भाषा, देवनागरी, स्वर-व्यंजन, कुमाऊँनी, गढ़वाली और जौनसारी।"
+        ],
+        [
+          "Grammar and vocabulary",
+          "व्याकरण एवं शब्द भंडार",
+          "Spelling, punctuation, word formation, prefixes/suffixes, noun, pronoun, adjective, verb, gender, number, tense, case, synonyms, antonyms, tatsam/tadbhav and loanwords.",
+          "वर्तनी, विराम चिह्न, शब्द रचना, उपसर्ग-प्रत्यय, संज्ञा, सर्वनाम, विशेषण, क्रिया, लिंग, वचन, काल, कारक, पर्याय, विलोम, तत्सम-तद्भव और आगत शब्द।"
+        ],
+        [
+          "Sentence and usage",
+          "वाक्य एवं प्रयोग",
+          "Sandhi, sentence correction, figures of speech, idioms, proverbs, official letters and drafting.",
+          "संधि, वाक्य शुद्धि, अलंकार, मुहावरे, लोकोक्तियाँ, सरकारी पत्र और प्रारूपण।"
+        ],
+        [
+          "Literature and communication",
+          "साहित्य एवं संचार",
+          "School-level Hindi poetry and prose, mass media, Hindi computing, fonts, typing and page layout.",
+          "विद्यालय स्तर का हिंदी पद्य-गद्य, जनसंचार, हिंदी कंप्यूटिंग, फॉन्ट, टाइपिंग और पेज लेआउट।"
+        ]
+      ]
+    },
+    {
+      "title": "General Knowledge & General Studies",
+      "hi": "सामान्य ज्ञान एवं सामान्य अध्ययन",
+      "marks": 40,
+      "icon": "brain",
+      "topics": [
+        [
+          "Reasoning",
+          "तर्कशक्ति",
+          "Verbal and non-verbal reasoning: analogy, series, coding, classification, direction, relations, arrangements, puzzles, statements, diagrams, paper folding and figure completion.",
+          "शाब्दिक-अशाब्दिक तर्क: सादृश्य, श्रृंखला, कूटलेखन, वर्गीकरण, दिशा, संबंध, बैठक व्यवस्था, पहेलियाँ, कथन, आरेख, कागज मोड़ना और आकृति पूर्ति।"
+        ],
+        [
+          "Indian and world history",
+          "भारत और विश्व का इतिहास",
+          "Ancient and medieval India, modern history, freedom movement, Renaissance, French and Russian revolutions and causes of the world wars.",
+          "प्राचीन-मध्यकालीन भारत, आधुनिक इतिहास, स्वतंत्रता आंदोलन, पुनर्जागरण, फ्रांसीसी एवं रूसी क्रांति और विश्वयुद्धों के कारण।"
+        ],
+        [
+          "Indian and world geography",
+          "भारत एवं विश्व का भूगोल",
+          "Earth, climate, landforms, rivers, oceans, resources, agriculture, population, transport, environment and climate change.",
+          "पृथ्वी, जलवायु, स्थलाकृतियाँ, नदियाँ, महासागर, संसाधन, कृषि, जनसंख्या, परिवहन, पर्यावरण और जलवायु परिवर्तन।"
+        ],
+        [
+          "Political science",
+          "राजनीति विज्ञान",
+          "National movement, Gandhian ideas, Constitution, rights/duties, Parliament, judiciary, citizenship, political parties, Panchayati Raj, RTI, UN and regional organizations.",
+          "राष्ट्रीय आंदोलन, गांधीवादी विचार, संविधान, अधिकार-कर्तव्य, संसद, न्यायपालिका, नागरिकता, दल, पंचायती राज, RTI, संयुक्त राष्ट्र और क्षेत्रीय संगठन।"
+        ],
+        [
+          "Economics and current affairs",
+          "अर्थशास्त्र एवं समसामयिकी",
+          "Indian economy, agriculture, industry, MSMEs, banking and finance, fiscal system, employment, welfare, trade, science, awards, sports, books, technology and national/international events.",
+          "भारतीय अर्थव्यवस्था, कृषि, उद्योग, MSME, बैंकिंग-वित्त, कर व्यवस्था, रोजगार, कल्याण, व्यापार, विज्ञान, पुरस्कार, खेल, पुस्तकें, प्रौद्योगिकी और राष्ट्रीय-अंतरराष्ट्रीय घटनाएँ।"
+        ],
+        [
+          "Computer literacy",
+          "कंप्यूटर साक्षरता",
+          "Computer fundamentals and technology literacy; use the full source appendix for exact subtopics.",
+          "कंप्यूटर की मूल बातें और तकनीकी साक्षरता; सटीक उपविषयों के लिए पूरा परिशिष्ट देखें।"
+        ]
+      ]
+    },
+    {
+      "title": "Uttarakhand Knowledge",
+      "hi": "उत्तराखंड से संबंधित ज्ञान",
+      "marks": 40,
+      "icon": "map",
+      "topics": [
+        [
+          "Geography and resources",
+          "भूगोल एवं संसाधन",
+          "Location, mountains, peaks, glaciers, rivers, lakes, soil, forests, biodiversity and population.",
+          "स्थिति, पर्वत, चोटियाँ, हिमनद, नदियाँ, झीलें, मिट्टी, वन, जैव विविधता और जनसंख्या।"
+        ],
+        [
+          "History and movements",
+          "इतिहास और आंदोलन",
+          "Katyuri, Chand, Gorkha, Panwar and British periods; freedom struggle, regional social movements and statehood.",
+          "कत्यूरी, चंद, गोरखा, पंवार और ब्रिटिश काल; स्वतंत्रता संग्राम, क्षेत्रीय सामाजिक आंदोलन और राज्य गठन।"
+        ],
+        [
+          "Economy and water",
+          "अर्थव्यवस्था एवं जल",
+          "Traditional water sources, irrigation, river projects, agriculture, horticulture, livestock, cottage industry, employment and migration.",
+          "पारंपरिक जल स्रोत, सिंचाई, नदी परियोजनाएँ, कृषि, बागवानी, पशुपालन, कुटीर उद्योग, रोजगार और पलायन।"
+        ],
+        [
+          "Culture, society and administration",
+          "संस्कृति, समाज एवं प्रशासन",
+          "Languages, folk arts, festivals and traditions, land and revenue systems, education, health, state administration and schemes.",
+          "भाषाएँ, लोककलाएँ, पर्व-परंपराएँ, भूमि-राजस्व व्यवस्था, शिक्षा, स्वास्थ्य, राज्य प्रशासन और योजनाएँ।"
+        ],
+        [
+          "Tourism and environment",
+          "पर्यटन एवं पर्यावरण",
+          "Pilgrimage, cultural journeys, adventure tourism, transport, pollution, forest fires, floods, drought and other disasters; state statistics.",
+          "तीर्थयात्रा, सांस्कृतिक यात्राएँ, साहसिक पर्यटन, परिवहन, प्रदूषण, वनाग्नि, बाढ़, सूखा और अन्य आपदाएँ; राज्य सांख्यिकी।"
+        ]
+      ]
+    }
+  ],
+  "vdoPDF": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2025/07/202507151954397527.pdf",
+  "policePDF": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/11/20261117947374675.pdf",
+  "official": "https://sssc.uk.gov.in/document-category/syllabus/"
+}

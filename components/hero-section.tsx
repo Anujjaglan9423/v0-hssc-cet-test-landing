@@ -23,7 +23,7 @@ export default function HeroSection({ stats, topStudents }: { stats: HeroStats; 
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           {/* Left Content */}
           <div
-            className="space-y-8"
+            className="space-y-8 legacy-hero-entrance"
           >
             {/* Badge */}
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20">
@@ -59,7 +59,7 @@ export default function HeroSection({ stats, topStudents }: { stats: HeroStats; 
               {features.map((feature, index) => (
                 <div
                   key={feature}
-                  className="flex items-center gap-2 text-sm text-foreground"
+                  className="flex items-center gap-2 text-sm text-muted-foreground"
                   style={{ animationDelay: `${index * 100}ms` }}
                 >
                   <CheckCircle2 className="w-5 h-5 text-accent" />
@@ -91,7 +91,7 @@ export default function HeroSection({ stats, topStudents }: { stats: HeroStats; 
 
           {/* Right Content - Hero Image/Illustration */}
           <div
-            className="relative"
+            className="relative legacy-hero-entrance legacy-hero-secondary"
           >
             <div className="relative">
               {/* Today&apos;s performance card */}
@@ -101,7 +101,7 @@ export default function HeroSection({ stats, topStudents }: { stats: HeroStats; 
                     <div>
                       <p className="text-sm font-semibold uppercase tracking-wider text-primary">Today&apos;s performance</p>
                       <h2 className="mt-1 text-2xl font-bold text-foreground">Top 3 performers</h2>
-                      <p className="mt-1 text-sm text-foreground">Correct questions from Test and Practice sections</p>
+                      <p className="mt-1 text-sm text-muted-foreground">Correct questions from Test and Practice sections</p>
                     </div>
                     <div className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-amber-400/15 text-amber-500">
                       <Trophy className="size-6" aria-hidden="true" />
@@ -118,7 +118,7 @@ export default function HeroSection({ stats, topStudents }: { stats: HeroStats; 
                       ))}
                     </div>
                   ) : (
-                    <div className="mt-6 rounded-2xl border border-dashed px-4 py-8 text-center text-sm text-foreground">Top performers will appear after today&apos;s tests.</div>
+                    <div className="mt-6 rounded-2xl border border-dashed px-4 py-8 text-center text-sm text-muted-foreground">Top performers will appear after today&apos;s tests.</div>
                   )}
                 </div>
 
@@ -130,7 +130,7 @@ export default function HeroSection({ stats, topStudents }: { stats: HeroStats; 
                     </div>
                     <div>
                       <p className="text-2xl font-bold text-foreground">Review</p>
-                      <p className="text-sm text-foreground">Answers reviewed</p>
+                      <p className="text-sm text-muted-foreground">Answers reviewed</p>
                     </div>
                   </div>
                 </div>
@@ -143,7 +143,7 @@ export default function HeroSection({ stats, topStudents }: { stats: HeroStats; 
                     </div>
                     <div>
                       <p className="text-2xl font-bold text-foreground">{stats.questions === null ? "Free" : stats.questions.toLocaleString("en-IN")}</p>
-                      <p className="text-sm text-foreground">Questions</p>
+                      <p className="text-sm text-muted-foreground">Questions</p>
                     </div>
                   </div>
                 </div>
