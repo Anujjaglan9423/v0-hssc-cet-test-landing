@@ -2,6 +2,7 @@
 
 import FooterLinkNavbar from "@/components/footer-link-navbar";
 import FooterLinkFooter from "@/components/footer-link-footer";
+import BatchTwoRevision from "@/components/batch-two-revision";
 import Link from "next/link";
 import { useState } from "react";
 import {
@@ -82,7 +83,7 @@ export default function HaryanaMusicDancePage() {
             questionHindi: "हरियाणा में स्वांग मंचन की शुरुआत कब हुई?",
             questionEnglish: "When did Swang theatre begin in Haryana?",
             answerHindi: "हरियाणा में स्वांग परंपरा 1730 ईस्वी में शुरू हुई। मेरठ के किशनलाल भाट को पहला स्वांगी माना जाता है। स्वांग मंचन के लिए इकतारा, खरताल, ढोलक, सारंगी, हारमोनियम, खंजरी, चिमटा, डेरू, दफ आदि वाद्य यंत्रों का उपयोग किया जाता है।",
-            answerEnglish: "The Swang tradition began in Haryana in 1730 AD. Kishanlal Bhaat of Meerut is considered as the first Swangi. Musical instruments such as iktara, khartal, dholak, sarangi, harmonium, khanjari, chimta, deru, daph are used to perform swang."
+            answerEnglish: "Swang is a historical folk-theatre tradition; 1730 and Kishanlal Bhaat are traditional attributions requiring a dated historical source. Musical instruments such as iktara, khartal, dholak, sarangi, harmonium, khanjari, chimta, deru, daph are used to perform swang."
         },
         {
             questionHindi: "हरियाणा में कितने प्रकार के लोक वाद्य यंत्र प्रचलित हैं?",
@@ -645,6 +646,7 @@ export default function HaryanaMusicDancePage() {
                 </div>
             </section>
 
+            <BatchTwoRevision slug="music-dance" />
             <FooterLinkFooter />
         </div>
     );

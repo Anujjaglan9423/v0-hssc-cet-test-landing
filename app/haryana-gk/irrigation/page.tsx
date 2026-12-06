@@ -2,6 +2,7 @@
 
 import FooterLinkNavbar from "@/components/footer-link-navbar";
 import FooterLinkFooter from "@/components/footer-link-footer";
+import BatchTwoRevision from "@/components/batch-two-revision";
 import Link from "next/link";
 import { useState } from "react";
 import {
@@ -912,6 +913,7 @@ export default function IrrigationInHaryanaPage() {
                 </div>
             </section>
 
+            <BatchTwoRevision slug="irrigation" />
             <FooterLinkFooter />
         </div>
     );

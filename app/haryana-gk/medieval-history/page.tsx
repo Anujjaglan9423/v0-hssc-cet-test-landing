@@ -2,6 +2,7 @@
 
 import FooterLinkNavbar from "@/components/footer-link-navbar";
 import FooterLinkFooter from "@/components/footer-link-footer";
+import BatchTwoRevision from "@/components/batch-two-revision";
 import Link from "next/link";
 import { useState } from "react";
 import {
@@ -47,14 +48,14 @@ export default function MedievalHistoryOfHaryanaPage() {
         {
             questionHindi: "रज़िया सुल्तान की मज़ार कहाँ स्थित है?",
             questionEnglish: "Where is the tomb of Razia Sultan located?",
-            answerHindi: "रज़िया सुल्तान और उनके पति अल्तूनिया की मज़ार हरियाणा के कैथल में स्थित है। यह दक्षिण एशिया में पहला महिला स्मारक है।",
-            answerEnglish: "The tomb of Razia Sultan and her husband Altunia is located in Kaithal, Haryana. It is the first female monument in South Asia."
+            answerHindi: "रज़िया सुल्तान और उनके पति अल्तूनिया की मज़ार हरियाणा के कैथल में स्थित है। कैथल स्थल परंपरागत रूप से रज़िया से जुड़ा है; स्मारक की पहचान और तुलनात्मक क्रम के लिए अलग ऐतिहासिक प्रमाण चाहिए।",
+            answerEnglish: "The tomb of Razia Sultan and her husband Altunia is located in Kaithal, Haryana. The Kaithal site is traditionally associated with Razia; the attribution and comparative monument ranking require separate historical evidence."
         },
         {
             questionHindi: "फिरोज शाह तुगलक ने हरियाणा में कौन से शहर बसाए?",
             questionEnglish: "Which cities did Firoz Shah Tughlaq establish in Haryana?",
-            answerHindi: "फिरोज शाह तुगलक ने हिसार (हिसार-ए-फिरोजा), फतेहाबाद, फिरोजाबाद हरनी खेड़ा, फिरोजपुर और फरीदाबाद शहर बसाए।",
-            answerEnglish: "Firoz Shah Tughlaq established the cities of Hisar (Hisar-e-Firoza), Fatehabad, Firozabad Harni Kheda, Firozpur and Faridabad."
+            answerHindi: "जिला प्रशासन के अनुसार फिरोज शाह तुगलक ने 1354 में हिसार बसाया; फतेहाबाद का संबंध भी उनसे है। फरीदाबाद की स्थापना शेख फरीद से जुड़ी है, फिरोज शाह से नहीं।",
+            answerEnglish: "Firoz Shah Tughlaq founded Hisar in 1354 according to the district administration; Fatehabad is also associated with him. Faridabad is attributed to Sheikh Farid, not Firoz Shah."
         },
         {
             questionHindi: "पानीपत का तीसरा युद्ध कब हुआ था?",
@@ -618,6 +619,7 @@ export default function MedievalHistoryOfHaryanaPage() {
                 </div>
             </section>
 
+            <BatchTwoRevision slug="medieval-history" />
             <FooterLinkFooter />
         </div>
     );

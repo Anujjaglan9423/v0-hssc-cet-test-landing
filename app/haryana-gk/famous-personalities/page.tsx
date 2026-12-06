@@ -2,6 +2,7 @@
 
 import FooterLinkNavbar from "@/components/footer-link-navbar";
 import FooterLinkFooter from "@/components/footer-link-footer";
+import BatchTwoRevision from "@/components/batch-two-revision";
 import Link from "next/link";
 import { useState } from "react";
 import {
@@ -49,10 +50,10 @@ export default function HaryanaFamousPersonalitiesPage() {
     // FAQ data bilingual
     const faqs = [
         {
-            questionHindi: "हरियाणा के एकमात्र परमवीर चक्र विजेता कौन हैं?",
-            questionEnglish: "Who is the only Param Vir Chakra awardee from Haryana?",
-            answerHindi: "ब्रिगेडियर होशियार सिंह दहिया हरियाणा के एकमात्र परमवीर चक्र विजेता हैं। उनका जन्म 5 मई, 1937 को सोनीपत जिले के सिसाना गाँव में हुआ था।",
-            answerEnglish: "Brigadier Hoshiar Singh Dahiya is the only Param Vir Chakra awardee from Haryana. He was born on 5th May, 1937 in Sisana village of Sonipat district."
+            questionHindi: "सिसाना में जन्मे परमवीर चक्र विजेता कौन हैं?",
+            questionEnglish: "Which Param Vir Chakra recipient was born in Sisana, Haryana?",
+            answerHindi: "ब्रिगेडियर होशियार सिंह दहिया हरियाणा से संबंधित परमवीर चक्र विजेता हैं। उनका जन्म 5 मई, 1937 को सोनीपत जिले के सिसाना गाँव में हुआ था।",
+            answerEnglish: "Brigadier Hoshiar Singh Dahiya was a Param Vir Chakra recipient associated with Haryana. He was born on 5th May, 1937 in Sisana village of Sonipat district."
         },
         {
             questionHindi: "हरियाणा के 'आधुनिक हरियाणा के शिल्पकार' किसे कहा जाता है?",
@@ -70,9 +71,9 @@ export default function HaryanaFamousPersonalitiesPage() {
 
         {
             questionHindi: "हरियाणा से भारत रत्न पाने वाले एकमात्र व्यक्ति कौन हैं?",
-            questionEnglish: "Who is the only Bharat Ratna awardee from Haryana?",
-            answerHindi: "गुलजारीलाल नंदा हरियाणा से एकमात्र भारत रत्न पुरस्कार विजेता हैं। उन्हें 24 जुलाई, 1977 को भारत रत्न से सम्मानित किया गया था। वे दो बार कार्यवाहक प्रधानमंत्री भी रहे।",
-            answerEnglish: "Gulzarilal Nanda is the only Bharat Ratna awardee from Haryana. He was honoured with Bharat Ratna on 24th July, 1977. He also served as Acting Prime Minister of India twice."
+            questionEnglish: "Which former acting Prime Minister associated with Haryana received Bharat Ratna?",
+            answerHindi: "गुलजारीलाल नंदा हरियाणा से एकमात्र भारत रत्न पुरस्कार विजेता हैं। उन्हें 1997 को भारत रत्न से सम्मानित किया गया था। वे दो बार कार्यवाहक प्रधानमंत्री भी रहे।",
+            answerEnglish: "Gulzarilal Nanda was awarded Bharat Ratna in 1997, according to the Prime Ministers Museum, and served as acting Prime Minister twice. His birthplace was Sialkot, not Haryana."
         },
         {
             questionHindi: "हरियाणा के प्रसिद्ध सम्राट हर्षवर्धन ने कौन से संस्कृत नाटक लिखे?",
@@ -96,7 +97,7 @@ export default function HaryanaFamousPersonalitiesPage() {
             questionHindi: "मिस वर्ल्ड 2017 का खिताब जीतने वाली हरियाणा की बेटी कौन हैं?",
             questionEnglish: "Who is the daughter of Haryana who won the Miss World 2017 title?",
             answerHindi: "मानुषी छिल्लर ने 2017 में मिस वर्ल्ड का खिताब जीता था। उनका जन्म 14 मई, 1997 को रोहतक जिले में हुआ था। वह 2001 (प्रियंका चोपड़ा) के बाद यह खिताब जीतने वाली पहली भारतीय हैं।",
-            answerEnglish: "Manushi Chhillar won the Miss World title in 2017. She was born on 14th May, 1997 in Rohtak district. She is the first Indian to win this title after Priyanka Chopra in 2001."
+            answerEnglish: "Manushi Chhillar won the Miss World title in 2017. She was born on 14th May, 1997 in Rohtak district. She is the first Indian to win this title after Priyanka Chopra in 2000."
         }
     ];
 
@@ -358,7 +359,7 @@ export default function HaryanaFamousPersonalitiesPage() {
                             </div>
                             <div className="bg-card rounded-xl p-4 border">
                                 <h3 className="text-lg font-semibold text-purple-600">🎖️ परमवीर चक्र</h3>
-                                <p className="text-sm text-muted-foreground">ब्रिगेडियर होशियार सिंह - हरियाणा के एकमात्र परमवीर चक्र विजेता</p>
+                                <p className="text-sm text-muted-foreground">ब्रिगेडियर होशियार सिंह - हरियाणा से संबंधित परमवीर चक्र विजेता</p>
                             </div>
                             <div className="bg-card rounded-xl p-4 border">
                                 <h3 className="text-lg font-semibold text-purple-600">🚀 अंतरिक्ष यात्री</h3>
@@ -510,6 +511,7 @@ export default function HaryanaFamousPersonalitiesPage() {
                 </div>
             </section>
 
+            <BatchTwoRevision slug="famous-personalities" />
             <FooterLinkFooter />
         </div>
     );

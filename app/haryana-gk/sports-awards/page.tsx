@@ -2,6 +2,7 @@
 
 import FooterLinkNavbar from "@/components/footer-link-navbar";
 import FooterLinkFooter from "@/components/footer-link-footer";
+import BatchTwoRevision from "@/components/batch-two-revision";
 import Link from "next/link";
 import { useState } from "react";
 import {
@@ -69,9 +70,9 @@ export default function HaryanaSportsPage() {
         },
         {
             questionHindi: "हरियाणा का एकमात्र परमवीर चक्र विजेता कौन है?",
-            questionEnglish: "Who is the only Param Vir Chakra awardee from Haryana?",
-            answerHindi: "मेजर होशियार सिंह (बाद में ब्रिगेडियर) हरियाणा के एकमात्र परमवीर चक्र विजेता हैं। उनका जन्म सोनीपत जिले के सिसाना गाँव में हुआ था।",
-            answerEnglish: "Major Hoshiar Singh (later Brigadier) is the only Param Vir Chakra awardee from Haryana. He was born in Sisana village of Sonipat district."
+            questionEnglish: "Which Param Vir Chakra recipient was born in Sisana, Haryana?",
+            answerHindi: "मेजर होशियार सिंह (बाद में ब्रिगेडियर) हरियाणा से संबंधित परमवीर चक्र विजेता हैं। उनका जन्म सोनीपत जिले के सिसाना गाँव में हुआ था।",
+            answerEnglish: "Major Hoshiar Singh (later Brigadier) was a Param Vir Chakra recipient associated with Haryana. He was born in Sisana village of Sonipat district."
         },
         {
             questionHindi: "ओलंपिक पदक जीतने वाली हरियाणा की पहली महिला पहलवान कौन हैं?",
@@ -89,7 +90,7 @@ export default function HaryanaSportsPage() {
             questionHindi: "हरियाणा राज्य खेल नीति किस वर्ष लागू की गई थी?",
             questionEnglish: "In which year was the Haryana State Sports Policy implemented?",
             answerHindi: "हरियाणा राज्य खेल नीति 2015 में लागू की गई थी। इस नीति के तहत ओलंपिक स्वर्ण पदक विजेता को 6 करोड़ रुपये का नकद पुरस्कार दिया जाता है।",
-            answerEnglish: "The Haryana State Sports Policy was implemented in 2015. Under this policy, an Olympic Gold medal winner gets a cash prize of 6 crore rupees."
+            answerEnglish: "The Haryana State Sports Policy was implemented in 2015. The 2015 policy is a historical reference; verify the applicable current cash-incentive policy and amendments before quoting an amount."
         },
         {
             questionHindi: "हरियाणा के प्रसिद्ध क्रिकेटर 'हरियाणा हरिकेन' के नाम से कौन जाने जाते हैं?",
@@ -725,6 +726,7 @@ export default function HaryanaSportsPage() {
                 </div>
             </section>
 
+            <BatchTwoRevision slug="sports-awards" />
             <FooterLinkFooter />
         </div>
     );

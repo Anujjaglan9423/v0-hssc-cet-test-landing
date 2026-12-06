@@ -2,6 +2,7 @@
 
 import FooterLinkNavbar from "@/components/footer-link-navbar";
 import FooterLinkFooter from "@/components/footer-link-footer";
+import BatchTwoRevision from "@/components/batch-two-revision";
 import Link from "next/link";
 import { useState } from "react";
 import {
@@ -44,8 +45,8 @@ export default function AncientHistoryOfHaryanaPage() {
         {
             questionHindi: "हरियाणा में मानव अस्तित्व का सबसे पुराना प्रमाण क्या है?",
             questionEnglish: "What is the oldest evidence of human existence in Haryana?",
-            answerHindi: "गाय एलकॉक पिलग्रिम को पिंजौर से एक खोपड़ी मिली जिससे साबित हुआ कि लगभग 15 मिलियन वर्ष पहले, हरियाणा में आदिम मानव थे।",
-            answerEnglish: "Guy Ellcock Pilgrim found a skull from Pinjore which proved that about 15 million years ago, there were primitive human beings in Haryana."
+            answerHindi: "शिवालिक के प्राचीन प्राइमेट जीवाश्म पुराजीव विज्ञान के लिए महत्वपूर्ण हैं, लेकिन उनसे 15 मिलियन वर्ष पहले मानव उपस्थिति सिद्ध नहीं होती।",
+            answerEnglish: "Early primate fossils from the Shivaliks are relevant to palaeontology, but they do not establish the presence of humans 15 million years ago."
         },
         {
             questionHindi: "हरियाणा में सिंधु घाटी सभ्यता का सबसे बड़ा स्थल कौन सा है?",
@@ -56,14 +57,14 @@ export default function AncientHistoryOfHaryanaPage() {
         {
             questionHindi: "हरियाणा में पहली पुरातात्विक खुदाई कहाँ की गई थी?",
             questionEnglish: "Where was the first archaeological excavation done in Haryana?",
-            answerHindi: "हरियाणा में पहली पुरातात्विक खुदाई डी.डी. स्नूपर ने 1921-22 में राजा कर्ण के किले के पास एक टीले पर की थी।",
-            answerEnglish: "The first archaeological excavation in Haryana was done by D.D. Snooper in 1921-22 on a mound near the fort of King Karna."
+            answerHindi: "राजा कर्ण के किले के निकट टीले से प्रारंभिक खुदाई का संबंध बताया जाता है। पहली खुदाई और खुदाईकर्ता की पुष्टि मूल रिपोर्ट से आवश्यक है।",
+            answerEnglish: "Early excavation work is associated with the mound near the fort of King Karna. The exact first excavation and attribution require an original excavation report."
         },
         {
             questionHindi: "कुरुक्षेत्र का प्राचीन नाम क्या है?",
             questionEnglish: "What is the ancient name of Kurukshetra?",
-            answerHindi: "कुरुक्षेत्र का प्राचीन नाम स्थानीश्वर (थानेसर) था। यह पुष्यभूति (वर्धन) वंश की राजधानी थी।",
-            answerEnglish: "The ancient name of Kurukshetra was Sthanishvara (Thanesar). It was the capital of the Pushyabhuti (Vardhana) dynasty."
+            answerHindi: "स्थानीश्वर (थानेसर) कुरुक्षेत्र क्षेत्र का ऐतिहासिक नगर है और पुष्यभूति (वर्धन) वंश की राजधानी था।",
+            answerEnglish: "Sthanishvara (Thanesar) is a historic town in the Kurukshetra region and was a capital of the Pushyabhuti (Vardhana) dynasty."
         },
         {
             questionHindi: "हरियाणा में आर्यों का पहला राजा कौन था?",
@@ -332,7 +333,7 @@ export default function AncientHistoryOfHaryanaPage() {
                         </div>
                         <h2 className="text-2xl font-bold">{language === "hindi" ? "प्रागैतिहासिक काल" : "Pre-Historic Period"}</h2>
                     </div>
-                    <p className="text-muted-foreground mb-6">{language === "hindi" ? "वह काल जिसके कोई लिखित प्रमाण नहीं हैं। गाय एलकॉक पिलग्रिम को पिंजौर से एक खोपड़ी मिली जिससे साबित हुआ कि लगभग 15 मिलियन वर्ष पहले, हरियाणा में आदिम मानव थे।" : "The period which has no written evidences. Guy Ellcock Pilgrim found a skull from Pinjore proving primitive humans existed 15 million years ago in Haryana."}</p>
+                    <p className="text-muted-foreground mb-6">{language === "hindi" ? "वह काल जिसके कोई लिखित प्रमाण नहीं हैं। शिवालिक के प्राचीन प्राइमेट जीवाश्म पुराजीव विज्ञान के लिए महत्वपूर्ण हैं, लेकिन उनसे 15 मिलियन वर्ष पहले मानव उपस्थिति सिद्ध नहीं होती।" : "The period which has no written evidences. Guy Ellcock Pilgrim found a skull from Pinjore proving primitive humans existed 15 million years ago in Haryana."}</p>
                     <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
                         {prehistoricPeriods.map((period, idx) => (
                             <div key={idx} className="bg-card rounded-xl p-4 border shadow-sm hover:shadow-md transition-all">
@@ -603,6 +604,7 @@ export default function AncientHistoryOfHaryanaPage() {
                 </div>
             </section>
 
+            <BatchTwoRevision slug="ancient-history" />
             <FooterLinkFooter />
         </div>
     );

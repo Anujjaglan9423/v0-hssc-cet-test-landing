@@ -2,6 +2,7 @@
 
 import FooterLinkNavbar from "@/components/footer-link-navbar";
 import FooterLinkFooter from "@/components/footer-link-footer";
+import BatchTwoRevision from "@/components/batch-two-revision";
 import Link from "next/link";
 import { useState } from "react";
 import {
@@ -68,13 +69,13 @@ export default function HaryanaBasicInformationPage() {
             questionHindi: "हरियाणा की राजधानी क्या है?",
             questionEnglish: "What is the capital of Haryana?",
             answerHindi: "हरियाणा की राजधानी चंडीगढ़ है, जो पंजाब की राजधानी भी है।",
-            answerEnglish: "Mewat is the southernmost district of Haryana."
+            answerEnglish: "Chandigarh is the shared capital of Haryana and Punjab and is a Union Territory."
         },
         {
             questionHindi: "जनगणना 2011 के अनुसार हरियाणा की साक्षरता दर क्या है?",
             questionEnglish: "What is the literacy rate of Haryana as per Census 2011?",
-            answerHindi: "जनगणना 2011 के अनुसार, हरियाणा की कुल साक्षरता दर 75.60% है, जिसमें पुरुष साक्षरता 84.10% और महिला साक्षरता 65.90% है।",
-            answerEnglish: "As per Census 2011, the total literacy rate of Haryana is 75.60% with male literacy at 84.10% and female literacy at 65.90%."
+            answerHindi: "जनगणना 2011 के अनुसार, हरियाणा की कुल साक्षरता दर 75.55% है, जिसमें पुरुष साक्षरता 84.06% और महिला साक्षरता 65.94% है।",
+            answerEnglish: "As per Census 2011, the total literacy rate of Haryana is 75.55% with male literacy at 84.06% and female literacy at 65.94%."
         },
         {
             questionHindi: "'हरियाणा के लौह पुरुष' के नाम से कौन जाने जाते हैं?",
@@ -85,8 +86,8 @@ export default function HaryanaBasicInformationPage() {
         {
             questionHindi: "हरियाणा का राजकीय खेल क्या है?",
             questionEnglish: "What is the state sport of Haryana?",
-            answerHindi: "हरियाणा सरकार ने कुश्ती को राजकीय खेल घोषित किया है।",
-            answerEnglish: "Wrestling has been declared as the state sport by the Haryana Government."
+            answerHindi: "कुश्ती हरियाणा का प्रमुख पारंपरिक खेल है; राजकीय खेल की आधिकारिक घोषणा की स्वतंत्र पुष्टि इस गाइड में नहीं हुई है।",
+            answerEnglish: "Wrestling is a major traditional sport in Haryana; this guide has not independently verified an official state-sport declaration."
         }
     ];
 
@@ -128,9 +129,9 @@ export default function HaryanaBasicInformationPage() {
         { labelHindi: "जनसंख्या घनत्व", labelEn: "Density", value: "573 व्यक्ति/वर्ग किमी" },
         { labelHindi: "लिंगानुपात", labelEn: "Sex Ratio", value: "879" },
         { labelHindi: "दशकीय वृद्धि", labelEn: "Decadal Growth", value: "17.64%" },
-        { labelHindi: "साक्षरता दर", labelEn: "Literacy Rate", value: "75.60%" },
-        { labelHindi: "पुरुष साक्षरता", labelEn: "Male Literacy", value: "84.10%" },
-        { labelHindi: "महिला साक्षरता", labelEn: "Female Literacy", value: "65.90%" },
+        { labelHindi: "साक्षरता दर", labelEn: "Literacy Rate", value: "75.55%" },
+        { labelHindi: "पुरुष साक्षरता", labelEn: "Male Literacy", value: "84.06%" },
+        { labelHindi: "महिला साक्षरता", labelEn: "Female Literacy", value: "65.94%" },
         { labelHindi: "अनुसूचित जाति जनसंख्या", labelEn: "SC Population", value: "20.17%" }
     ];
 
@@ -274,7 +275,7 @@ export default function HaryanaBasicInformationPage() {
         {
             titleHindi: "राजकीय खेल: कुश्ती",
             titleEn: "State Sport: Wrestling",
-            descriptionHindi: "हरियाणा सरकार ने कुश्ती को राजकीय खेल घोषित किया है। यह एक प्रकार का द्वंद्व युद्ध है, जो बिना किसी हथियार के केवल शारीरिक बल से लड़ा जाता है। पुराणों में इसे 'मल्ल क्रीड़ा' के नाम से वर्णित किया गया है।",
+            descriptionHindi: "कुश्ती हरियाणा का प्रमुख पारंपरिक खेल है; राजकीय खेल की आधिकारिक घोषणा की स्वतंत्र पुष्टि इस गाइड में नहीं हुई है। यह एक प्रकार का द्वंद्व युद्ध है, जो बिना किसी हथियार के केवल शारीरिक बल से लड़ा जाता है। पुराणों में इसे 'मल्ल क्रीड़ा' के नाम से वर्णित किया गया है।",
             descriptionEnglish: "Wrestling has been declared as a state sport by the Haryana Government. It is a kind of dual war, which is fought only by physical force without the help of any weapon. It is mentioned in the Puranas as 'Malla Krida'.",
             icon: Trophy,
             color: "orange"
@@ -635,6 +636,7 @@ export default function HaryanaBasicInformationPage() {
                 </div>
             </section>
 
+            <BatchTwoRevision slug="haryana-basic-info" />
             <FooterLinkFooter />
         </div>
     );

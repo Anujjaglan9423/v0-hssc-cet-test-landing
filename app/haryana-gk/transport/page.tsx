@@ -2,6 +2,7 @@
 
 import FooterLinkNavbar from "@/components/footer-link-navbar";
 import FooterLinkFooter from "@/components/footer-link-footer";
+import BatchTwoRevision from "@/components/batch-two-revision";
 import Link from "next/link";
 import { useState } from "react";
 import {
@@ -50,9 +51,9 @@ export default function TransportAndCommunicationPage() {
             questionEnglish:
                 "Which is the most popular and commercially important road of Haryana?",
             answerHindi:
-                "ग्रैंड ट्रंक रोड (जीटी रोड) हरियाणा का सबसे लोकप्रिय और व्यावसायिक रूप से महत्वपूर्ण मार्ग है। यह NH-1 है और हरियाणा के उत्तर-पूर्व से होकर गुजरती है। इसे 'शेरशाह सूरी मार्ग' भी कहा जाता है।",
+                "ग्रैंड ट्रंक रोड (जीटी रोड) हरियाणा का सबसे लोकप्रिय और व्यावसायिक रूप से महत्वपूर्ण मार्ग है। हरियाणा का यह मार्ग पुरानी NH-1 का भाग था और अब NH-44 का भाग है। इसे 'शेरशाह सूरी मार्ग' भी कहा जाता है।",
             answerEnglish:
-                "The Grand Trunk Road (GT Road) is the most popular and commercially important road of Haryana. It is NH-1 and passes through the North-East of Haryana. It is also called 'Sher Shah Suri road'.",
+                "The Grand Trunk Road (GT Road) is the most popular and commercially important road of Haryana. The Haryana corridor was part of old NH-1 and is now part of NH-44. It is also called 'Sher Shah Suri road'.",
         },
         {
             questionHindi: "हरियाणा का सबसे पुराना रेलवे स्टेशन कौन सा है?",
@@ -68,9 +69,9 @@ export default function TransportAndCommunicationPage() {
             questionEnglish:
                 "Which is India's first fully privately owned and operated metro?",
             answerHindi:
-                "गुरुग्राम का रैपिड मेट्रो भारत का पहला पूर्णतः निजी स्वामित्व वाला और संचालित मेट्रो है। यह 2013 में शुरू हुआ था।",
+                "गुरुग्राम रैपिड मेट्रो की पहली निजी विकसित परियोजना का संचालन 14 नवंबर 2013 को शुरू हुआ। इसे गुरुग्राम तक पहले पहुँची दिल्ली मेट्रो से अलग रखें।",
             answerEnglish:
-                "Rapid Metro in Gurugram is India's first fully privately owned and operated metro. It started in 2013.",
+                "Rapid Metro Gurugram began its first phase on 14 November 2013 as a privately developed metro project. This is distinct from the earlier Delhi Metro extension to Gurugram.",
         },
         {
             questionHindi: "हरियाणा का पहला समाचार पत्र कौन सा था?",
@@ -367,7 +368,7 @@ export default function TransportAndCommunicationPage() {
             name: "Rapid Metro Rail, Gurugram",
             nameHindi: "रैपिड मेट्रो रेल, गुरुग्राम",
             details:
-                "Fully elevated metro system since 2013. India's first fully privately owned and operated metro. 11.7 km with 11 stations. Linked with Delhi Metro's Yellow Line at Sikandarpur.",
+                "Fully elevated Rapid Metro; first phase opened 14 November 2013 and south phase opened 31 March 2017. Initial private development should not be confused with current operator status. 11.7 km with 11 stations. Linked with Delhi Metro's Yellow Line at Sikandarpur.",
         },
         {
             name: "Delhi-Faridabad Metro Rail Route",
@@ -1977,6 +1978,7 @@ export default function TransportAndCommunicationPage() {
                     </p>{" "}
                 </div>{" "}
             </section>{" "}
+            <BatchTwoRevision slug="transport" />
             <FooterLinkFooter />{" "}
         </div>
     );

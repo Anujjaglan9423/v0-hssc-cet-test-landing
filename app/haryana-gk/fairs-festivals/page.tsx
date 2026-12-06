@@ -2,6 +2,7 @@
 
 import FooterLinkNavbar from "@/components/footer-link-navbar";
 import FooterLinkFooter from "@/components/footer-link-footer";
+import BatchTwoRevision from "@/components/batch-two-revision";
 import Link from "next/link";
 import { useState } from "react";
 import {
@@ -93,8 +94,8 @@ export default function HaryanaFairsFestivalsPage() {
         {
             questionHindi: "हरियाणा के प्रमुख मेले कौन से हैं?",
             questionEnglish: "What are the major fairs of Haryana?",
-            answerHindi: "हरियाणा के प्रमुख मेलों में सूरजकुंड अंतर्राष्ट्रीय शिल्प मेला (फरवरी), पिंजौर आम महोत्सव (जून-जुलाई), अंतर्राष्ट्रीय गीता महोत्सव (नवंबर-दिसंबर), सूर्य ग्रहण मेला (कुरुक्षेत्र), और विभिन्न जिलों में लगने वाले धार्मिक एवं सांस्कृतिक मेले शामिल हैं।",
-            answerEnglish: "Major fairs of Haryana include Surajkund International Craft Fair (February), Pinjore Mango Fair (June-July), International Gita Festival (November-December), Surya Grahan Fair (Kurukshetra), and various religious and cultural fairs organized in different districts."
+            answerHindi: "हरियाणा के प्रमुख मेलों में सूरजकुंड अंतर्राष्ट्रीय शिल्प मेला (प्रत्येक वर्ष का आधिकारिक कार्यक्रम देखें), पिंजौर आम महोत्सव (जून-जुलाई), अंतर्राष्ट्रीय गीता महोत्सव (नवंबर-दिसंबर), सूर्य ग्रहण मेला (कुरुक्षेत्र), और विभिन्न जिलों में लगने वाले धार्मिक एवं सांस्कृतिक मेले शामिल हैं।",
+            answerEnglish: "Major fairs of Haryana include Surajkund International Craft Fair (check the official schedule for each year), Pinjore Mango Fair (June-July), International Gita Festival (November-December), Surya Grahan Fair (Kurukshetra), and various religious and cultural fairs organized in different districts."
         },
         {
             questionHindi: "हरियाणा में करवा चौथ का त्यौहार कैसे मनाया जाता है?",
@@ -731,6 +732,7 @@ export default function HaryanaFairsFestivalsPage() {
                 </div>
             </section>
 
+            <BatchTwoRevision slug="fairs-festivals" />
             <FooterLinkFooter />
         </div>
     );

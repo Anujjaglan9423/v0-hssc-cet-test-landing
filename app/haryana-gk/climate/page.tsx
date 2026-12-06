@@ -2,6 +2,7 @@
 
 import FooterLinkNavbar from "@/components/footer-link-navbar";
 import FooterLinkFooter from "@/components/footer-link-footer";
+import BatchTwoRevision from "@/components/batch-two-revision";
 import Link from "next/link";
 import { useState } from "react";
 import {
@@ -46,8 +47,8 @@ export default function ClimateOfHaryanaPage() {
         {
             questionHindi: "हरियाणा का सबसे गर्म जिला कौन सा है?",
             questionEnglish: "Which is the hottest district of Haryana?",
-            answerHindi: "हरियाणा का सबसे गर्म जिला हिसार है। यहाँ गर्मियों में तापमान 46°C तक पहुँच जाता है।",
-            answerEnglish: "Hisar is the hottest district of Haryana. The temperature here reaches up to 46°C during summers."
+            answerHindi: "हिसार में गर्मियों में तीव्र गर्मी होती है; सबसे गर्म जिले के क्रम के लिए निर्धारित अवधि और समान मौसम माप चाहिए।",
+            answerEnglish: "Hisar experiences severe summer heat; a hottest-district ranking requires a specified period and comparable meteorological observations."
         },
         {
             questionHindi: "हरियाणा का चेरापूंजी किसे कहा जाता है?",
@@ -58,14 +59,14 @@ export default function ClimateOfHaryanaPage() {
         {
             questionHindi: "हरियाणा में सबसे अधिक वर्षा कहाँ होती है?",
             questionEnglish: "Where does the highest rainfall occur in Haryana?",
-            answerHindi: "हरियाणा के उत्तर-पूर्वी भाग में सबसे अधिक वर्षा होती है। अंबाला राज्य में सबसे अधिक वर्षा प्राप्त करता है।",
-            answerEnglish: "The North-Eastern part of Haryana receives the highest rainfall. Ambala receives the highest rainfall in the state."
+            answerHindi: "हरियाणा के उत्तर-पूर्वी भाग में सबसे अधिक वर्षा होती है। जिला क्रम संदर्भ अवधि और आँकड़ों पर निर्भर है।",
+            answerEnglish: "The North-Eastern part of Haryana receives the highest rainfall. The district ranking varies with the reference period and dataset."
         },
         {
             questionHindi: "हरियाणा में सबसे कम वर्षा कहाँ होती है?",
             questionEnglish: "Where does the lowest rainfall occur in Haryana?",
-            answerHindi: "हरियाणा के दक्षिण-पश्चिमी भाग में सबसे कम वर्षा होती है। सिरसा जिला राज्य में सबसे कम वर्षा प्राप्त करता है।",
-            answerEnglish: "The South-Western part of Haryana receives the lowest rainfall. Sirsa district receives the least rainfall in the state."
+            answerHindi: "हरियाणा के दक्षिण-पश्चिमी भाग में सबसे कम वर्षा होती है। जिला क्रम संदर्भ अवधि और आँकड़ों पर निर्भर है।",
+            answerEnglish: "The South-Western part of Haryana receives the lowest rainfall. The district ranking varies with the reference period and dataset."
         },
         {
             questionHindi: "हरियाणा में लू क्या है?",
@@ -468,6 +469,7 @@ export default function ClimateOfHaryanaPage() {
                 </div>
             </section>
 
+            <BatchTwoRevision slug="climate" />
             <FooterLinkFooter />
         </div>
     );

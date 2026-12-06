@@ -2,6 +2,7 @@
 
 import FooterLinkNavbar from "@/components/footer-link-navbar";
 import FooterLinkFooter from "@/components/footer-link-footer";
+import BatchTwoRevision from "@/components/batch-two-revision";
 import Link from "next/link";
 import { useState } from "react";
 import {
@@ -58,20 +59,20 @@ export default function HaryanaEducationHealthPage() {
         {
             questionHindi: "हरियाणा की साक्षरता दर क्या है?",
             questionEnglish: "What is the literacy rate of Haryana?",
-            answerHindi: "जनगणना 2011 के अनुसार, हरियाणा की साक्षरता दर 75.6% है, जिसमें पुरुष साक्षरता दर 84.1% और महिला साक्षरता दर 65.9% है। हरियाणा साक्षरता के मामले में देश में 22वें स्थान पर है। गुरुग्राम की साक्षरता दर सबसे अधिक 84.7% है, और मेवात की सबसे कम 54.1% है।",
-            answerEnglish: "According to Census 2011, Haryana has a literacy rate of 75.6%, with male literacy rate of 84.1% and female literacy rate of 65.9%. Haryana ranks 22nd in the country in terms of literacy. Gurugram has the highest literacy rate i.e. 84.7%, and Mewat has the lowest literacy rate i.e. 54.1%."
+            answerHindi: "जनगणना 2011 के अनुसार, हरियाणा की साक्षरता दर 75.55% है, जिसमें पुरुष साक्षरता दर 84.06% और महिला साक्षरता दर 65.94% है। हरियाणा साक्षरता के मामले में देश में 22वें स्थान पर है। गुरुग्राम की साक्षरता दर सबसे अधिक 84.7% है, और मेवात की सबसे कम 54.1% है।",
+            answerEnglish: "According to Census 2011, Haryana has a literacy rate of 75.55%, with male literacy rate of 84.06% and female literacy rate of 65.94%. Haryana ranks 22nd in the country in terms of literacy. Gurugram has the highest literacy rate i.e. 84.7%, and Mewat has the lowest literacy rate i.e. 54.1%."
         },
         {
             questionHindi: "हरियाणा में कितने राज्य विश्वविद्यालय हैं?",
             questionEnglish: "How many State Universities are there in Haryana?",
             answerHindi: "हरियाणा उच्च शिक्षा विभाग के अनुसार, राज्य में वर्तमान में 18 राज्य विश्वविद्यालय, 24 निजी विश्वविद्यालय और 1 केंद्रीय विश्वविद्यालय हैं। राज्य का पहला विश्वविद्यालय कुरुक्षेत्र विश्वविद्यालय है जिसकी स्थापना 11 जनवरी, 1956 को हुई थी।",
-            answerEnglish: "According to the Higher Education Department of Haryana, there are currently 18 State Universities, 24 Private Universities and 1 Central University in the state. The first university of the state is Kurukshetra University, established on 11th January, 1956."
+            answerEnglish: "University totals depend on the reporting date and classification; consult the Higher Education Department's current directory rather than memorising an undated count. The first university of the state is Kurukshetra University, established on 11th January, 1956."
         },
         {
             questionHindi: "हरियाणा में प्राथमिक और माध्यमिक शिक्षा के लिए कौन-कौन सी केंद्रीय योजनाएं चल रही हैं?",
             questionEnglish: "What central schemes are running for primary and secondary education in Haryana?",
             answerHindi: "हरियाणा में प्राथमिक और माध्यमिक शिक्षा के लिए प्रमुख केंद्रीय योजनाएं हैं: बेटी बचाओ बेटी पढ़ाओ (22 जनवरी 2015 को पानीपत से शुरू), आरोही मॉडल स्कूल (2011-12), राष्ट्रीय माध्यमिक शिक्षा अभियान (2009), सर्व शिक्षा अभियान (2001), और मध्याह्न भोजन योजना (15 अगस्त 1995)।",
-            answerEnglish: "Major central schemes for primary and secondary education in Haryana are: Beti Bachao Beti Padhao (launched 22nd January 2015 at Panipat), Aarohi Model School (2011-12), Rashtriya Madhyamik Shiksha Abhiyan (2009), Sarva Shiksha Abhiyan (2001), and Mid-day Meal Scheme (15th August 1995)."
+            answerEnglish: "Historical scheme launch references for primary and secondary education include: Beti Bachao Beti Padhao (launched 22nd January 2015 at Panipat), Aarohi Model School (2011-12), Rashtriya Madhyamik Shiksha Abhiyan (2009), Sarva Shiksha Abhiyan (2001), and Mid-day Meal Scheme (15th August 1995). SSA, RMSA and Teacher Education were integrated into Samagra Shiksha from 2018–19."
         },
         {
             questionHindi: "हरियाणा में कितने सैनिक स्कूल हैं?",
@@ -81,7 +82,7 @@ export default function HaryanaEducationHealthPage() {
         },
         {
             questionHindi: "हरियाणा में स्वास्थ्य सेवाओं की वर्तमान स्थिति क्या है?",
-            questionEnglish: "What is the current status of health services in Haryana?",
+            questionEnglish: "What health-service figures were reported in the Economic Survey 2020–21?",
             answerHindi: "आर्थिक सर्वेक्षण 2020-21 के अनुसार, हरियाणा में 68 अस्पताल, 133 सामुदायिक स्वास्थ्य केंद्र, 537 प्राथमिक स्वास्थ्य केंद्र, 2655 उप-स्वास्थ्य केंद्र और 7 ट्रॉमा सेंटर कार्यरत हैं। राज्य में 5 सरकारी मेडिकल कॉलेज, 1 सरकारी डेंटल कॉलेज और 13 सरकारी नर्सिंग कॉलेज स्थित हैं।",
             answerEnglish: "According to Economic Survey 2020-21, 68 hospitals, 133 Community Health Centers, 537 Primary Health Centers, 2655 Sub Health Centers and 7 Trauma Centers are functioning in Haryana. There are 5 Government Medical Colleges, 1 Government Dental College and 13 Government Nursing Colleges in the state."
         },
@@ -107,9 +108,9 @@ export default function HaryanaEducationHealthPage() {
 
     // Literacy Statistics
     const literacyStats = [
-        { label: "Overall Literacy", labelHindi: "कुल साक्षरता", value: "75.6%", color: "bg-blue-500" },
-        { label: "Male Literacy", labelHindi: "पुरुष साक्षरता", value: "84.1%", color: "bg-green-500" },
-        { label: "Female Literacy", labelHindi: "महिला साक्षरता", value: "65.9%", color: "bg-pink-500" },
+        { label: "Overall Literacy", labelHindi: "कुल साक्षरता", value: "75.55%", color: "bg-blue-500" },
+        { label: "Male Literacy", labelHindi: "पुरुष साक्षरता", value: "84.06%", color: "bg-green-500" },
+        { label: "Female Literacy", labelHindi: "महिला साक्षरता", value: "65.94%", color: "bg-pink-500" },
         { label: "National Rank", labelHindi: "राष्ट्रीय रैंक", value: "22nd", color: "bg-purple-500" }
     ];
 
@@ -479,7 +480,7 @@ export default function HaryanaEducationHealthPage() {
                     <div className="flex flex-wrap justify-center gap-6 mb-10">
                         <div className="flex items-center gap-2 text-sm bg-card/50 backdrop-blur-sm px-4 py-2 rounded-full border">
                             <GraduationCap className="w-4 h-4 text-emerald-600" />
-                            <span>{language === "hindi" ? "75.6% साक्षरता" : "75.6% Literacy"}</span>
+                            <span>{language === "hindi" ? "75.55% साक्षरता" : "75.55% Literacy"}</span>
                         </div>
                         <div className="flex items-center gap-2 text-sm bg-card/50 backdrop-blur-sm px-4 py-2 rounded-full border">
                             <School className="w-4 h-4 text-emerald-600" />
@@ -832,7 +833,7 @@ export default function HaryanaEducationHealthPage() {
                     </h2>
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                         <div className="bg-card rounded-xl p-5 border text-center">
-                            <div className="text-3xl font-bold text-emerald-600 mb-2">75.6%</div>
+                            <div className="text-3xl font-bold text-emerald-600 mb-2">75.55%</div>
                             <p className="text-sm text-muted-foreground">{language === "hindi" ? "साक्षरता दर (2011)" : "Literacy Rate (2011)"}</p>
                         </div>
                         <div className="bg-card rounded-xl p-5 border text-center">
@@ -932,8 +933,8 @@ export default function HaryanaEducationHealthPage() {
                     <h2 className="text-xl font-semibold mb-3">{language === "hindi" ? "हरियाणा में शिक्षा और स्वास्थ्य - संपूर्ण संदर्भ" : "Education and Health in Haryana - Complete Reference"}</h2>
                     <p className="text-sm text-muted-foreground leading-relaxed max-w-3xl mx-auto">
                         {language === "hindi"
-                            ? "यह पृष्ठ हरियाणा की साक्षरता दर (75.6%), प्राथमिक और माध्यमिक शिक्षा (11,990 स्कूल), उच्च शिक्षा (43 विश्वविद्यालय), तकनीकी शिक्षा (एनआईटी, आईआईएम), केंद्रीय और राज्य शिक्षा योजनाएं, स्वास्थ्य सेवाएं (68 अस्पताल, 5 सरकारी मेडिकल कॉलेज), एम्स विस्तार केंद्र, आयुष विभाग और प्रमुख स्वास्थ्य योजनाओं के बारे में व्यापक जानकारी प्रदान करता है।"
-                            : "This page provides comprehensive information about Haryana's literacy rate (75.6%), primary and secondary education (11,990 schools), higher education (43 universities), technical education (NIT, IIM), central and state education schemes, health services (68 hospitals, 5 govt medical colleges), AIIMS extension center, AYUSH department, and major health schemes."}
+                            ? "यह पृष्ठ हरियाणा की साक्षरता दर (75.55%), प्राथमिक और माध्यमिक शिक्षा (11,990 स्कूल), उच्च शिक्षा (43 विश्वविद्यालय), तकनीकी शिक्षा (एनआईटी, आईआईएम), केंद्रीय और राज्य शिक्षा योजनाएं, स्वास्थ्य सेवाएं (68 अस्पताल, 5 सरकारी मेडिकल कॉलेज), एम्स विस्तार केंद्र, आयुष विभाग और प्रमुख स्वास्थ्य योजनाओं के बारे में व्यापक जानकारी प्रदान करता है।"
+                            : "This page provides comprehensive information about Haryana's literacy rate (75.55%), primary and secondary education (11,990 schools), higher education (43 universities), technical education (NIT, IIM), central and state education schemes, health services (68 hospitals, 5 govt medical colleges), AIIMS extension center, AYUSH department, and major health schemes."}
                     </p>
                     <p className="text-xs text-muted-foreground mt-4">
                         © 2026 CET TEST | {language === "hindi" ? "जानकारी हरियाणा सरकार के आधिकारिक प्रकाशनों और आर्थिक सर्वेक्षण 2020-21 से स्रोतित" : "Information sourced from official Government of Haryana publications and Economic Survey 2020-21"}
@@ -941,6 +942,7 @@ export default function HaryanaEducationHealthPage() {
                 </div>
             </section>
 
+            <BatchTwoRevision slug="education-health" />
             <FooterLinkFooter />
         </div>
     );

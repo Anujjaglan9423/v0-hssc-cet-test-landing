@@ -2,6 +2,7 @@
 
 import FooterLinkNavbar from "@/components/footer-link-navbar";
 import FooterLinkFooter from "@/components/footer-link-footer";
+import BatchTwoRevision from "@/components/batch-two-revision";
 import Link from "next/link";
 import { useState } from "react";
 import {
@@ -49,8 +50,8 @@ export default function MineralsAndEnergyResourcesPage() {
         {
             questionHindi: "हरियाणा का पहला परमाणु ऊर्जा संयंत्र कहाँ स्थित है?",
             questionEnglish: "Where is Haryana's first nuclear power plant located?",
-            answerHindi: "गोरखपुर परमाणु ऊर्जा संयंत्र फतेहाबाद जिले के गोरखपुर गाँव में स्थित है। इसकी कुल स्थापित क्षमता 2800 मेगावाट है।",
-            answerEnglish: "Gorakhpur Nuclear Power Plant is located in village Gorakhpur of Fatehabad district. Its total installed capacity is 2800 MW."
+            answerHindi: "गोरखपुर हरियाणा अणु विद्युत परियोजना फतेहाबाद जिले में है। कुल प्रस्तावित क्षमता 2,800 मेगावाट (700 मेगावाट की चार इकाइयाँ) है; NPCIL के अनुसार पहली दो इकाइयाँ निर्माणाधीन हैं।",
+            answerEnglish: "Gorakhpur Haryana Anu Vidyut Pariyojana is in Fatehabad district. The planned total capacity is 2,800 MW (four 700 MW units); NPCIL lists the first two units as under construction."
         },
         {
             questionHindi: "हरियाणा में सभी गाँवों को बिजली से जोड़ने वाला पहला राज्य कौन सा है?",
@@ -239,7 +240,7 @@ export default function MineralsAndEnergyResourcesPage() {
         {
             name: "Haryana Power Generation Corporation Limited (HPGCL)",
             nameHindi: "हरियाणा पावर जनरेशन कॉर्पोरेशन लिमिटेड",
-            details: "HPGCL is an ISO:9001 Certified Company entrusted with the responsibility of setting up new power generating stations in Haryana. HPGCL was incorporated by Haryana State Government on 17th March, 1997. It was given the responsibility of operating and maintenance of power projects of Haryana State Electricity Board on 14th August, 1998. The headquarters of HPGCL is situated in Panchkula district. The corporation has set up power generation capacity (thermal) in Yamunanagar, Jhajjar, Faridabad and Hisar. One atomic energy power plant is set up in Gorakhpur in the district of Fatehabad."
+            details: "HPGCL is an ISO:9001 Certified Company entrusted with the responsibility of setting up new power generating stations in Haryana. HPGCL was incorporated by Haryana State Government on 17th March, 1997. It was given the responsibility of operating and maintenance of power projects of Haryana State Electricity Board on 14th August, 1998. The headquarters of HPGCL is situated in Panchkula district. The corporation has set up power generation capacity (thermal) in Yamunanagar, Jhajjar, Faridabad and Hisar. NPCIL is developing a separate nuclear power project at Gorakhpur in Fatehabad."
         },
         {
             name: "Haryana Vidyut Prasaran Nigam Limited (HVPNL)",
@@ -347,12 +348,12 @@ export default function MineralsAndEnergyResourcesPage() {
     const nuclearEnergy = {
         titleHindi: "परमाणु ऊर्जा",
         titleEnglish: "Nuclear Energy",
-        contentHindi: "हरियाणा में केवल एक परमाणु ऊर्जा संयंत्र (गोरखपुर परमाणु ऊर्जा संयंत्र) है जो राज्य में बिजली आपूर्ति सुनिश्चित करता है।",
-        contentEnglish: "Haryana has only one nuclear power plant (Gorakhpur Nuclear Power Plant) which ensures power supply in the state.",
+        contentHindi: "गोरखपुर हरियाणा अणु विद्युत परियोजना विकासाधीन है, 2,800 मेगावाट का चालू संयंत्र नहीं।",
+        contentEnglish: "The Gorakhpur Haryana Anu Vidyut Pariyojana is a nuclear power project under development, not an operating 2,800 MW plant.",
         plantName: "Gorakhpur Nuclear Power Plant",
         plantNameHindi: "गोरखपुर परमाणु ऊर्जा संयंत्र",
         location: "Gorakhpur, Fatehabad",
-        details: "Set up on 13th January, 2014. Total installed capacity of 2800 MW. Consists of 4 units, each capable of producing 700 MW. First phase launched on 13th January, 2014 by Prime Minister Manmohan Singh. Set up by Nuclear Power Corporation of India Limited (NPCIL). First Nuclear Power House of Haryana."
+        details: "NPCIL proposes four 700 MW units, totalling 2,800 MW. Its construction overview lists units 1 and 2 (1,400 MW) under construction. Project foundation and commissioning are separate milestones."
     };
 
     // Section 9: Solar Energy
@@ -832,7 +833,7 @@ export default function MineralsAndEnergyResourcesPage() {
                         </div>
                         <div className="bg-card rounded-xl p-4 border text-center">
                             <div className="text-xl font-bold text-amber-600">2,800</div>
-                            <p className="text-xs text-muted-foreground">{language === "hindi" ? "गोरखपुर परमाणु क्षमता (MW)" : "Gorakhpur Nuclear Capacity (MW)"}</p>
+                            <p className="text-xs text-muted-foreground">{language === "hindi" ? "गोरखपुर प्रस्तावित क्षमता (MW)" : "Gorakhpur Planned Capacity (MW)"}</p>
                         </div>
                         <div className="bg-card rounded-xl p-4 border text-center">
                             <div className="text-xl font-bold text-amber-600">320</div>
@@ -940,6 +941,7 @@ export default function MineralsAndEnergyResourcesPage() {
                 </div>
             </section>
 
+            <BatchTwoRevision slug="minerals-energy" />
             <FooterLinkFooter />
         </div>
     );

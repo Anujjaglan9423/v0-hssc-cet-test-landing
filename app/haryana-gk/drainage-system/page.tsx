@@ -2,6 +2,7 @@
 
 import FooterLinkNavbar from "@/components/footer-link-navbar";
 import FooterLinkFooter from "@/components/footer-link-footer";
+import BatchTwoRevision from "@/components/batch-two-revision";
 import Link from "next/link";
 import { useState } from "react";
 import {
@@ -61,8 +62,8 @@ export default function DrainageSystemOfHaryanaPage() {
         {
             questionHindi: "करनाल शहर का नाम किस झील के नाम पर पड़ा?",
             questionEnglish: "After which lake is Karnal city named?",
-            answerHindi: "करनाल शहर का नाम करना झील के नाम पर पड़ा है। करना झील राष्ट्रीय राजमार्ग संख्या 1 पर करनाल जिले से 5 किमी दूर स्थित है।",
-            answerEnglish: "Karnal city is named after Karna Lake. Karna Lake is located on National Highway No. 1 about 5 km from Karnal district."
+            answerHindi: "करना झील करनाल के निकट पर्यटन परिसर है। झील के नाम से नगर के नाम की उत्पत्ति सिद्ध नहीं होती।",
+            answerEnglish: "Karna Lake is a tourist complex near Karnal. The lake's name does not establish the city's etymology."
         },
         {
             questionHindi: "हरियाणा में कितने प्रकार के जल निकासी तंत्र हैं?",
@@ -73,8 +74,8 @@ export default function DrainageSystemOfHaryanaPage() {
         {
             questionHindi: "सुल्तानपुर झील कहाँ स्थित है?",
             questionEnglish: "Where is Sultanpur Lake located?",
-            answerHindi: "सुल्तानपुर झील गुरुग्राम जिले से 15 किमी दूर फर्रुखनगर प्रभाग में स्थित है। यह राज्य का एक प्रमुख पक्षी अभयारण्य है।",
-            answerEnglish: "Sultanpur Lake is located in the Farrukhnagar division which is situated 15 km from Gurugram district. It is a major bird sanctuary of the state."
+            answerHindi: "सुल्तानपुर झील गुरुग्राम जिले से 15 किमी दूर फर्रुखनगर प्रभाग में स्थित है। यह राष्ट्रीय उद्यान और रामसर आर्द्रभूमि है।",
+            answerEnglish: "Sultanpur Lake is located in the Farrukhnagar division which is situated 15 km from Gurugram district. It is a national park and a Ramsar wetland."
         },
         {
             questionHindi: "हरियाणा के किस स्थान को 'नैली' कहा जाता है?",
@@ -184,8 +185,8 @@ export default function DrainageSystemOfHaryanaPage() {
             name: "Sultanpur Lake",
             locationHindi: "फर्रुखनगर, गुरुग्राम",
             locationEnglish: "Farrukhnagar, Gurugram",
-            detailHindi: "यह गुरुग्राम जिले से मात्र 15 किमी दूर फर्रुखनगर प्रभाग में स्थित है। यह लगभग 353 एकड़ (1.43 वर्ग किमी) क्षेत्र में फैली हुई है। यह राज्य का एक प्रमुख पक्षी अभयारण्य है। यहाँ लगभग 250 पक्षी प्रजातियाँ पाई जाती हैं। सर्दियों के मौसम के दौरान साइबेरिया, यूरोप और अफगानिस्तान से 100 से अधिक प्रजातियाँ यहाँ आती हैं। लद्दाख और साइबेरिया में पाया जाने वाला बार-हेडेड गूज नामक पक्षी यहाँ देखा जा सकता है।",
-            detailEnglish: "It is located in the Farrukhnagar division which is situated just 15 km from Gurugram district. It is spread over an area of about 353 acres (1.43 sq km). It is a major bird sanctuary of the state. About 250 species of birds are found here. More than 100 species come here from Siberia, Europe and Afghanistan during the winter season. A bird named Bar-headed goose, found in Ladakh and Siberia, can be seen here."
+            detailHindi: "यह गुरुग्राम जिले से मात्र 15 किमी दूर फर्रुखनगर प्रभाग में स्थित है। यह लगभग 353 एकड़ (1.43 वर्ग किमी) क्षेत्र में फैली हुई है। यह राष्ट्रीय उद्यान और रामसर आर्द्रभूमि है। यहाँ लगभग 250 पक्षी प्रजातियाँ पाई जाती हैं। सर्दियों के मौसम के दौरान साइबेरिया, यूरोप और अफगानिस्तान से 100 से अधिक प्रजातियाँ यहाँ आती हैं। लद्दाख और साइबेरिया में पाया जाने वाला बार-हेडेड गूज नामक पक्षी यहाँ देखा जा सकता है।",
+            detailEnglish: "It is located in the Farrukhnagar division which is situated just 15 km from Gurugram district. It is spread over an area of about 353 acres (1.43 sq km). It is a national park and a Ramsar wetland. About 250 species of birds are found here. More than 100 species come here from Siberia, Europe and Afghanistan during the winter season. A bird named Bar-headed goose, found in Ladakh and Siberia, can be seen here."
         },
         {
             name: "Kotla Lake",
@@ -624,6 +625,7 @@ export default function DrainageSystemOfHaryanaPage() {
                 </div>
             </section>
 
+            <BatchTwoRevision slug="drainage-system" />
             <FooterLinkFooter />
         </div>
     );

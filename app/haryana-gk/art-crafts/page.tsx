@@ -2,6 +2,7 @@
 
 import FooterLinkNavbar from "@/components/footer-link-navbar";
 import FooterLinkFooter from "@/components/footer-link-footer";
+import BatchTwoRevision from "@/components/batch-two-revision";
 import Link from "next/link";
 import { useState } from "react";
 import {
@@ -46,7 +47,7 @@ export default function HaryanaArchitectureArtCraftsPage() {
             questionHindi: "हरियाणा में फुलकारी शॉल कहाँ बुनी जाती है?",
             questionEnglish: "Where is Phulkari shawl woven in Haryana?",
             answerHindi: "फुलकारी शॉल ग्रामीण हरियाणा में विशेष रूप से जींद, कैथल, फतेहाबाद और अंबाला जिलों में महिलाओं द्वारा बुनी जाती है। इसका अर्थ है 'फूलों का काम' और यह कश्मीरी शॉल के समान है।",
-            answerEnglish: "Phulkari shawl is woven by women in rural Haryana specially in Jind, Kaithal, Fatehabad and Ambala districts. Its meaning is 'work of flower' and it is similar to Kashmiri shawls."
+            answerEnglish: "Phulkari cloth is traditionally embroidered by women in rural Haryana specially in Jind, Kaithal, Fatehabad and Ambala districts. Its meaning is 'work of flower' and it is similar to Kashmiri shawls."
         },
         {
             questionHindi: "हरियाणा का सबसे प्राचीन बौद्ध स्तूप कौन सा है?",
@@ -58,7 +59,7 @@ export default function HaryanaArchitectureArtCraftsPage() {
             questionHindi: "हरियाणा का पहला नियोजित शहर कौन सा है?",
             questionEnglish: "Which is the first planned city of Haryana?",
             answerHindi: "करनाल हरियाणा का पहला शहर है जो पूर्व-नियोजित और आधुनिक तकनीक पर बना है। चंडीगढ़ भारत का पहला नियोजित शहर है, जिसे फ्रांसीसी वास्तुकार ले कोर्बुसीयर द्वारा डिजाइन किया गया था।",
-            answerEnglish: "Karnal is the first city in Haryana which is formed on a pre-planned and modern technique. Chandigarh is the first planned city of India, designed by French architect Le Corbusier."
+            answerEnglish: "Karnal has planned urban development, but an exclusive first-planned-city ranking has not been established by the cited sources. Chandigarh is a separate Union Territory, designed as a planned capital."
         },
         {
             questionHindi: "सांझी लोक कला क्या है?",
@@ -656,6 +657,7 @@ export default function HaryanaArchitectureArtCraftsPage() {
                 </div>
             </section>
 
+            <BatchTwoRevision slug="art-crafts" />
             <FooterLinkFooter />
         </div>
     );

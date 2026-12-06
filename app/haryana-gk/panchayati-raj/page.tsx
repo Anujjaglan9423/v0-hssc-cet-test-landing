@@ -2,6 +2,7 @@
 
 import FooterLinkNavbar from "@/components/footer-link-navbar";
 import FooterLinkFooter from "@/components/footer-link-footer";
+import BatchTwoRevision from "@/components/batch-two-revision";
 import Link from "next/link";
 import { useState } from "react";
 import {
@@ -54,14 +55,14 @@ export default function HaryanaLocalSelfGovernmentPage() {
         {
             questionHindi: "हरियाणा पंचायती राज अधिनियम कब बना था?",
             questionEnglish: "When was the Haryana Panchayati Raj Act enacted?",
-            answerHindi: "हरियाणा पंचायती राज अधिनियम 22 अप्रैल, 1994 को बनाया गया था। उस समय चौधरी भजन लाल मुख्यमंत्री थे।",
-            answerEnglish: "The Haryana Panchayati Raj Act was enacted on 22nd April, 1994. Chaudhary Bhajan Lal was the Chief Minister of Haryana at that time."
+            answerHindi: "हरियाणा पंचायती राज अधिनियम 21 अप्रैल, 1994 को बनाया गया था। उस समय चौधरी भजन लाल मुख्यमंत्री थे।",
+            answerEnglish: "The Haryana Panchayati Raj Act was enacted on 21 April 1994. Chaudhary Bhajan Lal was the Chief Minister of Haryana at that time."
         },
         {
             questionHindi: "हरियाणा में पंचायत चुनाव के लिए न्यूनतम शैक्षणिक योग्यता क्या है?",
             questionEnglish: "What is the minimum educational qualification for Panchayat elections in Haryana?",
-            answerHindi: "पंचायती राज संस्थाओं में चुनाव लड़ने के लिए सामान्य वर्ग को 10वीं, महिलाओं और अनुसूचित जातियों को 8वीं और अनुसूचित जाति की महिलाओं को 5वीं पास होना आवश्यक है।",
-            answerEnglish: "To contest elections in Panchayati Raj Institutions, general category candidates must be 10th pass, women and SC candidates must be 8th pass, and SC women candidates must be 5th pass."
+            answerHindi: "संशोधित अधिनियम में श्रेणी और पद के अनुसार शैक्षिक योग्यता है। पाँचवीं की छूट पंच पद की अनुसूचित जाति की महिला उम्मीदवार के लिए है, हर पद के लिए नहीं। धारा 175 और लागू चुनाव नियम देखें।",
+            answerEnglish: "The amended Act specifies category- and office-specific educational qualifications. The reduced Class V exception is for a Scheduled Caste woman contesting for Panch, not every office. Consult section 175 and applicable election rules."
         },
         {
             questionHindi: "हरियाणा का सबसे बड़ा और सबसे पुराना नगर निगम कौन सा है?",
@@ -137,8 +138,8 @@ export default function HaryanaLocalSelfGovernmentPage() {
     const panchayatiRajAct = {
         titleHindi: "हरियाणा पंचायती राज अधिनियम, 1994",
         titleEnglish: "Haryana Panchayati Raj Act, 1994",
-        contentHindi: "73वें संवैधानिक संशोधन के अनुसार, हरियाणा पंचायती राज अधिनियम 22 अप्रैल, 1994 को अधिनियमित किया गया था। उस समय चौधरी भजन लाल हरियाणा के मुख्यमंत्री थे। हरियाणा पंचायती राज चुनाव नियम, 1994 24 अगस्त, 1994 को बनाए गए, उसके बाद 16 फरवरी, 1995 को हरियाणा पंचायती राज नियम बनाए गए। तत्पश्चात हरियाणा पंचायती राज वित्त/बजट/लेखा/लेखापरीक्षा/कराधान और कार्य नियम 14 अगस्त, 1996 को बनाए गए। यह अधिनियम हरियाणा राज्य के संपूर्ण क्षेत्र में विस्तृत है। अधिनियम के तहत, पंचायती राज संस्थाओं को संविधान की ग्यारहवीं अनुसूची में सूचीबद्ध सभी 29 विषयों से संबंधित कर्तव्यों और कार्यों के साथ निहित किया गया है। प्रमुख विषय ईंधन, पुल, सड़कें, बिजली, परिवार कल्याण, प्राथमिक शिक्षा, स्वास्थ्य सेवाएं, गरीबी उन्मूलन कार्यक्रम, भूमि सुधार, भूमि जोतों का समेकन, पेयजल, पशुपालन, पशु चारा, नहर और सिंचाई, वृक्षारोपण, सार्वजनिक वितरण सेवाएं, बाजार और मेले, खादी और ग्रामोद्योग आदि हैं।",
-        contentEnglish: "As per 73rd Constitutional Amendment, the Haryana Panchayati Raj Act was enacted on 22nd April, 1994. Chaudhary Bhajan Lal was the Chief Minister of Haryana at that time. Haryana Panchayati Raj Election Rules, 1994 were formed on 24th August, 1994, followed by Haryana Panchayati Raj Rules on 16th February, 1995. Thereafter Haryana Panchayati Raj finance/budget/account/audit/taxation and works rule were formulated on 14th August, 1996. This Act extends to whole of the state of Haryana. Under the Act, the Panchayati Raj Institutions have been entrusted with duties and functions related to all the 29 subjects listed in Eleventh Schedule of the Constitution. The prominent subjects are fuel, bridges, roads, electricity, family welfare, primary education, health services, poverty eradication programs, land reforms, consolidation of land holdings, drinking water, animal husbandry, animal fodder, canal and irrigation, tree plantation, public distribution services, markets and fairs, Khadi and Gramudyog, etc."
+        contentHindi: "73वें संवैधानिक संशोधन के अनुसार, हरियाणा पंचायती राज अधिनियम 21 अप्रैल, 1994 को अधिनियमित किया गया था। उस समय चौधरी भजन लाल हरियाणा के मुख्यमंत्री थे। हरियाणा पंचायती राज चुनाव नियम, 1994 24 अगस्त, 1994 को बनाए गए, उसके बाद 16 फरवरी, 1995 को हरियाणा पंचायती राज नियम बनाए गए। तत्पश्चात हरियाणा पंचायती राज वित्त/बजट/लेखा/लेखापरीक्षा/कराधान और कार्य नियम 14 अगस्त, 1996 को बनाए गए। यह अधिनियम हरियाणा राज्य के संपूर्ण क्षेत्र में विस्तृत है। अधिनियम के तहत, पंचायती राज संस्थाओं को संविधान की ग्यारहवीं अनुसूची में सूचीबद्ध सभी 29 विषयों से संबंधित कर्तव्यों और कार्यों के साथ निहित किया गया है। प्रमुख विषय ईंधन, पुल, सड़कें, बिजली, परिवार कल्याण, प्राथमिक शिक्षा, स्वास्थ्य सेवाएं, गरीबी उन्मूलन कार्यक्रम, भूमि सुधार, भूमि जोतों का समेकन, पेयजल, पशुपालन, पशु चारा, नहर और सिंचाई, वृक्षारोपण, सार्वजनिक वितरण सेवाएं, बाजार और मेले, खादी और ग्रामोद्योग आदि हैं।",
+        contentEnglish: "As per 73rd Constitutional Amendment, the Haryana Panchayati Raj Act was enacted on 21 April 1994. Chaudhary Bhajan Lal was the Chief Minister of Haryana at that time. Haryana Panchayati Raj Election Rules, 1994 were formed on 24th August, 1994, followed by Haryana Panchayati Raj Rules on 16th February, 1995. Thereafter Haryana Panchayati Raj finance/budget/account/audit/taxation and works rule were formulated on 14th August, 1996. This Act extends to whole of the state of Haryana. Under the Act, the Panchayati Raj Institutions have been entrusted with duties and functions related to all the 29 subjects listed in Eleventh Schedule of the Constitution. The prominent subjects are fuel, bridges, roads, electricity, family welfare, primary education, health services, poverty eradication programs, land reforms, consolidation of land holdings, drinking water, animal husbandry, animal fodder, canal and irrigation, tree plantation, public distribution services, markets and fairs, Khadi and Gramudyog, etc."
     };
 
     // Panchayati Raj Amendment Act 2015
@@ -531,8 +532,8 @@ export default function HaryanaLocalSelfGovernmentPage() {
                                 <h3 className="font-semibold">Haryana Municipal Amendment Bill, 2016</h3>
                                 <p className="text-sm text-muted-foreground mt-1">
                                     {language === "hindi"
-                                        ? "पुरुष उम्मीदवार के लिए न्यूनतम शैक्षणिक योग्यता मैट्रिक (10वीं) है। महिला एवं अनुसूचित जाति उम्मीदवार 8वीं पास, अनुसूचित जाति की महिला उम्मीदवार 5वीं पास। घर पर कार्यात्मक शौचालय होना अनिवार्य।"
-                                        : "Male candidates must possess matriculation (Class X) certificate. Women and SC candidates must be 8th pass. SC women candidates must be 5th pass. Functional toilet at home is mandatory."}
+                                        ? "पुरुष उम्मीदवार के लिए न्यूनतम शैक्षणिक योग्यता मैट्रिक (10वीं) है। श्रेणीवार नियमों में आठवीं और पंच पद की अनुसूचित जाति महिला उम्मीदवार के लिए पाँचवीं की छूट है। घर पर कार्यात्मक शौचालय होना अनिवार्य।"
+                                        : "Male candidates must possess matriculation (Class X) certificate. The applicable category-specific rules include Class VIII and a Class V exception for SC women contesting the office of Panch. Functional toilet at home is mandatory."}
                                 </p>
                             </div>
                             <div className="bg-card rounded-xl p-4 border">
@@ -677,6 +678,7 @@ export default function HaryanaLocalSelfGovernmentPage() {
                 </div>
             </section>
 
+            <BatchTwoRevision slug="panchayati-raj" />
             <FooterLinkFooter />
         </div>
     );
