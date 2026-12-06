@@ -38,7 +38,6 @@ export default function GeographyOfHaryanaPage() {
     // FAQ data bilingual (official-source aligned, November 2026)
     const faqs = [
         { questionHindi: "हरियाणा का कुल क्षेत्रफल कितना है?", questionEnglish: "What is the geographical area of Haryana?", answerHindi: "हरियाणा का कुल क्षेत्रफल 44,212 वर्ग किलोमीटर है, जो भारत के क्षेत्रफल का लगभग 1.34% है। वर्तमान 28 राज्यों की सूची में क्षेत्रफल के अनुसार यह 20वें स्थान पर आता है।", answerEnglish: "Haryana covers 44,212 sq km, approximately 1.34% of India’s total area. It ranks 20th by area among India’s present 28 states." },
-        { questionHindi: "2011 की जनगणना की जिला सीमाओं के अनुसार हरियाणा का सबसे बड़ा और सबसे छोटा जिला कौन था?", questionEnglish: "Which were Haryana’s largest and smallest districts by area on Census 2011 boundaries?", answerHindi: "2011 की जिला सीमाओं के अनुसार भिवानी (4,778 वर्ग किमी) सबसे बड़ा और फरीदाबाद (741 वर्ग किमी) सबसे छोटा जिला था। 2016 में चरखी दादरी बनने और 2025 में हांसी बनने के बाद पुराने क्षेत्रफल को वर्तमान जिला रैंकिंग नहीं माना जाना चाहिए।", answerEnglish: "On Census 2011 district boundaries, Bhiwani was the largest (4,778 sq km) and Faridabad the smallest (741 sq km). The creation of Charkhi Dadri in 2016 and Hansi in 2025 means these figures must not be presented as a current ranking." },
         { questionHindi: "हरियाणा की सीमा कितने राज्यों और केंद्र शासित प्रदेशों से लगती है?", questionEnglish: "How many states and union territories border Haryana?", answerHindi: "हरियाणा की सीमा पाँच राज्यों—पंजाब, हिमाचल प्रदेश, उत्तराखंड, उत्तर प्रदेश और राजस्थान—तथा दो केंद्र शासित प्रदेशों—दिल्ली और चंडीगढ़—से लगती है।", answerEnglish: "Haryana borders five states—Punjab, Himachal Pradesh, Uttarakhand, Uttar Pradesh and Rajasthan—and two union territories, Delhi and Chandigarh." },
         { questionHindi: "हरियाणा की सबसे ऊँची चोटी कौन-सी है?", questionEnglish: "What is the highest peak in Haryana?", answerHindi: "हरियाणा की सबसे ऊँची चोटी करोह (Karoh Peak) है, जो पंचकूला जिले की मोरनी पहाड़ियों में स्थित है। इसकी सामान्यतः उद्धृत ऊँचाई लगभग 1,467 मीटर (4,813 फीट) है।", answerEnglish: "Karoh Peak, in the Morni Hills of Panchkula district, is Haryana’s highest point. Its commonly cited elevation is approximately 1,467 metres (4,813 feet)." },
         { questionHindi: "हरियाणा सरकार के अनुसार राज्य के कितने प्रमुख प्राकृतिक भू-आकृतिक भाग हैं?", questionEnglish: "How many major natural topographic divisions are identified by the Haryana Government?", answerHindi: "हरियाणा सरकार के भूगोल पृष्ठ के अनुसार पाँच मुख्य प्राकृतिक भाग हैं: (1) बागड़ और लहरदार रेतीले मैदान, (2) घग्गर–यमुना जलोढ़ मैदान, (3) अरावली के अवशेष पर्वतीय क्षेत्र, (4) शिवालिक पहाड़ियाँ तथा (5) तलहटी के पीडमोंट मैदान।", answerEnglish: "The Government of Haryana describes five natural topographic divisions: (1) Bagar and undulating sandy plains, (2) the Ghaggar–Yamuna alluvial plain, (3) Aravalli outliers, (4) the Shivalik hills and (5) the piedmont foothill zone." },
@@ -75,22 +74,6 @@ export default function GeographyOfHaryanaPage() {
     ];
 
     // Largest and Smallest Districts Table — Census 2011 district boundaries only
-    const largestDistricts = [
-        { name: "Bhiwani", area: "4,778" },
-        { name: "Sirsa", area: "4,277" },
-        { name: "Hisar", area: "3,983" },
-        { name: "Jind", area: "2,702" },
-        { name: "Fatehabad", area: "2,538" },
-    ];
-
-    const smallestDistricts = [
-        { name: "Faridabad", area: "741" },
-        { name: "Panchkula", area: "898" },
-        { name: "Gurugram", area: "1,258" },
-        { name: "Panipat", area: "1,268" },
-        { name: "Palwal", area: "1,359" },
-    ];
-
     // Geological Structure Section
     const geologicalStructure = {
         titleHindi: "हरियाणा की भूगर्भिक संरचना",
@@ -231,49 +214,11 @@ export default function GeographyOfHaryanaPage() {
                         </div>
                     </div>
 
-                    {/* Largest and Smallest Districts Tables */}
-                    <div className="grid md:grid-cols-2 gap-6">
-                        <div className="bg-card rounded-2xl p-6 border shadow-sm">
-                            <h2 className="text-xl font-bold mb-4 text-primary">{language === "hindi" ? "पाँच सबसे बड़े जिले (जनगणना 2011)" : "Five Largest Districts (Census 2011)"}</h2>
-                            <table className="w-full border-collapse text-sm">
-                                <thead>
-                                    <tr className="bg-primary/10">
-                                        <th className="border p-2 text-left">{language === "hindi" ? "जिला" : "District"}</th>
-                                        <th className="border p-2 text-center">{language === "hindi" ? "क्षेत्रफल (वर्ग किमी)" : "Area (sq km)"}</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    {largestDistricts.map((item, idx) => (
-                                        <tr key={idx} className="hover:bg-muted/30">
-                                            <td className="border p-2">{item.name}</td>
-                                            <td className="border p-2 text-center">{item.area}</td>
-                                        </tr>
-                                    ))}
-                                </tbody>
-                            </table>
-                        </div>
-                        <div className="bg-card rounded-2xl p-6 border shadow-sm">
-                            <h2 className="text-xl font-bold mb-4 text-primary">{language === "hindi" ? "पाँच सबसे छोटे जिले (जनगणना 2011)" : "Five Smallest Districts (Census 2011)"}</h2>
-                            <table className="w-full border-collapse text-sm">
-                                <thead>
-                                    <tr className="bg-primary/10">
-                                        <th className="border p-2 text-left">{language === "hindi" ? "जिला" : "District"}</th>
-                                        <th className="border p-2 text-center">{language === "hindi" ? "क्षेत्रफल (वर्ग किमी)" : "Area (sq km)"}</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    {smallestDistricts.map((item, idx) => (
-                                        <tr key={idx} className="hover:bg-muted/30">
-                                            <td className="border p-2">{item.name}</td>
-                                            <td className="border p-2 text-center">{item.area}</td>
-                                        </tr>
-                                    ))}
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-
-                    <p className="text-xs text-muted-foreground mt-3">{language === "hindi" ? "स्रोत: हरियाणा सांख्यिकी सार 2023–24, जनगणना 2011 की जिला सीमाएँ। भिवानी के आँकड़े 2016 में चरखी दादरी के गठन से पहले के हैं और हिसार के आँकड़े 2025 में हांसी के गठन से पहले के हैं। ये वर्तमान 23 जिलों की रैंकिंग नहीं हैं।" : "Source: Haryana Statistical Abstract 2023–24, based on Census 2011 district boundaries. Bhiwani predates Charkhi Dadri (2016), and Hisar predates Hansi (2025). These are not rankings of the current 23 districts."}</p>
+                    <aside className="rounded-2xl border bg-card p-6">
+                        <h2 className="text-xl font-bold">{language === "hindi" ? "जिलेवार क्षेत्रफल और जनगणना की सीमाएँ" : "District area and census boundaries"}</h2>
+                        <p className="mt-2 leading-relaxed text-muted-foreground">{language === "hindi" ? "राज्य का कुल क्षेत्रफल और जिलों का क्षेत्रफल अलग विषय हैं। जिला सीमाएँ बदलने से जिलेवार तुलना प्रभावित होती है। वर्तमान और ऐतिहासिक सीमाओं का अंतर समझने के लिए जिला प्रोफाइल देखें।" : "Total state area and district-level area are distinct topics. Boundary changes affect district comparisons. Consult the district profile for historical data and boundary-year caveats."}</p>
+                        <Link href="/haryana-gk/district-profile" className="mt-3 inline-block font-medium text-primary underline underline-offset-4">{language === "hindi" ? "हरियाणा जिला प्रोफाइल और जिलेवार क्षेत्रफल" : "Haryana district profile and district-wise area"}</Link>
+                    </aside>
 
                     {/* Geological Structure */}
                     <div className="bg-card rounded-2xl p-6 md:p-8 border shadow-sm">
