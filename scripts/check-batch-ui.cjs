@@ -9,7 +9,7 @@ module.exports = async function checkUI(origin, routes) {
   let browser
   try {
     execFileSync("npm", ["install","--prefix",tmp,"--ignore-scripts","--no-audit","--no-fund",
-      "playwright-core@1.53.2","@sparticuz/chromium@138.0.2","axe-core@4.10.3"], {timeout:120000})
+      "playwright-core@1.53.2","@sparticuz/chromium@138.0.2","axe-core@4.10.3","eslint@9.39.1","@typescript-eslint/parser@8.48.1","typescript@5.9.3"], {timeout:120000})
     const load = require("node:module").createRequire(path.join(tmp,"test.cjs"))
     const chromium = load("@sparticuz/chromium")
     browser = await load("playwright-core").chromium.launch({
@@ -35,12 +35,13 @@ module.exports = async function checkUI(origin, routes) {
         const result = await page.evaluate(async () => {
           const audit = await window.axe.run(document, {runOnly:{type:"tag",values:["wcag2a","wcag2aa","wcag21a","wcag21aa"]}})
           return {
+            wide: [...document.querySelectorAll("main *")].filter(el=>el.getBoundingClientRect().right>innerWidth+1).slice(0,3).map(el=>el.tagName+" "+el.getAttribute("class")).join(" ").slice(0,200),
             overflow: document.documentElement.scrollWidth > innerWidth,
             heading: document.querySelectorAll("h1").length,
             violations: audit.violations.flatMap(v => v.nodes.map(n => [v.id,n.target.join(" ").slice(0,115)]))
           }
         })
-        if (result.overflow || result.heading !== 1) add("layout "+route,sample)
+        if (result.overflow || result.heading !== 1) add("layout "+route+" "+result.wide,sample)
         for (const [id, selector] of result.violations) add(id+" "+selector,sample)
         checked++
       }
@@ -56,6 +57,23 @@ module.exports = async function checkUI(origin, routes) {
     }
     console.log("Batch UI viewports",checked,"issue groups",issues.size)
     for (const [key,v] of [...issues].slice(0,45)) console.log("UI finding",v.count,v.sample,key)
+    const { ESLint } = load("eslint")
+    const lint = new ESLint({overrideConfigFile:true,overrideConfig:[{
+      files:["**/*.tsx","**/*.ts","**/*.cjs"],
+      languageOptions:{parser:load("@typescript-eslint/parser")},
+      rules:{"no-unreachable":"error","no-dupe-args":"error","no-dupe-keys":"error",
+        "no-duplicate-case":"error","no-unsafe-finally":"error","valid-typeof":"error",
+        "no-constant-binary-expression":"error","no-debugger":"error"}
+    }]})
+    const files = routes.map(p=>"app"+(p==="/"?"":p)+"/page.tsx").concat([
+      "app/layout.tsx","app/mock-test/layout.tsx","app/mock-test/mock-test-client.tsx","app/sitemap.ts",
+      "components/batch-one-*.tsx","components/hero-section.tsx","components/navbar.tsx",
+      "components/footer-link-navbar.tsx","components/testimonials-section.tsx","components/cta-section.tsx",
+      "components/daily-quiz-section.tsx","lib/batch-one-search.ts","lib/seo-metadata.ts","scripts/check-batch-*.cjs"
+    ])
+    const results = await lint.lintFiles(files)
+    console.log("Batch lint files",results.length,"errors",results.reduce((n,r)=>n+r.errorCount,0))
+    for (const r of results) for (const m of r.messages) console.log("Lint finding",path.relative(process.cwd(),r.filePath),m.line,m.ruleId)
   } finally {
     if (browser) await browser.close()
     fs.rmSync(tmp,{recursive:true,force:true})

@@ -313,3 +313,9 @@ body:has(.batch-guidance) {
   white-space: normal;
   text-align: center;
 }
+.gk-chapters {
+  overflow-wrap: anywhere;
+}
+.gk-chapters :where(.inline-flex, [data-slot="button"]) {
+  max-width: 100%;
+}

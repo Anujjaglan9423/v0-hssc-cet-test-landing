@@ -18,6 +18,14 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
       {
         "href": "/mock-test",
         "label": "Browse mock tests"
+      },
+      {
+        "href": "/mock-test/haryana",
+        "label": "Haryana CET Group C and D mock tests"
+      },
+      {
+        "href": "/mock-test/uttarakhand",
+        "label": "Uttarakhand mock tests by post"
       }
     ]
   },
@@ -144,12 +152,12 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
     "source": "https://www.hssc.gov.in/Syllabus/CET-012025.pdf",
     "links": [
       {
-        "href": "/exams/hssc-cet",
-        "label": "HSSC CET preparation"
-      },
-      {
         "href": "/mock-test/haryana",
         "label": "Haryana exam practice"
+      },
+      {
+        "href": "/exams/hssc-cet",
+        "label": "HSSC CET preparation"
       },
       {
         "href": "/haryana-cet-group-d-syllabus",
@@ -216,16 +224,16 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
     "source": "https://www.hssc.gov.in/Syllabus/CET-012025.pdf",
     "links": [
       {
+        "href": "/mock-test/haryana",
+        "label": "Haryana CET Mock Tests: Group C & Group D Practice"
+      },
+      {
         "href": "/haryana-cet-group-c-syllabus",
         "label": "Group C syllabus"
       },
       {
         "href": "/haryana-cet-group-d-syllabus",
         "label": "Group D syllabus"
-      },
-      {
-        "href": "/mock-test/haryana",
-        "label": "Haryana CET Mock Tests: Group C & Group D Practice"
       }
     ]
   },
@@ -496,12 +504,12 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
     "source": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf#page=25",
     "links": [
       {
-        "href": "/exams/ssc-cgl",
-        "label": "SSC CGL and exam guide"
-      },
-      {
         "href": "/mock-test/ssc",
         "label": "SSC mock tests"
+      },
+      {
+        "href": "/exams/ssc-cgl",
+        "label": "SSC CGL and exam guide"
       }
     ]
   },
@@ -516,12 +524,12 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
     "source": "https://www.rrbcdg.gov.in/uploads/2025/07-NTPCUG/072025NTPCUG-CEN.pdf#page=19",
     "links": [
       {
-        "href": "/exams/railway-rrb-ntpc",
-        "label": "RRB NTPC and railway guide"
-      },
-      {
         "href": "/mock-test/railway",
         "label": "Railway mock tests"
+      },
+      {
+        "href": "/exams/railway-rrb-ntpc",
+        "label": "RRB NTPC and railway guide"
       }
     ]
   },

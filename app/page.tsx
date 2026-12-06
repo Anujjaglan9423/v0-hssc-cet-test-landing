@@ -5,7 +5,6 @@ import StatsSection from "@/components/stats-section";
 import FeaturesSection from "@/components/features-section";
 import ExamsSection from "@/components/exams-section";
 import PreviousYearPapersPromo from "@/components/previous-year-papers-promo";
-import DailyQuizSection from "@/components/daily-quiz-section";
 import TestSeriesSection from "@/components/test-series-section";
 import TestimonialsSection from "@/components/testimonials-section";
 import FAQSection from "@/components/faq-section";
@@ -235,7 +234,6 @@ export default async function Home() {
       <PreviousYearPapersPromo />
 
       <AdPlacement className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8" />
-      <DailyQuizSection />
 
       <ExamAlertsSection />
 
