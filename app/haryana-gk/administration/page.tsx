@@ -52,8 +52,8 @@ export default function HaryanaAdministrativeStructurePage() {
         {
             questionHindi: "हरियाणा की पहली महिला विधानसभा अध्यक्ष कौन थी?",
             questionEnglish: "Who was the first woman Speaker of Haryana Legislative Assembly?",
-            answerHindi: "शन्नो देवी हरियाणा विधानसभा की पहली महिला अध्यक्ष थीं। वह भारत की पहली महिला अध्यक्ष भी थीं।",
-            answerEnglish: "Shanno Devi was the first woman Speaker of Haryana Legislative Assembly. She was also the first woman Speaker of India."
+            answerHindi: "शन्नो देवी हरियाणा विधानसभा की पहली महिला अध्यक्ष थीं। वे भारत में किसी राज्य विधानसभा की पहली महिला अध्यक्ष मानी जाती हैं।",
+            answerEnglish: "Shanno Devi was the first woman Speaker of Haryana Legislative Assembly. She is recognised as the first woman Speaker of a state legislative assembly in India."
         },
         {
             questionHindi: "हरियाणा में सबसे अधिक बार मुख्यमंत्री बनने वाला नेता कौन है?",
@@ -97,8 +97,8 @@ export default function HaryanaAdministrativeStructurePage() {
     const legislatureOverview = {
         titleHindi: "हरियाणा का विधानमंडल",
         titleEnglish: "Legislature of Haryana",
-        contentHindi: "हरियाणा राज्य में एक सदनीय विधानमंडल है जिसे विधान सभा के नाम से जाना जाता है। एक सदनीय विधानमंडल वह विधानमंडल है जिसमें एक सदन होता है। राज्य विधानमंडलों के पास विशेष शक्तियाँ होती हैं जो भारतीय संविधान की सातवीं अनुसूची में सूचीबद्ध हैं। हरियाणा विधान सभा का कार्यकाल 5 वर्ष (अनुच्छेद 172) का होता है, जब तक कि राज्यपाल द्वारा मुख्यमंत्री के अनुरोध पर इसे पहले भंग न कर दिया जाए। प्रत्येक सदस्य के पास भारतीय नागरिकता होनी चाहिए और उसकी आयु 25 वर्ष से अधिक होनी चाहिए (अनुच्छेद 173)।",
-        contentEnglish: "The state of Haryana has unicameral legislature which is known as Legislative Assembly. Unicameral legislature is legislature which consists of one house. State legislatures have exclusive powers that are listed in Seventh Schedule of Indian Constitution. The term of Haryana Legislative Assembly is of 5 years (Article 172), unless earlier dissolved by Governor on request of Chief Minister. Each member should have Indian citizenship and be more than 25 years of age (Article 173)."
+        contentHindi: "हरियाणा राज्य में एक सदनीय विधानमंडल है जिसे विधान सभा के नाम से जाना जाता है। एक सदनीय विधानमंडल वह विधानमंडल है जिसमें एक सदन होता है। राज्य विधानमंडलों के पास विशेष शक्तियाँ होती हैं जो भारतीय संविधान की सातवीं अनुसूची में सूचीबद्ध हैं। हरियाणा विधान सभा का कार्यकाल 5 वर्ष (अनुच्छेद 172) का होता है, जब तक कि राज्यपाल द्वारा मुख्यमंत्री के अनुरोध पर इसे पहले भंग न कर दिया जाए। प्रत्येक सदस्य के पास भारतीय नागरिकता होनी चाहिए और उसकी आयु कम से कम 25 वर्ष होनी चाहिए (अनुच्छेद 173)।",
+        contentEnglish: "The state of Haryana has unicameral legislature which is known as Legislative Assembly. Unicameral legislature is legislature which consists of one house. State legislatures have exclusive powers that are listed in Seventh Schedule of Indian Constitution. The term of Haryana Legislative Assembly is of 5 years (Article 172), unless earlier dissolved by Governor on request of Chief Minister. Each member should have Indian citizenship and be at least 25 years of age (Article 173)."
     };
 
     // Section 2: Legislative Assembly Details
@@ -136,7 +136,7 @@ export default function HaryanaAdministrativeStructurePage() {
 
     // Section 5: List of Speakers Table
     const speakersList = [
-        { name: "Shanno Devi", from: "6th December, 1966", to: "17th March, 1967", notes: "First woman Speaker of India" },
+        { name: "Shanno Devi", from: "6th December, 1966", to: "17th March, 1967", notes: "First woman Speaker of a state legislative assembly in India" },
         { name: "Rao Birendra Singh", from: "17th March, 1967", to: "23rd March, 1967", notes: "Shortest term (16 days)" },
         { name: "Shri Chandra", from: "30th March, 1967", to: "19th July, 1967", notes: "-" },
         { name: "Manphool Singh", from: "20th July, 1967", to: "21st November, 1967", notes: "-" },

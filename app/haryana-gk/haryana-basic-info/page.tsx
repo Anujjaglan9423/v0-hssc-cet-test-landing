@@ -84,8 +84,8 @@ export default function HaryanaBasicInformationPage() {
             answerEnglish: "Chaudhary Bansi Lal is known as the 'Architect of Modern Haryana' and 'Iron Man of Haryana'."
         },
         {
-            questionHindi: "हरियाणा का राजकीय खेल क्या है?",
-            questionEnglish: "What is the state sport of Haryana?",
+            questionHindi: "हरियाणा किस पारंपरिक खेल के लिए प्रसिद्ध है?",
+            questionEnglish: "Which traditional sport is Haryana well known for?",
             answerHindi: "कुश्ती हरियाणा का प्रमुख पारंपरिक खेल है; राजकीय खेल की आधिकारिक घोषणा की स्वतंत्र पुष्टि इस गाइड में नहीं हुई है।",
             answerEnglish: "Wrestling is a major traditional sport in Haryana; this guide has not independently verified an official state-sport declaration."
         }
@@ -195,10 +195,10 @@ export default function HaryanaBasicInformationPage() {
     // Minimum Records - Bilingual
     const minimumRecords = [
         { categoryHindi: "सबसे कम वन क्षेत्र (ISFR-2019)", categoryEn: "Least Forest Area (ISFR-2019)", district: "पलवल (13.97 वर्ग किमी)", districtEn: "Palwal (13.97 sq. km.)" },
-        { categoryHindi: "सबसे कम क्षेत्रफल", categoryEn: "Minimum Area", district: "फरीदाबाद (741 वर्ग किमी)", districtEn: "Faridabad (741 sq. km)" },
-        { categoryHindi: "सबसे कम जनसंख्या", categoryEn: "Minimum Population", district: "पंचकूला (5,61,293)", districtEn: "Panchkula (5,61,293 persons)" },
-        { categoryHindi: "सबसे कम जनसंख्या घनत्व", categoryEn: "Minimum Population Density", district: "सिरसा (303)", districtEn: "Sirsa (303 persons/sq. km.)" },
-        { categoryHindi: "सबसे कम साक्षरता दर", categoryEn: "Minimum Literacy Rate", district: "मेवात (54.08%)", districtEn: "Mewat (54.08%)" },
+        { categoryHindi: "सबसे कम क्षेत्रफल (2011 की जिला सीमा)", categoryEn: "Minimum Area (2011 district boundaries)", district: "फरीदाबाद (741 वर्ग किमी)", districtEn: "Faridabad (741 sq. km)" },
+        { categoryHindi: "सबसे कम जनसंख्या (2011)", categoryEn: "Minimum Population (2011)", district: "पंचकूला (5,61,293)", districtEn: "Panchkula (5,61,293 persons)" },
+        { categoryHindi: "सबसे कम जनसंख्या घनत्व (2011)", categoryEn: "Minimum Population Density (2011)", district: "सिरसा (303)", districtEn: "Sirsa (303 persons/sq. km.)" },
+        { categoryHindi: "सबसे कम साक्षरता दर (2011)", categoryEn: "Minimum Literacy Rate (2011)", district: "मेवात (54.08%)", districtEn: "Mewat (54.08%)" },
         { categoryHindi: "सबसे कम सड़क लंबाई", categoryEn: "Minimum Road Length", district: "फरीदाबाद (522 किमी)", districtEn: "Faridabad (522 km.)" }
     ];
 
@@ -273,10 +273,10 @@ export default function HaryanaBasicInformationPage() {
             color: "slate"
         },
         {
-            titleHindi: "राजकीय खेल: कुश्ती",
-            titleEn: "State Sport: Wrestling",
+            titleHindi: "पारंपरिक खेल: कुश्ती",
+            titleEn: "Traditional Sport: Wrestling",
             descriptionHindi: "कुश्ती हरियाणा का प्रमुख पारंपरिक खेल है; राजकीय खेल की आधिकारिक घोषणा की स्वतंत्र पुष्टि इस गाइड में नहीं हुई है। यह एक प्रकार का द्वंद्व युद्ध है, जो बिना किसी हथियार के केवल शारीरिक बल से लड़ा जाता है। पुराणों में इसे 'मल्ल क्रीड़ा' के नाम से वर्णित किया गया है।",
-            descriptionEnglish: "Wrestling has been declared as a state sport by the Haryana Government. It is a kind of dual war, which is fought only by physical force without the help of any weapon. It is mentioned in the Puranas as 'Malla Krida'.",
+            descriptionEnglish: "Wrestling is a major traditional sport; an official state-sport designation has not been independently verified. It is a kind of dual war, which is fought only by physical force without the help of any weapon. It is mentioned in the Puranas as 'Malla Krida'.",
             icon: Trophy,
             color: "orange"
         }

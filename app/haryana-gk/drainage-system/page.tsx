@@ -42,10 +42,10 @@ export default function DrainageSystemOfHaryanaPage() {
             answerEnglish: "The major rivers of Haryana are Yamuna, Saraswati, Ghaggar, Markanda, Tangri, Chautang, Sahibi and Indori."
         },
         {
-            questionHindi: "हरियाणा का सबसे बड़ा प्राकृतिक झील कौन सा है?",
-            questionEnglish: "Which is the largest natural lake in Haryana?",
-            answerHindi: "दमदमा झील हरियाणा की सबसे बड़ी प्राकृतिक झील है, जो गुरुग्राम जिले के सोहना में स्थित है। यह 3000 एकड़ क्षेत्र में फैली हुई है।",
-            answerEnglish: "Damdama Lake is the largest natural lake in Haryana, located in Sohna of Gurugram district. It is spread over an area of 3000 acres."
+            questionHindi: "दमदमा झील कहाँ स्थित है?",
+            questionEnglish: "Where is Damdama Lake located?",
+            answerHindi: "गुरुग्राम जिला पर्यटन परिचय के अनुसार दमदमा झील सोहना से लगभग 8 किमी दूर है। इसका स्थायी क्षेत्रफल और प्राकृतिक झीलों में क्रम इस स्रोत से पुष्ट नहीं है।",
+            answerEnglish: "Gurugram district's tourism profile places Damdama Lake about 8 km from Sohna. It does not establish a fixed area or rank among natural lakes."
         },
         {
             questionHindi: "हरियाणा की सबसे बड़ी आर्द्रभूमि कौन सी है?",
@@ -60,10 +60,10 @@ export default function DrainageSystemOfHaryanaPage() {
             answerEnglish: "The ancient name of Yamuna river is 'Yami'. It originates from Yamunotri glacier on the Banderpunch range of Garhwal Himalayas of Uttarakhand."
         },
         {
-            questionHindi: "करनाल शहर का नाम किस झील के नाम पर पड़ा?",
-            questionEnglish: "After which lake is Karnal city named?",
-            answerHindi: "करना झील करनाल के निकट पर्यटन परिसर है। झील के नाम से नगर के नाम की उत्पत्ति सिद्ध नहीं होती।",
-            answerEnglish: "Karna Lake is a tourist complex near Karnal. The lake's name does not establish the city's etymology."
+            questionHindi: "करनाल जिले के इतिहास में नगर का संबंध किससे बताया गया है?",
+            questionEnglish: "What does Karnal's district history say about the city's name?",
+            answerHindi: "करनाल जिला इतिहास नगर को महाभारत के राजा कर्ण से परंपरागत रूप से जोड़ता है; झील के नाम से नगर की उत्पत्ति सिद्ध नहीं होती।",
+            answerEnglish: "Karnal's district history traditionally associates the city with Raja Karna of the Mahabharata; the lake's name does not establish its origin."
         },
         {
             questionHindi: "हरियाणा में कितने प्रकार के जल निकासी तंत्र हैं?",
@@ -178,8 +178,8 @@ export default function DrainageSystemOfHaryanaPage() {
             name: "Damdama Lake",
             locationHindi: "सोहना, गुरुग्राम",
             locationEnglish: "Sohna, Gurugram",
-            detailHindi: "यह राज्य की सबसे बड़ी प्राकृतिक झील है, जो 3000 एकड़ (लगभग 12.14 वर्ग किमी) क्षेत्र में फैली हुई है। यह गुरुग्राम जिले के सोहना में स्थित है। इसे ब्रिटिशों द्वारा वर्ष 1919 में वर्षा जल एकत्र करने के उद्देश्य से बनाया गया था। इस झील का आकार अमीबा जैसा है। राज्य सरकार इस झील की परियोजना के तहत पर्यटन को बढ़ावा दे रही है। राज्य सरकार द्वारा इस झील पर एक वाटर पोलो स्पोर्ट्स सेंटर बनाया जा रहा है। यह लगभग 190 पक्षी प्रजातियों का घर है। सर्दियों के मौसम में यहाँ कई प्रवासी पक्षी भी आते हैं।",
-            detailEnglish: "It is the largest natural lake in the state, which is spread over an area of 3000 acres (about 12.14 sq km). It is located in Sohna of Gurugram district. It was built by the British in the year 1919 for the purpose of collecting rainwater. The shape of this lake is like amoeba. The State Government is promoting tourism under the project of this lake. A Water Polo Sports Center is being constructed on this lake by the State Government. It is home to around 190 bird species. Many migratory birds also come here during winter season."
+            detailHindi: "दमदमा झील गुरुग्राम जिले में सोहना से लगभग 8 किमी दूर है। जिला पर्यटन परिचय इसकी प्राकृतिक सुंदरता तथा नौकायन जैसे पर्यटन आकर्षण का उल्लेख करता है। जलाशय क्षेत्रफल, निर्माण तिथि और पक्षी प्रजातियों की सटीक संख्या के लिए संबंधित सर्वेक्षण आवश्यक है।",
+            detailEnglish: "Damdama Lake is about 8 km from Sohna in Gurugram district. The district tourism profile and Haryana Tourism describe its scenic setting and recreation. A dated survey is needed for exact water area, construction history or bird-species counts."
         },
         {
             name: "Sultanpur Lake",
@@ -206,8 +206,8 @@ export default function DrainageSystemOfHaryanaPage() {
             name: "Karna Lake",
             locationHindi: "करनाल",
             locationEnglish: "Karnal",
-            detailHindi: "यह करनाल जिले से लगभग 5 किमी दूर राष्ट्रीय राजमार्ग संख्या 1 पर स्थित है। करना झील की दूरी चंडीगढ़ और दिल्ली से समान रूप से 125 किमी है। यह लगभग 17 एकड़ क्षेत्र में फैली हुई है। यह 1972 में बनाई गई एक मानव निर्मित झील है। इस झील का आकार वृत्त जैसा है। करनार और चक्रवर्ती इस झील के अन्य नाम हैं। करनाल शहर का नाम करना झील के नाम पर पड़ा।",
-            detailEnglish: "It is located on National Highway No. 1 about 5 km from Karnal district. The distance of Karna lake is equally 125 km from Chandigarh and Delhi. It is spread over an area of about 17 acres. It is a man-made lake created in 1972. The shape of this lake is like a circle. Karnar and Chakravati are other names of this lake. Karnal was named after the Karna lake."
+            detailHindi: "यह करनाल जिले से लगभग 5 किमी दूर राष्ट्रीय राजमार्ग संख्या 1 पर स्थित है। करना झील की दूरी चंडीगढ़ और दिल्ली से समान रूप से 125 किमी है। यह लगभग 17 एकड़ क्षेत्र में फैली हुई है। यह 1972 में बनाई गई एक मानव निर्मित झील है। इस झील का आकार वृत्त जैसा है। करनार और चक्रवर्ती इस झील के अन्य नाम हैं। जिला इतिहास करनाल को राजा कर्ण से जोड़ता है, आधुनिक झील से नहीं।",
+            detailEnglish: "It is located on National Highway No. 1 about 5 km from Karnal district. The distance of Karna lake is equally 125 km from Chandigarh and Delhi. It is spread over an area of about 17 acres. It is a man-made lake created in 1972. The shape of this lake is like a circle. Karnar and Chakravati are other names of this lake. The district's history associates Karnal with Raja Karna, not the modern lake."
         },
         {
             name: "Tilyar Lake",
@@ -512,8 +512,8 @@ export default function DrainageSystemOfHaryanaPage() {
                             <p className="text-sm text-muted-foreground">{language === "hindi" ? "घग्गर नदी की लंबाई" : "Length of Ghaggar River"}</p>
                         </div>
                         <div className="bg-card rounded-xl p-5 border text-center">
-                            <div className="text-3xl font-bold text-primary mb-2">3000 एकड़</div>
-                            <p className="text-sm text-muted-foreground">{language === "hindi" ? "दमदमा झील (सबसे बड़ी)" : "Damdama Lake (Largest Natural)"}</p>
+                            <div className="text-3xl font-bold text-primary mb-2">{language === "hindi" ? "सोहना" : "Sohna"}</div>
+                            <p className="text-sm text-muted-foreground">{language === "hindi" ? "दमदमा झील के निकट नगर" : "Town near Damdama Lake"}</p>
                         </div>
                         <div className="bg-card rounded-xl p-5 border text-center">
                             <div className="text-3xl font-bold text-primary mb-2">1016 एकड़</div>

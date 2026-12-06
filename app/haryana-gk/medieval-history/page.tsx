@@ -34,10 +34,10 @@ export default function MedievalHistoryOfHaryanaPage() {
     // FAQ data bilingual
     const faqs = [
         {
-            questionHindi: "महमूद ग़ज़नवी ने हरियाणा पर पहली बार कब आक्रमण किया था?",
-            questionEnglish: "When did Mahmud of Ghazni first attack Haryana?",
-            answerHindi: "महमूद ग़ज़नवी ने 1009 ईस्वी में थानेसर पर आक्रमण किया था। यह उसका छठा आक्रमण था और हरियाणा क्षेत्र पर पहला हमला था।",
-            answerEnglish: "Mahmud of Ghazni attacked Thanesar in 1009 AD. This was his sixth invasion and the first attack on the Haryana region."
+            questionHindi: "कर्नाल जिला गजेटियर के अनुसार थानेसर पर महमूद ग़ज़नवी का आक्रमण कब हुआ?",
+            questionEnglish: "When does the Karnal District Gazetteer date Mahmud's raid on Thanesar?",
+            answerHindi: "कर्नाल जिला गजेटियर थानेसर की लूट को 1014 ईस्वी में रखता है। अन्य कालक्रमों में वर्ष भिन्न हैं; 1009 को पहला हरियाणा आक्रमण मानना पुष्ट नहीं है।",
+            answerEnglish: "The Karnal District Gazetteer dates the sack of Thanesar to 1014 CE. Other chronologies differ; 1009 is not established here as his first raid on Haryana."
         },
         {
             questionHindi: "तराइन का प्रथम युद्ध कब और किसके बीच हुआ था?",
@@ -95,8 +95,8 @@ export default function MedievalHistoryOfHaryanaPage() {
     const mahmudInvasion = {
         titleHindi: "महमूद ग़ज़नवी का आक्रमण और तोमर शासक जयपाल",
         titleEnglish: "Invasion of Mahmud of Ghazni and Tomar Ruler Jaipala",
-        contentHindi: "महमूद ग़ज़नवी ने 1000 से 1026 ईस्वी तक 17 बार भारत पर आक्रमण किया। महमूद ग़ज़नवी ने 1009 ईस्वी में थानेसर पर आक्रमण किया। यह महमूद ग़ज़नवी का भारत पर छठा आक्रमण और हरियाणा क्षेत्र पर पहला हमला था। उस समय हरियाणा क्षेत्र (दिल्ली और हांसी) के शासक तोमर राजा जयपाल थे। महमूद ग़ज़नवी बिना किसी युद्ध के लौट गया। 1014 ईस्वी में, महमूद ग़ज़नवी ने फिर से थानेसर पर आक्रमण किया। शाहाबाद के पास मार्कंडा नदी के तट पर राजा जयपाल और महमूद ग़ज़नवी की सेनाओं के बीच युद्ध हुआ, जिसमें राजा जयपाल पराजित हुए। महमूद ग़ज़नवी ने थानेसर को लूटा। उसने पीतल से बनी चक्र स्वामी की मूर्ति को नष्ट कर दिया और विष्णु मंदिर को भी क्षतिग्रस्त कर दिया। महमूद ग़ज़नवी के आक्रमण के दौरान, उसका दरबारी कवि अल-बिरूनी भी उसके साथ था। अल-बिरूनी ने अपनी पुस्तक 'किताब-उल-हिंद' में उल्लेख किया कि थानेसर हिंदुओं के लिए एक महत्वपूर्ण केंद्र था। जयपाल ने थानेसर पर महमूद ग़ज़नवी की विजय के बाद भी 1021 ईस्वी तक इस क्षेत्र पर शासन किया।",
-        contentEnglish: "Mahmud of Ghazni invaded India 17 times from 1000 to 1026 AD. Mahmud of Ghazni attacked Thanesar in 1009 AD. This was Mahmud of Ghazni's sixth invasion of India and the first attack on Haryana region. At this time, the ruler of Haryana region (Delhi and Hansi) was Tomar King Jaipala. Mahmud of Ghazni returned without any war. In 1014 AD, Mahmud of Ghazni attacked again on Thanesar. There was a war between the armies of King Jaipala and Mahmud of Ghazni on the banks of Markanda river near Shahabad, in which King Jaipala was defeated. Mahmud of Ghazni looted Thanesar. He destroyed the sculpture of Chakra Swami made of bronze and also damaged the Vishnu temple. During the invasion of Mahmud of Ghazni, his court poet, Al-Biruni was also with him. Al-Biruni in his book 'Kitab-ul-Hind', mentioned that Thanesar was an important centre for Hindus. Jaipala ruled this region till 1021 AD even after Thanesar was conquered by Mahmud of Ghazni."
+        contentHindi: "कर्नाल जिला गजेटियर के अनुसार महमूद ग़ज़नवी ने 1014 ईस्वी में थानेसर को लूटा। मध्यकालीन कालक्रमों में अभियान की तिथि का अंतर मिलता है। अल-बिरूनी का भारत संबंधी ग्रंथ भारतीय धार्मिक और बौद्धिक परंपराओं के अध्ययन का महत्वपूर्ण स्रोत है। जयपाल और स्थानीय तोमर शासकों की पहचान को बिना मूल स्रोत के एक न मानें।",
+        contentEnglish: "The Karnal District Gazetteer dates Mahmud's sack of Thanesar to 1014 CE. Medieval chronologies differ on the expedition date. Al-Biruni's study of India is a major source for Indian religious and intellectual traditions. Do not conflate the Hindu Shahi ruler Jayapala with local Tomara rulers without a primary source."
     };
 
     // Masud and Mawdud

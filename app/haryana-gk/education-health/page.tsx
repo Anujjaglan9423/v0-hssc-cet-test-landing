@@ -59,19 +59,19 @@ export default function HaryanaEducationHealthPage() {
         {
             questionHindi: "हरियाणा की साक्षरता दर क्या है?",
             questionEnglish: "What is the literacy rate of Haryana?",
-            answerHindi: "जनगणना 2011 के अनुसार, हरियाणा की साक्षरता दर 75.55% है, जिसमें पुरुष साक्षरता दर 84.06% और महिला साक्षरता दर 65.94% है। हरियाणा साक्षरता के मामले में देश में 22वें स्थान पर है। गुरुग्राम की साक्षरता दर सबसे अधिक 84.7% है, और मेवात की सबसे कम 54.1% है।",
-            answerEnglish: "According to Census 2011, Haryana has a literacy rate of 75.55%, with male literacy rate of 84.06% and female literacy rate of 65.94%. Haryana ranks 22nd in the country in terms of literacy. Gurugram has the highest literacy rate i.e. 84.7%, and Mewat has the lowest literacy rate i.e. 54.1%."
+            answerHindi: "जनगणना 2011 के अनुसार, हरियाणा की साक्षरता दर 75.55% है, जिसमें पुरुष साक्षरता दर 84.06% और महिला साक्षरता दर 65.94% है। हरियाणा साक्षरता के मामले में देश में 22वें स्थान पर है। गुरुग्राम की साक्षरता दर सबसे अधिक 84.70% थी, और नूंह (तब मेवात) की सबसे कम 54.08% थी; ये 2011 की जिला सीमाएँ हैं।",
+            answerEnglish: "According to Census 2011, Haryana has a literacy rate of 75.55%, with male literacy rate of 84.06% and female literacy rate of 65.94%. Haryana ranks 22nd in the country in terms of literacy. Gurugram has the highest literacy rate i.e. 84.70%, and Nuh (then Mewat) had the lowest literacy rate, 54.08%, on 2011 district boundaries."
         },
         {
             questionHindi: "हरियाणा में कितने राज्य विश्वविद्यालय हैं?",
             questionEnglish: "How many State Universities are there in Haryana?",
-            answerHindi: "हरियाणा उच्च शिक्षा विभाग के अनुसार, राज्य में वर्तमान में 18 राज्य विश्वविद्यालय, 24 निजी विश्वविद्यालय और 1 केंद्रीय विश्वविद्यालय हैं। राज्य का पहला विश्वविद्यालय कुरुक्षेत्र विश्वविद्यालय है जिसकी स्थापना 11 जनवरी, 1956 को हुई थी।",
+            answerHindi: "विश्वविद्यालयों की संख्या रिपोर्ट वर्ष और वर्गीकरण पर निर्भर है; वर्तमान संख्या उच्च शिक्षा विभाग की निर्देशिका से देखें। राज्य का पहला विश्वविद्यालय कुरुक्षेत्र विश्वविद्यालय है जिसकी स्थापना 11 जनवरी, 1956 को हुई थी।",
             answerEnglish: "University totals depend on the reporting date and classification; consult the Higher Education Department's current directory rather than memorising an undated count. The first university of the state is Kurukshetra University, established on 11th January, 1956."
         },
         {
-            questionHindi: "हरियाणा में प्राथमिक और माध्यमिक शिक्षा के लिए कौन-कौन सी केंद्रीय योजनाएं चल रही हैं?",
-            questionEnglish: "What central schemes are running for primary and secondary education in Haryana?",
-            answerHindi: "हरियाणा में प्राथमिक और माध्यमिक शिक्षा के लिए प्रमुख केंद्रीय योजनाएं हैं: बेटी बचाओ बेटी पढ़ाओ (22 जनवरी 2015 को पानीपत से शुरू), आरोही मॉडल स्कूल (2011-12), राष्ट्रीय माध्यमिक शिक्षा अभियान (2009), सर्व शिक्षा अभियान (2001), और मध्याह्न भोजन योजना (15 अगस्त 1995)।",
+            questionHindi: "प्राथमिक और माध्यमिक शिक्षा से जुड़े ऐतिहासिक योजना आरंभ वर्ष कौन से हैं?",
+            questionEnglish: "What are the historical launch references for primary and secondary education schemes?",
+            answerHindi: "प्राथमिक और माध्यमिक शिक्षा से संबंधित ऐतिहासिक योजना आरंभ वर्ष हैं: बेटी बचाओ बेटी पढ़ाओ (22 जनवरी 2015 को पानीपत से शुरू), आरोही मॉडल स्कूल (2011-12), राष्ट्रीय माध्यमिक शिक्षा अभियान (2009), सर्व शिक्षा अभियान (2001), और मध्याह्न भोजन योजना (15 अगस्त 1995)। SSA, RMSA और शिक्षक शिक्षा को 2018–19 से समग्र शिक्षा में एकीकृत किया गया।",
             answerEnglish: "Historical scheme launch references for primary and secondary education include: Beti Bachao Beti Padhao (launched 22nd January 2015 at Panipat), Aarohi Model School (2011-12), Rashtriya Madhyamik Shiksha Abhiyan (2009), Sarva Shiksha Abhiyan (2001), and Mid-day Meal Scheme (15th August 1995). SSA, RMSA and Teacher Education were integrated into Samagra Shiksha from 2018–19."
         },
         {
@@ -81,7 +81,7 @@ export default function HaryanaEducationHealthPage() {
             answerEnglish: "There are currently two Sainik Schools in Haryana - one in Kunjipura village, Karnal district (established 1961, first Sainik School in Haryana) and second in Rewari district (established 20th August 2008). Another Sainik School is being set up in Matanhail village of Jhajjar district."
         },
         {
-            questionHindi: "हरियाणा में स्वास्थ्य सेवाओं की वर्तमान स्थिति क्या है?",
+            questionHindi: "आर्थिक सर्वेक्षण 2020–21 में स्वास्थ्य सेवाओं के क्या आँकड़े थे?",
             questionEnglish: "What health-service figures were reported in the Economic Survey 2020–21?",
             answerHindi: "आर्थिक सर्वेक्षण 2020-21 के अनुसार, हरियाणा में 68 अस्पताल, 133 सामुदायिक स्वास्थ्य केंद्र, 537 प्राथमिक स्वास्थ्य केंद्र, 2655 उप-स्वास्थ्य केंद्र और 7 ट्रॉमा सेंटर कार्यरत हैं। राज्य में 5 सरकारी मेडिकल कॉलेज, 1 सरकारी डेंटल कॉलेज और 13 सरकारी नर्सिंग कॉलेज स्थित हैं।",
             answerEnglish: "According to Economic Survey 2020-21, 68 hospitals, 133 Community Health Centers, 537 Primary Health Centers, 2655 Sub Health Centers and 7 Trauma Centers are functioning in Haryana. There are 5 Government Medical Colleges, 1 Government Dental College and 13 Government Nursing Colleges in the state."
@@ -654,7 +654,7 @@ export default function HaryanaEducationHealthPage() {
                             </table>
                         </div>
                         <p className="text-sm text-muted-foreground mt-3">
-                            {language === "hindi" ? "नोट: राज्य में कुल 18 राज्य विश्वविद्यालय, 24 निजी विश्वविद्यालय और 1 केंद्रीय विश्वविद्यालय हैं।" : "Note: Total 18 State Universities, 24 Private Universities and 1 Central University in the state."}
+                            {language === "hindi" ? "नोट: वर्तमान विश्वविद्यालय संख्या के लिए उच्च शिक्षा विभाग की दिनांकित निर्देशिका देखें।" : "Note: Use the dated Higher Education Department directory for current university counts."}
                         </p>
                     </div>
 

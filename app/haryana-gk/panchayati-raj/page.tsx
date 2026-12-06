@@ -188,10 +188,10 @@ export default function HaryanaLocalSelfGovernmentPage() {
 
     // Awards
     const awards = [
-        { name: "Best Performing Panchayat Award", amount: "₹5 लाख", description: "हरियाणा के प्रत्येक जिले में सर्वश्रेष्ठ प्रदर्शन करने वाले गाँव को दिया जाता है" },
-        { name: "Chaudhary Devi Lal Award", amount: "₹10 लाख", description: "हरियाणा राज्य के सर्वश्रेष्ठ ग्राम पंचायत को दिया जाता है" },
-        { name: "Zila Parishad Awards", amount: "₹8 लाख, ₹5 लाख, ₹3 लाख", description: "राज्य में सर्वश्रेष्ठ प्रदर्शन करने वाली तीन जिला परिषदों को पुरस्कृत किया जाता है" },
-        { name: "Cleanest Village Award", amount: "₹5 लाख", description: "सबसे स्वच्छ गाँव को दिया जाता है जहाँ खुले में शौच नहीं होता है" }
+        { name: "Best Performing Panchayat Award", amount: "₹5 लाख", descriptionHindi: "हरियाणा के प्रत्येक जिले में सर्वश्रेष्ठ प्रदर्शन करने वाले गाँव को दिया जाता है", description: "Award for a best-performing village in each district, as described in the historical scheme" },
+        { name: "Chaudhary Devi Lal Award", amount: "₹10 लाख", descriptionHindi: "हरियाणा राज्य के सर्वश्रेष्ठ ग्राम पंचायत को दिया जाता है", description: "Award for a best-performing Gram Panchayat in Haryana" },
+        { name: "Zila Parishad Awards", amount: "₹8 लाख, ₹5 लाख, ₹3 लाख", descriptionHindi: "राज्य में सर्वश्रेष्ठ प्रदर्शन करने वाली तीन जिला परिषदों को पुरस्कृत किया जाता है", description: "Award for the three best-performing Zila Parishads" },
+        { name: "Cleanest Village Award", amount: "₹5 लाख", descriptionHindi: "सबसे स्वच्छ गाँव को दिया जाता है जहाँ खुले में शौच नहीं होता है", description: "Award for a clean village with no open defecation" }
     ];
 
     // New Projects
@@ -460,7 +460,7 @@ export default function HaryanaLocalSelfGovernmentPage() {
                                 <div key={idx} className="bg-card rounded-xl p-4 border">
                                     <h3 className="font-semibold">{award.name}</h3>
                                     <p className="text-sm text-green-600 font-medium">{award.amount}</p>
-                                    <p className="text-xs text-muted-foreground mt-1">{language === "hindi" ? award.description : award.description}</p>
+                                    <p className="text-xs text-muted-foreground mt-1">{language === "hindi" ? award.descriptionHindi : award.description}</p>
                                 </div>
                             ))}
                         </div>

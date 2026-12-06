@@ -67,13 +67,13 @@ export default function HaryanviLanguageLiteraturePage() {
         {
             questionHindi: "हरियाणा में कौन-कौन सी भाषाएँ बोली जाती हैं?",
             questionEnglish: "Which languages are spoken in Haryana?",
-            answerHindi: "हरियाणा में आम तौर पर हरियाणवी, हिंदी, पंजाबी, उर्दू और अंग्रेजी भाषाएँ बोली जाती हैं। हरियाणा एक हिंदी भाषी राज्य है। हिंदी राज्य की आधिकारिक भाषा है और राज्य की 89% आबादी हिंदी भाषी है। पंजाबी राज्य की दूसरी आधिकारिक भाषा है।",
+            answerHindi: "हरियाणा में आम तौर पर हरियाणवी, हिंदी, पंजाबी, उर्दू और अंग्रेजी भाषाएँ बोली जाती हैं। हरियाणा एक हिंदी भाषी राज्य है। हरियाणा राजभाषा अधिनियम 1969 के अनुसार हिंदी राजभाषा है। भाषा बोलने वालों का प्रतिशत जनगणना वर्ष और वर्गीकरण पर निर्भर है। पंजाबी राज्य की दूसरी आधिकारिक भाषा है।",
             answerEnglish: "Generally, Haryanvi, Hindi, Punjabi, Urdu, and English languages are spoken in Haryana. Haryana is a Hindi speaking state. Hindi is the official language under the Haryana Official Language Act, 1969. Language-population shares require a specified census year and language classification. Punjabi is the second official language in the state."
         },
         {
             questionHindi: "हरियाणवी भाषा को और किन नामों से जाना जाता है?",
             questionEnglish: "By what other names is the Haryanvi language known?",
-            answerHindi: "हरियाणवी भाषा को स्थानीय रूप से 'हरियाणवी' कहा जाता है। इसका लोक भाषाई रूप खड़ी बोली का पर्याय माना जाता है। इसे 'बांगरू' या 'जाटू' के नाम से भी जाना जाता है। ब्रिटिश भाषाविद् डॉ. ग्रियर्सन हरियाणवी भाषा को 'बांगरू' कहते हैं।",
+            answerHindi: "हरियाणवी भाषा को स्थानीय रूप से 'हरियाणवी' कहा जाता है। यह क्षेत्रीय भाषिक रूप है; बोलियों के वर्गीकरण में मतभेद हो सकते हैं। इसे 'बांगरू' या 'जाटू' के नाम से भी जाना जाता है। ब्रिटिश भाषाविद् डॉ. ग्रियर्सन हरियाणवी भाषा को 'बांगरू' कहते हैं।",
             answerEnglish: "Haryanvi is a regional speech variety distinct from the standard official form of Hindi; dialect classifications vary. It is also known as Bangaru or Jatu. British linguist Dr. Grierson calls the Haryanvi language Bangaru."
         },
         {
@@ -116,7 +116,7 @@ export default function HaryanviLanguageLiteraturePage() {
 
     // Languages of Haryana
     const languages = [
-        { name: "Hindi", nameHindi: "हिंदी", status: "Official Language (89% population)", statusHindi: "आधिकारिक भाषा (89% जनसंख्या)" },
+        { name: "Hindi", nameHindi: "हिंदी", status: "Official language", statusHindi: "आधिकारिक भाषा" },
         { name: "Punjabi", nameHindi: "पंजाबी", status: "Second Official Language", statusHindi: "द्वितीय आधिकारिक भाषा" },
         { name: "Haryanvi", nameHindi: "हरियाणवी", status: "Local dialect (Bangaru/Jatu)", statusHindi: "स्थानीय बोली (बांगरू/जाटू)" },
         { name: "Urdu", nameHindi: "उर्दू", status: "Literary language", statusHindi: "साहित्यिक भाषा" },
@@ -937,8 +937,8 @@ export default function HaryanviLanguageLiteraturePage() {
                             <p className="text-sm text-muted-foreground">{language === "hindi" ? "प्रमुख बोलियाँ" : "Major Dialects"}</p>
                         </div>
                         <div className="bg-card rounded-xl p-5 border text-center">
-                            <div className="text-3xl font-bold text-amber-600 mb-2">89%</div>
-                            <p className="text-sm text-muted-foreground">{language === "hindi" ? "हिंदी भाषी जनसंख्या" : "Hindi Speaking Population"}</p>
+                            <div className="text-3xl font-bold text-amber-600 mb-2">1969</div>
+                            <p className="text-sm text-muted-foreground">{language === "hindi" ? "हरियाणा राजभाषा अधिनियम" : "Haryana Official Language Act"}</p>
                         </div>
                         <div className="bg-card rounded-xl p-5 border text-center">
                             <div className="text-3xl font-bold text-amber-600 mb-2">10</div>

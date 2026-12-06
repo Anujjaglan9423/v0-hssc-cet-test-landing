@@ -56,14 +56,14 @@ export default function HaryanaJudiciaryPage() {
         {
             questionHindi: "हरियाणा में पहला स्थायी लोक अदालत कब और कहाँ स्थापित किया गया?",
             questionEnglish: "When and where was the first Permanent Lok Adalat established in Haryana?",
-            answerHindi: "हरियाणा का पहला स्थायी लोक अदालत 7 अगस्त, 1998 को चंडीगढ़ में स्थापित किया गया था।",
-            answerEnglish: "The first Permanent Lok Adalat of Haryana was set up on 7th August, 1998 in Chandigarh."
+            answerHindi: "1998 में पहली स्थायी लोक अदालत का दावा वर्तमान HALSA निर्देशिका से पुष्ट नहीं है। सामान्य लोक अदालत और सार्वजनिक उपयोगिता सेवाओं की स्थायी लोक अदालत अलग हैं।",
+            answerEnglish: "The 1998 first-PLA claim is not confirmed by HALSA's current directory. Distinguish ordinary Lok Adalats from Permanent Lok Adalats for public utility services."
         },
         {
             questionHindi: "हरियाणा में कितने स्थायी लोक अदालत हैं?",
             questionEnglish: "How many Permanent Lok Adalats are there in Haryana?",
-            answerHindi: "पुरानी सूची में 11 स्थान दर्ज थे; वर्तमान संख्या के लिए हरियाणा राज्य विधिक सेवा प्राधिकरण की नवीनतम निर्देशिका देखें।",
-            answerEnglish: "An older list recorded 11 locations; consult the current Haryana State Legal Services Authority directory for the present count."
+            answerHindi: "HALSA के 2 फरवरी 2026 को अद्यतन PLA/PUS पृष्ठ पर सार्वजनिक उपयोगिता सेवाओं के लिए 15 कार्यरत स्थायी लोक अदालतें और छह अन्य स्थानों पर कैंप अदालतें दर्ज हैं। यह दिनांकित सूची है, प्रत्येक वर्तमान प्रशासनिक जिले की अदालतों की संख्या नहीं।",
+            answerEnglish: "HALSA's PLA/PUS page, updated 2 February 2026, reports 15 functional Permanent Lok Adalats for public utility services and camp courts at six further stations. This directory is dated, not a count of courts in every present administrative district."
         },
         {
             questionHindi: "हरियाणा में पर्यावरण न्यायालय कहाँ-कहाँ स्थापित किए गए हैं?",
@@ -80,8 +80,8 @@ export default function HaryanaJudiciaryPage() {
         {
             questionHindi: "हरियाणा राज्य विधिक सेवा प्राधिकरण का मुख्यालय कहाँ है?",
             questionEnglish: "Where is the headquarters of Haryana State Legal Services Authority?",
-            answerHindi: "हरियाणा राज्य विधिक सेवा प्राधिकरण का मुख्यालय चंडीगढ़ में है।",
-            answerEnglish: "The headquarters of Haryana State Legal Services Authority is in Chandigarh."
+            answerHindi: "हरियाणा राज्य विधिक सेवा प्राधिकरण का मुख्यालय सेक्टर 14, पंचकूला में है।",
+            answerEnglish: "Haryana State Legal Services Authority is based at Institutional Plot 9, Sector 14, Panchkula."
         },
         {
             questionHindi: "हरियाणा पुलिस में सबसे ऊंचा पद कौन सा है?",
@@ -259,8 +259,8 @@ export default function HaryanaJudiciaryPage() {
     const lokAdalats = {
         titleHindi: "लोक अदालतें",
         titleEnglish: "Lok Adalats",
-        contentHindi: "अनुच्छेद 39(A) को 1976 में 42वें संशोधन के माध्यम से राज्य नीति के निदेशक सिद्धांतों में जोड़ा गया था। इस अनुच्छेद में कमजोर वर्गों के लिए मुफ्त कानूनी सहायता का प्रावधान है। लोक अदालतों को विधिक सेवा प्राधिकरण अधिनियम 1987 के तहत वैधानिक दर्जा दिया गया है। हरियाणा का पहला स्थायी लोक अदालत 7 अगस्त, 1998 को चंडीगढ़ में स्थापित किया गया था। पुरानी सूची में 11 स्थान दर्ज थे; वर्तमान संख्या के लिए हरियाणा राज्य विधिक सेवा प्राधिकरण की नवीनतम निर्देशिका देखें। सभी जिलों में लोक अदालतें कार्यरत हैं, जिनमें एक न्यायाधीश, एक अधिवक्ता और एक सामाजिक कार्यकर्ता होते हैं।",
-        contentEnglish: "Article 39(A) has been added in the Directive Principles of State Policy through the 42nd Amendment to the Indian Constitution in 1976. This article has a provision of free legal aid for weaker sections. Lok Adalats are given statutory status under the Legal Services Authorities Act 1987. First Permanent Lok Adalat of Haryana was set up on 7th August, 1998 in Chandigarh. An older list recorded 11 locations; the present count needs a current directory. In all the districts of Haryana, Lok Adalats are functional which consist of one judge, one advocate and one social worker."
+        contentHindi: "अनुच्छेद 39(A) को 1976 में 42वें संशोधन के माध्यम से राज्य नीति के निदेशक सिद्धांतों में जोड़ा गया था। इस अनुच्छेद में कमजोर वर्गों के लिए मुफ्त कानूनी सहायता का प्रावधान है। लोक अदालतों को विधिक सेवा प्राधिकरण अधिनियम 1987 के तहत वैधानिक दर्जा दिया गया है। 1998 में पहली स्थायी लोक अदालत का दावा वर्तमान HALSA निर्देशिका से पुष्ट नहीं है। सामान्य लोक अदालत और सार्वजनिक उपयोगिता सेवाओं की स्थायी लोक अदालत अलग हैं। HALSA के 2 फरवरी 2026 को अद्यतन PLA/PUS पृष्ठ पर सार्वजनिक उपयोगिता सेवाओं के लिए 15 कार्यरत स्थायी लोक अदालतें और छह अन्य स्थानों पर कैंप अदालतें दर्ज हैं। यह दिनांकित सूची है, प्रत्येक वर्तमान प्रशासनिक जिले की अदालतों की संख्या नहीं। सभी जिलों में लोक अदालतें कार्यरत हैं, जिनमें एक न्यायाधीश, एक अधिवक्ता और एक सामाजिक कार्यकर्ता होते हैं।",
+        contentEnglish: "Article 39(A) has been added in the Directive Principles of State Policy through the 42nd Amendment to the Indian Constitution in 1976. This article has a provision of free legal aid for weaker sections. Lok Adalats are given statutory status under the Legal Services Authorities Act 1987. Ordinary Lok Adalats and Permanent Lok Adalats for public utility services are distinct. HALSA's PLA/PUS page (updated 2 February 2026) records 15 functional permanent Lok Adalats and six camp stations. In all the districts of Haryana, Lok Adalats are functional which consist of one judge, one advocate and one social worker."
     };
 
     // Section 10: Police Administration
@@ -651,8 +651,8 @@ export default function HaryanaJudiciaryPage() {
                             <p className="text-xs text-muted-foreground">{language === "hindi" ? "उच्च न्यायालय न्यायाधीश" : "High Court Judges"}</p>
                         </div>
                         <div className="bg-card rounded-xl p-4 border text-center">
-                            <div className="text-xl font-bold text-indigo-600">11</div>
-                            <p className="text-xs text-muted-foreground">{language === "hindi" ? "स्थायी लोक अदालत" : "Permanent Lok Adalats"}</p>
+                            <div className="text-xl font-bold text-indigo-600">15</div>
+                            <p className="text-xs text-muted-foreground">{language === "hindi" ? "स्थायी लोक अदालतें (HALSA, फरवरी 2026)" : "Functional PLAs (HALSA, Feb 2026)"}</p>
                         </div>
                         <div className="bg-card rounded-xl p-4 border text-center">
                             <div className="text-xl font-bold text-indigo-600">2</div>
