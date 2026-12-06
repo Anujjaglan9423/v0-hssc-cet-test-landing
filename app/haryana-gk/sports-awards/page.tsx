@@ -231,6 +231,7 @@ export default function HaryanaSportsPage() {
     return (
         <div className="min-h-screen bg-background">
             <FooterLinkNavbar />
+            <main id="main-content" lang={language === "hindi" ? "hi" : "en"}>
 
             {/* Hero Section */}
             <section className="pt-28 pb-16 md:pt-36 md:pb-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-orange-50 dark:from-orange-950/20 to-background relative overflow-hidden">
@@ -665,6 +666,9 @@ export default function HaryanaSportsPage() {
                                 className="rounded-xl border bg-card overflow-hidden shadow-sm hover:shadow-md transition-all duration-200"
                             >
                                 <button
+                                    type="button"
+                                    aria-expanded={openFaq === index}
+                                    aria-controls={`faq-answer-${index}`}
                                     onClick={() => setOpenFaq(openFaq === index ? null : index)}
                                     className="w-full flex items-center justify-between p-5 md:p-6 text-left hover:bg-muted/30 transition-colors"
                                 >
@@ -675,8 +679,7 @@ export default function HaryanaSportsPage() {
                                     />
                                 </button>
                                 <div
-                                    className={`overflow-hidden transition-all duration-300 ease-in-out ${openFaq === index ? "max-h-96" : "max-h-0"
-                                        }`}
+                                    id={`faq-answer-${index}`} hidden={openFaq !== index} className="overflow-hidden"
                                 >
                                     <div className="px-5 pb-5 md:px-6 md:pb-6 pt-0 border-t">
                                         <p className="text-muted-foreground leading-relaxed pt-4">
@@ -727,6 +730,7 @@ export default function HaryanaSportsPage() {
             </section>
 
             <BatchTwoRevision slug="sports-awards" />
+            </main>
             <FooterLinkFooter />
         </div>
     );
