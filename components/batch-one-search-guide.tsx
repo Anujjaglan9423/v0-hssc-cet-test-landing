@@ -12,11 +12,22 @@ export default function BatchOneSearchGuide({ path, children }: {
 
   return (
     <section aria-label="Bilingual revision notes" className="batch-guidance mx-auto max-w-6xl space-y-6 px-4 py-8 sm:px-6">
+      {lesson.extra.length > 0 && (
+        <fieldset className="flex flex-wrap gap-x-5 gap-y-2">
+          <legend className="mb-1 font-semibold">Lesson language · <span lang="hi">पाठ की भाषा</span></legend>
+          {["both", "en", "hi"].map((value, i) => (
+            <label key={value} className="inline-flex min-h-11 cursor-pointer items-center gap-2">
+              <input type="radio" name="lesson-language" value={value} defaultChecked={i === 0} />
+              {["Both / दोनों", "English", "हिन्दी"][i]}
+            </label>
+          ))}
+        </fieldset>
+      )}
       {[
         {question: [item.question, item.questionHi], points: [[item.answer, item.answerHi]]},
-        lesson
+        lesson, ...lesson.extra
       ].map(({ question, points }) => (
-        <section key={question[0]} className="grid gap-6 rounded-2xl border bg-card p-5 sm:p-7 md:grid-cols-2">
+        <section key={question[0]} className="lesson-pair grid gap-6 rounded-2xl border bg-card p-5 sm:p-7 md:grid-cols-2">
           {["en", "hi"].map((lang, i) => (
             <div lang={lang} key={lang} className="min-w-0 space-y-3">
               <h2 className="text-xl font-semibold leading-relaxed">{question[i]}</h2>

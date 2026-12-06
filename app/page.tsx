@@ -24,6 +24,8 @@ import type { Testimonial } from "@/components/testimonials-section";
 
 const SITE_URL = "https://cettest.site";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = withPageMetadata(
   {
     title: "Haryana CET, UKSSSC and SSC Exam Practice",

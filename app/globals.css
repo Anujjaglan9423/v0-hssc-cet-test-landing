@@ -319,3 +319,11 @@ body:has(.batch-guidance) {
 .gk-chapters :where(.inline-flex, [data-slot="button"]) {
   max-width: 100%;
 }
+
+.batch-guidance:has(input[name="lesson-language"][value="hi"]:checked) .lesson-pair > [lang="en"],
+.batch-guidance:has(input[name="lesson-language"][value="en"]:checked) .lesson-pair > [lang="hi"] {
+  display: none;
+}
+.batch-guidance:has(input[name="lesson-language"]:checked:not([value="both"])) .lesson-pair {
+  grid-template-columns: minmax(0, 1fr);
+}

@@ -1,6 +1,6 @@
 "use client"
 
-import BatchOneSearchGuide from "@/components/batch-one-search-guide";
+
 import { useCallback, useEffect, useMemo, useState } from "react"
 import { Card, CardContent } from "@/components/ui/card"
 import AgencyLogo from "@/components/agency-logo"
@@ -168,7 +168,7 @@ const faqs = [
   },
 ]
 
-export default function MockTestClient({ initialCategories = [], initialKey = "haryana", categoryPage = false, initialExams = [], initialTests = [] }: { initialCategories?: Category[]; initialKey?: TabKey; categoryPage?: boolean; initialExams?: Exam[]; initialTests?: MockTest[] }) {
+export default function MockTestClient({ guide, initialCategories = [], initialKey = "haryana", categoryPage = false, initialExams = [], initialTests = [] }: { guide?: React.ReactNode; initialCategories?: Category[]; initialKey?: TabKey; categoryPage?: boolean; initialExams?: Exam[]; initialTests?: MockTest[] }) {
   const router = useRouter()
   const activeKey = initialKey
   const [categories, setCategories] = useState<Category[]>(initialCategories)
@@ -621,7 +621,7 @@ export default function MockTestClient({ initialCategories = [], initialKey = "h
             <a href="#exam-categories" className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-primary px-5 text-sm font-semibold text-primary-foreground hover:bg-primary/90">Browse mock tests <ArrowRight aria-hidden="true" className="h-4 w-4" /></a>
           </div>
         </section>
-        <BatchOneSearchGuide path={categoryPage ? `/mock-test/${initialKey}` : "/mock-test"} />
+        {guide}
       </main>
       <FooterLinkFooter />
     </div>

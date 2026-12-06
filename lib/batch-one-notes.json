@@ -11,7 +11,8 @@
       ]
     ],
     "references": [],
-    "drill": []
+    "drill": [],
+    "extra": []
   },
   "/exams/uksssc": {
     "question": [
@@ -47,6 +48,24 @@
         "Compare the subject list first. A typing requirement needs a separate timed drill.",
         "पहले विषय मिलाएँ। टाइपिंग की शर्त हो तो उसका समयबद्ध अभ्यास अलग करें।"
       ]
+    ],
+    "extra": [
+      {
+        "question": [
+          "Which Uttarakhand topics carry over between exams?",
+          "उत्तराखंड के कौन-से विषय अलग परीक्षाओं में काम आते हैं?"
+        ],
+        "points": [
+          [
+            "Geography. Mark river basins, districts and protected areas on a blank map. Reverse each pair and test yourself from the place name alone.",
+            "भूगोल। खाली नक्शे पर नदी घाटियाँ, जिले और संरक्षित क्षेत्र दिखाएँ। फिर केवल स्थान का नाम देखकर उसकी विशेषता याद करें।"
+          ],
+          [
+            "History and administration. Build a timeline of the state movement and a chart of local institutions. Keep UKPSC notices separate from UKSSSC advertisements even when topics overlap.",
+            "इतिहास और प्रशासन। राज्य आंदोलन की समयरेखा व स्थानीय संस्थाओं की तालिका बनाएँ। विषय समान हों तब भी UKPSC और UKSSSC के विज्ञापन अलग रखें।"
+          ]
+        ]
+      }
     ]
   },
   "/haryana-gk": {
@@ -70,7 +89,8 @@
         "https://haryanaforest.gov.in/protected-area/"
       ]
     ],
-    "drill": []
+    "drill": [],
+    "extra": []
   },
   "/haryana-gk/district-profile": {
     "question": [
@@ -106,6 +126,24 @@
         "Faridabad. Sort by population, not by area. Bhiwani led by area on those boundaries.",
         "फरीदाबाद। उस समय की सीमाओं पर क्षेत्रफल में भिवानी सबसे बड़ा था।"
       ]
+    ],
+    "extra": [
+      {
+        "question": [
+          "Which districts led Haryana in Census 2011?",
+          "जनगणना 2011 में हरियाणा के कौन-से जिले आगे थे?"
+        ],
+        "points": [
+          [
+            "Area and population give different answers. Bhiwani led by area and Faridabad by population. Compare population density, rather than population alone, to identify a more crowded district.",
+            "क्षेत्रफल में भिवानी और जनसंख्या में फरीदाबाद आगे था। भीड़ का आकलन करने के लिए केवल जनसंख्या की जगह घनत्व की तुलना करें।"
+          ],
+          [
+            "Use the table to compare sex ratios. A ratio of 873 means 873 females per 1,000 males. The female share is 873 ÷ 1,873, about 46.6%.",
+            "तालिका से लिंगानुपातों की तुलना करें। 873 का अर्थ प्रति 1,000 पुरुषों पर 873 महिलाएँ है। महिला हिस्सेदारी 873 ÷ 1,873 यानी लगभग 46.6% है।"
+          ]
+        ]
+      }
     ]
   },
   "/uksssc-police-constable-syllabus": {
@@ -154,6 +192,24 @@
         "70. Four wrong answers cancel one correct answer under 84/2026.",
         "70। विज्ञापन 84/2026 में चार गलत उत्तरों पर एक सही उत्तर जितना अंक कटता है।"
       ]
+    ],
+    "extra": [
+      {
+        "question": [
+          "Where is the UKSSSC constable subject list?",
+          "UKSSSC आरक्षी की विषय सूची कहाँ मिलेगी?"
+        ],
+        "points": [
+          [
+            "Open the commission’s syllabus index and match वर्दीधारी सिपाही or आरक्षी, the unit and advertisement 84/2026. As of 6 December 2026, CET TEST has not verified a separate subject-weight table for this recruitment. The graduate-level 20/40/40 split for other posts does not establish this paper’s split.",
+            "आयोग की पाठ्यक्रम सूची में वर्दीधारी सिपाही या आरक्षी, इकाई और विज्ञापन 84/2026 मिलाएँ। 6 दिसंबर 2026 तक CET TEST ने इस भर्ती की अलग विषयवार अंक तालिका की पुष्टि नहीं की है। स्नातक स्तर का 20/40/40 विभाजन इस पेपर पर स्वतः लागू नहीं होता।"
+          ],
+          [
+            "Build two checklists. For written revision, record the topic, attempts and errors. For physical screening, record the event, qualifying standard and applicable category directly from the notice.",
+            "दो सूचियाँ बनाएँ। लिखित अभ्यास में विषय, प्रयास और गलतियाँ लिखें। शारीरिक परीक्षण में विज्ञापन से स्पर्धा, अर्हता मानक और श्रेणी लिखें।"
+          ]
+        ]
+      }
     ]
   },
   "/haryana-gk/national-parks": {
@@ -198,6 +254,24 @@
         "Abubshahar in Sirsa, 11,530.56 hectares. Compare sanctuary entries separately from parks and community reserves.",
         "सिरसा का अबूबशहर, 11,530.56 हेक्टेयर। अभयारण्यों की तुलना उद्यानों और सामुदायिक रिज़र्व से अलग करें।"
       ]
+    ],
+    "extra": [
+      {
+        "question": [
+          "Which Haryana district has each wildlife sanctuary?",
+          "हरियाणा के अभयारण्य किस जिले में हैं?"
+        ],
+        "points": [
+          [
+            "Jhajjar has Bhindawas and Khaparwas. Panchkula has Bir Shikargah and Khol Hi-Raitan. In district-matching questions, both entries in each pair can be correct.",
+            "झज्जर में भिंडावास और खापड़वास हैं। पंचकूला में बीड़ शिकारगाह और खोल ही-रायतान हैं। जिला मिलान में दोनों नाम सही हो सकते हैं।"
+          ],
+          [
+            "The register also lists Chhilchhila in Kurukshetra, Nahar in Rewari, Abubshahar in Sirsa and Kalesar in Yamunanagar. Kalesar occurs in both the park and sanctuary lists.",
+            "सूची में छिलछिला–कुरुक्षेत्र, नाहड़–रेवाड़ी, अबूबशहर–सिरसा और कलेसर–यमुनानगर भी हैं। कलेसर का नाम उद्यान और अभयारण्य दोनों सूचियों में है।"
+          ]
+        ]
+      }
     ]
   },
   "/exams/haryana": {
@@ -234,6 +308,24 @@
         "No. Under 01/2026, measurements and screening precede the separate police knowledge test.",
         "नहीं। 01/2026 में माप व दक्षता परीक्षण के बाद पुलिस ज्ञान परीक्षा अलग है।"
       ]
+    ],
+    "extra": [
+      {
+        "question": [
+          "Where does Haryana GK fit in preparation?",
+          "तैयारी में हरियाणा GK को कितना समय दें?"
+        ],
+        "points": [
+          [
+            "Try a ten-question diagnostic across state history, geography, culture and current events. For each error, record the district or date and its source. Revisit the corresponding chapter before a timed set.",
+            "राज्य इतिहास, भूगोल, संस्कृति और समसामयिकी से दस प्रश्न हल करें। हर गलती पर जिला या तारीख व स्रोत लिखें। समयबद्ध सेट से पहले संबंधित अध्याय दोहराएँ।"
+          ],
+          [
+            "Compare subjects across test stages. A police aspirant may reuse state GK notes but should also practise agriculture, animal husbandry and computers for the knowledge test.",
+            "चरणों के विषय मिलाएँ। पुलिस अभ्यर्थी राज्य GK के नोट्स के साथ ज्ञान परीक्षा के लिए कृषि, पशुपालन और कंप्यूटर का अभ्यास करें।"
+          ]
+        ]
+      }
     ]
   },
   "/uksssc-vdo-syllabus": {
@@ -254,7 +346,7 @@
     "references": [
       [
         "UKSSSC • graduate-level syllabus, 31 August 2026 (PDF)",
-        "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/08/202608311926073039.pdf"
+        "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/08/202608311926073039.pdf#page=4"
       ],
       [
         "UKSSSC • syllabus index",
@@ -274,6 +366,28 @@
         "To run away. In “चोर नौ दो ग्यारह हो गया”, the idiom describes escape.",
         "भाग जाना। “चोर नौ दो ग्यारह हो गया” में भागने का अर्थ है।"
       ]
+    ],
+    "extra": [
+      {
+        "question": [
+          "What is the UKSSSC graduate-level marks distribution?",
+          "UKSSSC स्नातक स्तर में विषयवार कितने अंक हैं?"
+        ],
+        "points": [
+          [
+            "The scheme approved on 25 August 2026 and listed on 31 August sets 100 objective questions in two hours. Page 4 allocates General Hindi 20 marks, general knowledge and studies 40, and Uttarakhand knowledge 40.",
+            "25 अगस्त 2026 को स्वीकृत और 31 अगस्त को प्रकाशित योजना में दो घंटे में 100 वस्तुनिष्ठ प्रश्न हैं। पृष्ठ 4 पर सामान्य हिन्दी के 20, सामान्य ज्ञान व अध्ययन के 40 और उत्तराखंड ज्ञान के 40 अंक हैं।"
+          ],
+          [
+            "The middle block includes reasoning, history, geography, political science, economics, national and international current affairs and computer fundamentals. A 25-question practice set in the same proportions uses 5, 10 and 10 questions.",
+            "बीच वाले भाग में तर्क, इतिहास, भूगोल, राजनीति विज्ञान, अर्थशास्त्र, देश-विदेश की समसामयिकी और कंप्यूटर की मूल बातें हैं। इसी अनुपात में 25 प्रश्नों का अभ्यास सेट 5, 10 और 10 का होगा।"
+          ],
+          [
+            "Apply this office graduate-level scheme to a Village Development Officer vacancy only if its advertisement adopts it. The scheme mentions qualifying typing. Verify that requirement against the specific post before preparing.",
+            "कार्यालय स्नातक स्तर की योजना ग्राम विकास अधिकारी पद पर तभी लगाएँ जब विज्ञापन इसे अपनाए। योजना में अर्हकारी टंकण का उल्लेख है। उसकी अनिवार्यता अपने पद के विज्ञापन से मिलाएँ।"
+          ]
+        ]
+      }
     ]
   },
   "/haryana-gk/formation-of-haryana": {
@@ -293,7 +407,7 @@
     ],
     "references": [
       [
-        "India Code • Punjab Reorganisation Act, sections 2–5 (PDF)",
+        "India Code • Punjab Reorganisation Act, sections 2–6 (PDF)",
         "https://www.indiacode.nic.in/bitstream/123456789/1645/1/196631.pdf#page=1"
       ],
       [
@@ -310,6 +424,24 @@
         "The Sachar–Giani formula of 1 October 1949 addressed Hindi and Punjabi in education in undivided Punjab. Haryana was created later by the 1966 Act.",
         "1 अक्टूबर 1949 का सच्चर–ज्ञानी फ़ॉर्मूला अविभाजित पंजाब में शिक्षा में हिन्दी और पंजाबी से संबंधित था। हरियाणा का गठन 1966 के अधिनियम से हुआ।"
       ]
+    ],
+    "extra": [
+      {
+        "question": [
+          "How did the demand for a separate state differ from the 1966 settlement?",
+          "अलग राज्य की माँग और 1966 के फैसले में क्या अंतर था?"
+        ],
+        "points": [
+          [
+            "Debate over Hindi and Punjabi in undivided Punjab led to language arrangements and proposals for regional representation. The Sachar formula concerned education. The Regional Formula addressed representation and administration within Punjab.",
+            "अविभाजित पंजाब में हिन्दी और पंजाबी के प्रश्न से भाषा व्यवस्था व क्षेत्रीय प्रतिनिधित्व के प्रस्ताव आए। सच्चर फ़ॉर्मूला शिक्षा से जुड़ा था। क्षेत्रीय फ़ॉर्मूला पंजाब के भीतर प्रतिनिधित्व और प्रशासन से जुड़ा था।"
+          ],
+          [
+            "The 1966 Act changed boundaries. For map questions distinguish Haryana, the remaining Punjab territory, Chandigarh and the areas transferred to Himachal Pradesh. Section 6 deals with the remaining Punjab territory.",
+            "1966 के अधिनियम ने सीमाएँ बदलीं। नक्शे में हरियाणा, शेष पंजाब, चंडीगढ़ और हिमाचल प्रदेश को दिए गए क्षेत्र अलग दिखाएँ। धारा 6 शेष पंजाब से संबंधित है।"
+          ]
+        ]
+      }
     ]
   },
   "/exams/hssc-cet": {
@@ -346,6 +478,24 @@
         "No. A combined weight does not assign equal shares. Use chapter counts for your study plan only.",
         "नहीं। संयुक्त अंकभार से बराबर हिस्सा तय नहीं होता। अध्यायों की संख्या से अपनी योजना बनाएँ।"
       ]
+    ],
+    "extra": [
+      {
+        "question": [
+          "How do I plan a Haryana CET practice week?",
+          "हरियाणा CET के एक सप्ताह की योजना कैसे बनाएँ?"
+        ],
+        "points": [
+          [
+            "Days 1–2. Take a diagnostic paper, then practise fractions, percentages and reasoning. Days 3–4. Alternate English and Hindi comprehension with a Haryana history or geography chapter.",
+            "दिन 1–2 में प्रारंभिक पेपर के बाद भिन्न, प्रतिशत और तर्क करें। दिन 3–4 में अंग्रेज़ी व हिन्दी बोध के साथ हरियाणा इतिहास या भूगोल पढ़ें।"
+          ],
+          [
+            "Days 5–7. Add computer questions for Group C, revisit errors and take a timed mock. Compare the same subjects across both attempts before reallocating study time.",
+            "दिन 5–7 में ग्रुप C के लिए कंप्यूटर जोड़ें, गलतियाँ दोहराएँ और समयबद्ध मॉक दें। समय बदलने से पहले दोनों प्रयासों में समान विषयों की तुलना करें।"
+          ]
+        ]
+      }
     ]
   },
   "/haryana-gk/forest-resources": {
@@ -394,6 +544,24 @@
         "2006. Distinguish the policy year from the publication year of a forest-cover assessment.",
         "2006। वन नीति और वनावरण आकलन का वर्ष अलग रखें।"
       ]
+    ],
+    "extra": [
+      {
+        "question": [
+          "Which canopy class accounts for most forest cover?",
+          "वनावरण में सबसे अधिक हिस्सा किस श्रेणी का है?"
+        ],
+        "points": [
+          [
+            "Open forest accounts for about 71% of the 2023 forest-cover total. Divide 1,145.91 by 1,614.26. Its share of the entire state is only 2.59%. Both percentages describe the same area with different denominators.",
+            "2023 के कुल वनावरण में खुले वन करीब 71% हैं। गणना 1,145.91 ÷ 1,614.26 है। पूरे राज्य में इनका हिस्सा 2.59% है। क्षेत्र समान है, तुलना का आधार अलग है।"
+          ],
+          [
+            "For conservation questions distinguish canopy change from legal protection. A plantation can gain canopy without a change in legal status. A reserve can include a patch without dense canopy.",
+            "संरक्षण प्रश्नों में छत्र घनत्व और कानूनी संरक्षण अलग रखें। वृक्षारोपण से कानूनी दर्जा बदले बिना छत्र बढ़ सकता है। रिज़र्व में कम घने हिस्से भी हो सकते हैं।"
+          ]
+        ]
+      }
     ]
   },
   "/haryana-gk/soil-resources": {
@@ -423,6 +591,10 @@
       [
         "Haryana Gazetteer • khadar and bangar (PDF)",
         "https://cdnbbsr.s3waas.gov.in/s3d79c6256b9bdac53a55801a066b70da3/uploads/2020/10/2020101453-3.pdf#page=15"
+      ],
+      [
+        "NGT e-journal 2025 • Haryana erosion zones (PDF)",
+        "https://www.greentribunal.gov.in/sites/default/files/final-e-journal-2025-v-II.pdf#page=337"
       ]
     ],
     "drill": [
@@ -434,6 +606,24 @@
         "Bangar. Floods replenish the newer khadar deposits.",
         "बांगर। बाढ़ से खादर में नए निक्षेप जमा होते हैं।"
       ]
+    ],
+    "extra": [
+      {
+        "question": [
+          "Which parts of Haryana are prone to erosion?",
+          "हरियाणा के किन हिस्सों में मिट्टी का कटाव होता है?"
+        ],
+        "points": [
+          [
+            "Water erosion is important on Shivalik slopes. Runoff can carry topsoil downhill. In southern and western sandy areas, wind can move loose particles across exposed fields.",
+            "शिवालिक ढालों पर जल अपरदन प्रमुख है। बहाव ऊपरी मिट्टी को नीचे ले जाता है। दक्षिण और पश्चिम की रेतीली खुली भूमि पर हवा ढीले कणों को उड़ा सकती है।"
+          ],
+          [
+            "Match the control to the process. Contour barriers slow runoff on slopes. Shelterbelts slow wind across fields. Neither term describes salt accumulation in the soil.",
+            "ढालों पर समोच्च अवरोध बहाव को धीमा करते हैं। खेतों में रक्षक वृक्ष पंक्तियाँ हवा की गति घटाती हैं। मिट्टी में लवण जमना अलग प्रक्रिया है।"
+          ]
+        ]
+      }
     ]
   },
   "/haryana-gk/industries": {
@@ -467,6 +657,10 @@
       [
         "Haryana Enterprises and Employment Policy (PDF)",
         "https://www.nsws.gov.in/s3fs/2022-10/Haryana%20Enterprises%20%26%20Employment%20Policy-2020.pdf#page=37"
+      ],
+      [
+        "National Portal • Ambala precision engineering",
+        "https://www.india.gov.in/explore-india/odop/details/precision-engineering-products"
       ]
     ],
     "drill": [
@@ -478,6 +672,24 @@
         "Sirsa–furniture. Panipat is the textile hub. These are examples, not exclusive products.",
         "सिरसा–फर्नीचर। पानीपत वस्त्र केंद्र है। अन्य उत्पाद भी हो सकते हैं।"
       ]
+    ],
+    "extra": [
+      {
+        "question": [
+          "Can one city have several major industries?",
+          "क्या एक शहर में कई प्रमुख उद्योग हो सकते हैं?"
+        ],
+        "points": [
+          [
+            "Ambala also produces scientific instruments and medical devices. The national One District One Product profile groups these under precision engineering. That classification and the electronics cluster describe different aspects of the same industrial centre.",
+            "अंबाला में वैज्ञानिक उपकरण और चिकित्सा उपकरण भी बनते हैं। एक जिला एक उत्पाद परिचय इन्हें सटीक इंजीनियरिंग में रखता है। यह वर्गीकरण और इलेक्ट्रॉनिक्स क्लस्टर एक ही केंद्र के अलग पहलू हैं।"
+          ],
+          [
+            "For matching questions use three levels. A plant is one facility, a cluster groups related enterprises and a belt can span several locations. Choose the level named in the question.",
+            "मिलान में तीन स्तर देखें। कारखाना एक इकाई है, क्लस्टर संबंधित उद्यमों का समूह है और औद्योगिक पट्टी कई स्थानों तक फैल सकती है।"
+          ]
+        ]
+      }
     ]
   },
   "/mock-test": {
@@ -492,7 +704,8 @@
       ]
     ],
     "references": [],
-    "drill": []
+    "drill": [],
+    "extra": []
   },
   "/mock-test/haryana": {
     "question": [
@@ -511,7 +724,8 @@
         "https://www.hssc.gov.in/Syllabus/CET-012025.pdf"
       ]
     ],
-    "drill": []
+    "drill": [],
+    "extra": []
   },
   "/mock-test/uttarakhand": {
     "question": [
@@ -530,7 +744,8 @@
         "https://sssc.uk.gov.in/document-category/syllabus/"
       ]
     ],
-    "drill": []
+    "drill": [],
+    "extra": []
   },
   "/haryana-cet-group-d-syllabus": {
     "question": [
@@ -566,6 +781,24 @@
         "60. All rows have a response. If the 10 skips were fully blank, the score would be 50.",
         "60। दस पूरी खाली पंक्तियाँ होतीं तो 50 अंक बनते।"
       ]
+    ],
+    "extra": [
+      {
+        "question": [
+          "How should I practise Group D arithmetic and language?",
+          "ग्रुप D गणित और भाषा का अभ्यास कैसे करें?"
+        ],
+        "points": [
+          [
+            "Arithmetic. A bus covers 90 km in 2 hours 15 minutes. Convert 15 minutes to 0.25 hour. Average speed is 90 ÷ 2.25 = 40 km/h. For reasoning, write successive differences before guessing a number series.",
+            "गणित। बस 2 घंटे 15 मिनट में 90 किमी जाती है। 15 मिनट को 0.25 घंटा लिखें। औसत चाल 90 ÷ 2.25 = 40 किमी/घंटा है। संख्या शृंखला में पहले अंतर लिखें।"
+          ],
+          [
+            "Language. Identify the subject and verb before correcting agreement. In Hindi, review वचन, लिंग and मुहावरे. In English, practise tense, articles and vocabulary in context.",
+            "भाषा। वाक्य सुधारने से पहले कर्ता और क्रिया पहचानें। हिन्दी में वचन, लिंग और मुहावरे तथा अंग्रेज़ी में काल, आर्टिकल व संदर्भ से शब्दार्थ का अभ्यास करें।"
+          ]
+        ]
+      }
     ]
   },
   "/haryana-cet-group-c-syllabus": {
@@ -602,6 +835,24 @@
         "Computer knowledge. Try a short set on input devices, files and spreadsheet formulas.",
         "कंप्यूटर ज्ञान। इनपुट उपकरण, फाइल और स्प्रेडशीट सूत्रों का अभ्यास करें।"
       ]
+    ],
+    "extra": [
+      {
+        "question": [
+          "Which computer and quantitative skills should I practise?",
+          "कंप्यूटर और गणित में क्या अभ्यास करें?"
+        ],
+        "points": [
+          [
+            "Computer drill. If A1 to A3 contain 12, 15 and 18, SUM(A1:A3) gives 45 and AVERAGE(A1:A3) gives 15. Distinguish a spreadsheet formula from the displayed result.",
+            "कंप्यूटर। A1 से A3 में 12, 15 और 18 हों तो SUM(A1:A3) का मान 45 और AVERAGE(A1:A3) का 15 है। सूत्र और दिखाई देने वाला परिणाम अलग समझें।"
+          ],
+          [
+            "Percentage drill. A price rises 20% then falls 20%. Starting at 100 gives 120 then 96. The overall fall is 4% because the second percentage uses a different base.",
+            "प्रतिशत। मूल्य 20% बढ़कर 20% घटता है। 100 से 120 और फिर 96 मिलता है। दूसरी बार आधार बदलने से कुल कमी 4% है।"
+          ]
+        ]
+      }
     ]
   },
   "/haryana-police-constable-syllabus": {
@@ -634,6 +885,24 @@
         "3 × 0.97 = 2.91 marks under 01/2026. Follow the fifth-option instruction when skipping.",
         "01/2026 में 2.91 अंक। छोड़ने पर पाँचवें विकल्प का निर्देश पढ़ें।"
       ]
+    ],
+    "extra": [
+      {
+        "question": [
+          "What height and chest measurements does PMT use?",
+          "PMT में ऊँचाई और छाती का मानक क्या है?"
+        ],
+        "points": [
+          [
+            "Page 4 of 01/2026 lists men at 170 cm for general and 168 cm for eligible reserved categories. Minimum unexpanded chest is 83 cm and 81 cm respectively, with at least 4 cm expansion.",
+            "01/2026 के पृष्ठ 4 में पुरुषों की ऊँचाई सामान्य वर्ग के लिए 170 और पात्र आरक्षित वर्गों के लिए 168 सेमी है। बिना फुलाए छाती क्रमशः 83 व 81 सेमी और फुलाव कम से कम 4 सेमी है।"
+          ],
+          [
+            "Women’s heights are 158 cm and 156 cm respectively. The chest column is marked NIL. The reservation policy and applicable corrigenda determine eligibility for the reduced standards.",
+            "महिलाओं की ऊँचाई क्रमशः 158 व 156 सेमी है। छाती वाले कॉलम में NIL है। कम मानक की पात्रता आरक्षण नीति और लागू संशोधनों से तय होती है।"
+          ]
+        ]
+      }
     ]
   },
   "/uksssc-exam-syllabus": {
@@ -650,7 +919,7 @@
     "references": [
       [
         "UKSSSC • graduate-level syllabus, 31 August 2026 (PDF)",
-        "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/08/202608311926073039.pdf"
+        "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/08/202608311926073039.pdf#page=4"
       ],
       [
         "UKSSSC • syllabus index",
@@ -659,6 +928,10 @@
       [
         "UKSSSC • advertisements and amendments",
         "https://sssc.uk.gov.in/recruitment-notification/"
+      ],
+      [
+        "UKSSSC • 84/2026, uniformed posts (PDF)",
+        "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/11/20261117947374675.pdf"
       ]
     ],
     "drill": [
@@ -670,6 +943,24 @@
         "Only if the notice explicitly includes that post. Search the exact Hindi title and unit first.",
         "तभी जब विज्ञापन में वह पद शामिल हो। हिन्दी पदनाम और इकाई मिलाएँ।"
       ]
+    ],
+    "extra": [
+      {
+        "question": [
+          "How do graduate and uniformed-post papers compare?",
+          "स्नातक और वर्दीधारी पदों के पेपर कैसे अलग हैं?"
+        ],
+        "points": [
+          [
+            "The August 2026 office graduate scheme gives 20 marks to Hindi and 40 each to general studies and Uttarakhand knowledge. Check the advertisement before using it for VDO or another graduate post.",
+            "अगस्त 2026 की कार्यालय स्नातक योजना में हिन्दी 20, सामान्य अध्ययन और उत्तराखंड ज्ञान 40–40 अंक हैं। VDO या अन्य स्नातक पद के लिए पहले विज्ञापन मिलाएँ।"
+          ],
+          [
+            "For uniformed posts, 84/2026 refers to a separate syllabus. Physical standards depend on the post. Matching duration or total marks cannot establish identical subjects.",
+            "वर्दीधारी पदों का विज्ञापन 84/2026 अलग पाठ्यक्रम का उल्लेख करता है। शारीरिक मानक पद पर निर्भर हैं। समान अवधि या कुल अंक से विषय समान नहीं हो जाते।"
+          ]
+        ]
+      }
     ]
   },
   "/previous-year-papers": {
@@ -684,7 +975,8 @@
       ]
     ],
     "references": [],
-    "drill": []
+    "drill": [],
+    "extra": []
   },
   "/exams/ssc": {
     "question": [
@@ -716,6 +1008,24 @@
         "No. This rate applies to CGL 2026 Tier I. Use the scheme for each exam and paper.",
         "नहीं। यह दर CGL 2026 टियर I की है। हर पेपर की योजना अलग पढ़ें।"
       ]
+    ],
+    "extra": [
+      {
+        "question": [
+          "How can I compare SSC preparation paths?",
+          "SSC की तैयारी के विकल्प कैसे मिलाएँ?"
+        ],
+        "points": [
+          [
+            "Start separate checklists for CGL, CHSL, MTS and GD. Copy the qualification and stage names from the relevant notice. For a typing or physical stage, reserve time outside written mock practice.",
+            "CGL, CHSL, MTS और GD की अलग सूचियाँ बनाएँ। संबंधित सूचना से योग्यता व चरण लिखें। टाइपिंग या शारीरिक चरण के लिए लिखित मॉक से अलग समय रखें।"
+          ],
+          [
+            "A 20-minute revision drill can combine five arithmetic problems, five analogies and a short English passage. Use the official sectional timer when moving from this drill to an exam simulation.",
+            "20 मिनट के अभ्यास में पाँच गणित प्रश्न, पाँच सादृश्य प्रश्न और अंग्रेज़ी का छोटा गद्यांश लें। परीक्षा जैसा अभ्यास करते समय आधिकारिक खंड समय अपनाएँ।"
+          ]
+        ]
+      }
     ]
   },
   "/exams/railway": {
@@ -752,6 +1062,24 @@
         "Use overlapping subjects only. Check the separate notice for professional subjects and skill requirements.",
         "साझा विषयों का ही अभ्यास करें। व्यावसायिक विषय और कौशल शर्तें अलग सूचना में देखें।"
       ]
+    ],
+    "extra": [
+      {
+        "question": [
+          "What belongs on an RRB post checklist?",
+          "RRB पद की सूची में क्या लिखें?"
+        ],
+        "points": [
+          [
+            "Record the CEN, qualification, CBT stages and any skill or physical test. Separate Assistant Loco Pilot trade practice, Level 1 physical preparation and NTPC typing or aptitude practice by the relevant notice.",
+            "CEN, योग्यता, CBT चरण और कौशल या शारीरिक परीक्षा लिखें। संबंधित सूचना के अनुसार ALP ट्रेड, लेवल 1 शारीरिक और NTPC टाइपिंग या अभिरुचि अभ्यास अलग रखें।"
+          ],
+          [
+            "For shared maths practice, convert 72 km/h to 20 m/s. A 180 m train passing a pole takes 9 seconds. To cross a 120 m platform it travels 300 m and takes 15 seconds.",
+            "गणित में 72 किमी/घंटा को 20 मीटर/सेकंड लिखें। 180 मीटर लंबी ट्रेन खंभा 9 सेकंड में पार करेगी। 120 मीटर प्लेटफॉर्म पार करने में 300 मीटर चलकर 15 सेकंड लगेंगे।"
+          ]
+        ]
+      }
     ]
   },
   "/exams/ssc-cgl": {
@@ -792,6 +1120,24 @@
         "37.5 out of 50. Compute 20 × 2 − 5 × 0.50.",
         "50 में से 37.5। गणना 40 − 2.5 है।"
       ]
+    ],
+    "extra": [
+      {
+        "question": [
+          "How should I practise for Tier II Paper I?",
+          "टियर II पेपर I का अभ्यास कैसे करें?"
+        ],
+        "points": [
+          [
+            "Section I pairs mathematical abilities with reasoning. Under standard timing, each part has 30 questions and 30 minutes. Use algebra and data interpretation for maths, then series and spatial reasoning for the next part.",
+            "खंड I में गणित और तर्क हैं। सामान्य समय में प्रत्येक भाग के 30 प्रश्न और 30 मिनट हैं। गणित में बीजगणित और आँकड़े, फिर शृंखला और स्थानिक तर्क हल करें।"
+          ],
+          [
+            "Keep separate practice logs for English comprehension, general awareness, computers and data entry. The calculator on this page uses Tier I rules only.",
+            "अंग्रेज़ी बोध, सामान्य जागरूकता, कंप्यूटर और डेटा एंट्री का अलग अभ्यास रिकॉर्ड रखें। इस पेज का कैलकुलेटर केवल टियर I के नियम लेता है।"
+          ]
+        ]
+      }
     ]
   },
   "/exams/railway-rrb-ntpc": {
@@ -836,6 +1182,24 @@
         "Exactly one mark. Keep the fraction 1/3 until the final calculation.",
         "ठीक एक अंक। अंत तक 1/3 का उपयोग करें।"
       ]
+    ],
+    "extra": [
+      {
+        "question": [
+          "How can I budget time for NTPC CBT 2?",
+          "NTPC CBT 2 में समय कैसे बाँटें?"
+        ],
+        "points": [
+          [
+            "For a 90-minute practice set, try 25 minutes on awareness, 30 on maths, 25 on reasoning and 10 for review. This is a suggested plan. Adjust after comparing accuracy by section.",
+            "90 मिनट के अभ्यास में जागरूकता पर 25, गणित पर 30, तर्क पर 25 और समीक्षा पर 10 मिनट आज़माएँ। यह सुझाव है। खंडवार सटीकता देखकर समय बदलें।"
+          ],
+          [
+            "For maths alternate percentages, work and distance. For reasoning alternate coding, sequences and data sufficiency. Separate current events from static facts so dated answers can be refreshed.",
+            "गणित में प्रतिशत, कार्य और दूरी तथा तर्क में कूटलेखन, शृंखला और आँकड़ा पर्याप्तता बारी-बारी लें। समसामयिकी को स्थिर तथ्यों से अलग रखें ताकि पुराने उत्तर अपडेट हों।"
+          ]
+        ]
+      }
     ]
   }
 }

@@ -28,8 +28,21 @@ module.exports = async function checkUI(origin, routes) {
       "/uksssc-police-constable-syllabus":57, "/haryana-police-constable-syllabus":46.56,
       "/haryana-cet-group-c-syllabus":48, "/haryana-cet-group-d-syllabus":48
     }
+    const metrics = []
+    const descriptions = new Set()
+    const targets = new Set()
+    await page.addInitScript(() => {
+      window.lab = {lcp:null, shifts:0}
+      new PerformanceObserver(list => {
+        for (const e of list.getEntries()) window.lab.lcp = e.startTime
+      }).observe({type:"largest-contentful-paint",buffered:true})
+      new PerformanceObserver(list => {
+        for (const e of list.getEntries()) if (!e.hadRecentInput) window.lab.shifts += e.value
+      }).observe({type:"layout-shift",buffered:true})
+    })
     let checked = 0
     for (const route of routes) {
+      await page.setViewportSize({width:360,height:850})
       await page.goto(origin + route, {waitUntil:"domcontentloaded"})
       await page.addScriptTag({content:load("axe-core").source})
       for (const width of [360,1280]) {
@@ -48,7 +61,33 @@ module.exports = async function checkUI(origin, routes) {
         })
         if (result.overflow || result.heading !== 1) add("layout "+route+" "+result.wide,sample)
         for (const [id, selector] of result.violations) add(id+" "+selector,sample)
+        if (width===360) metrics.push(await page.evaluate(()=>window.lab))
         checked++
+      }
+      const info = await page.evaluate(() => ({
+        descriptions: [...document.querySelectorAll('meta[name="description"]')].map(n=>n.content),
+        targets: [...document.querySelectorAll('.batch-guidance a[href^="/"]')].map(a=>a.pathname),
+        nested: document.querySelectorAll('button a, a button, a a').length
+      }))
+      if(info.nested) add("nested controls",route)
+      if(info.descriptions.length!==1 || !info.descriptions[0] || descriptions.has(info.descriptions[0])) add("description",route)
+      descriptions.add(info.descriptions[0])
+      info.targets.forEach(t=>targets.add(t))
+      if (route==="/previous-year-papers") {
+        const button=page.locator('button[aria-label^="Preview "]').first()
+        if (await button.count()) {
+          await button.click()
+          const obj=page.locator('object[type="application/pdf"]')
+          await obj.waitFor({state:"attached",timeout:20000})
+          const url=new URL(await obj.getAttribute("data"))
+          if(url.protocol!=="https:" || !url.hostname.endsWith(".r2.cloudflarestorage.com")) throw Error("Unexpected PDF host")
+          const response=await fetch(url,{redirect:"error",signal:AbortSignal.timeout(30000)})
+          const pdf=Buffer.from(await response.arrayBuffer())
+          if(!response.ok || !pdf.subarray(0,1024).includes("%PDF-") || !pdf.subarray(-1024).includes("%%EOF")) throw Error("Invalid PDF transfer")
+          await page.keyboard.press("Escape")
+          if(await page.getByRole("dialog").count()) add("preview escape",route)
+          console.log("Batch PDF transfer verified",pdf.length)
+        } else console.warn("Batch PDF unavailable in preview")
       }
       if (route in expected) {
         const fields = page.locator("#score input")
@@ -67,12 +106,29 @@ module.exports = async function checkUI(origin, routes) {
         await page.locator('a[href="#study"]').focus()
         await page.keyboard.press("Enter")
         if (!await page.evaluate(() => document.activeElement.id === "study")) add("skip",route)
+        for (const language of ["hi","en","both"]) {
+          const radio=page.locator('input[name="lesson-language"][value="'+language+'"]')
+          await radio.focus()
+          await page.keyboard.press("Space")
+          for(const lang of ["hi","en"]) {
+            const visible=await page.locator('.lesson-pair > [lang="'+lang+'"]').first().isVisible()
+            if(visible !== (language==="both" || language===lang)) add("lesson language",route)
+          }
+        }
         const summary = page.locator("#study details summary").first()
         await summary.focus()
         await page.keyboard.press("Enter")
         if (!await summary.evaluate(el => el.parentElement.open)) add("disclosure",route)
       }
     }
+    for(const path of targets) {
+      if(!routes.includes(path)) {
+        const res=await fetch(origin+path,{redirect:"manual",signal:AbortSignal.timeout(30000)})
+        if(res.status!==200) add("link "+res.status,path)
+        await res.body?.cancel()
+      }
+    }
+    console.log("Batch related destinations",targets.size,"mobile lab max LCP ms",Math.round(Math.max(...metrics.map(x=>x.lcp))),"observed",metrics.filter(x=>x.lcp!==null).length,"max shift sum",Math.max(...metrics.map(x=>x.shifts)).toFixed(3))
     console.log("Batch UI viewports",checked,"issue groups",issues.size)
     for (const [key,v] of [...issues].slice(0,45)) console.log("UI finding",v.count,v.sample,key)
     const { ESLint } = load("eslint")
@@ -84,7 +140,7 @@ module.exports = async function checkUI(origin, routes) {
         "no-constant-binary-expression":"error","no-debugger":"error"}
     }]})
     const files = routes.map(p=>"app"+(p==="/"?"":p)+"/page.tsx").concat([
-      "app/layout.tsx","app/mock-test/layout.tsx","app/mock-test/mock-test-client.tsx","app/sitemap.ts",
+      "app/layout.tsx","app/mock-test/category-page.tsx","app/mock-test/layout.tsx","app/mock-test/mock-test-client.tsx","app/sitemap.ts",
       "components/batch-one-*.tsx","components/hero-section.tsx","components/navbar.tsx",
       "components/footer-link-navbar.tsx","components/testimonials-section.tsx","components/cta-section.tsx",
       "components/daily-quiz-section.tsx","lib/batch-one-search.ts","lib/seo-metadata.ts","scripts/check-batch-*.cjs"
@@ -92,6 +148,16 @@ module.exports = async function checkUI(origin, routes) {
     const results = await lint.lintFiles(files)
     console.log("Batch lint files",results.length,"errors",results.reduce((n,r)=>n+r.errorCount,0))
     for (const r of results) for (const m of r.messages) console.log("Lint finding",path.relative(process.cwd(),r.filePath),m.line,m.ruleId)
+    const repoLint = new ESLint({overrideConfigFile:true,allowInlineConfig:false,overrideConfig:[
+      {ignores:[".next/**",".vercel/**","node_modules/**","out/**","public/**"]},
+      {files:["**/*.{ts,tsx,js,jsx,cjs,mjs}"],languageOptions:{parser:load("@typescript-eslint/parser")},
+       rules:{"no-unreachable":"error","no-dupe-args":"error","no-dupe-keys":"error",
+        "no-duplicate-case":"error","no-unsafe-finally":"error","valid-typeof":"error",
+        "no-constant-binary-expression":"error","no-debugger":"error"}}
+    ]})
+    const repoResults = await repoLint.lintFiles(["**/*.{ts,tsx,js,jsx,cjs,mjs}"])
+    console.log("Batch repository lint",repoResults.length,"files",repoResults.reduce((n,r)=>n+r.errorCount,0),"errors")
+    for(const r of repoResults.filter(x=>x.errorCount).slice(0,8)) console.log("Repository finding",path.relative(process.cwd(),r.filePath),r.messages[0].line,r.messages[0].ruleId)
     if (issues.size || results.some(r=>r.errorCount)) throw Error("Browser or lint checks failed")
   } finally {
     if (browser) await browser.close()

@@ -175,7 +175,7 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
   },
   "/uksssc-vdo-syllabus": {
     "title": "UKSSSC VDO Syllabus: Village Development Officer Guide",
-    "description": "Review Uttarakhand VDO syllabus guidance, official PDF references and available village development officer exam practice.",
+    "description": "Compare the UKSSSC graduate-level 20/40/40 marks split with your VDO advertisement. Find the official syllabus PDF and Hindi and Uttarakhand GK drills.",
     "primaryQuery": "uksssc vdo syllabus",
     "question": "How do I prepare for the UKSSSC VDO written exam?",
     "questionHi": "UKSSSC VDO लिखित परीक्षा की तैयारी कैसे करें?",

@@ -25,6 +25,7 @@ async function check() {
       try { await read("/robots.txt"); break } catch { await delay(500) }
     }
     const sitemap = await read("/sitemap.xml")
+    let breadcrumbs = 0
     const titles = new Set()
     for (const path of routes) {
       const html = await read(path)
@@ -41,8 +42,22 @@ async function check() {
       assert(html.includes('aria-label="Bilingual revision notes"') && html.includes(notes[path].question[1]), path)
       const graphs = [...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>(.*?)<\/script>/gs)]
       assert(graphs.length, path)
-      for (const graph of graphs) JSON.parse(graph[1])
+      for (const graph of graphs) {
+        const root = JSON.parse(graph[1])
+        for (const node of root["@graph"] || [root]) {
+          if(node["@type"] !== "BreadcrumbList") continue
+          const items = node.itemListElement
+          assert(items.length >= 2, path)
+          items.forEach((it,i) => assert(it["@type"]==="ListItem" && it.name && it.position===i+1 && new URL(it.item).origin==="https://cettest.site",path))
+          assert.equal(items.at(-1).item.replace(/\/$/,""),url,path)
+          breadcrumbs++
+        }
+      }
+      const agent = await fetch(origin+path,{headers:{"User-Agent":"OAI-SearchBot/1.0"},redirect:"error",signal:AbortSignal.timeout(45000)})
+      const botHtml = await agent.text()
+      assert(agent.status===200 && !/noindex/i.test(agent.headers.get("x-robots-tag")||"") && botHtml.includes(notes[path].question[1]),path)
     }
+    console.log("Batch breadcrumbs",breadcrumbs,"crawler responses",routes.length)
     console.log("Batch 1 SSR checks passed for", titles.size, "routes")
     if (process.argv.includes("--ui") || process.env.VERCEL_GIT_COMMIT_MESSAGE?.includes("[check-ui]")) {
       await require("./check-batch-ui.cjs")(origin, routes)
