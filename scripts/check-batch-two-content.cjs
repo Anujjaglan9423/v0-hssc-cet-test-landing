@@ -5,7 +5,7 @@ const {spawn,spawnSync} = require("node:child_process")
 const {setTimeout:delay} = require("node:timers/promises")
 const ts = require("typescript")
 const data = require("../lib/batch-two-revision.json")
-if (process.argv.includes("--preview") && (process.env.VERCEL_ENV !== "preview" || !["batch-2-haryana-gk-optimization", "batch-2-phase-2", "batch-2-phase-3"].includes(process.env.VERCEL_GIT_COMMIT_REF))) process.exit(0)
+if (process.argv.includes("--preview") && (process.env.VERCEL_ENV !== "preview" || !["batch-2-haryana-gk-optimization", "batch-2-phase-2", "batch-2-phase-3", "batch-2-phase-4"].includes(process.env.VERCEL_GIT_COMMIT_REF))) process.exit(0)
 
 async function run() {
   const slugs = Object.keys(data)
@@ -80,6 +80,21 @@ async function run() {
       assert(graphs.some(x=>x["@type"]==="BreadcrumbList"&&x.itemListElement?.at(-1)?.item===url),path+" breadcrumb")
       assert(html.includes(search[slug].questionHi),path+" Hindi answer heading")
       assert(html.includes("<h1"),path+" heading")
+      if(process.env.VERCEL_GIT_COMMIT_REF==="batch-2-phase-4"){
+        const main=tags(html,"main").filter(x=>x.id==="main-content")
+        assert.equal(main.length,1,path+" main landmark")
+        assert(["hi","en"].includes(main[0].lang),path+" main language")
+        const controls=tags(html,"button").filter(x=>(x["aria-controls"]||"").startsWith("faq-answer-"))
+        assert(controls.length>0,path+" FAQ controls")
+        const panels=tags(html,"div").filter(x=>(x.id||"").startsWith("faq-answer-"))
+        assert.equal(panels.length,controls.length,path+" FAQ panel count")
+        assert.equal(new Set(panels.map(x=>x.id)).size,panels.length,path+" unique FAQ ids")
+        for(const control of controls){
+          assert.equal(control["aria-expanded"],"false",path+" initial FAQ state")
+          assert(panels.some(x=>x.id===control["aria-controls"]),path+" FAQ target")
+          assert(new RegExp('<div[^>]*id="'+control["aria-controls"]+'"[^>]*\\bhidden(?:=""|(?=\\s|>))').test(html),path+" collapsed panel visibility")
+        }
+      }
       assert(tags(html,"a").some(x=>x.href==="/haryana-gk"),path+" hub navigation")
     }
     for(const path of ["/haryana-gk","/previous-year-papers","/mock-test/haryana",...new Set(slugs.map(s=>"/haryana-gk/"+search[s].related))])await get(path)
