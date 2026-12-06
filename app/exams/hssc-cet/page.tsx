@@ -22,110 +22,26 @@ const SUPPORT_PHONE_DISPLAY = "7291849546"
 // SEO, AEO & GEO OPTIMIZED METADATA FOR HSSC CET
 // ============================================
 export const metadata: Metadata = {
-  title: "HSSC CET Mock Test 2026 | Free Haryana CET Group C & D Practice Sets | Exam-Focused Practice",
-  description: "Crack HSSC CET 2026 with Free mock test platform Explore mock tests for Haryana CET Group C & D with exam-focused questions, Haryana GK study resources and answer reviews. Start your 100% free preparation today!",
-
-  keywords: [
-    // ===== PRIMARY HSSC CET KEYWORDS =====
-    "HSSC CET mock test 2026",
-    "Haryana CET Group C mock test",
-    "HSSC CET Group D free online test",
-    "NTA HSSC CET exam pattern",
-    "Haryana CET previous year papers",
-    "HSSC CET Haryana GK questions",
-    "Free Haryana CET practice set 2026",
-    "Sarkari Result Haryana CET prep",
-    "HSSC CET online test series Hindi",
-    "Haryana Staff Selection Commission CET",
-    "HSSC CET syllabus 2026",
-    "HSSC CET exam date 2026",
-    "HSSC CET eligibility criteria",
-    "HSSC CET salary and benefits",
-    "HSSC CET cut off marks 2026",
-    "HSSC CET application form",
-
-    // ===== AEO: QUESTION-BASED KEYWORDS =====
-    "how to crack HSSC CET in first attempt",
-    "what is HSSC CET exam pattern 2026",
-    "best strategy for HSSC CET preparation",
-    "how many questions in HSSC CET",
-    "what is the syllabus of Haryana CET",
-    "how to prepare for Haryana GK in CET",
-    "what is negative marking in HSSC CET",
-    "how to apply for HSSC CET 2026",
-    "what is the age limit for HSSC CET",
-    "is HSSC CET easy to crack",
-    "how to get good score in HSSC CET",
-    "what is the passing marks for HSSC CET",
-    "how many attempts for HSSC CET",
-    "HSSC CET Group C vs Group D difference",
-    "what is the salary of HSSC CET Group C",
-    "best books for HSSC CET preparation",
-
-    // ===== HARYANA GK FOR CET =====
-    "Haryana history for HSSC CET",
-    "Haryana culture and traditions CET",
-    "Haryana geography rivers and dams",
-    "Haryana welfare schemes Parivar Pehchan Patra",
-    "Haryana sports achievements CET",
-    "Haryana current affairs 2026",
-    "Haryana economy and agriculture",
-    "Haryana polity and governance",
-
-    // ===== GENERIC =====
-    "free mock test for Haryana CET",
-    "HSSC CET online coaching free",
-    "HSSC CET preparation 2026 Haryana",
-    "Haryana government job exam CET",
-  ],
-
-  alternates: {
-    canonical: "https://cettest.site/exams/hssc-cet",
-    languages: {
-      "en-IN": "https://cettest.site/exams/hssc-cet",
-    },
-  },
-
+  title: { absolute: "HSSC CET Exam Guide: Haryana Group C & D Preparation | CET TEST" },
+  description: "Prepare for Haryana HSSC CET Group C and Group D with exam pattern guidance, syllabus topics, Haryana GK, previous-year practice and free mock tests. Check the applicable official notice.",
+  alternates: { canonical: "https://cettest.site/exams/hssc-cet" },
   openGraph: {
-    title: "HSSC CET Mock Test 2026 | Free Haryana CET Group C & D Practice | Practice Questions",
-    description: "Crack HSSC CET 2026 with free mock tests. Practice Haryana GK, previous year papers, exam-style practice questions, and get detailed analytics. Start your free preparation today!",
+    type: "website",
+    title: "HSSC CET Exam Guide: Haryana Group C & D Preparation",
+    description: "Prepare for Haryana HSSC CET Group C and Group D with exam pattern guidance, syllabus topics, Haryana GK, previous-year practice and free mock tests. Check the applicable official notice.",
     url: "https://cettest.site/exams/hssc-cet",
     siteName: "CET TEST",
     locale: "en_IN",
-    alternateLocale: ["hi_IN"],
-    type: "website",
-    images: [{
-      url: "/og-image-hssc-cet.png",
-      width: 1200,
-      height: 630,
-      alt: "HSSC CET Mock Test 2026 - Free Haryana CET Group C & D Preparation"
-    }],
-    emails: [SUPPORT_EMAIL],
-    phoneNumbers: [SUPPORT_PHONE],
-    countryName: "India",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "CET TEST government exam preparation" }],
   },
-
   twitter: {
     card: "summary_large_image",
-    title: "HSSC CET Mock Test 2026 | Free Haryana CET Practice",
-    description: "Prepare for HSSC CET 2026 with free mock tests, PYQs, Haryana GK & detailed analytics. Start now!",
-    images: ["/og-image-hssc-cet.png"],
-    site: INSTAGRAM_URL,
-    creator: INSTAGRAM_HANDLE,
+    title: "HSSC CET Exam Guide: Haryana Group C & D Preparation",
+    description: "Prepare for Haryana HSSC CET Group C and Group D with exam pattern guidance, syllabus topics, Haryana GK, previous-year practice and free mock tests. Check the applicable official notice.",
+    images: ["/og-image.png"],
   },
-
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
-  },
-}
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
+};
 
 export default function HSCSCETPage() {
 
@@ -299,7 +215,7 @@ export default function HSCSCETPage() {
               <span>Updated for 2026 preparation | Free practice</span>
             </div>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
-              Free <span className="bg-gradient-to-r from-primary to-primary/60 bg-clip-text text-transparent">HSSC CET Mock Test</span> 2026
+              <span className="bg-gradient-to-r from-primary to-primary/60 bg-clip-text text-transparent">HSSC CET</span> Group C &amp; D Preparation
             </h1>
             <p className="text-xl text-muted-foreground mb-6 max-w-2xl mx-auto">
               Prepare for Haryana CET Group C & D with free practice tests, previous-year exam practice, Haryana GK study notes, and detailed performance analytics.
@@ -520,7 +436,7 @@ export default function HSCSCETPage() {
             </div>
             <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
               {haryanaGKTopics.map((topic, idx) => (
-                <Link key={idx} href="/mock-test">
+                <Link key={idx} href="/mock-test/haryana">
                   <Button variant="outline" className="w-full hover:bg-primary hover:text-primary-foreground transition-colors text-sm justify-start gap-2">
                     <span>{topic.icon}</span>
                     <span className="truncate">{topic.name}</span>
