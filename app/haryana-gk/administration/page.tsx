@@ -809,9 +809,9 @@ export default function HaryanaAdministrativeStructurePage() {
                         <p className="text-muted-foreground mb-4">
                             {language === "hindi" ? "अपने हरियाणा प्रशासनिक ढांचे के ज्ञान का परीक्षण करना चाहते हैं?" : "Want to test your knowledge about Haryana Administrative Structure?"}
                         </p>
-                        <Link href="/signup">
+                        <Link href="/mock-test/haryana">
                             <Button className="gap-2 cursor-pointer bg-slate-600 hover:bg-slate-700">
-                                {language === "hindi" ? "हरियाणा प्रशासनिक ढांचा क्विज़ लें" : "Take Haryana Administrative Structure Quiz"} <ChevronRight className="w-4 h-4" />
+                                {language === "hindi" ? "हरियाणा के मॉक टेस्ट देखें" : "Explore Haryana mock tests"} <ChevronRight className="w-4 h-4" />
                             </Button>
                         </Link>
                     </div>
@@ -837,9 +837,12 @@ export default function HaryanaAdministrativeStructurePage() {
                             ? "यह पृष्ठ हरियाणा की विधानमंडल, कार्यपालिका, राज्यपाल, मुख्यमंत्री, मंत्रिपरिषद और राजनीतिक दलों के बारे में व्यापक जानकारी प्रदान करता है। हरियाणा CET, HSSC परीक्षाओं और अन्य प्रतियोगी परीक्षाओं की तैयारी करने वाले छात्रों के लिए एक संपूर्ण संदर्भ।"
                             : "This page provides comprehensive information about Haryana's Legislature, Executive, Governor, Chief Minister, Council of Ministers and Political Parties. A complete reference for students preparing for Haryana CET, HSSC exams, and other competitive exams that include Haryana GK."}
                     </p>
-                    <p className="text-xs text-muted-foreground mt-4">
-                        © 2026 CET TEST | {language === "hindi" ? "जानकारी हरियाणा सरकार के आधिकारिक प्रकाशनों और संवैधानिक प्रावधानों से स्रोतित" : "Information sourced from official Government of Haryana publications and constitutional provisions"}
-                    </p>
+                    <div className="mt-5 space-y-2 text-sm text-muted-foreground">
+                        <p>{language === "hindi" ? "सदस्यों और अध्यक्षों की जानकारी के लिए विधानसभा के आधिकारिक अभिलेख देखें। वर्तमान पदाधिकारी और राजनीतिक संरचना बदल सकती है।" : "Use the Assembly's official records for member and speaker information. Current officeholders and political composition can change."}</p>
+                        <p>{language === "hindi" ? "आधिकारिक संदर्भ:" : "Official reference:"}{" "}
+                            <a href="https://haryanaassembly.gov.in/" className="font-medium text-primary underline underline-offset-4">{language === "hindi" ? "हरियाणा विधानसभा — आधिकारिक अभिलेख" : "Haryana Vidhan Sabha — Official records"}</a>
+                        </p>
+                    </div>
                 </div>
             </section>
 
