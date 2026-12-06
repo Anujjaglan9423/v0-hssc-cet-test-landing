@@ -211,7 +211,7 @@ export default function UKSSSCPoliceSyllabusPage() {
                                         {subjectIcons.computer}
                                     </div>
                                     <h3 className="text-xl font-bold text-white">1. Computer Knowledge</h3>
-                                    <span className="ml-auto text-sm bg-white/20 px-3 py-1 rounded-full text-white">20-25 Questions</span>
+                                    <span className="ml-auto text-sm bg-white/20 px-3 py-1 rounded-full text-white">Revision topics</span>
                                 </div>
                             </div>
                             <div className="p-5 md:p-6">
@@ -599,7 +599,7 @@ export default function UKSSSCPoliceSyllabusPage() {
                                         {subjectIcons.hindi}
                                     </div>
                                     <h3 className="text-xl font-bold text-white">3. General Hindi (सामान्य हिन्दी)</h3>
-                                    <span className="ml-auto text-sm bg-white/20 px-3 py-1 rounded-full text-white">15-20 Questions</span>
+                                    <span className="ml-auto text-sm bg-white/20 px-3 py-1 rounded-full text-white">Revision topics</span>
                                 </div>
                             </div>
                             <div className="p-5 md:p-6">
@@ -697,7 +697,7 @@ export default function UKSSSCPoliceSyllabusPage() {
                                         {subjectIcons.reasoning}
                                     </div>
                                     <h3 className="text-xl font-bold text-white">4. Reasoning Ability</h3>
-                                    <span className="ml-auto text-sm bg-white/20 px-3 py-1 rounded-full text-white">15-20 Questions</span>
+                                    <span className="ml-auto text-sm bg-white/20 px-3 py-1 rounded-full text-white">Revision topics</span>
                                 </div>
                             </div>
                             <div className="p-5 md:p-6">

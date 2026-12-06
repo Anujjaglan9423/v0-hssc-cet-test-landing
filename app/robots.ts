@@ -5,10 +5,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: [{
       userAgent: "*",
       allow: "/",
-      disallow: [
-        "/admin/", "/api/", "/student/", "/auth/",
-        "/mock-test-attempt/", "/mock-test-results/", "/take-test/",
-      ],
+      disallow: ["/admin/", "/api/", "/student/", "/auth/"],
     }],
     sitemap: "https://cettest.site/sitemap.xml",
   }

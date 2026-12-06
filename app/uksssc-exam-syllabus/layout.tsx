@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next"
+import { withPageMetadata } from "@/lib/seo-metadata"
 
-export const metadata: Metadata = {
+const legacyMetadata: Metadata = {
     // Primary Title with Power Words & Numbers
     title: "UKSSSC Exam Syllabus: Police Constable & VDO",
 
@@ -111,6 +112,11 @@ export const metadata: Metadata = {
     assets: ["https://cettest.site/assets/uksssc"],
 }
 
+export const metadata: Metadata = withPageMetadata(
+    { title: legacyMetadata.title, description: legacyMetadata.description },
+    "/uksssc-exam-syllabus",
+)
+
 // Viewport configuration (Mobile SEO)
 export const viewport: Viewport = {
     width: "device-width",
@@ -138,9 +144,25 @@ export default function UKSSSCExamSyllabusLayout({
 
     return (
         <>
-            {/* 1. EducationalOccupationalProgram Schema (Enhanced for GEO) */}
             <script
                 type="application/ld+json"
+                dangerouslySetInnerHTML={{
+                    __html: JSON.stringify({
+                        "@context": "https://schema.org",
+                        "@type": "WebPage",
+                        "@id": `${currentUrl}#webpage`,
+                        url: currentUrl,
+                        name: "UKSSSC Exam Syllabus and Recruitment Guides",
+                        description:
+                            "Review syllabus references for UKSSSC recruitment. Verify post-wise subjects, eligibility, stages and marking rules in the latest official notification.",
+                        inLanguage: "en-IN",
+                        isPartOf: { "@id": `${baseUrl}/#website` },
+                    }).replace(/</g, "\\u003c"),
+                }}
+            />
+            {/* Legacy JSON payloads below are not exposed as search structured data. */}
+            <script
+                type="application/json"
                 dangerouslySetInnerHTML={{
                     __html: JSON.stringify({
                         "@context": "https://schema.org",
@@ -183,7 +205,7 @@ export default function UKSSSCExamSyllabusLayout({
 
             {/* 2. Course Schema with detailed topic breakdown (For GEO / AI training) */}
             <script
-                type="application/ld+json"
+                type="application/json"
                 dangerouslySetInnerHTML={{
                     __html: JSON.stringify({
                         "@context": "https://schema.org",
@@ -253,7 +275,7 @@ export default function UKSSSCExamSyllabusLayout({
 
             {/* 3. FAQ Schema with 16+ Questions (Critical for AEO - Featured Snippets) */}
             <script
-                type="application/ld+json"
+                type="application/json"
                 dangerouslySetInnerHTML={{
                     __html: JSON.stringify({
                         "@context": "https://schema.org",
@@ -395,7 +417,7 @@ export default function UKSSSCExamSyllabusLayout({
 
             {/* 4. BreadcrumbList Schema (Extended for GEO) */}
             <script
-                type="application/ld+json"
+                type="application/json"
                 dangerouslySetInnerHTML={{
                     __html: JSON.stringify({
                         "@context": "https://schema.org",
@@ -413,7 +435,7 @@ export default function UKSSSCExamSyllabusLayout({
 
             {/* 5. Organization + Social Media Schema (AEO for contact info) */}
             <script
-                type="application/ld+json"
+                type="application/json"
                 dangerouslySetInnerHTML={{
                     __html: JSON.stringify({
                         "@context": "https://schema.org",
@@ -456,7 +478,7 @@ export default function UKSSSCExamSyllabusLayout({
 
             {/* 6. HowTo Schema (Step-by-step preparation guide for GEO / AI answers) */}
             <script
-                type="application/ld+json"
+                type="application/json"
                 dangerouslySetInnerHTML={{
                     __html: JSON.stringify({
                         "@context": "https://schema.org",
@@ -481,7 +503,7 @@ export default function UKSSSCExamSyllabusLayout({
 
             {/* 7. ItemList Schema (All topics with marks distribution - For SGE Featured Lists) */}
             <script
-                type="application/ld+json"
+                type="application/json"
                 dangerouslySetInnerHTML={{
                     __html: JSON.stringify({
                         "@context": "https://schema.org",
@@ -520,7 +542,7 @@ export default function UKSSSCExamSyllabusLayout({
 
             {/* 10. SearchAction Schema (For Google SGE / Voice Search) */}
             <script
-                type="application/ld+json"
+                type="application/json"
                 dangerouslySetInnerHTML={{
                     __html: JSON.stringify({
                         "@context": "https://schema.org",
@@ -542,7 +564,7 @@ export default function UKSSSCExamSyllabusLayout({
 
             {/* 11. SpeakableSpecification Schema (For Google Assistant / Voice SEO) */}
             <script
-                type="application/ld+json"
+                type="application/json"
                 dangerouslySetInnerHTML={{
                     __html: JSON.stringify({
                         "@context": "https://schema.org",
@@ -579,7 +601,7 @@ export default function UKSSSCExamSyllabusLayout({
 
             {/* 12. PotentialAction Schema (PDF Download Action) */}
             <script
-                type="application/ld+json"
+                type="application/json"
                 dangerouslySetInnerHTML={{
                     __html: JSON.stringify({
                         "@context": "https://schema.org",

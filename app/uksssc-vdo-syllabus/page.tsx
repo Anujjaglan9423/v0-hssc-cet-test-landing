@@ -43,15 +43,15 @@ export default function UKSSSCVDOSyllabusPage() {
     const faqs = [
         {
             question: "What is the full syllabus for UKSSSC VDO exam?",
-            answer: "The UKSSSC VDO (Village Development Officer) syllabus includes 4 main subjects: General Knowledge & Current Affairs, General Hindi, Reasoning Ability, and Numerical Ability. Each subject covers specific topics as detailed in the syllabus breakdown above. Note that Computer Knowledge is NOT included in VDO syllabus."
+            answer: "This guide groups study topics into four areas: General Knowledge and Current Affairs, General Hindi, Reasoning, and Numerical Ability. The active UKSSSC advertisement and its attached syllabus determine the subjects for a particular recruitment cycle."
         },
         {
             question: "How many questions are asked from each subject in UK VDO exam?",
-            answer: "As per previous year patterns: General Knowledge & Current Affairs (30-35 questions), General Hindi (20-25 questions), Reasoning Ability (15-20 questions), Numerical Ability (15-20 questions). Total 100 questions typically."
+            answer: "Subject-wise question counts can vary by advertisement. Use the current official syllabus and exam notice for the active recruitment; earlier distributions on preparation pages are historical references, not a guaranteed pattern."
         },
         {
             question: "Is there negative marking in UKSSSC VDO exam?",
-            answer: "Yes, there is negative marking of 1/4th (0.25) mark for each wrong answer in most UKSSSC examinations. Always check the latest official notification for exact pattern."
+            answer: "Negative-marking rules are set by the specific recruitment notice. Check the active UKSSSC advertisement for the penalty before relying on a pattern from an older exam."
         },
         {
             question: "What is the duration of UK VDO exam?",
@@ -63,23 +63,23 @@ export default function UKSSSCVDOSyllabusPage() {
         },
         {
             question: "Which topics are most important for UK VDO General Knowledge section?",
-            answer: "Most important topics: Current Affairs (last 6 months), Uttarakhand GK (History, Culture, Geography, Tourism, Panchayati Raj), Indian Polity, Environment, and General Science."
+            answer: "This guide includes Uttarakhand history, culture, geography, Panchayati Raj, current affairs, Indian polity, environment, and general science as revision areas. The current official syllabus determines which topics apply."
         },
         {
             question: "Is the UK VDO exam conducted online or offline?",
-            answer: "UKSSSC VDO exam is typically conducted in offline (OMR-based) mode at various centers across Uttarakhand."
+            answer: "The examination mode and centre instructions are specified in the recruitment notice and admit-card instructions. Confirm those details for the current cycle."
         },
         {
             question: "Can I take the UK VDO exam in Hindi language?",
-            answer: "Yes, the question paper is usually bilingual (Hindi and English) for all sections except the language papers."
+            answer: "The question-paper language options are stated in the relevant UKSSSC notification. Check that notice for the active recruitment and subject-specific language rules."
         },
         {
             question: "What is the educational qualification for UK VDO?",
-            answer: "Candidates must have a Bachelor's degree from a recognized university. Knowledge of Hindi language and computer basics (for documentation) is also required."
+            answer: "Educational qualifications and any language or other requirements depend on the post and recruitment advertisement. Use the eligibility section of the current official notice."
         },
         {
             question: "What is the passing marks for UK VDO?",
-            answer: "The passing marks vary each year based on difficulty level and number of candidates. Generally, it ranges from 35-40% for General category, with relaxation for reserved categories as per UKSSSC norms."
+            answer: "Minimum qualifying marks, if applicable, are set by the relevant recruitment notice. Selection cut-offs can also differ by post, category, and recruitment cycle; check the official result and notice rather than relying on an estimate."
         }
     ]
 
@@ -103,7 +103,7 @@ export default function UKSSSCVDOSyllabusPage() {
                 <div className="max-w-5xl mx-auto text-center relative z-10">
                     <div className="inline-flex items-center gap-2 mb-6 px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium backdrop-blur-sm">
                         <Shield className="w-4 h-4" />
-                        Official Syllabus - Uttarakhand Subordinate Service Selection Commission
+                        Independent study guide · Verify the current UKSSSC notice
                     </div>
 
                     <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-6">
@@ -112,22 +112,21 @@ export default function UKSSSCVDOSyllabusPage() {
                     </h1>
 
                     <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-3xl mx-auto mb-8">
-                        Complete breakdown of <strong className="text-foreground">all 4 subjects</strong> for
-                        <strong className="text-foreground"> Uttarakhand VDO</strong> recruitment 2025-26
+                        Study topics for the Uttarakhand VDO exam and compare them with the syllabus in the current UKSSSC recruitment notice.
                     </p>
 
                     <div className="flex flex-wrap justify-center gap-6 mb-10">
                         <div className="flex items-center gap-2 text-sm bg-card/50 backdrop-blur-sm px-4 py-2 rounded-full border">
                             <BookOpen className="w-4 h-4 text-primary" />
-                            <span>4 Main Subjects</span>
+                            <span>4 study areas in this guide</span>
                         </div>
                         <div className="flex items-center gap-2 text-sm bg-card/50 backdrop-blur-sm px-4 py-2 rounded-full border">
                             <Target className="w-4 h-4 text-primary" />
-                            <span>100 Marks</span>
+                            <span>100-mark 2025 paper</span>
                         </div>
                         <div className="flex items-center gap-2 text-sm bg-card/50 backdrop-blur-sm px-4 py-2 rounded-full border">
                             <Clock className="w-4 h-4 text-primary" />
-                            <span>120 Minutes</span>
+                            <span>Advt. 70/2025: 120 min</span>
                         </div>
                     </div>
 
@@ -155,7 +154,7 @@ export default function UKSSSCVDOSyllabusPage() {
                                 <div className="p-2 rounded-xl bg-primary/20">
                                     <FileText className="w-5 h-5 text-primary" />
                                 </div>
-                                <h2 className="text-2xl font-bold">Exam Pattern & Complete Syllabus</h2>
+                                <h2 className="text-2xl font-bold">Previous-Cycle Exam Pattern Reference</h2>
                             </div>
 
                             <Link href="https://sssc.uk.gov.in/" target="_blank" rel="noopener noreferrer">
@@ -169,10 +168,10 @@ export default function UKSSSCVDOSyllabusPage() {
 
                         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
                             {[
-                                { label: "Total Sections", value: "4", color: "from-blue-500 to-blue-600" },
-                                { label: "Total Questions", value: "100", color: "from-green-500 to-green-600" },
-                                { label: "Duration", value: "120 Minutes", color: "from-orange-500 to-orange-600" },
-                                { label: "Negative Marking", value: "-0.25", color: "from-red-500 to-red-600" }
+                                { label: "Study areas in this guide", value: "4", color: "from-blue-500 to-blue-600" },
+                                { label: "Previous paper · Advt. 70/2025", value: "100 marks", color: "from-green-500 to-green-600" },
+                                { label: "Previous paper duration", value: "120 min", color: "from-orange-500 to-orange-600" },
+                                { label: "Current cycle rules", value: "Check notice", color: "from-red-500 to-red-600" }
                             ].map((item, idx) => (
                                 <div key={idx} className="bg-card rounded-xl p-4 text-center border shadow-sm">
                                     <p className="text-sm text-muted-foreground mb-1">{item.label}</p>
@@ -183,11 +182,9 @@ export default function UKSSSCVDOSyllabusPage() {
                             ))}
                         </div>
 
-                        {/* Important Note for VDO */}
-                        <div className="mt-5 p-4 bg-amber-50 dark:bg-amber-950/20 rounded-lg border border-amber-200 dark:border-amber-800">
-                            <p className="text-sm text-amber-800 dark:text-amber-300 flex items-center gap-2">
-                                <AlertCircle className="w-4 h-4" />
-                                <strong>Note:</strong> Unlike Police Constable exam, <strong>Computer Knowledge is NOT included</strong> in the UKSSSC VDO syllabus.
+                        <div className="mt-5 rounded-lg border border-border bg-muted/40 p-4">
+                            <p className="text-sm leading-6 text-muted-foreground">
+                                The 100-mark and 120-minute figures above refer to the previous VDO cycle (Advt. 70/2025). Subject lists, computer requirements and marking rules can change; check the current UKSSSC notice before relying on this reference.
                             </p>
                         </div>
                     </div>
@@ -215,7 +212,7 @@ export default function UKSSSCVDOSyllabusPage() {
                                         {subjectIcons.gk}
                                     </div>
                                     <h3 className="text-xl font-bold text-white">1. General Knowledge & Current Affairs</h3>
-                                    <span className="ml-auto text-sm bg-white/20 px-3 py-1 rounded-full text-white">30-35 Questions</span>
+                                    <span className="ml-auto text-sm bg-white/20 px-3 py-1 rounded-full text-white">Revision topics</span>
                                 </div>
                             </div>
                             <div className="p-5 md:p-6">
@@ -426,7 +423,7 @@ export default function UKSSSCVDOSyllabusPage() {
                                         {subjectIcons.hindi}
                                     </div>
                                     <h3 className="text-xl font-bold text-white">2. General Hindi (सामान्य हिन्दी)</h3>
-                                    <span className="ml-auto text-sm bg-white/20 px-3 py-1 rounded-full text-white">20-25 Questions</span>
+                                    <span className="ml-auto text-sm bg-white/20 px-3 py-1 rounded-full text-white">Revision topics</span>
                                 </div>
                             </div>
                             <div className="p-5 md:p-6">
@@ -524,7 +521,7 @@ export default function UKSSSCVDOSyllabusPage() {
                                         {subjectIcons.reasoning}
                                     </div>
                                     <h3 className="text-xl font-bold text-white">3. Reasoning Ability</h3>
-                                    <span className="ml-auto text-sm bg-white/20 px-3 py-1 rounded-full text-white">15-20 Questions</span>
+                                    <span className="ml-auto text-sm bg-white/20 px-3 py-1 rounded-full text-white">Revision topics</span>
                                 </div>
                             </div>
                             <div className="p-5 md:p-6">
@@ -622,7 +619,7 @@ export default function UKSSSCVDOSyllabusPage() {
                                         {subjectIcons.maths}
                                     </div>
                                     <h3 className="text-xl font-bold text-white">4. Numerical Ability (Mathematics)</h3>
-                                    <span className="ml-auto text-sm bg-white/20 px-3 py-1 rounded-full text-white">15-20 Questions</span>
+                                    <span className="ml-auto text-sm bg-white/20 px-3 py-1 rounded-full text-white">Revision topics</span>
                                 </div>
                             </div>
                             <div className="p-5 md:p-6">
@@ -857,7 +854,7 @@ export default function UKSSSCVDOSyllabusPage() {
             {/* SEO Footer */}
             <section className="py-12 px-4 bg-muted/30 border-t">
                 <div className="max-w-5xl mx-auto text-center">
-                    <h2 className="text-xl font-semibold mb-3">UKSSSC VDO Complete Syllabus 2025-26 - All Subjects</h2>
+                    <h2 className="text-xl font-semibold mb-3">UKSSSC VDO Syllabus Study Guide</h2>
                     <p className="text-sm text-muted-foreground leading-relaxed max-w-3xl mx-auto">
                         This page provides the complete syllabus for Uttarakhand VDO (Village Development Officer) exam conducted by Uttarakhand Subordinate Service Selection Commission (UKSSSC).
                         The syllabus includes 4 main subjects: General Knowledge & Current Affairs (including Indian History, Polity, Economy, Geography, Science, and Uttarakhand-specific GK with focus on Panchayati Raj),
@@ -865,7 +862,7 @@ export default function UKSSSCVDOSyllabusPage() {
                         <strong>Note: Computer Knowledge is NOT included in VDO syllabus.</strong> Prepare effectively with our free mock tests, previous year papers and topic-wise practice sets.
                     </p>
                     <p className="text-xs text-muted-foreground mt-4">
-                        © 2025-26 UK VDO TEST | All exam names and syllabi are property of their respective owners. Syllabus source: UKSSSC Official Notification.
+                        CET TEST is an independent study platform. Exam names belong to their respective owners; use the current UKSSSC notice as the source for recruitment rules.
                     </p>
                 </div>
             </section>

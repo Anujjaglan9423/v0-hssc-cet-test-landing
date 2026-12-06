@@ -59,14 +59,14 @@ const routeCopy: Record<string, { title: string; description: string }> = {
       "Explore available HSSC CET practice sets, Haryana GK study resources and previous-year papers. Confirm the current exam pattern and eligibility in the latest HSSC notice.",
   },
   "/exams/railway": {
-    title: "Railway Recruitment Exam Practice and Guides",
+    title: "Railway Exam Mock Tests and Preparation Guides",
     description:
-      "Browse available railway exam practice sets and preparation resources. Check the relevant RRB notification for current stages, subjects and marking rules.",
+      "Browse available RRB NTPC, Group D, ALP and Railway practice sets, exam guides and listed papers. Confirm current stages and patterns in official RRB notices.",
   },
   "/exams/railway-rrb-ntpc": {
-    title: "RRB NTPC and Railway Exam Preparation",
+    title: "RRB NTPC Mock Tests and Railway Exam Practice",
     description:
-      "Find available RRB NTPC and railway practice sets with related study resources. Verify current exam stages, eligibility and pattern in the official RRB notice.",
+      "Browse available RRB NTPC practice sets and related railway preparation resources. Verify current stages, eligibility and marking rules in the official RRB notice.",
   },
   "/exams/ssc": {
     title: "SSC Exam Preparation: CGL, CHSL, MTS and GD",
@@ -79,9 +79,9 @@ const routeCopy: Record<string, { title: string; description: string }> = {
       "Review guides for SSC CGL, CHSL, MTS, GD, CPO and other listed exams. Confirm current eligibility, stages and syllabus in the official SSC notification.",
   },
   "/exams/uksssc": {
-    title: "UKSSSC Exam Practice and Uttarakhand GK Resources",
+    title: "UKSSSC Mock Tests and Uttarakhand GK Resources",
     description:
-      "Browse available UKSSSC practice sets, Uttarakhand GK resources and exam guides. Check the latest UKSSSC notification for post-wise subjects and selection rules.",
+      "Browse UKSSSC mock tests, Uttarakhand GK resources and syllabus guides currently listed on CET TEST. Verify post-specific subjects and rules in the latest official notice.",
   },
   "/exam-alerts": {
     title: "Government Exam Notices, Results and Admit Cards",
