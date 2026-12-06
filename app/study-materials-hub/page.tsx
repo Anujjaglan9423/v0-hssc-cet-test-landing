@@ -222,8 +222,9 @@
 //   )
 // }
 
-
 import type { Metadata } from "next"
+import { withPageMetadata } from "@/lib/seo-metadata"
+
 import Link from "next/link"
 import type { LucideIcon } from "lucide-react"
 import {
@@ -239,21 +240,14 @@ const SITE_URL = "https://cettest.site"
 const PATH = "/study-materials-hub"
 const PAGE_URL = `${SITE_URL}${PATH}`
 
-export const metadata: Metadata = {
-  title: "Free Study Material for HSSC CET, SSC, Railway & UKSSSC",
-  description:
-    "Explore government exam study resources for Haryana HSSC CET, SSC, Railway RRB and Uttarakhand UKSSSC. Find syllabus guides, Haryana GK, Uttarakhand Current Affairs 2026 and practice tests.",
-  alternates: { canonical: PAGE_URL },
-  openGraph: {
-    type: "website",
-    url: PAGE_URL,
-    siteName: "CET TEST",
-    title: "Government Exam Study Material | CET TEST",
-    description: "Explore HSSC CET, SSC, Railway and UKSSSC study guides, syllabus resources, Uttarakhand Current Affairs 2026 and Haryana GK.",
+export const metadata: Metadata = withPageMetadata(
+  {
+    title: "Government Exam Study Materials and Syllabus Guides",
+    description:
+      "Find syllabus guides, current-affairs notes, Haryana GK chapters and exam preparation resources in one place. Use official notices for current recruitment rules.",
   },
-  twitter: { card: "summary", title: "Government Exam Study Material | CET TEST" },
-  robots: { index: true, follow: true },
-}
+  PATH,
+);
 
 type Resource = {
   title: string

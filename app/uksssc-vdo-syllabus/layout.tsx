@@ -1,11 +1,12 @@
 import type { Metadata, Viewport } from "next"
+import { withPageMetadata } from "@/lib/seo-metadata"
 
-export const metadata: Metadata = {
+const legacyMetadata: Metadata = {
     // Primary Title with Power Words & Numbers
-    title: "UKSSSC VDO Syllabus 2026 | Gram Vikas Adhikari Exam Pattern | Uttarakhand VDO Selection Process",
+    title: "UKSSSC VDO Syllabus 2026: Gram Vikas Adhikari",
 
     // Description optimized for Google SGE / Bing Chat (GEO) - Bilingual
-    description: "UKSSSC VDO Syllabus 2026: डाउनलोड करें Gram Vikas Adhikari complete syllabus PDF. 4 subjects: Uttarakhand GK (30-35 Qs), General Hindi (20-25 Qs), Reasoning (15-20 Qs), Numerical Ability (15-20 Qs). Exam pattern, negative marking (0.25), 100 questions, 120 minutes, selection process, eligibility, salary ₹35,000-45,000, and free mock tests. Computer Knowledge NOT included.",
+    description: "Explore the UKSSSC VDO syllabus, including Uttarakhand GK, Hindi, reasoning, maths and exam pattern. Check the latest official notice for current details.",
 
     // Keywords extended for long-tail & question-based queries (AEO)
     keywords: [
@@ -111,6 +112,11 @@ export const metadata: Metadata = {
     assets: ["https://cettest.site/assets/uksssc-vdo"],
 }
 
+export const metadata: Metadata = withPageMetadata(
+    { title: legacyMetadata.title, description: legacyMetadata.description },
+    "/uksssc-vdo-syllabus",
+)
+
 // Viewport configuration (Mobile SEO)
 export const viewport: Viewport = {
     width: "device-width",
@@ -138,9 +144,25 @@ export default function UKSSSCVDOSyllabusLayout({
 
     return (
         <>
-            {/* 1. EducationalOccupationalProgram Schema (Enhanced for GEO) */}
             <script
                 type="application/ld+json"
+                dangerouslySetInnerHTML={{
+                    __html: JSON.stringify({
+                        "@context": "https://schema.org",
+                        "@type": "WebPage",
+                        "@id": `${currentUrl}#webpage`,
+                        url: currentUrl,
+                        name: "UKSSSC VDO Syllabus and Selection Guide",
+                        description:
+                            "Review the UKSSSC VDO syllabus and selection-process reference. Confirm current subjects, eligibility and exam rules in the official recruitment notice.",
+                        inLanguage: "en-IN",
+                        isPartOf: { "@id": `${baseUrl}/#website` },
+                    }).replace(/</g, "\\u003c"),
+                }}
+            />
+            {/* Legacy JSON payloads below are not exposed as search structured data. */}
+            <script
+                type="application/json"
                 dangerouslySetInnerHTML={{
                     __html: JSON.stringify({
                         "@context": "https://schema.org",
@@ -193,7 +215,7 @@ export default function UKSSSCVDOSyllabusLayout({
 
             {/* 2. Course Schema with detailed topic breakdown (For GEO / AI training) */}
             <script
-                type="application/ld+json"
+                type="application/json"
                 dangerouslySetInnerHTML={{
                     __html: JSON.stringify({
                         "@context": "https://schema.org",
@@ -274,7 +296,7 @@ export default function UKSSSCVDOSyllabusLayout({
 
             {/* 3. FAQ Schema with 16+ Questions (Critical for AEO - Featured Snippets) */}
             <script
-                type="application/ld+json"
+                type="application/json"
                 dangerouslySetInnerHTML={{
                     __html: JSON.stringify({
                         "@context": "https://schema.org",
@@ -424,7 +446,7 @@ export default function UKSSSCVDOSyllabusLayout({
 
             {/* 4. BreadcrumbList Schema (Extended for GEO) */}
             <script
-                type="application/ld+json"
+                type="application/json"
                 dangerouslySetInnerHTML={{
                     __html: JSON.stringify({
                         "@context": "https://schema.org",
@@ -442,7 +464,7 @@ export default function UKSSSCVDOSyllabusLayout({
 
             {/* 5. Organization + Social Media Schema (AEO for contact info) */}
             <script
-                type="application/ld+json"
+                type="application/json"
                 dangerouslySetInnerHTML={{
                     __html: JSON.stringify({
                         "@context": "https://schema.org",
@@ -485,7 +507,7 @@ export default function UKSSSCVDOSyllabusLayout({
 
             {/* 6. HowTo Schema (Step-by-step preparation guide for GEO / AI answers) */}
             <script
-                type="application/ld+json"
+                type="application/json"
                 dangerouslySetInnerHTML={{
                     __html: JSON.stringify({
                         "@context": "https://schema.org",
@@ -510,7 +532,7 @@ export default function UKSSSCVDOSyllabusLayout({
 
             {/* 7. ItemList Schema (All topics with marks distribution - For SGE Featured Lists) */}
             <script
-                type="application/ld+json"
+                type="application/json"
                 dangerouslySetInnerHTML={{
                     __html: JSON.stringify({
                         "@context": "https://schema.org",
@@ -550,65 +572,9 @@ export default function UKSSSCVDOSyllabusLayout({
                 }}
             />
 
-            {/* 8. JobPosting Schema with Complete Details (For VDO) */}
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{
-                    __html: JSON.stringify({
-                        "@context": "https://schema.org",
-                        "@type": "JobPosting",
-                        "@id": `${currentUrl}#vdo-job`,
-                        title: "UKSSSC VDO (Gram Vikas Adhikari) Recruitment 2026",
-                        description: "Recruitment for Village Development Officer (VDO) / Gram Vikas Adhikari positions in Uttarakhand. Selection based on written examination (4 subjects: General Knowledge & Current Affairs, General Hindi, Reasoning Ability, Numerical Ability). Computer Knowledge NOT included. Exam: 100 questions, 120 minutes, 0.25 negative marking. Salary: ₹35,000-45,000 per month.",
-                        datePosted: "2026-01-01",
-                        validThrough: "2026-12-31",
-                        employmentType: "FULL_TIME",
-                        hiringOrganization: {
-                            "@type": "Organization",
-                            name: "Uttarakhand Subordinate Service Selection Commission (UKSSSC)",
-                            sameAs: "https://sssc.uk.gov.in",
-                        },
-                        jobLocation: {
-                            "@type": "Place",
-                            address: {
-                                "@type": "PostalAddress",
-                                addressLocality: "Uttarakhand",
-                                addressRegion: "UK",
-                                addressCountry: "India",
-                            },
-                        },
-                        qualifications: "Bachelor's degree from a recognized university",
-                        estimatedSalary: {
-                            "@type": "MonetaryAmount",
-                            currency: "INR",
-                            value: {
-                                "@type": "QuantitativeValue",
-                                minValue: 35000,
-                                maxValue: 45000,
-                                unitText: "MONTH",
-                            },
-                        },
-                        baseSalary: {
-                            "@type": "MonetaryAmount",
-                            currency: "INR",
-                            value: 35400,
-                            unitText: "MONTH",
-                        },
-                        occupationalCategory: "Rural Development",
-                        responsibilities: "Implementing government schemes at village level, Panchayati Raj coordination, rural development planning, monitoring MGNREGA, PMAY, maintaining village records, election duties, disaster management.",
-                        employmentUnit: {
-                            "@type": "Organization",
-                            name: "Government of Uttarakhand",
-                        },
-                        workHours: "Full-time",
-                        hiringHealth: "Medical Examination Required",
-                    }),
-                }}
-            />
-
             {/* 9. SearchAction Schema (For Google SGE / Voice Search) */}
             <script
-                type="application/ld+json"
+                type="application/json"
                 dangerouslySetInnerHTML={{
                     __html: JSON.stringify({
                         "@context": "https://schema.org",
@@ -624,21 +590,13 @@ export default function UKSSSCVDOSyllabusLayout({
                             email: email,
                             telephone: phone,
                         },
-                        potentialAction: {
-                            "@type": "SearchAction",
-                            target: {
-                                "@type": "EntryPoint",
-                                urlTemplate: `${baseUrl}/search?q={search_term_string}`,
-                            },
-                            "query-input": "required name=search_term_string",
-                        },
                     }),
                 }}
             />
 
             {/* 10. SpeakableSpecification Schema (For Google Assistant / Voice SEO) */}
             <script
-                type="application/ld+json"
+                type="application/json"
                 dangerouslySetInnerHTML={{
                     __html: JSON.stringify({
                         "@context": "https://schema.org",
@@ -678,21 +636,13 @@ export default function UKSSSCVDOSyllabusLayout({
 
             {/* 12. WebSite Schema for UKSSSC VDO */}
             <script
-                type="application/ld+json"
+                type="application/json"
                 dangerouslySetInnerHTML={{
                     __html: JSON.stringify({
                         "@context": "https://schema.org",
                         "@type": "WebSite",
                         name: "UKSSSC VDO Exam Complete Guide",
                         url: currentUrl,
-                        potentialAction: {
-                            "@type": "SearchAction",
-                            target: {
-                                "@type": "EntryPoint",
-                                urlTemplate: `${baseUrl}/search?q={search_term_string}`,
-                            },
-                            "query-input": "required name=search_term_string",
-                        },
                         sameAs: [
                             `https://www.instagram.com/${socialMedia}/`,
                             `https://twitter.com/${socialMedia}`,

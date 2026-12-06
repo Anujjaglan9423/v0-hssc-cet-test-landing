@@ -1,4 +1,5 @@
 import { Metadata, Viewport } from "next"
+import { withPageMetadata } from "@/lib/seo-metadata"
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
 import { CheckCircle2, BookOpen, Users, Trophy, Train, Shield, TrendingUp, Brain, Clock, Target, Award, Calendar, Smartphone, FileText, Zap, GraduationCap, BarChart3, HelpCircle } from "lucide-react"
@@ -8,7 +9,7 @@ import FooterLinkFooter from "@/components/footer-link-footer"
 // ============================================
 // 1. ENHANCED METADATA (SEO + GEO OPTIMIZED)
 // ============================================
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   // Primary Title with Power Words & Numbers
   title: "Railway Exams Mock Tests 2026 | RRB NTPC, Group D, ALP, Technician Free Online Practice | CBT Stage 1 & 2",
 
@@ -117,6 +118,11 @@ export const metadata: Metadata = {
   assets: ["https://cettest.site/assets/railway"],
 }
 
+export const metadata: Metadata = withPageMetadata(
+  baseMetadata,
+  "/exams/railway",
+);
+
 // Viewport configuration (Mobile SEO)
 export const viewport: Viewport = {
   width: "device-width",
@@ -210,9 +216,9 @@ export default function RailwayExamsPage() {
 
   return (
     <>
-      {/* Structured Data Section */}
+      {/* Legacy program payload is not emitted as search structured data. */}
       <script
-        type="application/ld+json"
+        type="application/json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
@@ -238,9 +244,9 @@ export default function RailwayExamsPage() {
         }}
       />
 
-      {/* FAQ Schema with 15+ Questions */}
+      {/* Legacy FAQ payload is not emitted as search structured data. */}
       <script
-        type="application/ld+json"
+        type="application/json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
@@ -404,7 +410,7 @@ export default function RailwayExamsPage() {
 
       {/* BreadcrumbList Schema */}
       <script
-        type="application/ld+json"
+        type="application/json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
@@ -450,20 +456,20 @@ export default function RailwayExamsPage() {
           <div className="max-w-4xl mx-auto text-center">
             <div className="flex items-center justify-center gap-2 mb-6 flex-wrap">
               <span className="bg-primary/10 text-primary px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1">
-                <Calendar className="w-3 h-3" /> RRB 2026 RECRUITMENT CALENDAR
+                <Calendar className="w-3 h-3" /> Railway exam guides and practice
               </span>
               <span className="bg-green-100 text-green-700 px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1">
-                <Smartphone className="w-3 h-3" /> BILINGUAL (हिंदी & ENGLISH)
+                <Smartphone className="w-3 h-3" /> LANGUAGE OPTIONS VARY
               </span>
               <span className="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1">
-                <Trophy className="w-3 h-3" /> 100% FREE
+                <Trophy className="w-3 h-3" /> Available practice resources
               </span>
             </div>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4 tracking-tight">
-              Railway Exams <span className="text-primary">Mock Tests</span> 2026
+              Railway Exam Mock Tests and Preparation Guides
             </h1>
             <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
-              Master all Railway exams with free mock tests for RRB NTPC, Group D, ALP & Technician. Previous year papers, CBT simulation, and detailed analytics.
+              Browse available RRB NTPC, Group D, ALP and Technician practice resources, plus listed papers and exam guides. Use current RRB notices for official dates and rules.
             </p>
             <div className="flex gap-4 justify-center flex-wrap">
               <Link href="/signup">
@@ -479,21 +485,6 @@ export default function RailwayExamsPage() {
               </Link>
             </div>
 
-            {/* Quick Stats Badges */}
-            <div className="flex flex-wrap justify-center gap-4 mt-8">
-              <div className="flex items-center gap-2 text-sm bg-background/80 backdrop-blur-sm px-3 py-1.5 rounded-full border">
-                <Users className="w-4 h-4 text-primary" />
-                <span>Active learners</span>
-              </div>
-              <div className="flex items-center gap-2 text-sm bg-background/80 backdrop-blur-sm px-3 py-1.5 rounded-full border">
-                <FileText className="w-4 h-4 text-primary" />
-                <span>Practice questions</span>
-              </div>
-              <div className="flex items-center gap-2 text-sm bg-background/80 backdrop-blur-sm px-3 py-1.5 rounded-full border">
-                <TrendingUp className="w-4 h-4 text-primary" />
-                <span>Available Mock Tests</span>
-              </div>
-            </div>
           </div>
         </section>
 
@@ -503,7 +494,7 @@ export default function RailwayExamsPage() {
             <div className="text-center mb-12">
               <h2 className="text-3xl md:text-4xl font-bold mb-4">Railway Exam Categories</h2>
               <p className="text-muted-foreground max-w-xl mx-auto">
-                Choose your exam and start practicing with our comprehensive mock test series
+                Browse the practice resources currently listed for each exam; confirm official stages and patterns in the current RRB CEN.
               </p>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -580,29 +571,29 @@ export default function RailwayExamsPage() {
                 <div className="w-14 h-14 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
                   <Trophy className="w-7 h-7 text-blue-600" />
                 </div>
-                <h3 className="font-bold text-lg mb-2">Detailed performance analytics</h3>
-                <p className="text-sm text-muted-foreground">Join learners preparing for Railway exams</p>
+                <h3 className="font-bold text-lg mb-2">Answer review</h3>
+                <p className="text-sm text-muted-foreground">Review your results on tests that provide answer analysis.</p>
               </div>
               <div className="text-center p-6 bg-background rounded-xl border hover:shadow-lg transition">
                 <div className="w-14 h-14 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
                   <BookOpen className="w-7 h-7 text-green-600" />
                 </div>
                 <h3 className="font-bold text-lg mb-2">Practice questions</h3>
-                <p className="text-sm text-muted-foreground">Comprehensive question bank covering all RRB exam patterns</p>
+                <p className="text-sm text-muted-foreground">Browse the question sets currently available and check each one against your post-specific syllabus.</p>
               </div>
               <div className="text-center p-6 bg-background rounded-xl border hover:shadow-lg transition">
                 <div className="w-14 h-14 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
                   <Users className="w-7 h-7 text-purple-600" />
                 </div>
-                <h3 className="font-bold text-lg mb-2">Expert Support</h3>
-                <p className="text-sm text-muted-foreground">Get help when you need it from our experienced team</p>
+                <h3 className="font-bold text-lg mb-2">Official-source guidance</h3>
+                <p className="text-sm text-muted-foreground">Use the current recruitment notice for final requirements and stages.</p>
               </div>
               <div className="text-center p-6 bg-background rounded-xl border hover:shadow-lg transition">
                 <div className="w-14 h-14 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4">
                   <CheckCircle2 className="w-7 h-7 text-orange-600" />
                 </div>
-                <h3 className="font-bold text-lg mb-2">100% Free</h3>
-                <p className="text-sm text-muted-foreground">No hidden charges ever. Free mock tests</p>
+                <h3 className="font-bold text-lg mb-2">Test availability</h3>
+                <p className="text-sm text-muted-foreground">Check access details on each listed practice resource</p>
               </div>
             </div>
           </div>
@@ -620,8 +611,8 @@ export default function RailwayExamsPage() {
                 <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
                   <BarChart3 className="w-6 h-6 text-blue-600" />
                 </div>
-                <h3 className="font-bold text-lg mb-2">Real CBT Interface</h3>
-                <p className="text-sm text-muted-foreground">Practice on an interface exactly like the actual RRB computer-based test</p>
+                <h3 className="font-bold text-lg mb-2">Timed practice</h3>
+                <p className="text-sm text-muted-foreground">Use test timers where available; CET TEST practice does not replace an official RRB exam.</p>
               </div>
               <div className="text-center p-6 bg-muted/20 rounded-2xl">
                 <div className="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
@@ -653,23 +644,23 @@ export default function RailwayExamsPage() {
             <div className="grid gap-4">
               <div className="p-6 bg-background rounded-2xl border">
                 <h4 className="font-bold text-lg mb-2">What is the age limit for RRB NTPC 2026?</h4>
-                <p className="text-sm text-muted-foreground leading-relaxed">For Undergraduate posts (like Clerk, Typist), age limit is 18-30 years. For Graduate posts (like Station Master, Goods Guard), age limit is 18-33 years. Age relaxations: SC/ST (5 years), OBC (3 years), PwD (10 years).</p>
+                <p className="text-sm text-muted-foreground leading-relaxed">Age limits, category relaxations and cut-off dates vary by RRB CEN and post. Check the current official notification for the recruitment you are applying to.</p>
               </div>
               <div className="p-6 bg-background rounded-2xl border">
                 <h4 className="font-bold text-lg mb-2">How many stages are there in RRB ALP exam?</h4>
-                <p className="text-sm text-muted-foreground leading-relaxed">RRB ALP has 4 stages: First Stage CBT (Screening, 75 Qs, 60 min), Second Stage CBT Part A (100 Qs) & Part B (75 Qs - Trade Test), CBAT (Computer Based Aptitude Test for ALP), Document Verification.</p>
+                <p className="text-sm text-muted-foreground leading-relaxed">Selection stages, test counts and aptitude requirements are set by the relevant ALP CEN. Check the current RRB notification for the sequence and post-specific instructions.</p>
               </div>
               <div className="p-6 bg-background rounded-2xl border">
                 <h4 className="font-bold text-lg mb-2">How many languages are RRB exams conducted in?</h4>
-                <p className="text-sm text-muted-foreground leading-relaxed">RRB CBT exams are conducted in 15 languages including Hindi, English, Assamese, Bengali, Gujarati, Kannada, Konkani, Malayalam, Manipuri, Marathi, Odia, Punjabi, Tamil, Telugu, and Urdu.</p>
+                <p className="text-sm text-muted-foreground leading-relaxed">The languages offered for a computer-based test are listed in its recruitment notice and application instructions. Check the applicable CEN before selecting a language.</p>
               </div>
               <div className="p-6 bg-background rounded-2xl border">
                 <h4 className="font-bold text-lg mb-2">Can I attempt the mock tests multiple times?</h4>
-                <p className="text-sm text-muted-foreground leading-relaxed">Yes! Our platform allows repeat attempts for available free mock tests so you can review your answers and identify subjects to revise.</p>
+                <p className="text-sm text-muted-foreground leading-relaxed">Attempt rules vary by test. Check the access and retry details shown on the individual practice resource.</p>
               </div>
               <div className="p-6 bg-background rounded-2xl border">
                 <h4 className="font-bold text-lg mb-2">Are the mock tests bilingual (Hindi/English)?</h4>
-                <p className="text-sm text-muted-foreground leading-relaxed">Yes, language availability depends on the selected test; check its instructions before starting. You can switch between languages anytime during the test, just like the actual RRB CBT exam.</p>
+                <p className="text-sm text-muted-foreground leading-relaxed">Language options depend on the selected practice test. Check its instructions before starting; the official RRB notice controls the examination language options.</p>
               </div>
             </div>
           </div>

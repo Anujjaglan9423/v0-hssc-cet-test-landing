@@ -1,4 +1,5 @@
 import { Metadata } from "next"
+import { withPageMetadata } from "@/lib/seo-metadata"
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
 import { CheckCircle2, BookOpen, Users, Trophy, Target, Zap, HelpCircle, ChevronDown, Phone, Mail, Instagram, Clock, MapPin, Award, BarChart3, Brain, Sparkles } from "lucide-react"
@@ -20,7 +21,7 @@ const SUPPORT_PHONE_DISPLAY = "7291849546"
 // ============================================
 // SEO, AEO & GEO OPTIMIZED METADATA FOR HARYANA
 // ============================================
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   title: "Haryana CET & HSSC Mock Tests 2026 | Group C, D & Police",
   description: "Free platform for Haryana government exam preparation. Explore available mock tests for HSSC CET (Group C & D), Haryana Police Constable, HSSC Group D, Patwari and other Haryana state exams. Practice latest HSSC pattern, previous year papers (PYQs), Haryana GK, and section-wise tests with instant results, detailed solutions, and all-India rank. Start practicing with a free account.",
 
@@ -143,6 +144,11 @@ export const metadata: Metadata = {
   },
 }
 
+export const metadata: Metadata = withPageMetadata(
+  baseMetadata,
+  "/exams/haryana",
+);
+
 export default function HaryanaExamsPage() {
 
   // ============================================
@@ -154,48 +160,36 @@ export default function HaryanaExamsPage() {
       description: "Explore the Haryana CET guide, marking instructions and related practice resources.",
       link: "/exams/hssc-cet",
       features: ["Full-Length Mock Tests", "Exam Pattern Guide", "HSSC CET PYQs", "Haryana GK Focus"],
-      badge: "Most Popular",
-      color: "from-blue-500 to-cyan-500"
     },
     {
       name: "Haryana Police Constable",
-      description: "Targeted mock tests for Haryana Police recruitment including Physical & Written exam focus with latest syllabus.",
+      description: "Review Haryana Police recruitment stages and syllabus guidance. Check the current official notice for physical standards and written-test rules.",
       link: "/haryana-police-constable-syllabus",
       features: ["Subject-wise Practice", "Haryana GK Special", "Timed Mock Tests", "Performance Review"],
-      badge: "High Demand",
-      color: "from-red-500 to-orange-500"
     },
     {
       name: "HSSC Group D",
-      description: "Dedicated test series for upcoming HSSC Group D vacancies with 2026 updated syllabus and exam pattern.",
+      description: "Review the Group D syllabus reference and related practice resources. Use the latest HSSC advertisement for current eligibility and exam details.",
       link: "/haryana-cet-group-d-syllabus",
       features: ["Sectional Practice Tests", "Focus on Reasoning & Math", "Instant Scorecards", "Previous Year Papers"],
-      badge: "New Updates",
-      color: "from-green-500 to-emerald-500"
     },
     {
       name: "Haryana Patwari",
       description: "Practice sets for Patwari examination with focus on land records, revenue laws, and Haryana specific GK.",
       link: "/haryana-exam-syllabus",
       features: ["Mock Tests", "Revenue Law Focus", "Haryana Land Records", "Previous Year Analysis"],
-      badge: "Preparation Guide",
-      color: "from-purple-500 to-pink-500"
     },
     {
       name: "Haryana VDO",
       description: "Village Development Officer exam preparation with rural development focus and Haryana scheme coverage.",
       link: "/haryana-exam-syllabus",
       features: ["Rural Development Topics", "Rural Development Focus", "Haryana Welfare Schemes", "GK & Current Affairs"],
-      badge: "Study Guide",
-      color: "from-yellow-500 to-amber-500"
     },
     {
       name: "HSSC Clerk & Jr. Assistant",
       description: "Office management and clerical exam preparation with computer knowledge and typing test guidance.",
       link: "/haryana-exam-syllabus",
       features: ["Practice Tests", "Computer Knowledge", "Typing Test Guide", "Previous Year Papers"],
-      badge: "New",
-      color: "from-indigo-500 to-blue-500"
     },
   ]
 
@@ -220,119 +214,54 @@ export default function HaryanaExamsPage() {
   // ============================================
   const faqs = [
     {
-      question: "What is HSSC CET exam and who is eligible?",
-      answer: "HSSC CET (Haryana Common Eligibility Test) is a state-level exam conducted by the Haryana Staff Selection Commission for Group C and Group D posts in Haryana government departments. Eligibility: 10th/12th/Graduation as per post requirement, age 18-42 years, and domicile of Haryana is required for most posts."
+      question: "What is HSSC CET and who is eligible?",
+      answer: "HSSC publishes separate notices for Group C and Group D recruitment. Educational qualifications, age limits, category rules and selection stages depend on the post and advertisement; read the applicable notice before applying."
     },
     {
-      question: "Is the HSSC CET 2026 Mock Test Series completely free on CET TEST?",
-      answer: "Yes! CET TEST provides 100% free mock test series for HSSC CET (Group C & D), Haryana Police Constable, HSSC Group D, and all Haryana state exams. You can attempt unlimited mock tests, previous year papers, and sectional quizzes without any hidden charges."
+      question: "What Haryana exam resources are available on CET TEST?",
+      answer: "This independent study site links to HSSC CET and Haryana exam guides, practice tests, Haryana GK materials and the previous-year papers currently listed. Check each resource for its source, language, format and access requirements."
     },
     {
-      question: "How does CET TEST cover Haryana GK and current affairs syllabus?",
-      answer: "Our mock tests include a specialized Haryana GK section covering Haryana History (from 1966 formation), Geography (Ghaggar river, Yamuna), Polity, Welfare Schemes (like Parivar Pehchan Patra), Sports (Haryana is 'Sports Hub of India'), and current affairs. We update our question bank weekly with latest Haryana-specific news."
+      question: "What pattern is listed in the 2026 HSSC Group C and Group D notices?",
+      answer: "HSSC Advertisement 04/2026 describes the Group C Phase-II written test as 100 multiple-choice questions, 100 marks and 105 minutes. Advertisement 05/2026 gives those same counts and duration for Group D CET. The notices specify no deduction for a wrong selected option and a one-mark deduction when an unattempted question's fifth OMR bubble is left blank. Check the relevant notice and any corrigendum."
     },
     {
-      question: "What is the exam pattern for HSSC CET 2026?",
-      answer: "HSSC CET Group C and Group D 2026 notices specify 100 questions, 100 marks and 105 minutes (1 hour 45 minutes) in an offline bilingual OMR exam. Incorrect answers carry no penalty; if you skip a question, you must fill the fifth bubble or one mark is deducted. Check the specific HSSC advertisement and the duration shown for each CET TEST practice test."
+      question: "Where can I get HSSC previous-year question papers?",
+      answer: "Browse the previous-year papers page for the files currently available. Treat a file as an official previous-year paper only when its exam, year and source are identified; practice questions and mock tests are different."
     },
     {
-      question: "Can I practice HSSC previous year question papers on CET TEST?",
-      answer: "Yes! CET TEST has a curated repository of HSSC Previous Year Papers (PYQs) from 2016-2024. You can solve them as 'Live Tests' to understand the actual difficulty level, recurring question patterns, and improve your time management skills."
+      question: "Are all Haryana mock tests free?",
+      answer: "Test access can vary by resource. Check the access information on each test page and follow any sign-in instructions shown before starting."
     },
     {
-      question: "What is the salary structure for HSSC CET qualified candidates?",
-      answer: "HSSC CET Group C posts (e.g., Clerk, Patwari) offer salary in Level 4-6 pay matrix: ₹25,500 - ₹81,100 plus allowances. Group D posts (e.g., Peon, Attendant) offer Level 1-2 pay matrix: ₹18,000 - ₹56,900 plus allowances as per 7th Pay Commission."
+      question: "Does CET TEST provide official HSSC instructions?",
+      answer: "No. CET TEST is an independent preparation platform, not an HSSC or Haryana Government website. Use the official HSSC notice for eligibility, syllabus, dates and recruitment decisions."
     },
     {
-      question: "Does CET TEST provide Haryana Police physical test preparation?",
-      answer: "Haryana Police has notice-specific Physical Measurement (PMT) and Physical Screening (PST) requirements. Refer to HSSC Advt. 01/2026 and corrigenda for exact category-wise standards; online question mocks do not replace physical training."
+      question: "Can Haryana practice tests be taken in Hindi?",
+      answer: "The cited 2026 HSSC notices specify bilingual Hindi and English question papers. Language options for online practice depend on the individual resource, so check its details first."
     },
     {
-      question: "Can I attempt HSSC mock tests in both Hindi and English?",
-      answer: "Absolutely! CET TEST offers all Haryana exam mock tests in bilingual format (Hindi & English), as per the actual HSSC examination pattern. You can switch between languages or choose your preferred medium before starting the test."
-    },
-    {
-      question: "What is the age limit for Haryana government exams?",
-      answer: "Age limits depend on the specific Haryana recruitment. For Haryana Police Constable Advt. 01/2026, the basic age range was 18-25 years as on 1 January 2026, subject to category relaxations and the subsequent one-time three-year upper-age relaxation notice of 22 January 2026. HSSC CET/Group D age rules must be checked separately."
-    },
-    {
-      question: "How does the performance review feature work for Haryana exams?",
-      answer: "After every mock test, you receive a detailed performance report including your score and accuracy information from your attempted questions. This helps you understand where you stand compared to the actual competition pool."
+      question: "How should I prepare for a Haryana recruitment exam?",
+      answer: "Start with the current advertisement and syllabus for your post. Then use topic-based Haryana GK revision, timed practice where available, and review your incorrect answers. Do not rely on old pattern summaries when a newer notice or corrigendum is available."
     },
   ]
 
-  // ============================================
-  // STRUCTURED DATA FOR HARYANA (AEO/SEO)
-  // ============================================
   const structuredData = {
     "@context": "https://schema.org",
-    "@type": "EducationalOrganization",
-    name: "CET TEST - Haryana Exam Preparation",
+    "@type": "WebPage",
+    "@id": `${SITE_URL}/exams/haryana#webpage`,
     url: `${SITE_URL}/exams/haryana`,
-    description: "Free mock test platform for all Haryana government exams including HSSC CET, Haryana Police, Group D, Patwari, and VDO examinations.",
-
-    contactPoint: {
-      "@type": "ContactPoint",
-      telephone: SUPPORT_PHONE,
-      email: SUPPORT_EMAIL,
-      contactType: "customer support",
-      areaServed: "Haryana",
-      availableLanguage: ["English", "Hindi"],
+    name: "Haryana CET and HSSC Exam Preparation",
+    description:
+      "Browse Haryana CET and HSSC exam guides, available practice resources and Haryana GK materials. Confirm recruitment rules in the current HSSC notice.",
+    inLanguage: "en-IN",
+    isPartOf: { "@id": `${SITE_URL}/#website` },
+    about: {
+      "@type": "Thing",
+      name: "Haryana state recruitment exam preparation",
     },
-
-    areaServed: {
-      "@type": "State",
-      name: "Haryana",
-    },
-
-    sameAs: [INSTAGRAM_URL],
-
-    // Haryana Specific FAQ (AEO)
-    mainEntity: [
-      {
-        "@type": "Question",
-        name: "What is the best way to prepare for HSSC CET 2026?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "The best preparation strategy includes: 1) Understand the latest exam pattern, 2) Focus on Haryana GK (most scoring section), 3) Practice daily mock tests on CET TEST, 4) Solve previous year papers, and 5) Analyze your weak areas using performance reports.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "How many vacancies are expected for HSSC CET 2026?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "HSSC vacancies and eligible posts are confirmed only by the applicable official recruitment notification. Check the HSSC website for updates about Haryana government departments.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "What is the selection process for Haryana Police Constable?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Under Haryana Police Constable Advt. 01/2026, CET-based shortlisting leads to qualifying Physical Measurement Test (PMT) and Physical Screening Test (PST), followed by shortlisting for the Knowledge Test (97% weightage); eligible NCC certificates may add up to 3 marks. Document verification and medical fitness follow applicable HSSC instructions. Confirm amendments in the official notice.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Is CET TEST really free for Haryana exam preparation?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes, CET TEST is 100% free for all Haryana exams including HSSC CET, Haryana Police, Group D, Patwari, VDO, and all state-level exams. No hidden charges, no premium plans - completely free forever.",
-        },
-      },
-    ],
   }
-
-  // ============================================
-  // HARYANA CITY DISTRIBUTION (GEO TARGETING)
-  // ============================================
-  const haryanaCities = [
-    "Ambala", "Bhiwani", "Charkhi Dadri", "Faridabad", "Fatehabad",
-    "Gurugram", "Hisar", "Jhajjar", "Jind", "Kaithal", "Karnal",
-    "Kurukshetra", "Mahendragarh", "Nuh", "Palwal", "Panchkula",
-    "Panipat", "Rewari", "Rohtak", "Sirsa", "Sonipat", "Yamunanagar"
-  ]
 
   return (
     <>
@@ -358,34 +287,11 @@ export default function HaryanaExamsPage() {
               <span>Haryana Govt Exams Preparation</span>
             </div>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4">
-              Crack Haryana Govt Exams with{" "}
-              <span className="bg-gradient-to-r from-primary to-primary/60 bg-clip-text text-transparent">
-                Free Mock Tests
-              </span>
+              Haryana CET and HSSC Exam Preparation
             </h1>
             <p className="text-xl text-muted-foreground mb-6 max-w-2xl mx-auto">
-              Get the HSSC CET Mock Test Series, Haryana Police Online Tests, and Previous Year Solved Papers for 2026. Trusted by Haryana aspirants.
+              Browse HSSC CET and Haryana recruitment guides, Haryana GK resources, available practice tests, and listed previous-year papers. CET TEST is an independent study platform; verify current rules with HSSC.
             </p>
-
-            {/* Key Stats */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8 max-w-2xl mx-auto">
-              <div className="bg-background/50 backdrop-blur rounded-lg p-3 border">
-                <div className="text-2xl font-bold text-primary">Free</div>
-                <div className="text-xs text-muted-foreground">Active Aspirants</div>
-              </div>
-              <div className="bg-background/50 backdrop-blur rounded-lg p-3 border">
-                <div className="text-2xl font-bold text-primary">Available</div>
-                <div className="text-xs text-muted-foreground">Mock Tests</div>
-              </div>
-              <div className="bg-background/50 backdrop-blur rounded-lg p-3 border">
-                <div className="text-2xl font-bold text-primary">100%</div>
-                <div className="text-xs text-muted-foreground">Free Forever</div>
-              </div>
-              <div className="bg-background/50 backdrop-blur rounded-lg p-3 border">
-                <div className="text-2xl font-bold text-primary">2026</div>
-                <div className="text-xs text-muted-foreground">Updated Syllabus</div>
-              </div>
-            </div>
 
             <div className="flex gap-4 justify-center flex-wrap">
               <Link href="/exams/hssc-cet">
@@ -403,39 +309,18 @@ export default function HaryanaExamsPage() {
           </div>
         </section>
 
-        {/* ===== Haryana Cities Served (Geo Targeting) ===== */}
-        <section className="py-8 bg-muted/30 border-y">
-          <div className="max-w-6xl mx-auto px-4">
-            <div className="text-center mb-4">
-              <p className="text-sm text-muted-foreground">📍 Serving Aspirants Across Haryana</p>
-            </div>
-            <div className="flex flex-wrap justify-center gap-3">
-              {haryanaCities.map((city, idx) => (
-                <span key={idx} className="text-xs bg-background px-3 py-1 rounded-full border text-muted-foreground">
-                  {city}
-                </span>
-              ))}
-            </div>
-          </div>
-        </section>
-
         {/* ===== Exams Grid ===== */}
         <section id="categories" className="py-20 px-4">
           <div className="max-w-6xl mx-auto">
             <div className="text-center mb-12">
-              <h2 className="text-3xl md:text-4xl font-bold mb-4">Explore Haryana Exam Series</h2>
+              <h2 className="text-3xl md:text-4xl font-bold mb-4">Explore Haryana Exam Guides and Practice</h2>
               <p className="text-muted-foreground max-w-2xl mx-auto">
-                Choose your target exam and start practicing with our curated test series designed as per latest HSSC pattern
+                Choose an exam guide or practice resource. HSSC rules and test patterns can vary by post and advertisement.
               </p>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {exams.map((exam, idx) => (
                 <div key={idx} className="group bg-background rounded-xl p-6 border hover:border-primary transition-all hover:shadow-xl relative">
-                  {exam.badge && (
-                    <div className={`absolute -top-3 right-4 bg-gradient-to-r ${exam.color} text-white text-xs px-3 py-1 rounded-full`}>
-                      {exam.badge}
-                    </div>
-                  )}
                   <div className="mb-4">
                     <h3 className="text-xl font-semibold mb-2 group-hover:text-primary transition-colors">{exam.name}</h3>
                     <p className="text-muted-foreground text-sm leading-relaxed">{exam.description}</p>

@@ -2,8 +2,6 @@
 
 import { useState } from "react"
 import { ChevronDown } from "lucide-react"
-import Script from "next/script"
-
 const faqs = [
   {
     question: "What is CET TEST and why should I prepare with your platform?",
@@ -40,20 +38,8 @@ const faqs = [
 export default function FAQSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(0)
 
-  const faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqs.map((faq) => ({
-      "@type": "Question",
-      name: faq.question,
-      acceptedAnswer: { "@type": "Answer", text: faq.answer },
-    })),
-  }
-
   return (
-    <>
-      <Script id="faq-schema" type="application/ld+json">{JSON.stringify(faqSchema)}</Script>
-      <section id="faq" className="py-20 scroll-mt-20">
+    <section id="faq" className="py-20 scroll-mt-20">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center mb-12">
@@ -92,7 +78,6 @@ export default function FAQSection() {
           ))}
         </div>
       </div>
-      </section>
-    </>
+    </section>
   )
 }

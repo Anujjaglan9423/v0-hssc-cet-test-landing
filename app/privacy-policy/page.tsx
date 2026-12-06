@@ -113,6 +113,7 @@
 
 
 import type { Metadata } from "next"
+import { withPageMetadata } from "@/lib/seo-metadata"
 import Link from "next/link"
 import { ArrowUpRight, LockKeyhole, ShieldCheck } from "lucide-react"
 import FooterLinkNavbar from "@/components/footer-link-navbar"
@@ -121,21 +122,15 @@ import FooterLinkFooter from "@/components/footer-link-footer"
 const SITE_URL = "https://cettest.site"
 const LAST_REVIEWED = "2026-10-15"
 
-export const metadata: Metadata = {
-  title: "Privacy Policy",
-  description:
-    "Read how CET TEST handles account details, mock-test progress, browser notifications, cookies and advertising data on its free government exam preparation platform.",
-  alternates: { canonical: `${SITE_URL}/privacy-policy` },
-  openGraph: {
-    title: "Privacy Policy | CET TEST",
-    description: "How CET TEST protects and uses information when you study, practise mock tests and receive exam alerts.",
-    url: `${SITE_URL}/privacy-policy`,
-    type: "website",
-    siteName: "CET TEST",
-    locale: "en_IN",
+export const metadata: Metadata = withPageMetadata(
+  {
+    title: "Privacy Policy",
+    description:
+      "Read how CET TEST handles account details, mock-test progress, notifications, cookies and advertising data.",
+    openGraph: { type: "website" },
   },
-  robots: { index: true, follow: true },
-}
+  "/privacy-policy",
+);
 
 const sections = [
   { id: "overview", label: "Overview" },

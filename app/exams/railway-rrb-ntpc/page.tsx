@@ -1,14 +1,15 @@
 import { Metadata, Viewport } from "next"
+import { withPageMetadata } from "@/lib/seo-metadata"
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
-import { CheckCircle2, FileText, Clock, BarChart3, Train, Award, Zap, HelpCircle, GraduationCap, BookOpen, Users, Target, TrendingUp, Shield, Smartphone, Download, Calendar, Brain, Lightbulb } from "lucide-react"
+import { CheckCircle2, FileText, Clock, BarChart3, Train, Award, Zap, HelpCircle, GraduationCap, BookOpen, Target, Shield, Smartphone, Download, Calendar, Brain, Lightbulb } from "lucide-react"
 import FooterLinkNavbar from "@/components/footer-link-navbar"
 import FooterLinkFooter from "@/components/footer-link-footer"
 
 // ============================================
 // 1. ENHANCED METADATA (SEO + GEO OPTIMIZED)
 // ============================================
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   // Primary Title with Power Words & Numbers
   title: "RRB NTPC, Group D, ALP & JE Mock Test 2026 | Free Railway Exam Prep | CBT Stage 1 & 2 Practice Sets",
 
@@ -117,6 +118,11 @@ export const metadata: Metadata = {
   assets: ["https://cettest.site/assets/rrb"],
 }
 
+export const metadata: Metadata = withPageMetadata(
+  baseMetadata,
+  "/exams/railway-rrb-ntpc",
+);
+
 // Viewport configuration
 export const viewport: Viewport = {
   width: "device-width",
@@ -189,9 +195,9 @@ export default function RRBNTPCPage() {
 
   return (
     <>
-      {/* Structured Data Section */}
+      {/* Legacy program payload is not emitted as search structured data. */}
       <script
-        type="application/ld+json"
+        type="application/json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
@@ -217,9 +223,9 @@ export default function RRBNTPCPage() {
         }}
       />
 
-      {/* FAQ Schema with 16+ Questions */}
+      {/* Legacy FAQ payload is not emitted as search structured data. */}
       <script
-        type="application/ld+json"
+        type="application/json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
@@ -383,7 +389,7 @@ export default function RRBNTPCPage() {
 
       {/* BreadcrumbList Schema */}
       <script
-        type="application/ld+json"
+        type="application/json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
@@ -407,17 +413,17 @@ export default function RRBNTPCPage() {
           <div className="max-w-4xl mx-auto text-center">
             <div className="flex items-center justify-center gap-2 mb-6 flex-wrap">
               <span className="bg-primary/10 text-primary px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1">
-                <Calendar className="w-3 h-3" /> RRB 2026 RECRUITMENT CALENDAR
+                <Calendar className="w-3 h-3" /> RRB exam guides
               </span>
               <span className="bg-green-100 text-green-700 px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1">
-                <Smartphone className="w-3 h-3" /> BILINGUAL (हिंदी & ENGLISH)
+                <Smartphone className="w-3 h-3" /> Check test language
               </span>
             </div>
             <h1 className="text-4xl md:text-6xl font-bold mb-4 tracking-tight">
-              Indian Railway <span className="text-primary">RRB Mock Tests</span> 2026
+              RRB NTPC Mock Tests and Railway Exam Practice
             </h1>
             <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
-              Free mock tests for NTPC, Group D, ALP, and JE. Practice with the latest CBT interface, previous year solved papers, and bilingual support.
+              Browse available NTPC, Group D, ALP and JE practice resources. Use the applicable RRB CEN for official syllabus and recruitment rules; test access and language options vary by resource.
             </p>
             <div className="flex gap-4 justify-center flex-wrap">
               <Link href="/signup">
@@ -433,58 +439,13 @@ export default function RRBNTPCPage() {
               </Link>
             </div>
 
-            {/* Quick Stats Badges */}
-            <div className="flex flex-wrap justify-center gap-4 mt-8">
-              <div className="flex items-center gap-2 text-sm bg-background/80 backdrop-blur-sm px-3 py-1.5 rounded-full border">
-                <Users className="w-4 h-4 text-primary" />
-                <span>Active learners</span>
-              </div>
-              <div className="flex items-center gap-2 text-sm bg-background/80 backdrop-blur-sm px-3 py-1.5 rounded-full border">
-                <FileText className="w-4 h-4 text-primary" />
-                <span>Practice questions</span>
-              </div>
-              <div className="flex items-center gap-2 text-sm bg-background/80 backdrop-blur-sm px-3 py-1.5 rounded-full border">
-                <TrendingUp className="w-4 h-4 text-primary" />
-                <span>Detailed performance analytics</span>
-              </div>
-            </div>
           </div>
         </section>
 
-        {/* Trust Stats Section */}
-        <section className="py-16 px-4 bg-gradient-to-b from-background to-muted/30 border-y">
-          <div className="max-w-6xl mx-auto">
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-              <div className="group p-6 rounded-2xl bg-white border shadow-sm hover:shadow-xl transition text-center">
-                <div className="mb-3 flex justify-center">
-                  <Users className="w-6 h-6 text-blue-600" />
-                </div>
-                <h4 className="text-2xl font-bold text-blue-600 mb-1">Learners</h4>
-                <p className="text-xs text-muted-foreground uppercase font-semibold tracking-wide">Active Aspirants</p>
-              </div>
-              <div className="group p-6 rounded-2xl bg-white border shadow-sm hover:shadow-xl transition text-center">
-                <div className="mb-3 flex justify-center">
-                  <CheckCircle2 className="w-6 h-6 text-green-600" />
-                </div>
-                <h4 className="text-2xl font-bold text-green-600 mb-1">100%</h4>
-                <p className="text-xs text-muted-foreground uppercase font-semibold tracking-wide">Latest Pattern</p>
-              </div>
-              <div className="group p-6 rounded-2xl bg-white border shadow-sm hover:shadow-xl transition text-center">
-                <div className="mb-3 flex justify-center">
-                  <BookOpen className="w-6 h-6 text-purple-600" />
-                </div>
-                <h4 className="text-2xl font-bold text-purple-600 mb-1">Bilingual</h4>
-                <p className="text-xs text-muted-foreground uppercase font-semibold tracking-wide">हिंदी & English</p>
-              </div>
-              <div className="group p-6 rounded-2xl bg-white border shadow-sm hover:shadow-xl transition text-center">
-                <div className="mb-3 flex justify-center">
-                  <FileText className="w-6 h-6 text-orange-600" />
-                </div>
-                <h4 className="text-2xl font-bold text-orange-600 mb-1">Solved</h4>
-                <p className="text-xs text-muted-foreground uppercase font-semibold tracking-wide">Previous Papers</p>
-              </div>
-            </div>
-          </div>
+        <section className="border-y bg-muted/30 px-4 py-5">
+          <p className="mx-auto max-w-6xl pr-16 text-left text-sm leading-6 text-muted-foreground sm:pr-0 sm:text-center">
+            RRB eligibility, stages, subjects and marking rules vary by CEN. Confirm the details for your recruitment in the official notice.
+          </p>
         </section>
 
         {/* Exam-Specific Detailed Sections */}
@@ -493,7 +454,7 @@ export default function RRBNTPCPage() {
             <div className="text-center mb-16">
               <h2 className="text-3xl md:text-4xl font-bold mb-4">Complete RRB Exam Coverage</h2>
               <p className="text-muted-foreground max-w-xl mx-auto">
-                Choose your Railway exam and get complete details with free mock test practice
+                These are study-guide summaries. Eligibility, stages, subjects and question counts can vary by CEN; check the current official RRB notice before relying on a pattern.
               </p>
             </div>
 
@@ -572,22 +533,22 @@ export default function RRBNTPCPage() {
           <div className="max-w-6xl mx-auto">
             <div className="text-center mb-12">
               <h2 className="text-3xl font-bold">Why Choose CET TEST for RRB Preparation?</h2>
-              <p className="text-muted-foreground mt-2">Features that make us the #1 choice for railway aspirants</p>
+              <p className="text-muted-foreground mt-2">Review the available practice features and verify recruitment rules in the official RRB notice.</p>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               <div className="text-center p-6 bg-background rounded-2xl border">
                 <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
                   <Shield className="w-6 h-6 text-blue-600" />
                 </div>
-                <h3 className="font-bold text-lg mb-2">100% Latest Pattern</h3>
-                <p className="text-sm text-muted-foreground">Questions designed as per RRB's latest CBT exam pattern and difficulty level</p>
+              <h3 className="font-bold text-lg mb-2">Notice-based preparation</h3>
+              <p className="text-sm text-muted-foreground">Use the current RRB CEN for official stages, subjects and marking rules; practice materials are independent.</p>
               </div>
               <div className="text-center p-6 bg-background rounded-2xl border">
                 <div className="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
                   <Download className="w-6 h-6 text-green-600" />
                 </div>
-                <h3 className="font-bold text-lg mb-2">Unlimited Attempts</h3>
-                <p className="text-sm text-muted-foreground">Take mock tests unlimited times until you achieve 100% mastery</p>
+              <h3 className="font-bold text-lg mb-2">Practice and review</h3>
+              <p className="text-sm text-muted-foreground">Check each test for availability, attempt rules and answer-review details.</p>
               </div>
               <div className="text-center p-6 bg-background rounded-2xl border">
                 <div className="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">

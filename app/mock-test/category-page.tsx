@@ -2,28 +2,17 @@ import type { Metadata } from "next";
 import { createClient } from "@supabase/supabase-js";
 import MockTestClient from "./mock-test-client";
 import { categorySeo, categoryMatches, type TabKey } from "./category-seo";
+import { withPageMetadata } from "@/lib/seo-metadata";
 const origin = "https://cettest.site";
 export function metadataFor(key?: TabKey): Metadata {
   const title = key
     ? categorySeo[key].title
-    : "Free Government Exam Mock Tests – HSSC, UKSSSC, SSC, RRB & Banking";
+    : "Government Exam Mock Tests and Practice Sets";
   const description = key
     ? categorySeo[key].description
-    : "Practice available government and banking recruitment mock tests. Choose Haryana, Uttarakhand, SSC, Railway or Banking. First test in each exam is free without signup.";
-  const url = `${origin}/mock-test${key ? `/${key}` : ""}`;
-  return {
-    title,
-    description,
-    alternates: { canonical: url },
-    openGraph: {
-      title,
-      description,
-      url,
-      type: "website",
-      siteName: "CET TEST",
-    },
-    twitter: { card: "summary", title, description },
-  };
+    : "Browse available mock tests by exam category. Review each test’s details and account requirements before starting.";
+  const path = `/mock-test${key ? `/${key}` : ""}`;
+  return withPageMetadata({ title, description }, path);
 }
 async function load(key: TabKey) {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL,
@@ -70,10 +59,15 @@ async function load(key: TabKey) {
   }
 }
 export async function CategoryPage({ category }: { category?: TabKey }) {
-  const key = category ?? "haryana",
-    data = await load(key),
-    meta = metadataFor(category),
-    url = `${origin}/mock-test${category ? `/${category}` : ""}`;
+  const key = category ?? "haryana";
+  const data = await load(key);
+  const title = category
+    ? categorySeo[key].title
+    : "Government Exam Mock Tests and Practice Sets";
+  const description = category
+    ? categorySeo[key].description
+    : "Browse available mock tests by exam category. Review each test’s details and account requirements before starting.";
+  const url = `${origin}/mock-test${category ? `/${category}` : ""}`;
   const schema = {
     "@context": "https://schema.org",
     "@graph": [
@@ -81,8 +75,8 @@ export async function CategoryPage({ category }: { category?: TabKey }) {
         "@type": "CollectionPage",
         "@id": url + "#page",
         url,
-        name: meta.title,
-        description: meta.description,
+        name: title,
+        description,
         inLanguage: "en-IN",
         isPartOf: { "@type": "WebSite", name: "CET TEST", url: origin },
       },

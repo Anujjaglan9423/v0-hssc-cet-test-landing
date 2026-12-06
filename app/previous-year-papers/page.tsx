@@ -467,8 +467,9 @@
 //   );
 // }
 
-
 import type { Metadata } from "next";
+import { withPageMetadata } from "@/lib/seo-metadata";
+
 import Link from "next/link";
 import { BookOpenCheck, CheckCircle2, FileText, ShieldCheck } from "lucide-react";
 import FooterLinkNavbar from "@/components/footer-link-navbar";
@@ -488,61 +489,10 @@ const PAGE_DESCRIPTION =
  * breadcrumbs and collection JSON-LD can be rendered for crawlers.
  * The existing browser retains PDF preview/download actions and provides fast filtering.
  */
-export const metadata: Metadata = {
-  title: PAGE_TITLE,
-  description: PAGE_DESCRIPTION,
-  keywords: [
-    "previous year question papers pdf",
-    "previous year papers",
-    "HSSC previous year question papers PDF",
-    "UKSSSC previous year question papers PDF",
-    "Haryana HSSC old question papers",
-    "Uttarakhand UKSSSC previous papers",
-    "HSSC CET previous year paper",
-    "HSSC and UKSSSC question papers",
-    "subject wise previous year papers",
-    "topic wise question papers pdf",
-    "previous year question papers in Hindi",
-    "HSSC पिछले वर्ष के प्रश्न पत्र",
-    "UKSSSC पिछले वर्ष के प्रश्न पत्र",
-    "पिछले वर्ष के प्रश्न पत्र PDF",
-  ],
-  alternates: {
-    canonical: PAGE_URL,
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
-  },
-  openGraph: {
-    type: "website",
-    url: PAGE_URL,
-    siteName: "CET TEST",
-    title: `${PAGE_TITLE} | CET TEST`,
-    description: PAGE_DESCRIPTION,
-    locale: "en_IN",
-    images: [
-      {
-        url: `${SITE_URL}/og-image.png`,
-        width: 1200,
-        height: 630,
-        alt: "CET TEST – HSSC and UKSSSC previous year question papers PDF",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: `${PAGE_TITLE} | CET TEST`,
-    description: PAGE_DESCRIPTION,
-    images: [`${SITE_URL}/og-image.png`],
-  },
-};
+export const metadata: Metadata = withPageMetadata(
+  { title: PAGE_TITLE, description: PAGE_DESCRIPTION },
+  PAGE_PATH,
+);
 
 /** Avoid emitting unverified document URLs: the actual PDF links are
  * short-lived signed URLs created only when someone previews/downloads.

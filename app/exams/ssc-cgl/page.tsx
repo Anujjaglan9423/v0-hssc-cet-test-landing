@@ -1,22 +1,19 @@
 import { Metadata } from "next"
+import { withPageMetadata } from "@/lib/seo-metadata"
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
 import { CheckCircle2, FileText, Clock, BarChart3, GraduationCap, ShieldCheck, Briefcase, HelpCircle, Trophy } from "lucide-react"
 import FooterLinkNavbar from "@/components/footer-link-navbar"
 import FooterLinkFooter from "@/components/footer-link-footer"
 
-export const metadata: Metadata = {
-  title: "SSC Exams 2026: Complete Guide, Syllabus & Free Mock Tests",
-  description: "Explore detailed guides for all SSC exams including CGL, CHSL, MTS, GD, and CPO. Get the latest 2026 exam patterns, eligibility criteria, and free online practice tests. Start your preparation now!",
-  keywords: [
-    "SSC CGL 2026 exam details", "SSC CHSL syllabus 2026", "SSC MTS eligibility",
-    "SSC GD Constable pattern", "SSC CPO SI recruitment", "Staff Selection Commission exams 2026",
-    "Free SSC Mock Tests India", "SSC Previous Year Paper Solutions"
-  ],
-  alternates: {
-  canonical: "https://cettest.site/exams/ssc-cgl",
-},
-}
+export const metadata: Metadata = withPageMetadata(
+  {
+    title: "SSC Exam Guides and Practice Resources",
+    description:
+      "Review guides for SSC CGL, CHSL, MTS, GD, CPO and other listed exams. Confirm current eligibility, stages and syllabus in the official SSC notification.",
+  },
+  "/exams/ssc-cgl",
+);
 
 export default function AllSSCExamsPage() {
   const sscExamsDetail = [

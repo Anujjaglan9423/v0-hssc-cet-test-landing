@@ -1,11 +1,12 @@
 import type { Metadata, Viewport } from "next"
+import { withPageMetadata } from "@/lib/seo-metadata"
 
-export const metadata: Metadata = {
+const legacyMetadata: Metadata = {
     // Primary Title with Power Words & Numbers
-    title: "UKSSSC Exam Syllabus 2026 PDF Download | Police Constable & VDO Complete Syllabus | Uttarakhand Exam Pattern",
+    title: "UKSSSC Exam Syllabus: Police Constable & VDO",
 
     // Description optimized for Google SGE / Bing Chat (GEO) - Bilingual
-    description: "UKSSSC Exam Syllabus 2026: डाउनलोड करें Police Constable (5 subjects: Computer, GK, Hindi, Reasoning, Maths) और VDO (4 subjects: GK, Hindi, Reasoning, Maths) का complete syllabus PDF. Uttarakhand GK, exam pattern, negative marking (0.25), physical standards, selection process & free mock tests. Official UKSSSC syllabus for all Group C posts.",
+    description: "Explore UKSSSC Police Constable and VDO syllabus topics, exam patterns and free mock tests. Check the latest UKSSSC notice for post-specific details.",
 
     // Keywords extended for long-tail & question-based queries (AEO)
     keywords: [
@@ -111,6 +112,11 @@ export const metadata: Metadata = {
     assets: ["https://cettest.site/assets/uksssc"],
 }
 
+export const metadata: Metadata = withPageMetadata(
+    { title: legacyMetadata.title, description: legacyMetadata.description },
+    "/uksssc-exam-syllabus",
+)
+
 // Viewport configuration (Mobile SEO)
 export const viewport: Viewport = {
     width: "device-width",
@@ -138,9 +144,25 @@ export default function UKSSSCExamSyllabusLayout({
 
     return (
         <>
-            {/* 1. EducationalOccupationalProgram Schema (Enhanced for GEO) */}
             <script
                 type="application/ld+json"
+                dangerouslySetInnerHTML={{
+                    __html: JSON.stringify({
+                        "@context": "https://schema.org",
+                        "@type": "WebPage",
+                        "@id": `${currentUrl}#webpage`,
+                        url: currentUrl,
+                        name: "UKSSSC Exam Syllabus and Recruitment Guides",
+                        description:
+                            "Review syllabus references for UKSSSC recruitment. Verify post-wise subjects, eligibility, stages and marking rules in the latest official notification.",
+                        inLanguage: "en-IN",
+                        isPartOf: { "@id": `${baseUrl}/#website` },
+                    }).replace(/</g, "\\u003c"),
+                }}
+            />
+            {/* Legacy JSON payloads below are not exposed as search structured data. */}
+            <script
+                type="application/json"
                 dangerouslySetInnerHTML={{
                     __html: JSON.stringify({
                         "@context": "https://schema.org",
@@ -183,7 +205,7 @@ export default function UKSSSCExamSyllabusLayout({
 
             {/* 2. Course Schema with detailed topic breakdown (For GEO / AI training) */}
             <script
-                type="application/ld+json"
+                type="application/json"
                 dangerouslySetInnerHTML={{
                     __html: JSON.stringify({
                         "@context": "https://schema.org",
@@ -253,7 +275,7 @@ export default function UKSSSCExamSyllabusLayout({
 
             {/* 3. FAQ Schema with 16+ Questions (Critical for AEO - Featured Snippets) */}
             <script
-                type="application/ld+json"
+                type="application/json"
                 dangerouslySetInnerHTML={{
                     __html: JSON.stringify({
                         "@context": "https://schema.org",
@@ -395,7 +417,7 @@ export default function UKSSSCExamSyllabusLayout({
 
             {/* 4. BreadcrumbList Schema (Extended for GEO) */}
             <script
-                type="application/ld+json"
+                type="application/json"
                 dangerouslySetInnerHTML={{
                     __html: JSON.stringify({
                         "@context": "https://schema.org",
@@ -413,7 +435,7 @@ export default function UKSSSCExamSyllabusLayout({
 
             {/* 5. Organization + Social Media Schema (AEO for contact info) */}
             <script
-                type="application/ld+json"
+                type="application/json"
                 dangerouslySetInnerHTML={{
                     __html: JSON.stringify({
                         "@context": "https://schema.org",
@@ -456,7 +478,7 @@ export default function UKSSSCExamSyllabusLayout({
 
             {/* 6. HowTo Schema (Step-by-step preparation guide for GEO / AI answers) */}
             <script
-                type="application/ld+json"
+                type="application/json"
                 dangerouslySetInnerHTML={{
                     __html: JSON.stringify({
                         "@context": "https://schema.org",
@@ -481,7 +503,7 @@ export default function UKSSSCExamSyllabusLayout({
 
             {/* 7. ItemList Schema (All topics with marks distribution - For SGE Featured Lists) */}
             <script
-                type="application/ld+json"
+                type="application/json"
                 dangerouslySetInnerHTML={{
                     __html: JSON.stringify({
                         "@context": "https://schema.org",
@@ -516,109 +538,11 @@ export default function UKSSSCExamSyllabusLayout({
                 }}
             />
 
-            {/* 8. JobPosting Schema with Complete Details (For Police Constable) */}
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{
-                    __html: JSON.stringify({
-                        "@context": "https://schema.org",
-                        "@type": "JobPosting",
-                        "@id": `${currentUrl}#police-job`,
-                        title: "UKSSSC Police Constable Recruitment 2026",
-                        description: "Recruitment for Police Constable positions in Uttarakhand Police. Selection based on written exam (5 subjects: Computer Knowledge, GK & Current Affairs, General Hindi, Reasoning, Numerical Ability), physical standards (Height: 168cm Male, 147cm Female, Chest: 81cm Male), physical efficiency test (4.8 km running in 25 min Male), and document verification.",
-                        datePosted: "2026-01-01",
-                        validThrough: "2026-12-31",
-                        employmentType: "FULL_TIME",
-                        hiringOrganization: {
-                            "@type": "Organization",
-                            name: "Uttarakhand Subordinate Service Selection Commission (UKSSSC)",
-                            sameAs: "https://sssc.uk.gov.in",
-                        },
-                        jobLocation: {
-                            "@type": "Place",
-                            address: {
-                                "@type": "PostalAddress",
-                                addressLocality: "Uttarakhand",
-                                addressRegion: "UK",
-                                addressCountry: "India",
-                            },
-                        },
-                        qualifications: "10+2 pass or equivalent from a recognized board",
-                        physicalRequirements: "Male General/OBC: 168cm height, 81cm chest (5cm expansion). Male SC/ST: 162cm height, 79cm chest. Female General: 147cm height. Female SC/ST: 142cm height. Running: Male 4.8 km/25 min, Female 2.4 km/18 min.",
-                        estimatedSalary: {
-                            "@type": "MonetaryAmount",
-                            currency: "INR",
-                            value: {
-                                "@type": "QuantitativeValue",
-                                minValue: 35000,
-                                maxValue: 45000,
-                                unitText: "MONTH",
-                            },
-                        },
-                        baseSalary: {
-                            "@type": "MonetaryAmount",
-                            currency: "INR",
-                            value: 35400,  // ✅ Direct number, not object
-                            unitText: "MONTH",
-                        },
-                        occupationalCategory: "Law Enforcement",
-                    }),
-                }}
-            />
 
-            {/* 9. JobPosting Schema (For VDO) */}
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{
-                    __html: JSON.stringify({
-                        "@context": "https://schema.org",
-                        "@type": "JobPosting",
-                        "@id": `${currentUrl}#vdo-job`,
-                        title: "UKSSSC VDO (Village Development Officer) Recruitment 2026",
-                        description: "Recruitment for Village Development Officer (VDO) positions in Uttarakhand. Selection based on written exam (4 subjects: GK & Current Affairs, General Hindi, Reasoning, Numerical Ability - Computer Knowledge NOT included). Focus on Uttarakhand GK, Panchayati Raj system, and rural development.",
-                        datePosted: "2026-01-01",
-                        validThrough: "2026-12-31",
-                        employmentType: "FULL_TIME",
-                        hiringOrganization: {
-                            "@type": "Organization",
-                            name: "Uttarakhand Subordinate Service Selection Commission (UKSSSC)",
-                            sameAs: "https://sssc.uk.gov.in",
-                        },
-                        jobLocation: {
-                            "@type": "Place",
-                            address: {
-                                "@type": "PostalAddress",
-                                addressLocality: "Uttarakhand",
-                                addressRegion: "UK",
-                                addressCountry: "India",
-                            },
-                        },
-                        qualifications: "Bachelor's degree from a recognized university",
-                        estimatedSalary: {
-                            "@type": "MonetaryAmount",
-                            currency: "INR",
-                            value: {
-                                "@type": "QuantitativeValue",
-                                minValue: 35000,
-                                maxValue: 45000,
-                                unitText: "MONTH",
-                            },
-                        },
-                        baseSalary: {
-                            "@type": "MonetaryAmount",
-                            currency: "INR",
-                            value: 35400,  // ✅ Direct number
-                            unitText: "MONTH",
-                        },
-                        occupationalCategory: "Rural Development",
-                        responsibilities: "Implementing government schemes at village level, Panchayati Raj coordination, rural development planning.",
-                    }),
-                }}
-            />
 
             {/* 10. SearchAction Schema (For Google SGE / Voice Search) */}
             <script
-                type="application/ld+json"
+                type="application/json"
                 dangerouslySetInnerHTML={{
                     __html: JSON.stringify({
                         "@context": "https://schema.org",
@@ -634,21 +558,13 @@ export default function UKSSSCExamSyllabusLayout({
                             email: email,
                             telephone: phone,
                         },
-                        potentialAction: {
-                            "@type": "SearchAction",
-                            target: {
-                                "@type": "EntryPoint",
-                                urlTemplate: `${baseUrl}/search?q={search_term_string}`,
-                            },
-                            "query-input": "required name=search_term_string",
-                        },
                     }),
                 }}
             />
 
             {/* 11. SpeakableSpecification Schema (For Google Assistant / Voice SEO) */}
             <script
-                type="application/ld+json"
+                type="application/json"
                 dangerouslySetInnerHTML={{
                     __html: JSON.stringify({
                         "@context": "https://schema.org",
@@ -685,7 +601,7 @@ export default function UKSSSCExamSyllabusLayout({
 
             {/* 12. PotentialAction Schema (PDF Download Action) */}
             <script
-                type="application/ld+json"
+                type="application/json"
                 dangerouslySetInnerHTML={{
                     __html: JSON.stringify({
                         "@context": "https://schema.org",

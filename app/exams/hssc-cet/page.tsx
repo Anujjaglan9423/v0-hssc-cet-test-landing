@@ -1,4 +1,5 @@
 import { Metadata } from "next"
+import { withPageMetadata } from "@/lib/seo-metadata"
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
 import { CheckCircle2, FileText, Clock, ChevronDown, Target, Instagram, MapPin, Sparkles, TrendingUp } from "lucide-react"
@@ -19,65 +20,12 @@ const SUPPORT_PHONE = "+917291849546"
 const SUPPORT_PHONE_DISPLAY = "7291849546"
 
 // ============================================
-// SEO, AEO & GEO OPTIMIZED METADATA FOR HSSC CET
+// HSSC CET page metadata
 // ============================================
-export const metadata: Metadata = {
-  title: "HSSC CET Mock Test 2026 | Free Haryana CET Group C & D Practice Sets | Exam-Focused Practice",
-  description: "Crack HSSC CET 2026 with Free mock test platform Explore mock tests for Haryana CET Group C & D with exam-focused questions, Haryana GK study resources and answer reviews. Start your 100% free preparation today!",
-
-  keywords: [
-    // ===== PRIMARY HSSC CET KEYWORDS =====
-    "HSSC CET mock test 2026",
-    "Haryana CET Group C mock test",
-    "HSSC CET Group D free online test",
-    "NTA HSSC CET exam pattern",
-    "Haryana CET previous year papers",
-    "HSSC CET Haryana GK questions",
-    "Free Haryana CET practice set 2026",
-    "Sarkari Result Haryana CET prep",
-    "HSSC CET online test series Hindi",
-    "Haryana Staff Selection Commission CET",
-    "HSSC CET syllabus 2026",
-    "HSSC CET exam date 2026",
-    "HSSC CET eligibility criteria",
-    "HSSC CET salary and benefits",
-    "HSSC CET cut off marks 2026",
-    "HSSC CET application form",
-
-    // ===== AEO: QUESTION-BASED KEYWORDS =====
-    "how to crack HSSC CET in first attempt",
-    "what is HSSC CET exam pattern 2026",
-    "best strategy for HSSC CET preparation",
-    "how many questions in HSSC CET",
-    "what is the syllabus of Haryana CET",
-    "how to prepare for Haryana GK in CET",
-    "what is negative marking in HSSC CET",
-    "how to apply for HSSC CET 2026",
-    "what is the age limit for HSSC CET",
-    "is HSSC CET easy to crack",
-    "how to get good score in HSSC CET",
-    "what is the passing marks for HSSC CET",
-    "how many attempts for HSSC CET",
-    "HSSC CET Group C vs Group D difference",
-    "what is the salary of HSSC CET Group C",
-    "best books for HSSC CET preparation",
-
-    // ===== HARYANA GK FOR CET =====
-    "Haryana history for HSSC CET",
-    "Haryana culture and traditions CET",
-    "Haryana geography rivers and dams",
-    "Haryana welfare schemes Parivar Pehchan Patra",
-    "Haryana sports achievements CET",
-    "Haryana current affairs 2026",
-    "Haryana economy and agriculture",
-    "Haryana polity and governance",
-
-    // ===== GENERIC =====
-    "free mock test for Haryana CET",
-    "HSSC CET online coaching free",
-    "HSSC CET preparation 2026 Haryana",
-    "Haryana government job exam CET",
-  ],
+const baseMetadata: Metadata = {
+  title: "HSSC CET Mock Tests and Practice Sets | CET TEST",
+  description:
+    "Prepare for Haryana CET with free practice sets, Haryana GK study resources, previous-year papers, and answer reviews. Check each test’s coverage and confirm exam rules in the latest official notification.",
 
   alternates: {
     canonical: "https://cettest.site/exams/hssc-cet",
@@ -87,8 +35,9 @@ export const metadata: Metadata = {
   },
 
   openGraph: {
-    title: "HSSC CET Mock Test 2026 | Free Haryana CET Group C & D Practice | Practice Questions",
-    description: "Crack HSSC CET 2026 with free mock tests. Practice Haryana GK, previous year papers, exam-style practice questions, and get detailed analytics. Start your free preparation today!",
+    title: "HSSC CET Mock Tests and Practice Sets | CET TEST",
+    description:
+      "Prepare for Haryana CET with free practice sets, Haryana GK resources, previous-year papers, and answer reviews.",
     url: "https://cettest.site/exams/hssc-cet",
     siteName: "CET TEST",
     locale: "en_IN",
@@ -98,7 +47,7 @@ export const metadata: Metadata = {
       url: "/og-image-hssc-cet.png",
       width: 1200,
       height: 630,
-      alt: "HSSC CET Mock Test 2026 - Free Haryana CET Group C & D Preparation"
+      alt: "HSSC CET practice sets and Haryana exam preparation resources"
     }],
     emails: [SUPPORT_EMAIL],
     phoneNumbers: [SUPPORT_PHONE],
@@ -107,8 +56,9 @@ export const metadata: Metadata = {
 
   twitter: {
     card: "summary_large_image",
-    title: "HSSC CET Mock Test 2026 | Free Haryana CET Practice",
-    description: "Prepare for HSSC CET 2026 with free mock tests, PYQs, Haryana GK & detailed analytics. Start now!",
+    title: "HSSC CET Mock Tests and Practice Sets | CET TEST",
+    description:
+      "Prepare for Haryana CET with free practice sets, Haryana GK resources, previous-year papers, and answer reviews.",
     images: ["/og-image-hssc-cet.png"],
     site: INSTAGRAM_URL,
     creator: INSTAGRAM_HANDLE,
@@ -127,6 +77,11 @@ export const metadata: Metadata = {
   },
 }
 
+export const metadata: Metadata = withPageMetadata(
+  baseMetadata,
+  "/exams/hssc-cet",
+);
+
 export default function HSCSCETPage() {
 
   // ============================================
@@ -134,48 +89,40 @@ export default function HSCSCETPage() {
   // ============================================
   const faqs = [
     {
-      q: "What is HSSC CET exam and who conducts it?",
-      a: "HSSC CET (Haryana Common Eligibility Test) is conducted by the Haryana Staff Selection Commission (HSSC) through NTA (National Testing Agency). It's a state-level exam for recruitment to Group C and Group D posts in Haryana government departments. The exam is mandatory for all direct recruitment in Haryana."
+      q: "What is HSSC CET and who conducts it?",
+      a: "The Haryana Staff Selection Commission (HSSC) publishes the CET and recruitment rules. Group C and Group D requirements are covered by separate notices, so use the advertisement for the post you want rather than assuming one process applies to every role."
     },
     {
-      q: "What is the eligibility criteria for HSSC CET 2026?",
-      a: "Eligibility: 1) Educational Qualification: 10th/12th/Graduation as per post requirement. 2) Age: 18-42 years for General category (relaxation for SC/ST/OBC). 3) Knowledge of Hindi/Sanskrit up to 10th standard."
+      q: "What are the HSSC CET eligibility requirements?",
+      a: "Education, age limits, reservation, and other eligibility rules depend on the advertised post and category. Check the eligibility section and any corrigendum in the current HSSC advertisement before applying."
     },
     {
-      q: "Does this include Haryana GK and Current Affairs?",
-      a: "Absolutely! Our HSSC CET mock tests include dedicated sections for Haryana History (from 1966 formation), Haryana Geography (Ghaggar river, Yamuna, Aravalli range), Haryana Polity, Haryana Welfare Schemes (Parivar Pehchan Patra, Beti Bachao Beti Padhao), Haryana Sports (Olympians from Haryana), and monthly Haryana Current Affairs updates."
+      q: "What can I practise on this HSSC CET page?",
+      a: "This page links to exam-style practice, Haryana GK study areas, and available previous-year papers. Practice material is independent of HSSC; check each resource for its format, language, and access requirements."
     },
     {
-      q: "Can I access HSSC CET Group D previous year papers?",
-      a: "Yes, we provide solved previous year question papers (PYQs) for both HSSC CET Group C and Group D exams from 2016 to 2024. Practicing PYQs helps you understand the actual difficulty level, recurring question patterns, and important topics that often repeat in exams."
+      q: "Where can I find HSSC CET previous-year papers?",
+      a: "Use the previous-year papers page to browse the files currently available. A resource should be treated as an official past paper only when its exam, year, and source are identified; other practice sets are not official papers."
     },
     {
-      q: "What is the exam pattern for HSSC CET 2026?",
-      a: "Question counts, duration, marking and treatment of unanswered questions depend on the recruitment stage and the specific HSSC advertisement. Check the latest official notification before relying on any pattern described in a practice test."
+      q: "What is the HSSC Group C and Group D exam pattern?",
+      a: "HSSC Advertisement 04/2026 describes the Group C Phase-II written test as 100 multiple-choice questions, 100 marks, and 105 minutes. Advertisement 05/2026 gives the same question count, marks, and duration for Group D CET. Read the applicable notice for the exact rules and any later correction."
     },
     {
-      q: "What is the salary for HSSC CET qualified candidates?",
-      a: "HSSC CET Group C posts (Clerk, Patwari, Accountant) offer salary in Level 4-6 pay matrix: ₹25,500 - ₹81,100 plus allowances (DA, HRA, Travel). Group D posts (Peon, Attendant, Chowkidar) offer Level 1-2: ₹18,000 - ₹56,900 plus allowances as per 7th Pay Commission."
+      q: "Is there negative marking in the 2026 HSSC notices?",
+      a: "The cited 2026 Group C and Group D notices state there is no deduction for a wrong selected option. For an unattempted question, candidates must mark the fifth OMR bubble; leaving it blank results in a one-mark deduction. Follow the instructions for your specific exam."
     },
     {
-      q: "How to prepare for HSSC CET at home for free?",
-      a: "You can prepare for free using CET TEST: 1) Take daily mock tests (one full test + two sectional tests) 2) Focus on Haryana GK (most scoring section) 3) Solve previous year papers 4) Analyze your weak areas using performance reports 5) Practice speed and accuracy with timed tests."
+      q: "What salary does an HSSC CET-qualified candidate receive?",
+      a: "There is no single salary for CET-qualified candidates. Pay scales and allowances vary by post and department; use the pay details in the relevant HSSC advertisement rather than applying a general estimate."
     },
     {
-      q: "What is the selection process for HSSC CET?",
-      a: "The CET score is used for eligibility and shortlisting under the relevant HSSC rules. Later written or skill tests, document checks and final merit criteria depend on the advertised Group C or Group D post. Refer to the applicable recruitment advertisement; do not assume automatic domicile or gender bonus marks."
+      q: "Can I take HSSC practice tests in Hindi?",
+      a: "The 2026 HSSC notices specify bilingual Hindi and English question papers. Online practice resources can differ, so check the language options shown on each test before starting."
     },
     {
-      q: "Is there negative marking in HSSC CET?",
-      a: "There is no negative marking for a wrong answer under the cited HSSC notice. If you choose not to attempt a question, fill the fifth OMR bubble; leaving that bubble blank leads to a one-mark deduction. Confirm the rules for your specific advertisement."
-    },
-    {
-      q: "How many vacancies are expected for HSSC CET 2026?",
-      a: "HSSC vacancy figures are announced in the relevant official recruitment notices; do not treat projected totals as confirmed. Posts including Clerk, Patwari, Accountant, Stenographer, Peon and Attendant may have separate eligibility and various departmental posts in Haryana government."
-    },
-    {
-      q: "Can I attempt HSSC CET mock tests in Hindi?",
-      a: "Yes, CET TEST offers all HSSC CET mock tests in bilingual format (Hindi & English), as per the actual HSSC examination pattern. You can choose your preferred language before starting the test. You can also switch between languages during the test."
+      q: "Is CET TEST an official HSSC website?",
+      a: "No. CET TEST is an independent exam-preparation platform. HSSC advertisements and corrigenda are the authority for recruitment dates, eligibility, syllabus, and selection rules."
     },
   ]
 
@@ -209,70 +156,44 @@ export default function HSCSCETPage() {
     { name: "Computer fundamentals (where applicable)" },
   ]
 
-  // ============================================
-  // STRUCTURED DATA FOR HSSC CET (AEO/SEO)
-  // ============================================
   const structuredData = {
     "@context": "https://schema.org",
-    "@type": "EducationalOrganization",
-    name: "CET TEST - HSSC CET Preparation",
-    url: `${SITE_URL}/exams/hssc-cet`,
-    description: "Free mock test platform for HSSC CET (Haryana Common Eligibility Test) Group C and Group D examinations.",
-
-    contactPoint: {
-      "@type": "ContactPoint",
-      telephone: SUPPORT_PHONE,
-      email: SUPPORT_EMAIL,
-      contactType: "customer support",
-      areaServed: "Haryana",
-      availableLanguage: ["English", "Hindi"],
-    },
-
-    areaServed: {
-      "@type": "State",
-      name: "Haryana",
-    },
-
-    sameAs: [INSTAGRAM_URL],
-
-    // HSSC CET Specific FAQ (AEO)
-    mainEntity: [
+    "@graph": [
       {
-        "@type": "Question",
-        name: "What is the best way to prepare for HSSC CET 2026?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Start with the applicable official HSSC advertisement and stage-specific syllabus, revise Haryana GK and other tested subjects, practise with clearly labelled mock tests, and review errors after every attempt.",
+        "@type": "WebPage",
+        "@id": `${SITE_URL}/exams/hssc-cet#webpage`,
+        url: `${SITE_URL}/exams/hssc-cet`,
+        name: "HSSC CET Mock Tests and Haryana GK Practice",
+        description:
+          "Explore HSSC CET practice sets, Haryana GK study resources and available previous-year papers. Confirm current exam rules in the applicable HSSC notice.",
+        inLanguage: "en-IN",
+        isPartOf: { "@id": `${SITE_URL}/#website` },
+        about: {
+          "@type": "Thing",
+          name: "Haryana Staff Selection Commission Common Eligibility Test",
         },
       },
       {
-        "@type": "Question",
-        name: "Is CET TEST really free for HSSC CET preparation?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes, CET TEST is 100% free for HSSC CET Group C and Group D preparation. The first test in each section is available without signup; a free account is needed for additional tests.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Does HSSC CET automatically award bonus marks for domicile or gender?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Do not assume automatic bonus marks. Recruitment criteria and any permitted weightage are controlled by the current HSSC policy and the specific advertisement. Always read the official notification.",
-        },
+        "@type": "BreadcrumbList",
+        "@id": `${SITE_URL}/exams/hssc-cet#breadcrumb`,
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Exams",
+            item: `${SITE_URL}/exams`,
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: "HSSC CET",
+            item: `${SITE_URL}/exams/hssc-cet`,
+          },
+        ],
       },
     ],
   }
-
-  // ============================================
-  // HARYANA CITIES (GEO TARGETING)
-  // ============================================
-  const haryanaCities = [
-    "Ambala", "Bhiwani", "Faridabad", "Gurugram", "Hisar",
-    "Jhajjar", "Jind", "Kaithal", "Karnal", "Kurukshetra",
-    "Mahendragarh", "Palwal", "Panchkula", "Panipat", "Rewari",
-    "Rohtak", "Sirsa", "Sonipat", "Yamunanagar", "Nuh"
-  ]
 
   return (
   <>
@@ -305,26 +226,6 @@ export default function HSCSCETPage() {
               Prepare for Haryana CET Group C & D with free practice tests, previous-year exam practice, Haryana GK study notes, and detailed performance analytics.
             </p>
 
-            {/* Key Stats */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8 max-w-2xl mx-auto">
-              <div className="bg-background/50 backdrop-blur rounded-lg p-3 border">
-                <div className="text-2xl font-bold text-primary">Free</div>
-                <div className="text-xs text-muted-foreground">Students</div>
-              </div>
-              <div className="bg-background/50 backdrop-blur rounded-lg p-3 border">
-                <div className="text-2xl font-bold text-primary">Available</div>
-                <div className="text-xs text-muted-foreground">Total Tests</div>
-              </div>
-              <div className="bg-background/50 backdrop-blur rounded-lg p-3 border">
-                <div className="text-2xl font-bold text-primary">Practice</div>
-                <div className="text-xs text-muted-foreground">Questions</div>
-              </div>
-              <div className="bg-background/50 backdrop-blur rounded-lg p-3 border">
-                <div className="text-2xl font-bold text-primary">Available</div>
-                <div className="text-xs text-muted-foreground">Full Exam Tests</div>
-              </div>
-            </div>
-
             <div className="flex gap-4 justify-center flex-wrap">
               <Link href="/signup">
                 <Button size="lg" className="gap-2 cursor-pointer">
@@ -337,24 +238,6 @@ export default function HSCSCETPage() {
                   View Exam Pattern
                 </Button>
               </Link>
-            </div>
-          </div>
-        </section>
-
-        {/* ===== Haryana Cities Served (Geo Targeting) ===== */}
-        <section className="py-6 bg-muted/30 border-y">
-          <div className="max-w-6xl mx-auto px-4">
-            <div className="text-center mb-3">
-              <p className="text-xs text-muted-foreground flex items-center justify-center gap-1">
-                <MapPin className="w-3 h-3" /> Top HSSC CET Preparation in:
-              </p>
-            </div>
-            <div className="flex flex-wrap justify-center gap-2">
-              {haryanaCities.map((city, idx) => (
-                <span key={idx} className="text-xs bg-background px-2.5 py-1 rounded-full border text-muted-foreground">
-                  {city}
-                </span>
-              ))}
             </div>
           </div>
         </section>
@@ -469,7 +352,7 @@ export default function HSCSCETPage() {
             </div>
 
             <p className="mb-8 text-center text-sm text-muted-foreground">
-              Source: <a href="https://www.hssc.gov.in/file/ac1f23cd-99c4-13a6-819c-32aaa1600063/advertisements" target="_blank" rel="noopener noreferrer" className="text-primary underline">HSSC 2026 Group C notice</a> and <a href="https://hssc.gov.in/file/ac1f23cd-9d9c-1328-819e-da8c1fe70055/advertisements" target="_blank" rel="noopener noreferrer" className="text-primary underline">HSSC 2026 Group D notice</a>. Post-specific examinations may have different rules and test timers.
+              Source: <a href="https://www.hssc.gov.in/file/ac1f23cd-99c4-13a6-819c-32aaa1600063/advertisements" target="_blank" rel="noopener noreferrer" className="text-primary underline">HSSC Advertisement 04/2026 (Group C)</a> and <a href="https://hssc.gov.in/file/ac1f23cd-9d9c-1328-819e-da8c1fe70055/advertisements" target="_blank" rel="noopener noreferrer" className="text-primary underline">HSSC Advertisement 05/2026 (Group D)</a>. Post-specific stages and rules can differ.
             </p>
 
             {/* Syllabus Grid */}
@@ -511,7 +394,7 @@ export default function HSCSCETPage() {
             <div className="text-center mb-10">
               <div className="inline-flex items-center gap-2 bg-primary/10 text-primary px-3 py-1 rounded-full text-sm mb-4">
                 <MapPin className="w-4 h-4" />
-                <span>Most Scoring Section: Haryana GK</span>
+                <span>Haryana GK revision topics</span>
               </div>
               <h2 className="text-3xl font-bold mb-4">Master Haryana GK for HSSC CET</h2>
               <p className="text-muted-foreground max-w-2xl mx-auto">

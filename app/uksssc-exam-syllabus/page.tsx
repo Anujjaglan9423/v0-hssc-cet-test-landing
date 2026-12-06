@@ -53,13 +53,13 @@ export default function UKSSSCExamSyllabusPage() {
             id: "police-constable",
             name: "UKSSSC Police Constable",
             shortName: "Police Constable",
-            description: "Complete selection process and syllabus for Uttarakhand Police Constable recruitment. Includes 5 subjects: Computer Knowledge, GK, Hindi, Reasoning, and Numerical Ability.",
+            description: "For the 2026 Police Constable cycle, use UKSSSC Advt. 84/2026 and any corrigendum for the official syllabus and selection rules.",
             features: [
-                "5 Main Subjects",
-                "100 Questions",
-                "120 Minutes Duration",
-                "Negative Marking: -0.25",
-                "Computer Knowledge Included"
+                "2026 written exam notice linked",
+                "100-mark written exam",
+                "120 minutes in Advt. 84/2026",
+                "Check notice for marking rules",
+                "Post-specific requirements apply"
             ],
             totalQuestions: 100,
             duration: "120 Minutes",
@@ -73,13 +73,13 @@ export default function UKSSSCExamSyllabusPage() {
             id: "vdo",
             name: "UKSSSC VDO",
             shortName: "Village Development Officer",
-            description: "Complete syllabus for Uttarakhand VDO (Village Development Officer) recruitment. Focuses on 4 subjects with emphasis on Uttarakhand GK. Computer Knowledge NOT included.",
+            description: "The VDO guide references the 2025 graduate-level recruitment cycle. Check the active UKSSSC notice for current subjects and exam rules.",
             features: [
-                "4 Main Subjects",
-                "100 Questions",
-                "120 Minutes Duration",
-                "Negative Marking: -0.25",
-                "No Computer Section"
+                "Four study areas in this guide",
+                "100-mark previous paper reference",
+                "120 minutes in Advt. 70/2025",
+                "Check current notice for marking rules",
+                "Subject list may change by cycle"
             ],
             totalQuestions: "100",
             duration: "120 Minutes",
@@ -111,17 +111,16 @@ export default function UKSSSCExamSyllabusPage() {
                 <div className="max-w-5xl mx-auto text-center relative z-10">
                     <div className="inline-flex items-center gap-2 mb-6 px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium backdrop-blur-sm">
                         <Sparkles className="w-4 h-4" />
-                        Uttarakhand Subordinate Service Selection Commission (UKSSSC) - Official Syllabi
+                        Independent UKSSSC exam guides · verify current notices
                     </div>
 
                     <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-6">
-                        Uttarakhand Exam
-                        <span className="text-primary"> Syllabus</span>
+                        UKSSSC Exam
+                        <span className="text-primary"> Syllabus Guides</span>
                     </h1>
 
                     <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-3xl mx-auto mb-8">
-                        Complete syllabus guide for all Uttarakhand government examinations including
-                        <strong className="text-foreground"> Police Constable, VDO, and other UKSSSC recruitment exams</strong>
+                        Browse the two UKSSSC syllabus guides currently listed: Police Constable and VDO. Use the active recruitment notice for post-specific subjects, eligibility and exam rules.
                     </p>
 
                     <div className="flex flex-wrap justify-center gap-6 mb-10">

@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import { withPageMetadata } from "@/lib/seo-metadata";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import {
@@ -27,11 +28,11 @@ const SUPPORT_PHONE = "+917291849546";
 // ============================================
 // SEO, AEO & GEO OPTIMIZED METADATA FOR UKSSSC
 // ============================================
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   title:
     "UKSSSC & UKPSC Mock Tests 2026 | Uttarakhand Govt Exam Preparation Online | Free Practice",
   description:
-    "Crack UKSSSC & UKPSC 2026 exams with Free mock test platform. Attempt unlimited mock tests for UK VDO/VPDO, Patwari, Lekhpal, Forest Guard, UK Police Constable, SI, Junior Assistant (Kanisth Sahayak), RO/ARO, and Group C. Practice latest Uttarakhand GK, previous year papers (PYQs), full-length test series with instant results, detailed solutions, and answer reviews. Start your 100% free preparation today!",
+    "Browse UKSSSC exam guides, Uttarakhand GK resources and the practice materials currently listed. Check each resource for availability and verify recruitment rules in the latest official notice.",
 
   keywords: [
     // Primary UKSSSC Exams
@@ -140,6 +141,11 @@ export const metadata: Metadata = {
   },
 };
 
+export const metadata: Metadata = withPageMetadata(
+  baseMetadata,
+  "/exams/uksssc",
+);
+
 export default function UKSSCSPage() {
   // ============================================
   // UKSSSC EXAMS DATA
@@ -149,12 +155,12 @@ export default function UKSSCSPage() {
       name: "UK VDO / VPDO",
       description:
         "Village Development Officer recruitment in Uttarakhand - Group C post",
-      link: "/mock-test",
+      link: "/uksssc-vdo-syllabus",
       features: [
-        "Available Mock Tests",
-        "10 Previous Year Papers",
-        "Subject-wise Practice",
-        "Uttarakhand GK Focus",
+        "Available practice resources",
+        "Listed previous-year papers",
+        "Subject-wise revision topics",
+        "Uttarakhand GK focus",
       ],
       examCode: "UKSSSC VDO",
     },
@@ -164,10 +170,10 @@ export default function UKSSCSPage() {
         "Land record and revenue department positions in Uttarakhand",
       link: "/mock-test",
       features: [
-        "Timed Practice Tests",
-        "Detailed Solutions",
-        "Performance Analytics",
-        "Revision Tests",
+        "Check available Patwari practice resources",
+        "Review the applicable recruitment notice",
+        "Uttarakhand GK topics",
+        "Post-specific requirements apply",
       ],
       examCode: "UKSSSC Patwari",
     },
@@ -176,10 +182,10 @@ export default function UKSSCSPage() {
       description: "Uttarakhand forest department recruitment - Group C",
       link: "/mock-test",
       features: [
-        "Full Mock Tests",
-        "Real Exam Pattern",
-        "Topic-wise Practice",
-        "Physical Test Guide",
+        "Check available Forest Guard practice resources",
+        "Topic-wise revision",
+        "Check current notice for PET/PST rules",
+        "Post-specific requirements apply",
       ],
       examCode: "UKSSSC Forest Guard",
     },
@@ -201,11 +207,10 @@ export default function UKSSCSPage() {
         "Junior Assistant recruitment in Uttarakhand government departments - Group C post",
       link: "/mock-test",
       features: [
-        "Available Mock Tests",
-        "15 Previous Year Papers",
-        "Typing Practice",
-        "Computer Knowledge",
-        "Uttarakhand GK Focus",
+        "Check available Junior Assistant resources",
+        "Uttarakhand GK topics",
+        "Check notice for typing requirements",
+        "Post-specific rules apply",
       ],
       examCode: "UKSSSC Junior Assistant",
     },
@@ -358,11 +363,28 @@ export default function UKSSCSPage() {
   };
 
   return (
-    <>
-      {/* ===== STRUCTURED DATA (JSON-LD) - Must be in component ===== */}
+        <>
+      <Script
+        id="uksssc-webpage-structured-data"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            "@id": `${SITE_URL}/exams/uksssc#webpage`,
+            url: `${SITE_URL}/exams/uksssc`,
+            name: "UKSSSC Mock Tests and Uttarakhand GK Resources",
+            description:
+              "Browse UKSSSC practice resources, Uttarakhand GK materials and exam guides. Verify post-specific rules in the latest official notification.",
+            inLanguage: "en-IN",
+            isPartOf: { "@id": `${SITE_URL}/#website` },
+          }).replace(/</g, "\\u003c"),
+        }}
+      />
+      {/* Legacy question and organization data is retained as inert JSON, not search structured data. */}
       <Script
         id="uksssc-structured-data"
-        type="application/ld+json"
+        type="application/json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         strategy="afterInteractive"
       />
@@ -377,40 +399,12 @@ export default function UKSSCSPage() {
               <span>🇮🇳</span>
               <span>Uttarakhand State Exams</span>
             </div>
-            <h1 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-primary to-primary/60 bg-clip-text text-transparent">
-              UKSSSC & UKPSC Mock Tests 2026
+              <h1 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-primary to-primary/60 bg-clip-text text-transparent">
+              UKSSSC Mock Tests and Uttarakhand GK Resources
             </h1>
             <p className="text-xl text-muted-foreground mb-6">
-              Prepare for UK VDO, Patwari, Forest Guard, Police Constable, Junior
-              Assistant (Kanisth Sahayak) and Group C exams with
-              free mock tests, PYQs, and detailed analytics
+              Browse available practice resources, Uttarakhand GK materials and syllabus guides for UKSSSC and UKPSC exams. Use the current official notice for post-specific rules.
             </p>
-
-            {/* Key Stats */}
-            <div className="flex flex-wrap justify-center gap-6 mb-8 text-center">
-              <div>
-                <div className="text-2xl font-bold text-primary">7+</div>
-                <div className="text-xs text-muted-foreground">
-                  Exam Categories
-                </div>
-              </div>
-              <div>
-                <div className="text-2xl font-bold text-primary">Available</div>
-                <div className="text-xs text-muted-foreground">Mock Tests</div>
-              </div>
-              <div>
-                <div className="text-2xl font-bold text-primary">Practice</div>
-                <div className="text-xs text-muted-foreground">
-                  Practice Questions
-                </div>
-              </div>
-              <div>
-                <div className="text-2xl font-bold text-primary">100%</div>
-                <div className="text-xs text-muted-foreground">
-                  Free Forever
-                </div>
-              </div>
-            </div>
 
             <div className="flex gap-4 justify-center flex-wrap">
               <Link href="/signup">
@@ -436,8 +430,7 @@ export default function UKSSCSPage() {
                 Uttarakhand UKSSSC & UKPSC Exam Categories
               </h2>
               <p className="text-muted-foreground max-w-2xl mx-auto">
-                Choose your exam and start practicing with our comprehensive
-                test series designed as per latest pattern
+                Browse the listed guides and practice resources. Check the official notice for current post-specific exam rules.
               </p>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -553,36 +546,36 @@ export default function UKSSCSPage() {
             <div className="space-y-4">
               {[
                 {
-                  q: "What is the eligibility for UKSSSC VDO exam?",
-                  a: "Candidate must have a Bachelor's degree from a recognized university and age between 18-42 years. Hindi knowledge up to 10th standard is mandatory.",
+                  q: "Where should I check UKSSSC eligibility and syllabus?",
+                  a: "Eligibility, age limits, syllabus, selection stages and pay vary by post and recruitment cycle. Check the corresponding UKSSSC advertisement and any corrigendum before applying.",
                 },
                 {
-                  q: "What is the eligibility for UKSSSC Kanisth Sahayak (Junior Assistant)?",
-                  a: "Candidate must have a Bachelor's degree from a recognized university with knowledge of computer applications. Age limit is 18-42 years. Typing speed of 30 WPM in Hindi or 35 WPM in English is required.",
+                  q: "What practice resources are listed on CET TEST?",
+                  a: "This page links to exam guides, Uttarakhand GK material and the practice resources currently listed. Check each item for its exam, source, language and access requirements.",
                 },
                 {
-                  q: "How many vacancies are expected for UKSSSC 2026?",
-                  a: "Vacancy numbers should be checked in the latest official UKSSSC recruitment notification. Do not rely on unconfirmed projections.",
+                  q: "Are all UKSSSC previous-year papers official?",
+                  a: "Only treat a file as an official past paper when its post, year and source are clearly identified. Practice sets and mock questions are not official papers.",
                 },
                 {
-                  q: "What is the selection process for UKSSSC Forest Guard?",
-                  a: "UKSSSC Forest Guard selection includes Written Exam, Physical Efficiency Test (PET), Physical Standard Test (PST), and Document Verification.",
+                  q: "Does every UKSSSC exam use the same negative-marking rule?",
+                  a: "No. Marking rules can differ by examination and recruitment cycle. Check the current post-specific notification rather than applying one rule to every UKSSSC test.",
                 },
                 {
-                  q: "Is there negative marking in UKSSSC exams?",
-                  a: "Yes, most UKSSSC exams have a negative marking of 0.25 marks per wrong answer. Check specific exam notification for confirmation.",
+                  q: "How should I prepare Uttarakhand GK?",
+                  a: "Use the subject list in your current recruitment syllabus to guide revision of Uttarakhand history, geography, culture, governance and relevant current affairs. Verify changing facts with primary sources.",
                 },
                 {
-                  q: "How to prepare Uttarakhand GK for UKSSSC?",
-                  a: "Focus on Uttarakhand's history from formation (2000), culture, geography (Char Dham, National Parks), rivers (Ganga, Yamuna), and current affairs from local news.",
+                  q: "Can UKSSSC practice tests be taken in Hindi?",
+                  a: "Language options depend on the individual practice resource. Check its details before starting; the recruitment notice controls the official examination language.",
                 },
                 {
-                  q: "Can I attempt UKSSSC mock tests in Hindi?",
-                  a: "Yes, CET TEST offers UKSSSC mock tests in both English and Hindi medium. You can choose your preferred language before starting the test.",
+                  q: "How can I find current UKSSSC recruitment dates?",
+                  a: "Check the latest notices on the official UKSSSC website. Do not rely on projected dates or older summaries for application, examination or result deadlines.",
                 },
                 {
-                  q: "What is the salary of UKSSSC Kanisth Sahayak (Junior Assistant)?",
-                  a: "UKSSSC Kanisth Sahayak (Junior Assistant) salary ranges from ₹29,200 to ₹92,300 (Level 5 pay matrix) plus DA, HRA, medical allowances, and other benefits as per 7th Pay Commission.",
+                  q: "What salary does a UKSSSC recruit receive?",
+                  a: "Pay depends on the post, pay level and applicable allowances. Refer to the pay details in the specific official recruitment notice; a single salary figure does not apply to every post.",
                 },
               ].map((faq, idx) => (
                 <div key={idx} className="bg-background rounded-lg p-5 border">
