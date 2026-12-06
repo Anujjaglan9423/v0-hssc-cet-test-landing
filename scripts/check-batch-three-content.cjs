@@ -1,5 +1,6 @@
 const assert = require("node:assert/strict");
-const { spawn } = require("node:child_process");
+const { spawn, spawnSync } = require("node:child_process");
+if (process.argv.includes("--preview") && (process.env.VERCEL_ENV !== "preview" || !["batch-3-phase-4","batch-3-phase-5"].includes(process.env.VERCEL_GIT_COMMIT_REF))) process.exit(0);
 const { existsSync } = require("node:fs");
 const { setTimeout: delay } = require("node:timers/promises");
 const { routes } = require("../docs/seo/batch-03-page-manifest.json");
@@ -62,6 +63,11 @@ async function check() {
       return routeHtml.get(route);
     };
 
+    const sitemap = await get("/sitemap.xml");
+    const robots = await get("/robots.txt");
+    assert(robots.includes("https://cettest.site/sitemap.xml"));
+    assert(!/^Disallow:\s*\/(?:current-affairs|haryana-gk)?\s*$/mi.test(robots));
+    const { isAdEligiblePath } = require("../lib/ad-policy.ts");
     for (const { route, url, pageSource, metadataSource } of routes) {
       assert(existsSync(pageSource) && existsSync(metadataSource), route);
       const key = keyFor(route);
@@ -73,6 +79,22 @@ async function check() {
       assert.equal(description, htmlText(data.description), route);
       assert.equal((html.match(/<h1[ >]/g) || []).length, 1, route);
       assert(html.includes(`rel="canonical" href="${url}"`), route);
+      assert.equal((html.match(/<link\b[^>]*rel="canonical"[^>]*>/g) || []).length, 1, route + " canonical count");
+      assert(sitemap.includes("<loc>" + url + "</loc>"), route + " sitemap");
+      assert(!/<meta\b(?=[^>]*name="(?:robots|googlebot)")(?=[^>]*content="[^"]*(?:noindex|nofollow))[^>]*>/i.test(html), route + " robots");
+      assert.equal((html.match(/<main[ >]/g) || []).length, 1, route + " main landmark");
+      assert(/<nav[ >]/.test(html) && /<footer[ >]/.test(html), route + " navigation and footer");
+      assert(!isAdEligiblePath(route), route + " advertising exclusion");
+      assert(!/<ins\b[^>]*class="[^"]*adsbygoogle/.test(html), route + " no manual ad");
+      assert(!/<script\b[^>]*src="[^"]*pagead2\.googlesyndication/.test(html), route + " no ad script");
+      if (route === "/haryana-gk/welfare-schemes") {
+        const controls = [...html.matchAll(/<button\b[^>]*aria-controls="(welfare-faq-\d+)"[^>]*>/g)];
+        assert(controls.length > 0, "Welfare FAQ controls");
+        for (const [button, id] of controls) {
+          assert(button.includes('aria-expanded="false"'), id);
+          assert(new RegExp('<div[^>]*id="' + id + '"[^>]*\\bhidden(?:=""|(?=\\s|>))').test(html), id + " hidden panel");
+        }
+      }
       assert(html.includes(`id="study-notes-${key}"`), route);
       const guide = batchThreeAnswers[key];
       const id = `study-answers-${key}`;
@@ -140,6 +162,7 @@ async function check() {
     assert.equal(answersTested.size, 50);
     await get("/editorial-policy");
     await get("/contact");
+    for (const path of ["/about", "/privacy-policy", "/terms-of-service", "/ads.txt"]) await get(path);
 
     const capf = await get("/current-affairs/by-topic/capf-act-2026");
     assert(capf.includes("Act No. 9 of 2026") && capf.includes("8 October 2026"));
@@ -149,10 +172,14 @@ async function check() {
     assert(welfare.includes("₹3,200") && welfare.includes("1 नवंबर 2025"));
     const awards = await get("/current-affairs/by-topic/awards-honours-2026");
     assert(awards.includes("Selected award winners") && awards.includes("Anant Nag"));
+    console.log("Batch 3 Phase 4 technical SEO, semantic landmarks, navigation and ad exclusion checks passed for 25 routes");
     console.log("Batch 3 SSR passed for 25 routes, 50 bilingual sourced answers, 25 answer graphs and 300 question anchors");
   } finally {
     server.kill();
   }
+  const result = spawnSync(process.execPath, [require.resolve("typescript/bin/tsc"), "--noEmit", "--pretty", "false"], { encoding: "utf8", maxBuffer: 16 * 1024 * 1024 });
+  if (result.status !== 0) throw Error(result.stdout || result.stderr || "TypeScript check failed");
+  console.log("Batch 3 TypeScript diagnostics 0");
 }
 
 check().catch((error) => {
