@@ -1,17 +1,17 @@
 export const categorySeo = {
   haryana: {
-    title: "Haryana CET & HSSC Mock Tests",
+    title: "Haryana CET Group C & Group D Mock Tests",
     description:
-      "Practice Haryana CET and HSSC mock tests. Find available Haryana recruitment practice sets by exam, question count and duration.",
+      "Choose the listed Haryana CET Group C, Group D or Police exam. Find available HSSC mock tests by exam, question count and duration.",
     topics:
       "Haryana general knowledge, reasoning, mathematics, Hindi and English",
     focus:
       "For Haryana recruitment preparation, review state-specific general knowledge alongside the subjects in your exam notification.",
   },
   uttarakhand: {
-    title: "UKSSSC & Uttarakhand Mock Tests",
+    title: "Uttarakhand Post-wise Mock Tests",
     description:
-      "Find UKSSSC and Uttarakhand recruitment mock tests and practice available exam-wise sets on CET TEST.",
+      "Browse available practice tests by Uttarakhand recruitment post. Check question count, duration and access for your selected exam.",
     topics:
       "Uttarakhand general knowledge, Hindi, reasoning and general studies",
     focus:

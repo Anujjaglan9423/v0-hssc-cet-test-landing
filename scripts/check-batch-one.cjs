@@ -6,7 +6,7 @@ const notes = require("../lib/batch-one-notes.json")
 const routes = Object.keys(notes)
 const evidence = require("../lib/batch-one-answer-evidence.json")
 if (process.argv.includes("--preview") &&
-    (process.env.VERCEL_ENV !== "preview" || !["google-search-rank-update", "batch-1-answer-ai-optimization"].includes(process.env.VERCEL_GIT_COMMIT_REF))) process.exit(0)
+    (process.env.VERCEL_ENV !== "preview" || !["google-search-rank-update", "batch-1-answer-ai-optimization", "batch-1-keyword-cannibalization"].includes(process.env.VERCEL_GIT_COMMIT_REF))) process.exit(0)
 
 async function check() {
   assert.equal(routes.length, 25)

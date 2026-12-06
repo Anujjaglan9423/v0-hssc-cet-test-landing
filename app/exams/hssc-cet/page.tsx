@@ -220,16 +220,16 @@ export default function HSCSCETPage() {
               <span>Updated for 2026 preparation | Free practice</span>
             </div>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
-              Free <span className="bg-gradient-to-r from-primary to-primary/60 bg-clip-text text-transparent">HSSC CET Mock Test</span> 2026
+              <span className="bg-gradient-to-r from-primary to-primary/60 bg-clip-text text-transparent">HSSC CET Preparation</span> · Group C &amp; D
             </h1>
             <p className="text-xl text-muted-foreground mb-6 max-w-2xl mx-auto">
-              Prepare for Haryana CET Group C & D with free practice tests, previous-year exam practice, Haryana GK study notes, and detailed performance analytics.
+              Compare Group C and Group D exam patterns, syllabus levels and Haryana GK preparation. Browse the dedicated Haryana mock-test catalog for available timed practice.
             </p>
 
             <div className="flex gap-4 justify-center flex-wrap">
-              <Button asChild size="lg" className="gap-2 cursor-pointer"><Link href="/signup">
+              <Button asChild size="lg" className="gap-2 cursor-pointer"><Link href="/mock-test/haryana">
                   <CheckCircle2 className="w-5 h-5" />
-                  Start Free Mock Test
+                  Browse Haryana Mock Tests
                 </Link></Button>
               <Button asChild variant="outline" size="lg" className="cursor-pointer"><Link href="#exam-details">
                   View Exam Pattern
@@ -243,10 +243,10 @@ export default function HSCSCETPage() {
           <div className="max-w-6xl mx-auto">
             <div className="text-center mb-14">
               <h2 className="text-3xl md:text-4xl font-bold mb-3">
-                Why Choose Our HSSC CET Mock Tests?
+                How to Prepare for HSSC CET
               </h2>
               <p className="text-muted-foreground max-w-xl mx-auto">
-                Designed for serious Haryana CET aspirants with real exam-level experience
+                Use the applicable HSSC notice to plan your revision and choose available practice resources.
               </p>
             </div>
 
@@ -399,7 +399,7 @@ export default function HSCSCETPage() {
             </div>
             <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
               {haryanaGKTopics.map((topic, idx) => (
-                <Button asChild variant="outline" className="w-full hover:bg-primary hover:text-primary-foreground transition-colors text-sm justify-start gap-2"><Link key={idx} href="/mock-test">
+                <Button asChild variant="outline" className="w-full hover:bg-primary hover:text-primary-foreground transition-colors text-sm justify-start gap-2"><Link key={idx} href="/mock-test/haryana">
                     <span>{topic.icon}</span>
                     <span className="truncate">{topic.name}</span>
                     <span className="ml-auto text-xs text-muted-foreground">{topic.questions}</span>
