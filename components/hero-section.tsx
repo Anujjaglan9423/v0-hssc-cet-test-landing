@@ -1,7 +1,4 @@
-"use client"
-import { useEffect, useState } from "react"
 import Link from "next/link"
-import Image from "next/image"
 import { Button } from "@/components/ui/button"
 import { ArrowRight, Zap, CheckCircle2, Sparkles, BookOpen, Trophy } from "lucide-react"
 
@@ -11,13 +8,6 @@ import type { DailyTopStudent } from "@/components/daily-top-students-popup"
 type HeroStats = PublicSiteStats
 
 export default function HeroSection({ stats, topStudents }: { stats: HeroStats; topStudents: DailyTopStudent[] }) {
-  const [isVisible, setIsVisible] = useState(false)
-
-  useEffect(() => {
-    const timer = setTimeout(() => setIsVisible(true), 0)
-    return () => clearTimeout(timer)
-  }, [])
-
   const features = [stats.questions !== null ? `${stats.questions.toLocaleString("en-IN")} Practice Questions` : "Practice Questions", stats.tests !== null ? `${stats.tests.toLocaleString("en-IN")} Practice Tests` : "Free Practice Tests", "Answer Reviews & Performance Analysis"]
 
   return (
@@ -33,8 +23,7 @@ export default function HeroSection({ stats, topStudents }: { stats: HeroStats; 
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           {/* Left Content */}
           <div
-            className={`space-y-8 transition-all duration-1000 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
-              }`}
+            className="space-y-8"
           >
             {/* Badge */}
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20">
@@ -62,7 +51,7 @@ export default function HeroSection({ stats, topStudents }: { stats: HeroStats; 
 
             {/* Description */}
             <p className="text-lg text-muted-foreground max-w-xl leading-relaxed">
-              Use focused practice for Haryana CET, SSC, Railway, and Uttarakhand exams. Choose a test, review every explanation, and use your results to decide what to study next.
+              Use focused practice for Haryana CET, SSC, Railway, and Uttarakhand exams. Choose a test, review available explanations, and use your results to decide what to study next.
             </p>
 
             {/* Features List */}
@@ -70,7 +59,7 @@ export default function HeroSection({ stats, topStudents }: { stats: HeroStats; 
               {features.map((feature, index) => (
                 <div
                   key={feature}
-                  className="flex items-center gap-2 text-sm text-muted-foreground"
+                  className="flex items-center gap-2 text-sm text-foreground"
                   style={{ animationDelay: `${index * 100}ms` }}
                 >
                   <CheckCircle2 className="w-5 h-5 text-accent" />
@@ -98,41 +87,11 @@ export default function HeroSection({ stats, topStudents }: { stats: HeroStats; 
               </Link>
             </div>
 
-            {/* Trust Badges */}
-            <div className="flex items-center gap-6 pt-4">
-              <div className="flex -space-x-3">
-                {[1, 2, 3, 4, 5].map((i) => (
-                  <div key={i} className="w-10 h-10 rounded-full border-2 border-background bg-muted overflow-hidden flex-shrink-0">
-                    <Image
-                      src="/indian-student-avatar-.jpg"
-                      alt="Student"
-                      width={40}
-                      height={40}
-                      className="w-full h-full object-cover"
-                      loading="lazy"
-                    />
-                  </div>
-                ))}
-              </div>
-              <div>
-                <div className="flex items-center gap-1">
-                  {[1, 2, 3, 4, 5].map((i) => (
-                    <svg key={i} className="w-4 h-4 text-yellow-500 fill-current" viewBox="0 0 20 20">
-                      <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
-                    </svg>
-                  ))}
-                </div>
-                <p className="text-sm text-muted-foreground">
-                  Built for independent exam preparation
-                </p>
-              </div>
-            </div>
           </div>
 
           {/* Right Content - Hero Image/Illustration */}
           <div
-            className={`relative transition-all duration-1000 delay-300 ${isVisible ? "opacity-100 translate-x-0" : "opacity-0 translate-x-10"
-              }`}
+            className="relative"
           >
             <div className="relative">
               {/* Today&apos;s performance card */}
@@ -142,7 +101,7 @@ export default function HeroSection({ stats, topStudents }: { stats: HeroStats; 
                     <div>
                       <p className="text-sm font-semibold uppercase tracking-wider text-primary">Today&apos;s performance</p>
                       <h2 className="mt-1 text-2xl font-bold text-foreground">Top 3 performers</h2>
-                      <p className="mt-1 text-sm text-muted-foreground">Correct questions from Test and Practice sections</p>
+                      <p className="mt-1 text-sm text-foreground">Correct questions from Test and Practice sections</p>
                     </div>
                     <div className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-amber-400/15 text-amber-500">
                       <Trophy className="size-6" aria-hidden="true" />
@@ -159,7 +118,7 @@ export default function HeroSection({ stats, topStudents }: { stats: HeroStats; 
                       ))}
                     </div>
                   ) : (
-                    <div className="mt-6 rounded-2xl border border-dashed px-4 py-8 text-center text-sm text-muted-foreground">Top performers will appear after today&apos;s tests.</div>
+                    <div className="mt-6 rounded-2xl border border-dashed px-4 py-8 text-center text-sm text-foreground">Top performers will appear after today&apos;s tests.</div>
                   )}
                 </div>
 
@@ -171,7 +130,7 @@ export default function HeroSection({ stats, topStudents }: { stats: HeroStats; 
                     </div>
                     <div>
                       <p className="text-2xl font-bold text-foreground">Review</p>
-                      <p className="text-sm text-muted-foreground">Answers reviewed</p>
+                      <p className="text-sm text-foreground">Answers reviewed</p>
                     </div>
                   </div>
                 </div>
@@ -184,7 +143,7 @@ export default function HeroSection({ stats, topStudents }: { stats: HeroStats; 
                     </div>
                     <div>
                       <p className="text-2xl font-bold text-foreground">{stats.questions === null ? "Free" : stats.questions.toLocaleString("en-IN")}</p>
-                      <p className="text-sm text-muted-foreground">Questions</p>
+                      <p className="text-sm text-foreground">Questions</p>
                     </div>
                   </div>
                 </div>

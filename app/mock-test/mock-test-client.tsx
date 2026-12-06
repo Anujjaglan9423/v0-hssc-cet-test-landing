@@ -229,8 +229,7 @@ export default function MockTestClient({ initialCategories = [], initialKey = "h
     () => categories.filter((item) => categoryMatches(item, activeKey)),
     [categories, activeKey],
   )
-  const categoryIds = selectedCategories.map((item) => item.id)
-  const categoryLookup = categoryIds.join("|")
+  const categoryIds = useMemo(() => selectedCategories.map((item) => item.id), [selectedCategories])
 
   useEffect(() => {
     let active = true
@@ -285,9 +284,7 @@ export default function MockTestClient({ initialCategories = [], initialKey = "h
     }
     void fetchSelectedTests()
     return () => { active = false }
-    // categoryLookup is a stable representation of IDs; avoids fetching on unrelated rerenders.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [categoryLookup, reload])
+  }, [categoryIds, reload])
 
   const switchCategory = (key: TabKey) => router.push(`/mock-test/${key}`)
 

@@ -45,8 +45,7 @@ async function check() {
     }
     console.log("Batch 1 SSR checks passed for", titles.size, "routes")
     if (process.argv.includes("--ui") || process.env.VERCEL_GIT_COMMIT_MESSAGE?.includes("[check-ui]")) {
-      try { await require("./check-batch-ui.cjs")(origin, routes) }
-      catch (error) { console.warn("Batch UI incomplete", error.message.slice(0,350)) }
+      await require("./check-batch-ui.cjs")(origin, routes)
     }
   } finally {
     server.kill()

@@ -23,6 +23,11 @@ module.exports = async function checkUI(origin, routes) {
       entry.count++
       issues.set(key,entry)
     }
+    const expected = {
+      "/exams/ssc-cgl": 114, "/exams/railway-rrb-ntpc":56,
+      "/uksssc-police-constable-syllabus":57, "/haryana-police-constable-syllabus":46.56,
+      "/haryana-cet-group-c-syllabus":48, "/haryana-cet-group-d-syllabus":48
+    }
     let checked = 0
     for (const route of routes) {
       await page.goto(origin + route, {waitUntil:"domcontentloaded"})
@@ -44,6 +49,19 @@ module.exports = async function checkUI(origin, routes) {
         if (result.overflow || result.heading !== 1) add("layout "+route+" "+result.wide,sample)
         for (const [id, selector] of result.violations) add(id+" "+selector,sample)
         checked++
+      }
+      if (route in expected) {
+        const fields = page.locator("#score input")
+        const score = () => page.locator("#score output").innerText()
+        await fields.first().fill("60")
+        await fields.last().fill("12")
+        if (!(await score()).endsWith("≈ " + expected[route])) add("calculator",route)
+        await fields.first().fill("100")
+        if (!(await score()).includes("whole numbers")) add("validation",route)
+        if (route.includes("ntpc")) {
+          await page.locator("#score select").selectOption("120")
+          if (!(await score()).endsWith("≈ 96")) add("stage selection",route)
+        }
       }
       if (await page.locator("#study").count()) {
         await page.locator('a[href="#study"]').focus()
@@ -74,6 +92,7 @@ module.exports = async function checkUI(origin, routes) {
     const results = await lint.lintFiles(files)
     console.log("Batch lint files",results.length,"errors",results.reduce((n,r)=>n+r.errorCount,0))
     for (const r of results) for (const m of r.messages) console.log("Lint finding",path.relative(process.cwd(),r.filePath),m.line,m.ruleId)
+    if (issues.size || results.some(r=>r.errorCount)) throw Error("Browser or lint checks failed")
   } finally {
     if (browser) await browser.close()
     fs.rmSync(tmp,{recursive:true,force:true})

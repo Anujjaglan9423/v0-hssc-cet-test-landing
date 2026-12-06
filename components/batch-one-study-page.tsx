@@ -1,3 +1,4 @@
+import Score from "@/components/batch-one-score"
 import Link from "next/link"
 import Navbar from "@/components/footer-link-navbar"
 import Footer from "@/components/footer-link-footer"
@@ -68,7 +69,7 @@ export default function StudyPage({ path }: { path: string }) {
             </div>
           </div>
         </header>
-        <Guide path={path}>{path === "/haryana-gk/district-profile" && <DistrictTable />}</Guide>
+        <Guide path={path}><Score key={path} path={path} />{path === "/haryana-gk/district-profile" && <DistrictTable />}</Guide>
       </main>
       <Footer />
     </>
