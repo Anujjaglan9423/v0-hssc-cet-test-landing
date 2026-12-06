@@ -28,116 +28,25 @@ const SUPPORT_PHONE = "+917291849546";
 // SEO, AEO & GEO OPTIMIZED METADATA FOR UKSSSC
 // ============================================
 export const metadata: Metadata = {
-  title:
-    "UKSSSC & UKPSC Mock Tests 2026 | Uttarakhand Govt Exam Preparation Online | Free Practice",
-  description:
-    "Crack UKSSSC & UKPSC 2026 exams with Free mock test platform. Attempt unlimited mock tests for UK VDO/VPDO, Patwari, Lekhpal, Forest Guard, UK Police Constable, SI, Junior Assistant (Kanisth Sahayak), RO/ARO, and Group C. Practice latest Uttarakhand GK, previous year papers (PYQs), full-length test series with instant results, detailed solutions, and answer reviews. Start your 100% free preparation today!",
-
-  keywords: [
-    // Primary UKSSSC Exams
-    "UKSSSC mock test 2026",
-    "UKSSSC free online test series",
-    "UKSSSC VDO mock test 2026",
-    "UKSSSC VPDO preparation online",
-    "Uttarakhand Patwari lekpal mock test",
-    "UKSSSC Forest Guard practice set 2026",
-    "Uttarakhand Police Constable mock test",
-    "UKSSSC SI practice test online",
-    "UKSSSC Group C online test hindi",
-    "UKSSSC previous year question papers",
-    "UKSSSC syllabus and exam pattern",
-
-    // UKSSSC Junior Assistant
-    "UKSSSC Kanisth Sahayak mock test 2026",
-    "UKSSSC Junior Assistant preparation online",
-    "UKSSSC Junior Assistant practice set",
-    "UKSSSC Kanisth Sahayak previous year papers",
-    "UKSSSC Junior Assistant vacancy 2026",
-    "UKSSSC Kanisth Sahayak exam pattern",
-    "UKSSSC Junior Assistant syllabus",
-
-    // UKPSC Exams
-    "UKPSC RO ARO mock test 2026",
-    "UKPSC free online test series",
-    "Uttarakhand PCS preparation",
-    "UKPSC lecturer exam mock test",
-    "UKPSC junior assistant practice test",
-
-    // Uttarakhand Specific
-    "Uttarakhand GK for competitive exams",
-    "Uttarakhand history and culture quiz",
-    "Uttarakhand current affairs 2026",
-    "Uttarakhand geography mock test",
-    "Uttarakhand government job preparation",
-
-    // Question-based AEO keywords
-    "how to crack UKSSSC exam in first attempt",
-    "what is the syllabus of UKSSSC VDO",
-    "best strategy for UKPSC preparation",
-    "how many papers in UKSSSC exam",
-    "what is the salary of UKSSSC Patwari",
-    "how to prepare for Uttarakhand GK",
-    "best free website for UKSSSC mock test",
-    "UKSSSC exam pattern 2026",
-    "how to apply for UKSSSC recruitment",
-    "what is the age limit for UKSSSC",
-    "is UKSSSC easy to crack",
-    "how to get government job in Uttarakhand",
-    "what is the salary of UKSSSC Kanisth Sahayak",
-
-    // Generic
-    "free mock test for Uttarakhand exams",
-    "Uttarakhand state exam preparation 2026",
-    "UKSSSC coaching free online",
-  ],
-
-  alternates: {
-    canonical: "https://cettest.site/exams/uksssc",
-  },
-
+  title: { absolute: "UKSSSC & UKPSC Exam Guide: Uttarakhand Preparation | CET TEST" },
+  description: "Explore Uttarakhand recruitment exam preparation for UKSSSC and UKPSC, including VDO, Patwari, Forest Guard, Police Constable and Junior Assistant. Find practice tests and study resources.",
+  alternates: { canonical: "https://cettest.site/exams/uksssc" },
   openGraph: {
-    title:
-      "UKSSSC & UKPSC Mock Tests 2026 | Free Uttarakhand Exam Practice | CET TEST",
-    description:
-      "Boost your score in UKSSSC 2026 exams. Get free mock tests for VDO, Patwari, Forest Guard, Police, Junior Assistant (Kanisth Sahayak), and UKPSC with detailed solutions, performance analytics, and answer reviews.",
+    type: "website",
+    title: "UKSSSC & UKPSC Exam Guide: Uttarakhand Preparation",
+    description: "Explore Uttarakhand recruitment exam preparation for UKSSSC and UKPSC, including VDO, Patwari, Forest Guard, Police Constable and Junior Assistant. Find practice tests and study resources.",
     url: "https://cettest.site/exams/uksssc",
     siteName: "CET TEST",
     locale: "en_IN",
-    type: "website",
-    images: [
-      {
-        url: "/og-image-uksssc.png",
-        width: 1200,
-        height: 630,
-        alt: "UKSSSC Mock Test 2026 - Free Uttarakhand Govt Exam Preparation",
-      },
-    ],
-    emails: [SUPPORT_EMAIL],
-    phoneNumbers: [SUPPORT_PHONE],
-    countryName: "India",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "CET TEST government exam preparation" }],
   },
-
   twitter: {
     card: "summary_large_image",
-    title: "UKSSSC Mock Tests 2026 | Crack Uttarakhand State Exams for Free",
-    description:
-      "Prepare with the best free UKSSSC & UKPSC mock tests, PYQs, and Uttarakhand GK. Start your success journey today!",
-    images: ["/og-image-uksssc.png"],
-    site: INSTAGRAM_URL,
-    creator: INSTAGRAM_HANDLE,
+    title: "UKSSSC & UKPSC Exam Guide: Uttarakhand Preparation",
+    description: "Explore Uttarakhand recruitment exam preparation for UKSSSC and UKPSC, including VDO, Patwari, Forest Guard, Police Constable and Junior Assistant. Find practice tests and study resources.",
+    images: ["/og-image.png"],
   },
-
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
-  },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
 };
 
 export default function UKSSCSPage() {
@@ -149,7 +58,7 @@ export default function UKSSCSPage() {
       name: "UK VDO / VPDO",
       description:
         "Village Development Officer recruitment in Uttarakhand - Group C post",
-      link: "/mock-test",
+      link: "/mock-test/uttarakhand",
       features: [
         "Available Mock Tests",
         "10 Previous Year Papers",
@@ -162,7 +71,7 @@ export default function UKSSCSPage() {
       name: "Patwari / Lekhpal",
       description:
         "Land record and revenue department positions in Uttarakhand",
-      link: "/mock-test",
+      link: "/mock-test/uttarakhand",
       features: [
         "Timed Practice Tests",
         "Detailed Solutions",
@@ -174,7 +83,7 @@ export default function UKSSCSPage() {
     {
       name: "Forest Guard",
       description: "Uttarakhand forest department recruitment - Group C",
-      link: "/mock-test",
+      link: "/mock-test/uttarakhand",
       features: [
         "Full Mock Tests",
         "Real Exam Pattern",
@@ -186,7 +95,7 @@ export default function UKSSCSPage() {
     {
       name: "Uttarakhand Police",
       description: "Police Constable & SI recruitment in Uttarakhand",
-      link: "/mock-test",
+      link: "/mock-test/uttarakhand",
       features: [
         "Available Mock Tests",
         "Previous Year Papers",
@@ -199,7 +108,7 @@ export default function UKSSCSPage() {
       name: "Kanisth Sahayak (Junior Assistant)",
       description:
         "Junior Assistant recruitment in Uttarakhand government departments - Group C post",
-      link: "/mock-test",
+      link: "/mock-test/uttarakhand",
       features: [
         "Available Mock Tests",
         "15 Previous Year Papers",
@@ -213,7 +122,7 @@ export default function UKSSCSPage() {
       name: "UKSSSC Group C",
       description:
         "Various Group C posts including Junior Assistant, Clerk, Accountant",
-      link: "/mock-test",
+      link: "/mock-test/uttarakhand",
       features: [
         "Available Mock Tests",
         "Sectional Tests",
@@ -226,7 +135,7 @@ export default function UKSSCSPage() {
       name: "UKPSC RO / ARO",
       description:
         "Review Officer & Assistant Review Officer - Uttarakhand PSC",
-      link: "/mock-test",
+      link: "/mock-test/uttarakhand",
       features: [
         "Available Mock Tests",
         "Mains Practice",
@@ -378,7 +287,7 @@ export default function UKSSCSPage() {
               <span>Uttarakhand State Exams</span>
             </div>
             <h1 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-primary to-primary/60 bg-clip-text text-transparent">
-              UKSSSC & UKPSC Mock Tests 2026
+              UKSSSC & UKPSC Exam Preparation
             </h1>
             <p className="text-xl text-muted-foreground mb-6">
               Prepare for UK VDO, Patwari, Forest Guard, Police Constable, Junior
@@ -492,7 +401,7 @@ export default function UKSSCSPage() {
                 "Uttarakhand Polity",
                 "Uttarakhand Economy",
               ].map((topic, idx) => (
-                <Link key={idx} href={`/mock-test`}>
+                <Link key={idx} href="/mock-test/uttarakhand">
                   <Button
                     variant="outline"
                     className="w-full hover:bg-primary hover:text-primary-foreground transition-colors cursor-pointer"
