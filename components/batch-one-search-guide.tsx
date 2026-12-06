@@ -11,7 +11,7 @@ export default function BatchOneSearchGuide({ path, children }: {
   if (!item || !lesson) return null
 
   return (
-    <section aria-label="Bilingual revision notes" className="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:px-6">
+    <section aria-label="Bilingual revision notes" className="batch-guidance mx-auto max-w-6xl space-y-6 px-4 py-8 sm:px-6">
       {[
         {question: [item.question, item.questionHi], points: [[item.answer, item.answerHi]]},
         lesson

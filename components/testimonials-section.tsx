@@ -75,7 +75,7 @@ export default function TestimonialsSection({ testimonials, totalRatings = testi
         <div className="mx-auto mb-8 grid max-w-3xl gap-6 rounded-2xl border bg-card p-5 sm:grid-cols-[180px_1fr] sm:items-center sm:p-6">
           <div className="text-center sm:border-r sm:pr-6">
             <p className="text-4xl font-bold tracking-tight text-foreground">{averageRating?.toFixed(2) ?? "—"}<span className="text-xl text-muted-foreground">/5</span></p>
-            <div className="mt-2 flex justify-center gap-0.5" aria-label={`${averageRating?.toFixed(2) ?? "0"} out of 5 average rating`}>
+            <div className="mt-2 flex justify-center gap-0.5" role="img" aria-label={`${averageRating?.toFixed(2) ?? "0"} out of 5 average rating`}>
               {Array.from({ length: 5 }, (_, index) => <span key={index} className={`text-lg ${index < Math.round(averageRating ?? 0) ? "text-amber-400" : "text-muted-foreground/30"}`} aria-hidden="true">★</span>)}
             </div>
             <p className="mt-1 text-xs text-muted-foreground">Based on {totalRatings} student ratings</p>

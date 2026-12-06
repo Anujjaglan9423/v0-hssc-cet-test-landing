@@ -342,7 +342,7 @@ export default function HaryanaGKStudyMaterialPage() {
     return (
         <div className="min-h-screen bg-background">
             <FooterLinkNavbar />
-            <main id="main-content">
+            <main id="main-content" className="gk-chapters">
 
             {/* Hero Section */}
             <section className="pt-28 pb-16 md:pt-36 md:pb-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-primary/5 to-background relative overflow-hidden">

@@ -148,8 +148,8 @@ export default function DailyQuizSection() {
         {/* Header */}
         <div className="text-center mb-12">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-100 mb-4">
-            <Sparkles className="w-4 h-4 text-blue-600" />
-            <span className="text-sm font-semibold text-blue-600">
+            <Sparkles className="w-4 h-4 text-blue-800" />
+            <span className="text-sm font-semibold text-blue-800">
               Daily Challenge
             </span>
           </div>
@@ -313,7 +313,7 @@ export default function DailyQuizSection() {
             <div className="text-sm text-gray-600">Focused</div>
           </div>
           <div className="bg-white rounded-lg p-4 shadow">
-            <div className="text-2xl font-bold text-blue-600">Bilingual</div>
+            <div className="text-2xl font-bold text-blue-800">Bilingual</div>
             <div className="text-sm text-gray-600">EN & HI</div>
           </div>
           <div className="bg-white rounded-lg p-4 shadow">

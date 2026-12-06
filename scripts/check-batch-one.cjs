@@ -51,11 +51,11 @@ async function check() {
   } finally {
     server.kill()
   }
-  const check = spawnSync(process.execPath, [require.resolve("typescript/bin/tsc"), "--noEmit", "--pretty", "false"], {encoding:"utf8", maxBuffer: 16*1024*1024})
+  const check = spawnSync(process.execPath, [require.resolve("typescript/bin/tsc"), "--types", "node,react,react-dom", "--noEmit", "--pretty", "false"], {encoding:"utf8", maxBuffer: 16*1024*1024})
   if (check.error || check.signal) throw Error("TypeScript did not finish")
   const errors = check.stdout.split("\n").filter(line => /error TS\d+/.test(line))
   const scoped = errors.filter(line => routes.some(p => line.startsWith("app" + (p === "/" ? "" : p) + "/page.tsx(")) ||
-    /^(components\/(batch-one-|navbar\.|footer-link-navbar\.|hero-section\.|cta-section\.)|lib\/(batch-one-|seo-metadata\.)|app\/(sitemap\.|mock-test\/(category-|mock-test-client|layout\.)))/.test(line))
+    /^(components\/(batch-one-|navbar\.|footer-link-navbar\.|daily-quiz-section\.|testimonials-section\.|hero-section\.|cta-section\.)|lib\/(batch-one-|seo-metadata\.)|app\/(sitemap\.|mock-test\/(category-|mock-test-client|layout\.)))/.test(line))
   console.log("Batch 1 TypeScript diagnostics:", scoped.length, "Repository total:", errors.length)
   for (const line of errors.slice(0,10)) console.warn(line.slice(0,300))
   if (check.status && !errors.length) throw Error("Unexpected TypeScript failure")

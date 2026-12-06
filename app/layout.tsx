@@ -628,6 +628,7 @@ export default function RootLayout({
         <WhatsAppFloat />
         <div
           className="gtranslate_wrapper"
+          role="group"
           aria-label="Website language options"
         />
 
