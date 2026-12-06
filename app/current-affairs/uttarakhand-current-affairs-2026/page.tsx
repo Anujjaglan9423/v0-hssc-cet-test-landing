@@ -61,6 +61,7 @@ export default function UttarakhandCurrentAffairsPage() {
             300 द्विभाषी बहुविकल्पीय प्रश्न, चार विकल्प, उत्तर और व्याख्या सहित।
           </p>
         </header>
+        <BatchThreeStudyNotes studyKey="uttarakhand-current-affairs-2026" />
         <section
           className="mb-6 rounded-xl border bg-card p-5"
           aria-labelledby="chapter-index"
@@ -89,58 +90,15 @@ export default function UttarakhandCurrentAffairsPage() {
             ))}
           </div>
         </section>
-        <BatchThreeStudyNotes studyKey="uttarakhand-current-affairs-2026" />
         <UttarakhandCurrentAffairsQuiz />
-        <section
-          className="mt-8 space-y-4 rounded-xl border bg-card p-5"
-          aria-labelledby="study-faq"
-        >
-          <h2 id="study-faq" className="text-xl font-bold">
-            About this study book / सामान्य प्रश्न
-          </h2>
-          <h3 className="font-semibold">
-            What does Uttarakhand Current Affairs 2026 cover?
-          </h3>
-          <p>
-            300 multiple-choice questions from the January–October 2026 source
-            compilation, organized into ten monthly chapters and mixed revision.
-          </p>
-          <p lang="hi">
-            जनवरी से अक्टूबर 2026 के दस मासिक अध्यायों और मिश्रित पुनरावृत्ति
-            में कुल 300 प्रश्न शामिल हैं।
-          </p>
-          <h3 className="font-semibold">
-            Are questions available in Hindi and English?
-          </h3>
-          <p>
-            Yes. Questions, options and explanations are presented in both
-            languages.
-          </p>
-          <p lang="hi">
-            हाँ। प्रश्न, विकल्प और व्याख्या दोनों भाषाओं में उपलब्ध हैं।
-          </p>
-          <h3 className="font-semibold">
-            How can I revise for UKPSC and UKSSSC?
-          </h3>
-          <p>
-            Read a chapter, bookmark important questions, then attempt them in
-            practice mode. Check facts against official notifications before
-            relying on the material.
-          </p>
-          <p lang="hi">
-            अध्याय पढ़ें, महत्वपूर्ण प्रश्न सहेजें और अभ्यास मोड में हल करें।
-            परीक्षा से पहले आधिकारिक स्रोतों से तथ्यों की पुष्टि करें।
-          </p>
-          <nav
-            aria-label="Related study resources"
-            className="flex flex-wrap gap-4 text-sm underline"
-          >
-            <Link href="/uksssc-exam-syllabus">UKSSSC syllabus</Link>
-            <Link href="/previous-year-papers">Previous year papers</Link>
-            <Link href="/editorial-policy">Editorial policy</Link>
-            <Link href="/contact">Report a correction</Link>
-          </nav>
-        </section>
+        <nav aria-label="Related study resources" className="mt-8 flex flex-wrap gap-4 text-sm underline">
+          <Link href="/uksssc-exam-syllabus">
+            <span lang="en">UKSSSC syllabus</span>{" / "}<span lang="hi">UKSSSC पाठ्यक्रम</span>
+          </Link>
+          <Link href="/previous-year-papers">
+            <span lang="en">Previous year papers</span>{" / "}<span lang="hi">पिछले वर्षों के प्रश्नपत्र</span>
+          </Link>
+        </nav>
       </main>
       <FooterLinkFooter />
     </div>

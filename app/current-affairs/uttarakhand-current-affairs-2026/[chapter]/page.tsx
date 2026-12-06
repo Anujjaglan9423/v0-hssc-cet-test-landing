@@ -78,7 +78,7 @@ export default async function ChapterPage({ params }: Props) {
           </Link>
         </header>
         <BatchThreeStudyNotes studyKey={c.slug} />
-        <nav aria-label="Question index" className="mb-6 rounded-xl border p-4">
+        <nav id="question-index" aria-label="Question index" className="mb-6 rounded-xl border p-4">
           <h2 className="mb-3 font-semibold">
             Jump to question / प्रश्न चुनें
           </h2>
