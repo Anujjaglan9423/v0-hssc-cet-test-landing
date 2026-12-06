@@ -1,0 +1,127 @@
+{
+  "/": {
+    "label": "Exam preparation guides",
+    "href": "/exams",
+    "kind": "resource"
+  },
+  "/exams/uksssc": {
+    "label": "Uttarakhand mock-test catalog",
+    "href": "/mock-test/uttarakhand",
+    "kind": "resource"
+  },
+  "/haryana-gk": {
+    "label": "HSSC • CET 01/2025 and policy (PDF)",
+    "href": "https://www.hssc.gov.in/Syllabus/CET-012025.pdf",
+    "kind": "reference"
+  },
+  "/haryana-gk/district-profile": {
+    "label": "Hansi district administration",
+    "href": "https://hansi.haryana.gov.in/about-district/",
+    "kind": "reference"
+  },
+  "/uksssc-police-constable-syllabus": {
+    "label": "Advertisement 84/2026 • readable copy of the commission notice, §5A and §8 (third-party PDF mirror)",
+    "href": "https://parikshasarathi.com/wp-content/uploads/2026/11/UKSSSC-Constable-Recruitment-2026-Notification-PDF.pdf",
+    "kind": "reference"
+  },
+  "/haryana-gk/national-parks": {
+    "label": "Haryana Forest Department • protected area register",
+    "href": "https://haryanaforest.gov.in/protected-area/",
+    "kind": "reference"
+  },
+  "/exams/haryana": {
+    "label": "HSSC syllabus and notices",
+    "href": "https://www.hssc.gov.in/",
+    "kind": "reference"
+  },
+  "/uksssc-vdo-syllabus": {
+    "label": "UKSSSC • VDO advertisement 70/2025 and Appendix I (PDF, pp. 25–34)",
+    "href": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2025/07/202507151954397527.pdf",
+    "kind": "reference"
+  },
+  "/haryana-gk/formation-of-haryana": {
+    "label": "India Code • Punjab Reorganisation Act, sections 2–6 (PDF)",
+    "href": "https://www.indiacode.nic.in/bitstream/123456789/1645/1/196631.pdf#page=1",
+    "kind": "reference"
+  },
+  "/exams/hssc-cet": {
+    "label": "HSSC • CET 01/2025 and policy (PDF)",
+    "href": "https://www.hssc.gov.in/Syllabus/CET-012025.pdf",
+    "kind": "reference"
+  },
+  "/haryana-gk/forest-resources": {
+    "label": "Forest Survey of India • ISFR 2023, Haryana (PDF)",
+    "href": "https://cdnbbsr.s3waas.gov.in/s3c5866e93cab1776890fe343c9e7063fb/uploads/2025/08/202508181373945329.pdf#page=2",
+    "kind": "reference"
+  },
+  "/haryana-gk/soil-resources": {
+    "label": "Haryana Gazetteer • khadar and bangar (PDF)",
+    "href": "https://cdnbbsr.s3waas.gov.in/s3d79c6256b9bdac53a55801a066b70da3/uploads/2020/10/2020101453-3.pdf#page=15",
+    "kind": "reference"
+  },
+  "/haryana-gk/industries": {
+    "label": "Haryana Enterprises and Employment Policy (PDF)",
+    "href": "https://www.nsws.gov.in/s3fs/2022-10/Haryana%20Enterprises%20%26%20Employment%20Policy-2020.pdf#page=37",
+    "kind": "reference"
+  },
+  "/mock-test": {
+    "label": "Exam categories",
+    "href": "/exams",
+    "kind": "resource"
+  },
+  "/mock-test/haryana": {
+    "label": "Haryana Group D syllabus",
+    "href": "/haryana-cet-group-d-syllabus",
+    "kind": "resource"
+  },
+  "/mock-test/uttarakhand": {
+    "label": "UKSSSC • syllabus index",
+    "href": "https://sssc.uk.gov.in/document-category/syllabus/",
+    "kind": "reference"
+  },
+  "/haryana-cet-group-d-syllabus": {
+    "label": "HSSC • Group D 05/2026, §3 and syllabus (PDF)",
+    "href": "https://hssc.gov.in/file/ac1f23cd-9d9c-1328-819e-da8c1fe70055/advertisements#page=3",
+    "kind": "reference"
+  },
+  "/haryana-cet-group-c-syllabus": {
+    "label": "HSSC • CET 01/2025 and policy (PDF)",
+    "href": "https://www.hssc.gov.in/Syllabus/CET-012025.pdf",
+    "kind": "reference"
+  },
+  "/haryana-police-constable-syllabus": {
+    "label": "HSSC • Constable 01/2026, pp. 4–5 (PDF)",
+    "href": "https://hssc.gov.in/file/ac1f23cd-99c4-13a6-819b-75db7d59001d/advertisements#page=4",
+    "kind": "reference"
+  },
+  "/uksssc-exam-syllabus": {
+    "label": "UKSSSC • syllabus index",
+    "href": "https://sssc.uk.gov.in/document-category/syllabus/",
+    "kind": "reference"
+  },
+  "/previous-year-papers": {
+    "label": "Editorial policy on previous papers",
+    "href": "/editorial-policy",
+    "kind": "resource"
+  },
+  "/exams/ssc": {
+    "label": "SSC • notices and updates",
+    "href": "https://ssc.gov.in/",
+    "kind": "reference"
+  },
+  "/exams/railway": {
+    "label": "RRB Chandigarh • notices by recruitment",
+    "href": "https://www.rrbcdg.gov.in/",
+    "kind": "reference"
+  },
+  "/exams/ssc-cgl": {
+    "label": "SSC • CGL 2026, §13 (PDF)",
+    "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf#page=25",
+    "kind": "reference"
+  },
+  "/exams/railway-rrb-ntpc": {
+    "label": "RRB • undergraduate CEN 07/2025, §13 (PDF)",
+    "href": "https://www.rrbcdg.gov.in/uploads/2025/07-NTPCUG/072025NTPCUG-CEN.pdf#page=19",
+    "kind": "reference"
+  }
+}

@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { batchOneSearch } from "@/lib/batch-one-search"
 import notes from "@/lib/batch-one-notes.json"
+import evidence from "@/lib/batch-one-answer-evidence.json"
 import { BookOpen, HelpCircle, FileText, ChevronRight } from "lucide-react"
 
 const themes = {primary:"border-primary/20 bg-primary/5",emerald:"border-emerald-500/25 bg-emerald-500/5",green:"border-green-500/25 bg-green-500/5",slate:"border-slate-500/25 bg-slate-500/5"}
@@ -12,7 +13,8 @@ export default function BatchOneSearchGuide({ path, children, theme = "primary" 
 }) {
   const item = batchOneSearch[path]
   const lesson = notes[path as keyof typeof notes]
-  if (!item || !lesson) return null
+  const proof = evidence[path as keyof typeof evidence]
+  if (!item || !lesson || !proof) return null
 
   return (
     <section aria-label="Bilingual revision notes" className="batch-guidance mx-auto max-w-6xl space-y-8 px-4 py-12 sm:px-6">
@@ -30,12 +32,13 @@ export default function BatchOneSearchGuide({ path, children, theme = "primary" 
       {[
         {question: [item.question, item.questionHi], points: [[item.answer, item.answerHi]]},
         lesson, ...lesson.extra
-      ].map(({ question, points }) => (
-        <section key={question[0]} className="lesson-pair grid gap-6 rounded-2xl border bg-card p-6 shadow-sm md:p-8 md:grid-cols-2">
+      ].map(({ question, points }, index) => (
+        <section key={question[0]} id={index === 0 ? "quick-answer" : undefined} className="lesson-pair grid gap-6 rounded-2xl border bg-card p-6 shadow-sm md:p-8 md:grid-cols-2">
           {["en", "hi"].map((lang, i) => (
             <div lang={lang} key={lang} className="min-w-0 space-y-3">
               <h2 className="flex items-start gap-3 text-xl font-bold leading-relaxed"><span className={`shrink-0 rounded-xl border p-2 ${themes[theme]}`}><BookOpen aria-hidden="true" className="size-5"/></span><span>{question[i]}</span></h2>
               {points.map(point => <p className="leading-8" key={point[i]}>{point[i]}</p>)}
+              {index === 0 && <p className="text-sm leading-7">{i === 0 ? (proof.kind === "reference" ? "Reference: " : "Related resource: ") : (proof.kind === "reference" ? "संदर्भ: " : "संबंधित संसाधन: ")}{proof.href.startsWith("/") ? <Link className="underline underline-offset-4" href={proof.href}>{proof.label}</Link> : <a className="underline underline-offset-4" href={proof.href}>{proof.label}</a>}</p>}
             </div>
           ))}
         </section>
@@ -71,7 +74,7 @@ export default function BatchOneSearchGuide({ path, children, theme = "primary" 
           ))}
         </ul>
       </nav>
-      <p className="text-sm leading-7">Independent study notes by CET TEST · <Link className="underline" href="/editorial-policy">Editorial policy</Link> · <Link className="underline" href="/contact">Report a correction</Link></p>
+      <p className="text-sm leading-7">Independent study notes by CET TEST Editorial Team · Answer guide revised <time dateTime="2026-12-06">6 December 2026</time> · <Link className="underline" href="/editorial-policy">Editorial policy</Link> · <Link className="underline" href="/contact">Report a correction</Link>. <span lang="hi">CET TEST संपादकीय टीम के स्वतंत्र अध्ययन नोट्स। नियमों के लिए संबंधित आधिकारिक विज्ञापन देखें; संशोधन या त्रुटि की सूचना दें।</span></p>
     </section>
   )
 }
