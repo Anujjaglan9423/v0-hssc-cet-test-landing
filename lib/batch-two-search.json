@@ -75,17 +75,22 @@
     "questionHi": "बनावली और राखीगढ़ी में कौन-से उत्खनन दर्ज हैं?"
   },
   "geographical-structure": {
-    "title": "Haryana Geography: Location, Boundaries & Physical Divisions",
-    "description": "Revise location, boundaries and natural regions for HSSC CET with Haryana GK chapter notes, Hindi and English explanations, practice questions and source references.",
+    "title": "Haryana Geography: Location, Area, Borders & Physical Divisions",
+    "description": "Study Haryana's geographical location, total state area, boundaries and natural regions in Hindi and English for HSSC CET. Includes revision questions and references.",
     "primaryQuery": "physical geography of Haryana",
     "secondaryQueries": [
       "physical geography of Haryana notes",
       "physical geography of Haryana questions for HSSC CET",
       "हरियाणा का भूगोल और भौतिक प्रदेश प्रश्न उत्तर",
-      "हरियाणा का भूगोल और भौतिक प्रदेश नोट्स"
+      "हरियाणा का भूगोल और भौतिक प्रदेश नोट्स",
+      "haryana konsi disha me hai",
+      "हरियाणा किस दिशा में है",
+      "haryana ka kshetrafal kitna hai",
+      "हरियाणा का क्षेत्रफल कितना है",
+      "haryana ki seema kitne rajyon se lagti hai"
     ],
     "headingHi": "हरियाणा का भूगोल और भौतिक प्रदेश",
-    "related": "climate",
+    "related": "district-profile",
     "question": "What are the major physical divisions of Haryana?",
     "questionHi": "हरियाणा के प्रमुख भौतिक प्रदेश कौन-से हैं?"
   },
@@ -307,7 +312,9 @@
       "languages and dialects of Haryana notes",
       "languages and dialects of Haryana questions for HSSC CET",
       "हरियाणा की भाषा और साहित्य प्रश्न उत्तर",
-      "हरियाणा की भाषा और साहित्य नोट्स"
+      "हरियाणा की भाषा और साहित्य नोट्स",
+      "haryana mein kaun si bhasha boli jaati hai",
+      "हरियाणा में कौन सी भाषा बोली जाती है"
     ],
     "headingHi": "हरियाणा की भाषा और साहित्य",
     "related": "cultural-heritage",
