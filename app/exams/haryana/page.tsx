@@ -241,7 +241,7 @@ export default function HaryanaExamsPage() {
     },
     {
       question: "Can Haryana practice tests be taken in Hindi?",
-      answer: "The cited 2026 HSSC notices specify bilingual Hindi and English question papers. Language options for online practice depend on the individual resource, so check its details first."
+      answer: "The cited HSSC notices specify Hindi-English bilingual papers, subject to the language-testing instructions. Language options for online practice depend on the individual resource, so check its details first."
     },
     {
       question: "How should I prepare for a Haryana recruitment exam?",

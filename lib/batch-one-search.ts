@@ -147,12 +147,12 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
   },
   "/haryana-gk/national-parks": {
     "title": "National Parks & Largest Wildlife Sanctuary in Haryana",
-    "description": "Study Haryana national parks, wildlife sanctuary area lists, Sultanpur, Kalesar and Ramsar sites; understand conflicting official Abubshahar classifications.",
+    "description": "Study Haryana national parks, largest wildlife sanctuary Kalesar, Sultanpur, Ramsar sites and Abubshehar community reserve with dated official sources.",
     "primaryQuery": "national parks in haryana",
     "question": "How many national parks are in Haryana and which is larger?",
     "questionHi": "हरियाणा में कितने राष्ट्रीय उद्यान हैं और बड़ा कौन-सा है?",
-    "answer": "Haryana has two national parks: Sultanpur in Gurugram and Kalesar in Yamunanagar. Kalesar is larger; the forest department register records 4,682.32 hectares for the park. Its wildlife sanctuary is a separate protected area.",
-    "answerHi": "हरियाणा में दो राष्ट्रीय उद्यान हैं: गुरुग्राम में सुल्तानपुर और यमुनानगर में कलेसर। कलेसर बड़ा है; वन विभाग की सूची में उद्यान का क्षेत्रफल 4,682.32 हेक्टेयर है। उसका वन्यजीव अभयारण्य अलग संरक्षित क्षेत्र है।",
+    "answer": "Haryana has two national parks: Sultanpur in Gurugram and Kalesar in Yamunanagar. Kalesar is larger, about 46.82 km². The notified-area annexure records 11,570 acres for the park; its adjoining wildlife sanctuary is a separate protected area.",
+    "answerHi": "हरियाणा में दो राष्ट्रीय उद्यान हैं: गुरुग्राम में सुल्तानपुर और यमुनानगर में कलेसर। कलेसर लगभग 46.82 वर्ग किमी के साथ बड़ा है। अधिसूचित क्षेत्र परिशिष्ट में उद्यान 11,570 एकड़ है; उसका समीपवर्ती वन्यजीव अभयारण्य अलग संरक्षित क्षेत्र है।",
     "source": "https://haryanaforest.gov.in/protected-area/",
     "links": [
       {

@@ -164,8 +164,8 @@ export default function RRBNTPCPage() {
       name: "RRB Group D (Level 1)",
       slug: "rrb-group-d",
       posts: "Track Maintainer Grade IV, Helper/Assistant in Mechanical, Electrical, S&T, Engineering departments.",
-      eligibility: "10th Pass (Matriculation) or ITI from institutions recognized by NCVT/SCVT.",
-      pattern: "Computer Based Test (Single Stage) → Physical Efficiency Test (PET) → Document Verification.",
+      eligibility: "Check the applicable Level 1 CEN and its post-wise qualification table.",
+      pattern: "Computer Based Test → Physical Efficiency Test where applicable → document verification and medical examination.",
       subjects: "General Science (25 Qs), Mathematics (25 Qs), General Intelligence & Reasoning (30 Qs), General Awareness & Current Affairs (20 Qs). Total 100 Qs, 90 minutes.",
       totalQuestions: 100,
       duration: "90 minutes",
@@ -188,7 +188,7 @@ export default function RRBNTPCPage() {
       slug: "rrb-je",
       posts: "Junior Engineer (JE), JE (IT), Depot Material Superintendent (DMS), Chemical & Metallurgical Assistant.",
       eligibility: "Post-specific engineering or other qualification listed in Annexure A of CEN 05/2025.",
-      pattern: "CBT Stage 1 (Non-Technical) → CBT Stage 2 (Technical Abilities & General Science) → Document Verification.",
+      pattern: "CBT 1 → CBT 2 (including technical abilities) → document verification and medical examination.",
       subjects: "CBT 1: maths, reasoning, awareness and general science. CBT 2: technical abilities, awareness, physics and chemistry, computing and environment.",
       totalQuestions: "100 (CBT 1), 150 (CBT 2)",
       duration: "90 / 120 minutes (standard timing)",
@@ -379,7 +379,7 @@ export default function RRBNTPCPage() {
               </div>
               <div className="p-6 bg-background rounded-2xl border">
                 <h4 className="font-bold text-lg mb-2">How many stages are there in RRB ALP exam?</h4>
-                <p className="text-sm text-muted-foreground leading-relaxed">RRB ALP has 4 stages: First Stage CBT (Screening, 75 Qs, 60 min), Second Stage CBT Part A (100 Qs) & Part B (75 Qs - Trade Test), CBAT (Computer Based Aptitude Test for ALP), Document Verification.</p>
+                <p className="text-sm text-muted-foreground leading-relaxed">RRB ALP selection includes CBT 1 (75 questions, 60 minutes), CBT 2 (Part A 100 questions and qualifying Part B 75 questions), CBAT, document verification and medical examination. Check the applicable CEN for the exact scheme.</p>
               </div>
               <div className="p-6 bg-background rounded-2xl border">
                 <h4 className="font-bold text-lg mb-2">How many languages are RRB exams conducted in?</h4>

@@ -212,7 +212,7 @@ export default function HaryanaGKStudyMaterialPage() {
             icon: MapPin,
             color: "from-teal-800 to-teal-900",
             slug: "district-profile",
-            subtopics: ["Ambala Division", "Gurugram Division", "Hisar Division", "Rohtak Division", "Karnal Division", "All 23 Districts Details", "District-wise Population", "District-wise Facts"]
+            subtopics: ["Ambala Division", "Gurugram Division", "Hisar Division", "Rohtak Division", "Karnal Division", "Faridabad Division", "All 23 Districts Details", "District-wise Population", "District-wise Facts"]
         },
         {
             id: 22,

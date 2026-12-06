@@ -97,6 +97,10 @@
       [
         "Organise the HSSC CET Haryana knowledge block around history, current affairs, literature, geography, environment and culture. Use district, agriculture, industry and administration chapters as supporting revision. Match the topic list to the applicable notice rather than treating chapter count as prescribed marks.",
         "HSSC CET के हरियाणा ज्ञान भाग को इतिहास, समसामयिकी, साहित्य, भूगोल, पर्यावरण और संस्कृति के अनुसार पढ़ें। जिले, कृषि, उद्योग और प्रशासन को सहायक पुनरावृत्ति के रूप में पढ़ें। अध्यायों की संख्या को निर्धारित अंकभार न मानें; संबंधित विज्ञापन से मिलान करें।"
+      ],
+      [
+        "The state's six revenue divisions are Ambala, Gurugram, Hisar, Rohtak, Karnal and Faridabad. The older administrative directory counted 22 districts; the Hansi district administration confirms the 23rd district designation on 22 December 2025.",
+        "राज्य के छह राजस्व मंडल अंबाला, गुरुग्राम, हिसार, रोहतक, करनाल और फरीदाबाद हैं। पुरानी प्रशासनिक सूची में 22 जिले थे; हांसी जिला प्रशासन 22 दिसंबर 2025 को 23वें जिले के गठन की पुष्टि करता है।"
       ]
     ],
     "references": [
@@ -107,6 +111,18 @@
       [
         "Haryana Forest Department • protected area register",
         "https://haryanaforest.gov.in/protected-area/"
+      ],
+      [
+        "Divisional Commissioner Hisar • six divisions",
+        "https://commhsr.haryana.gov.in/"
+      ],
+      [
+        "Hansi district administration",
+        "https://hansi.haryana.gov.in/"
+      ],
+      [
+        "HSSC • CET policy 2024, reproduced in 05/2026 Appendix B, sections 3–4",
+        "https://hssc.gov.in/file/ac1f23cd-9d9c-1328-819e-da8c1fe70055/advertisements"
       ]
     ],
     "drill": [],
@@ -125,6 +141,10 @@
       [
         "Faridabad recorded 18,09,733 people on 741 km². Divide population by area to get about 2,442 people per km². Sex ratio counts females per 1,000 males.",
         "फरीदाबाद में 741 वर्ग किमी पर 18,09,733 लोग थे। जनसंख्या को क्षेत्रफल से भाग देने पर घनत्व लगभग 2,442 व्यक्ति प्रति वर्ग किमी है। लिंगानुपात प्रति हज़ार पुरुषों पर महिलाओं की संख्या है।"
+      ],
+      [
+        "All 21 historical district rows (area, total population and sex ratio) match Table 3.6 in the 2024–25 Statistical Abstract, published in 2026, which reproduces Census 2011. The state total in that table is 44,212 km², 25,351,462 persons and sex ratio 879. This is not a new population census.",
+        "2026 में प्रकाशित 2024–25 सांख्यिकीय सार की तालिका 3.6 में जनगणना 2011 के सभी 21 ऐतिहासिक जिलों के क्षेत्रफल, कुल जनसंख्या और लिंगानुपात यहाँ से मेल खाते हैं। तालिका में राज्य का क्षेत्रफल 44,212 वर्ग किमी, जनसंख्या 2,53,51,462 और लिंगानुपात 879 है। यह नई जनगणना नहीं है।"
       ]
     ],
     "references": [
@@ -283,8 +303,8 @@
     ],
     "points": [
       [
-        "The department lists two distinct entries in Yamunanagar. The national park covers 4,682.32 ha and the wildlife sanctuary 5,435.72 ha. Divide hectares by 100 to obtain km². The park alone covers 46.8232 km².",
-        "यमुनानगर में विभाग की दो अलग प्रविष्टियाँ हैं। राष्ट्रीय उद्यान 4,682.32 हेक्टेयर और वन्यजीव अभयारण्य 5,435.72 हेक्टेयर है। हेक्टेयर को 100 से भाग दें। उद्यान का क्षेत्रफल 46.8232 वर्ग किमी है।"
+        "The two entries are distinct. The older web register gives Kalesar National Park 4,682.32 ha and sanctuary 5,435.72 ha; the notified-area annexure gives 11,570 acres (4,682.21 ha) and 13,431.65 acres (5,435.60 ha), respectively. Use the named source rather than treating small rounding or transcription differences as different parks.",
+        "दोनों प्रविष्टियाँ अलग हैं। पुरानी वेब सूची में कलेसर राष्ट्रीय उद्यान 4,682.32 और अभयारण्य 5,435.72 हेक्टेयर है; अधिसूचित क्षेत्र परिशिष्ट में क्रमशः 11,570 एकड़ (4,682.21 हेक्टेयर) और 13,431.65 एकड़ (5,435.60 हेक्टेयर) हैं। स्रोत का नाम लिखें; छोटे गणना या प्रतिलेखन अंतर को अलग उद्यान न मानें।"
       ],
       [
         "For Sultanpur, the protected-area register gives 142.52 ha while the wildlife profile gives 142.25 ha. Quote the named source when asked for area. A Ramsar designation concerns a wetland and can coexist with park or sanctuary status.",
@@ -311,16 +331,24 @@
       [
         "Haryana Wildlife Department • community reserves (2018 Abubshehar entry)",
         "https://wildlife.haryanaforest.gov.in/community-reserves/"
+      ],
+      [
+        "Haryana Gazette • 14 March 2018, rescission and Abubshehar community reserve",
+        "https://cdnbbsr.s3waas.gov.in/s3fa5f68379610ec97bf9b19dfeb19d910/uploads/2025/08/202508211101091498.pdf#page=2"
+      ],
+      [
+        "Haryana Forest Department • notified protected areas, Annexure 2",
+        "https://cdnbbsr.s3waas.gov.in/s3c5866e93cab1776890fe343c9e7063fb/uploads/2025/08/202508261685220286.pdf#page=22"
       ]
     ],
     "drill": [
       [
-        "Which is the largest wildlife sanctuary in the state register?",
-        "सूची में सबसे बड़ा वन्यजीव अभयारण्य कौन-सा है?"
+        "Which is the largest wildlife sanctuary after the 2018 reclassification?",
+        "2018 के पुनर्वर्गीकरण के बाद सबसे बड़ा वन्यजीव अभयारण्य कौन-सा है?"
       ],
       [
-        "The Forest Department protected-area table lists Abubshahar (Sirsa) as a wildlife sanctuary, 11,530.56 hectares. The Wildlife Department separately lists Abubshehar as a community reserve (2018, 11,531 ha). Because the official lists differ, quote the named register and do not present an unqualified current sanctuary ranking.",
-        "वन विभाग की संरक्षित क्षेत्र तालिका में सिरसा का अबूबशहर वन्यजीव अभयारण्य 11,530.56 हेक्टेयर है। वन्यजीव विभाग इसे अलग से सामुदायिक रिज़र्व (2018, 11,531 हेक्टेयर) भी सूचीबद्ध करता है। आधिकारिक सूचियों में अंतर होने से संबंधित स्रोत का नाम लिखें; वर्तमान अभयारण्य रैंकिंग को बिना शर्त निश्चित न मानें।"
+        "Kalesar Wildlife Sanctuary in Yamunanagar is the largest of the sanctuaries in the Forest Department's notified-area annexure, about 54.36 km² (5,435.60 ha; its older web register gives 5,435.72 ha). Haryana Gazette notification 988-Ft-4-2018/3447, dated 14 March 2018, rescinded the 1987 Abubshehar sanctuary notification and declared a community reserve of 28,492 acres in Sirsa. Abubshehar is therefore not the current largest wildlife sanctuary; older exam keys may reflect the earlier classification.",
+        "वन विभाग के अधिसूचित क्षेत्र परिशिष्ट में यमुनानगर का कलेसर वन्यजीव अभयारण्य सबसे बड़ा है, लगभग 54.36 वर्ग किमी (5,435.60 हेक्टेयर; पुरानी वेब सूची में 5,435.72 हेक्टेयर)। हरियाणा राजपत्र अधिसूचना 988-Ft-4-2018/3447 दिनांक 14 मार्च 2018 ने अबूबशहर की 1987 की अभयारण्य अधिसूचना निरस्त कर सिरसा में 28,492 एकड़ का सामुदायिक रिज़र्व घोषित किया। अतः अबूबशहर वर्तमान सबसे बड़ा वन्यजीव अभयारण्य नहीं है; पुराने प्रश्नों की कुंजी पुराने वर्गीकरण पर आधारित हो सकती है।"
       ]
     ],
     "extra": [
@@ -335,8 +363,8 @@
             "झज्जर में भिंडावास और खापड़वास हैं। पंचकूला में बीड़ शिकारगाह और खोल ही-रायतान हैं। जिला मिलान में दोनों नाम सही हो सकते हैं।"
           ],
           [
-            "The register also lists Chhilchhila in Kurukshetra, Nahar in Rewari, Kalesar in Yamunanagar; the older register also lists Abubshahar in Sirsa, while the Wildlife Department lists it as a community reserve. Kalesar occurs in both the park and sanctuary lists.",
-            "सूची में छिलछिला–कुरुक्षेत्र, नाहड़–रेवाड़ी, कलेसर–यमुनानगर भी हैं। पुरानी सूची में अबूबशहर–सिरसा है, जबकि वन्यजीव विभाग इसे सामुदायिक रिज़र्व में सूचीबद्ध करता है। कलेसर का नाम उद्यान और अभयारण्य दोनों सूचियों में है।"
+            "The register also lists Chhilchhila in Kurukshetra, Nahar in Rewari and Kalesar in Yamunanagar. The 2018 gazette supersedes the old Abubshehar sanctuary entry. Kalesar occurs in both the park and sanctuary lists.",
+            "सूची में छिलछिला–कुरुक्षेत्र, नाहड़–रेवाड़ी और कलेसर–यमुनानगर हैं। 2018 का राजपत्र अबूबशहर की पुरानी अभयारण्य प्रविष्टि को निष्प्रभावी करता है। कलेसर का नाम उद्यान और अभयारण्य दोनों सूचियों में है।"
           ]
         ]
       },
@@ -347,8 +375,8 @@
         ],
         "points": [
           [
-            "The Forest Department protected-area table lists Abubshahar (Sirsa) as a wildlife sanctuary, 11,530.56 hectares. The Wildlife Department separately lists Abubshehar as a community reserve (2018, 11,531 ha). Because the official lists differ, quote the named register and do not present an unqualified current sanctuary ranking.",
-            "वन विभाग की संरक्षित क्षेत्र तालिका में सिरसा का अबूबशहर वन्यजीव अभयारण्य 11,530.56 हेक्टेयर है। वन्यजीव विभाग इसे अलग से सामुदायिक रिज़र्व (2018, 11,531 हेक्टेयर) भी सूचीबद्ध करता है। आधिकारिक सूचियों में अंतर होने से संबंधित स्रोत का नाम लिखें; वर्तमान अभयारण्य रैंकिंग को बिना शर्त निश्चित न मानें।"
+            "Kalesar Wildlife Sanctuary in Yamunanagar is the largest of the sanctuaries in the Forest Department's notified-area annexure, about 54.36 km² (5,435.60 ha; its older web register gives 5,435.72 ha). Haryana Gazette notification 988-Ft-4-2018/3447, dated 14 March 2018, rescinded the 1987 Abubshehar sanctuary notification and declared a community reserve of 28,492 acres in Sirsa. Abubshehar is therefore not the current largest wildlife sanctuary; older exam keys may reflect the earlier classification.",
+            "वन विभाग के अधिसूचित क्षेत्र परिशिष्ट में यमुनानगर का कलेसर वन्यजीव अभयारण्य सबसे बड़ा है, लगभग 54.36 वर्ग किमी (5,435.60 हेक्टेयर; पुरानी वेब सूची में 5,435.72 हेक्टेयर)। हरियाणा राजपत्र अधिसूचना 988-Ft-4-2018/3447 दिनांक 14 मार्च 2018 ने अबूबशहर की 1987 की अभयारण्य अधिसूचना निरस्त कर सिरसा में 28,492 एकड़ का सामुदायिक रिज़र्व घोषित किया। अतः अबूबशहर वर्तमान सबसे बड़ा वन्यजीव अभयारण्य नहीं है; पुराने प्रश्नों की कुंजी पुराने वर्गीकरण पर आधारित हो सकती है।"
           ]
         ]
       }
@@ -595,6 +623,10 @@
       [
         "HSSC • Group D 05/2026, §3 and syllabus (PDF)",
         "https://hssc.gov.in/file/ac1f23cd-9d9c-1328-819e-da8c1fe70055/advertisements#page=3"
+      ],
+      [
+        "HSSC • CET policy 2024, reproduced in 05/2026 Appendix B, sections 3–4",
+        "https://hssc.gov.in/file/ac1f23cd-9d9c-1328-819e-da8c1fe70055/advertisements"
       ]
     ],
     "drill": [
@@ -677,6 +709,10 @@
       [
         "Haryana Forest Development Corporation • company history",
         "https://hfdc.gov.in/the-company/"
+      ],
+      [
+        "Forest Survey of India • ISFR 2023 Volume II, Haryana Tables 10.9.2–3",
+        "https://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf"
       ]
     ],
     "drill": [
@@ -964,12 +1000,20 @@
       [
         "The CET policy specifies senior-secondary level for Group C and matriculation level for Group D. Hindi and English are at matriculation level for both groups. Check post-specific recruitment rules separately.",
         "CET नीति में ग्रुप C के लिए वरिष्ठ माध्यमिक और ग्रुप D के लिए मैट्रिक स्तर है। दोनों समूहों में हिंदी और अंग्रेज़ी का स्तर मैट्रिक है। पद-विशिष्ट भर्ती नियम अलग से देखें।"
+      ],
+      [
+        "The 105-minute standard duration excludes the additional compensatory time for eligible candidates. Section 6.6 provides an extra 35 minutes for the specified PwBD candidates. Check eligibility rather than treating 105 minutes as universal.",
+        "105 मिनट सामान्य समय है। धारा 6.6 में निर्दिष्ट दिव्यांग अभ्यर्थियों को 35 मिनट अतिरिक्त प्रतिपूरक समय दिया गया है। पात्रता जाँचें; 105 मिनट को सभी के लिए अनिवार्य समय न मानें।"
       ]
     ],
     "references": [
       [
         "HSSC • Group D 05/2026, §3 and syllabus (PDF)",
         "https://hssc.gov.in/file/ac1f23cd-9d9c-1328-819e-da8c1fe70055/advertisements#page=3"
+      ],
+      [
+        "HSSC • CET policy 2024, reproduced in 05/2026 Appendix B, sections 3–4",
+        "https://hssc.gov.in/file/ac1f23cd-9d9c-1328-819e-da8c1fe70055/advertisements"
       ]
     ],
     "drill": [
@@ -1040,6 +1084,14 @@
       [
         "HSSC • CET 01/2025 and policy (PDF)",
         "https://www.hssc.gov.in/Syllabus/CET-012025.pdf"
+      ],
+      [
+        "HSSC • CET policy 2024, reproduced in 05/2026 Appendix B, sections 3–4",
+        "https://hssc.gov.in/file/ac1f23cd-9d9c-1328-819e-da8c1fe70055/advertisements"
+      ],
+      [
+        "HSSC • 01/2025 examination schedule and 105-minute duration",
+        "https://hssc.gov.in/file/ac1f26ae-978d-1fb5-8197-ea65419f0028/publicNotice"
       ]
     ],
     "drill": [
@@ -1096,6 +1148,10 @@
       [
         "The 97-mark knowledge test includes general studies, science, current affairs, reasoning, numeracy, agriculture and animal husbandry. At least 10% concerns computers and 20% Haryana. A fully blank OMR row costs 0.97 mark. NCC certificates can add up to three marks.",
         "97 अंक की ज्ञान परीक्षा में सामान्य अध्ययन, विज्ञान, समसामयिकी, तर्क, गणित, कृषि और पशुपालन हैं। कम से कम 10% कंप्यूटर व 20% हरियाणा है। पूरी खाली पंक्ति पर 0.97 अंक कटता है। NCC प्रमाणपत्र से अधिकतम तीन अंक मिल सकते हैं।"
+      ],
+      [
+        "In advertisement 01/2026, PMT and PST are qualifying only. The knowledge-test minimum is 50% for general category posts and 40% for reserved category posts under the notice, not final selection cut-offs. Eligible NCC A, B and C certificates receive one, two and three marks respectively. Wrong marked answers have no deduction; use the fifth circle when skipping.",
+        "विज्ञापन 01/2026 में PMT और PST केवल अर्हकारी हैं। ज्ञान परीक्षा में सामान्य वर्ग के पद के लिए न्यूनतम 50% और आरक्षित वर्ग के पद के लिए 40% अंक हैं; ये अंतिम चयन कटऑफ नहीं हैं। पात्र NCC A, B और C प्रमाणपत्रों के क्रमशः एक, दो और तीन अंक हैं। गलत चुने उत्तर पर कटौती नहीं; प्रश्न छोड़ने पर पाँचवाँ गोला भरें।"
       ]
     ],
     "references": [

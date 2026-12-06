@@ -195,7 +195,7 @@ export default function RailwayExamsPage() {
     },
     "RRB Group D": {
       ageLimit: "See applicable CEN",
-      qualification: "10th Pass or ITI",
+      qualification: "Check Level 1 CEN for recognised qualification",
       negativeMarking: "1/3 of the marks allotted per wrong answer",
       totalQuestions: "100",
       duration: "90 minutes",

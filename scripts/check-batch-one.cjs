@@ -6,10 +6,15 @@ const notes = require("../lib/batch-one-notes.json")
 const routes = Object.keys(notes)
 const evidence = require("../lib/batch-one-answer-evidence.json")
 if (process.argv.includes("--preview") &&
-    (process.env.VERCEL_ENV !== "preview" || !["google-search-rank-update", "batch-1-answer-ai-optimization", "batch-1-keyword-cannibalization"].includes(process.env.VERCEL_GIT_COMMIT_REF))) process.exit(0)
+    (process.env.VERCEL_ENV !== "preview" || !["google-search-rank-update", "batch-1-answer-ai-optimization", "batch-1-keyword-cannibalization", "batch-1-factual-source-audit"].includes(process.env.VERCEL_GIT_COMMIT_REF))) process.exit(0)
 
 async function check() {
   assert.equal(routes.length, 25)
+  for (const path of routes) {
+    const lesson = notes[path]
+    const pairs = [lesson.question, ...lesson.points, ...lesson.drill, ...lesson.extra.flatMap(x => [x.question, ...x.points])]
+    for (const pair of pairs) assert(pair.length === 2 && pair.every(x => typeof x === "string" && x.trim()), path)
+  }
   assert.equal(Object.keys(evidence).length, routes.length)
   for (const path of routes) assert(evidence[path]?.href && evidence[path]?.label, path)
   const rows = require("../lib/haryana-census-districts.json")

@@ -7,7 +7,7 @@ type Group = { title: string; hi: string; cards: Fact[] }
 const group: Record<string, Group> = {
  "/haryana-gk/national-parks":{title:"National parks at a glance",hi:"राष्ट्रीय उद्यान एक नज़र में",cards:[
   {title:"Sultanpur National Park",hi:"सुल्तानपुर राष्ट्रीय उद्यान",value:"Gurugram",detail:"Declared 5 July 1991. The protected-area register lists 142.52 ha; the wildlife profile lists 142.25 ha. Ramsar site since 2021.",detailHi:"5 जुलाई 1991 को घोषित। संरक्षित क्षेत्र रजिस्टर में 142.52 हेक्टेयर और वन्यजीव प्रोफाइल में 142.25 हेक्टेयर। 2021 से रामसर स्थल।",icon:Trees},
-  {title:"Kalesar National Park",hi:"कलेसर राष्ट्रीय उद्यान",value:"4,682.32 ha",detail:"Yamunanagar · declared 8 December 2003. The adjoining Kalesar wildlife sanctuary is a separate entry of 5,435.72 ha.",detailHi:"यमुनानगर · 8 दिसंबर 2003 को घोषित। कलेसर वन्यजीव अभयारण्य अलग प्रविष्टि है, जिसका क्षेत्रफल 5,435.72 हेक्टेयर है।",icon:Leaf},
+  {title:"Kalesar National Park",hi:"कलेसर राष्ट्रीय उद्यान",value:"11,570 acres",detail:"Yamunanagar · 8 December 2003. The notified-area annexure gives 4,682.21 ha for the park and 5,435.60 ha for its separate sanctuary; the older web register differs slightly.",detailHi:"यमुनानगर · 8 दिसंबर 2003। अधिसूचित क्षेत्र परिशिष्ट में उद्यान 4,682.21 और अलग अभयारण्य 5,435.60 हेक्टेयर है; पुरानी वेब सूची में थोड़ा अंतर है।",icon:Leaf},
   {title:"Bhindawas",hi:"भिंडावास",value:"Jhajjar",detail:"Wildlife sanctuary and Ramsar site, not a national park.",detailHi:"वन्यजीव अभयारण्य और रामसर स्थल, राष्ट्रीय उद्यान नहीं।",icon:MapPin}
  ]},
  "/haryana-gk/formation-of-haryana":{title:"Formation timeline",hi:"गठन की समयरेखा",cards:[
