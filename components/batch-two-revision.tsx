@@ -12,6 +12,7 @@ export default function BatchTwoRevision({ slug }: { slug: keyof typeof data }) 
       <div className="rounded-2xl border bg-card p-5 sm:p-8">
         <h2 className="text-2xl font-bold text-foreground">{lesson.en}<span lang="hi" className="mt-1 block text-lg">{lesson.hi}</span></h2>
         <p className="mt-3 font-medium" lang="hi">{topic.headingHi}</p>
+        <h3 className="mt-5 text-lg font-semibold"><span lang="en">{topic.question}</span><span lang="hi" className="block">{topic.questionHi}</span></h3>
         <div className="mt-5 space-y-5">
           {lesson.points.map(([en,hi]) => <div key={en} className="grid gap-4 rounded-xl border p-4 leading-7 md:grid-cols-2"><p lang="en">{en}</p><p lang="hi">{hi}</p></div>)}
         </div>
