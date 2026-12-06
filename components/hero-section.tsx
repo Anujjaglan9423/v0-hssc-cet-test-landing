@@ -113,7 +113,7 @@ export default function HeroSection({ stats, topStudents }: { stats: HeroStats; 
                         <div key={`${student.name}-${index}`} className="flex items-center gap-3 rounded-2xl border bg-background/80 px-3 py-3">
                           <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-sm font-bold text-primary">{index + 1}</span>
                           <p className="min-w-0 flex-1 truncate font-semibold text-foreground">{student.name}</p>
-                          <p className="shrink-0 text-sm font-bold text-emerald-800 dark:text-emerald-400">{student.correctAnswers} correct</p>
+                          <p className="shrink-0 text-sm font-bold text-emerald-600 dark:text-emerald-400">{student.correctAnswers} correct</p>
                         </div>
                       ))}
                     </div>
