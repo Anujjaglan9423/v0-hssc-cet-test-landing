@@ -302,7 +302,7 @@ code, pre { font-family: var(--font-geist-mono), ui-monospace, monospace; }
 }
 /* Readable text on tinted cards and active controls in bilingual guides. */
 .batch-guidance {
-  --primary: oklch(0.42 0.18 260);
+  --primary: oklch(0.55 0.25 260);
 }
 .gk-chapters :where(.grid > *, .flex > *) {
   min-width: 0;
@@ -341,7 +341,7 @@ code, pre { font-family: var(--font-geist-mono), ui-monospace, monospace; }
 /* Accessible interactive/text colors on Batch 1 routes. Keep the original brand token
    for decorative gradients, illustrations, borders and background tints. */
 body:has(.batch-guidance) {
-  --batch-readable-blue: oklch(0.42 0.18 260);
+  --batch-readable-blue: oklch(0.55 0.25 260);
 }
 /* Original brand text on plain surfaces; stronger contrast only on tinted
    surfaces where the original small-text color can fall below 4.5:1. */
