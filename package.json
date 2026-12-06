@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "build": "next build && node scripts/check-batch-one.cjs --preview && node scripts/check-batch-two-content.cjs --preview",
+    "build": "next build && node scripts/check-batch-one.cjs --preview && node scripts/check-batch-two-content.cjs --preview && node --experimental-strip-types scripts/check-batch-three-content.cjs --preview",
     "dev": "next dev",
     "lint": "eslint .",
     "start": "next start"
