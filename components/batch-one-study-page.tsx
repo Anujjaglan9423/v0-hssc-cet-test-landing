@@ -1,4 +1,5 @@
 import Score from "@/components/batch-one-score"
+import UKSSSCVerifiedSyllabus from "@/components/uksssc-verified-syllabus"
 import BatchOneFactCards from "@/components/batch-one-fact-cards"
 import Link from "next/link"
 import Navbar from "@/components/footer-link-navbar"
@@ -22,7 +23,7 @@ const theme: Record<string, Theme> = {
  "/haryana-cet-group-d-syllabus": {color:"primary",titleStart:"Haryana CET",titleAccent:"Group D Syllabus",badge:"HSSC 05/2026 · independent study guide",icon:GraduationCap,stats:[{text:"100 marks",icon:Target},{text:"105 minutes",icon:Clock},{text:"25% Haryana GK",icon:BookOpen}]},
  "/haryana-police-constable-syllabus": {color:"primary",titleStart:"Haryana Police",titleAccent:"Constable Syllabus",badge:"HSSC 01/2026 · independent study guide",icon:Shield,stats:[{text:"97 marks knowledge test",icon:Target},{text:"PMT + PST",icon:Shield},{text:"Up to 3 NCC marks",icon:BookOpen}]},
  "/uksssc-police-constable-syllabus": {color:"primary",titleStart:"UKSSSC Police",titleAccent:"Constable Syllabus",badge:"UKSSSC 84/2026 · independent study guide",icon:Shield,stats:[{text:"100 marks",icon:Target},{text:"120 minutes",icon:Clock},{text:"¼ mark wrong answer penalty",icon:Calculator}]},
- "/uksssc-vdo-syllabus": {color:"primary",titleStart:"UKSSSC VDO",titleAccent:"Village Development Officer Syllabus",badge:"UKSSSC · match the post and notice",icon:GraduationCap,stats:[{text:"Graduate-level reference",icon:GraduationCap},{text:"20/40/40 scheme if applicable",icon:Target},{text:"Official syllabus reference",icon:FileText}]},
+ "/uksssc-vdo-syllabus": {color:"primary",titleStart:"UKSSSC VDO",titleAccent:"Village Development Officer Syllabus",badge:"UKSSSC · match the post and notice",icon:GraduationCap,stats:[{text:"Advt. 70/2025",icon:GraduationCap},{text:"20/40/40 marks · Appendix I",icon:Target},{text:"Official syllabus reference",icon:FileText}]},
  "/uksssc-exam-syllabus": {color:"primary",titleStart:"UKSSSC Exam",titleAccent:"Syllabus Guides",badge:"Independent UKSSSC exam guides",icon:GraduationCap,stats:[{text:"Post-wise syllabus",icon:BookOpen},{text:"VDO and Constable",icon:Shield},{text:"Official notices",icon:FileText}]},
 }
 const palette = {
@@ -69,8 +70,8 @@ export default function StudyPage({ path }: { path: string }) {
   const design = theme[path]
   const colors = palette[design?.color ?? "primary"]
   const TopicIcon = design?.icon ?? BookOpen
-  const parent = path.startsWith("/haryana-gk/") ? "/haryana-gk" : "/exams"
-  const crumbs = [["Home", "/"], [parent === "/exams" ? "Exams" : "Haryana GK", parent], [item.title, path]]
+  const parent = path.startsWith("/haryana-gk/") ? "/haryana-gk" : path.startsWith("/uksssc-") && path !== "/uksssc-exam-syllabus" ? "/uksssc-exam-syllabus" : "/exams"
+  const crumbs = [["Home", "/"], [parent === "/exams" ? "Exams" : parent === "/uksssc-exam-syllabus" ? "UKSSSC Syllabus" : "Haryana GK", parent], [item.title, path]]
   const url = canonicalUrl(path)
   const schema = {
     "@context": "https://schema.org",
@@ -115,7 +116,7 @@ export default function StudyPage({ path }: { path: string }) {
             </div>
           </div>
         </header>
-        <BatchOneFactCards path={path} />
+        {["/uksssc-exam-syllabus", "/uksssc-police-constable-syllabus", "/uksssc-vdo-syllabus"].includes(path) ? <UKSSSCVerifiedSyllabus path={path} /> : <BatchOneFactCards path={path} />}
         <Guide path={path} theme={design?.color}><Score key={path} path={path} />{path === "/haryana-gk/district-profile" && <DistrictTable />}</Guide>
       </main>
       <Footer />

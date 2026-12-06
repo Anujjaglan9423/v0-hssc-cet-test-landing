@@ -103,7 +103,7 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
   },
   "/uksssc-police-constable-syllabus": {
     "title": "UKSSSC Constable 84/2026: Pattern & Syllabus Guide",
-    "description": "Calculate written marks under UKSSSC 84/2026, check physical requirements and locate the separate syllabus and amendments.",
+    "description": "UKSSSC Police Constable 2026 advertisement 84/2026: 100-mark written exam, 120 minutes, physical standards and negative marking. Check separate official syllabus updates.",
     "primaryQuery": "uksssc constable syllabus 2026",
     "question": "Is the police constable syllabus the same as Forest Guard?",
     "questionHi": "क्या पुलिस कांस्टेबल और वन रक्षक का पाठ्यक्रम एक जैसा है?",
@@ -174,14 +174,14 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
     ]
   },
   "/uksssc-vdo-syllabus": {
-    "title": "UKSSSC VDO Syllabus: Village Development Officer Guide",
-    "description": "Compare the UKSSSC graduate-level 20/40/40 marks split with your VDO advertisement. Find the official syllabus PDF and Hindi and Uttarakhand GK drills.",
+    "title": "UKSSSC VDO Syllabus: Subject-wise 20/40/40 Pattern & PDF",
+    "description": "UKSSSC VDO syllabus from advertisement 70/2025: Hindi 20, GK/GS 40 and Uttarakhand GK 40 marks. Read bilingual topics and the official PDF; check later notices.",
     "primaryQuery": "uksssc vdo syllabus",
     "question": "How do I prepare for the UKSSSC VDO written exam?",
     "questionHi": "UKSSSC VDO लिखित परीक्षा की तैयारी कैसे करें?",
     "answer": "Locate the Village Development Officer post in the relevant recruitment notice, copy its official subjects into a checklist, then practice the matching question sets. Confirm whether a combined advertisement covers multiple posts and which syllabus applies to VDO.",
     "answerHi": "संबंधित भर्ती विज्ञापन में ग्राम विकास अधिकारी का पद देखें, आधिकारिक विषयों की सूची बनाएँ और उसी के अभ्यास प्रश्न हल करें। संयुक्त विज्ञापन होने पर जाँचें कि VDO पर कौन-सा पाठ्यक्रम लागू है।",
-    "source": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/08/202608311926073039.pdf",
+    "source": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2025/07/202507151954397527.pdf",
     "links": [
       {
         "href": "/exams/uksssc",
