@@ -12,16 +12,16 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
     "source": null,
     "links": [
       {
+        "href": "/mock-test/haryana",
+        "label": "Haryana CET Group C, Group D and Police mock tests"
+      },
+      {
         "href": "/exams",
         "label": "Exam preparation guides"
       },
       {
         "href": "/mock-test",
         "label": "Browse mock tests"
-      },
-      {
-        "href": "/mock-test/haryana",
-        "label": "Haryana CET Group C and D mock tests"
       },
       {
         "href": "/mock-test/uttarakhand",
@@ -49,7 +49,7 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
     "links": [
       {
         "href": "/mock-test/uttarakhand",
-        "label": "Uttarakhand practice sets"
+        "label": "Open Uttarakhand post-wise mock-test catalog"
       },
       {
         "href": "/uksssc-exam-syllabus",
@@ -57,7 +57,7 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
       },
       {
         "href": "/uksssc-police-constable-syllabus",
-        "label": "UKSSSC Constable 84/2026: Pattern & Syllabus Guide"
+        "label": "UKSSSC Police Constable 2026 syllabus and physical test guide"
       },
       {
         "href": "/uksssc-vdo-syllabus",
@@ -166,8 +166,8 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
     ]
   },
   "/exams/haryana": {
-    "title": "Haryana Government Exams: HSSC Recruitment Preparation",
-    "description": "Find Haryana government exam preparation guides for HSSC CET, Group C, Group D and Police recruitment, official syllabus references and available practice.",
+    "title": "Haryana Government Exams: HSSC Recruitment Guides",
+    "description": "Compare HSSC Haryana recruitment guides by post: CET Group C, Group D and Police. Find official eligibility, selection and syllabus references before practising.",
     "primaryQuery": "haryana government exam preparation",
     "question": "Which HSSC recruitment syllabus should I use for Haryana government exams?",
     "questionHi": "हरियाणा सरकारी परीक्षाओं के लिए कौन-सा HSSC पाठ्यक्रम पढ़ें?",
@@ -177,7 +177,7 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
     "links": [
       {
         "href": "/mock-test/haryana",
-        "label": "Haryana exam practice"
+        "label": "Haryana CET Group C, Group D and Police mock tests"
       },
       {
         "href": "/exams/hssc-cet",
@@ -185,11 +185,11 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
       },
       {
         "href": "/haryana-cet-group-d-syllabus",
-        "label": "Haryana CET Group D Syllabus & Subject-wise Pattern"
+        "label": "Haryana CET Group D syllabus and exam pattern"
       },
       {
         "href": "/haryana-cet-group-c-syllabus",
-        "label": "Haryana CET Group C Syllabus & Official PDF Guide"
+        "label": "Haryana CET Group C syllabus and exam pattern"
       },
       {
         "href": "/haryana-police-constable-syllabus",
@@ -239,7 +239,7 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
   },
   "/exams/hssc-cet": {
     "title": "HSSC CET Preparation: Group C vs Group D Exam Guide",
-    "description": "Compare Haryana CET Group C and Group D preparation, syllabus level, marking rules and official HSSC notices; find available practice sets.",
+    "description": "Compare Haryana CET Group C and Group D exam preparation, subject levels, marking rules and official HSSC notices. Follow the separate mock-test catalog for practice.",
     "primaryQuery": "haryana cet preparation",
     "question": "What is the difference between Group C and Group D Haryana CET?",
     "questionHi": "हरियाणा CET ग्रुप C और ग्रुप D में क्या अंतर है?",
@@ -249,15 +249,15 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
     "links": [
       {
         "href": "/mock-test/haryana",
-        "label": "Haryana CET Mock Tests: Group C & Group D Practice"
+        "label": "Haryana CET Group C, Group D and Police mock tests"
       },
       {
         "href": "/haryana-cet-group-c-syllabus",
-        "label": "Group C syllabus"
+        "label": "Haryana CET Group C syllabus and exam pattern"
       },
       {
         "href": "/haryana-cet-group-d-syllabus",
-        "label": "Group D syllabus"
+        "label": "Haryana CET Group D syllabus and exam pattern"
       }
     ]
   },
@@ -323,7 +323,7 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
   },
   "/mock-test": {
     "title": "Free Online Government Exam Mock Tests & Practice Sets",
-    "description": "Browse available online mock tests for HSSC CET, UKSSSC, SSC, RRB and banking. Choose an exam and check free access and test details.",
+    "description": "Choose a government exam mock-test category: Haryana CET, Uttarakhand, SSC, Railway or Banking. Open the dedicated catalog for available exam-wise practice.",
     "primaryQuery": "free online government exam mock test",
     "question": "Are all government exam mock tests free without registration?",
     "questionHi": "क्या सभी सरकारी परीक्षा मॉक टेस्ट बिना पंजीकरण मुफ्त हैं?",
@@ -333,7 +333,7 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
     "links": [
       {
         "href": "/mock-test/haryana",
-        "label": "Haryana mock tests"
+        "label": "Haryana CET Group C, Group D and Police mock tests"
       },
       {
         "href": "/mock-test/uttarakhand",
@@ -355,7 +355,7 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
   },
   "/mock-test/haryana": {
     "title": "Haryana CET Group C & Group D Mock Tests | HSSC Practice",
-    "description": "Find available HSSC CET Group C, Group D and Haryana Police mock tests. Check free practice access, question counts and timing.",
+    "description": "Browse available HSSC Haryana CET Group C, Group D and Police mock tests. Choose your listed exam and check free practice access, question count and time.",
     "primaryQuery": "hssc group d mock test free",
     "question": "Where can I practise Haryana CET Group D and Group C mock tests?",
     "questionHi": "हरियाणा CET ग्रुप D और ग्रुप C मॉक टेस्ट कहाँ दें?",
@@ -365,7 +365,7 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
     "links": [
       {
         "href": "/haryana-cet-group-d-syllabus",
-        "label": "Haryana Group D syllabus"
+        "label": "Haryana CET Group D syllabus and exam pattern"
       },
       {
         "href": "/haryana-gk",
@@ -373,17 +373,25 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
       },
       {
         "href": "/haryana-cet-group-c-syllabus",
-        "label": "Haryana CET Group C Syllabus & Official PDF Guide"
+        "label": "Haryana CET Group C syllabus and exam pattern"
       },
       {
         "href": "/haryana-police-constable-syllabus",
         "label": "Haryana Police Constable Syllabus, PST & Selection"
+      },
+      {
+        "href": "/exams/hssc-cet",
+        "label": "Compare Haryana CET Group C and Group D preparation"
+      },
+      {
+        "href": "/exams/haryana",
+        "label": "HSSC recruitment guides by exam"
       }
     ]
   },
   "/mock-test/uttarakhand": {
-    "title": "Uttarakhand Mock Tests: UKSSSC Post-wise Practice",
-    "description": "Find available Uttarakhand mock tests and UKSSSC post-wise practice sets. Check free access, subject coverage and test timing.",
+    "title": "Uttarakhand Mock Tests: UKSSSC Post-wise Practice Catalog",
+    "description": "Choose a listed Uttarakhand recruitment post and open its available practice tests. Check question count, timer and access before starting.",
     "primaryQuery": "uttarakhand mock test",
     "question": "How do I select a UKSSSC post-wise mock test?",
     "questionHi": "UKSSSC पदवार मॉक टेस्ट कैसे चुनें?",
@@ -393,7 +401,7 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
     "links": [
       {
         "href": "/exams/uksssc",
-        "label": "UKSSSC preparation guide"
+        "label": "UKSSSC free mock test preparation guide"
       },
       {
         "href": "/uksssc-vdo-syllabus",
@@ -401,7 +409,7 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
       },
       {
         "href": "/uksssc-police-constable-syllabus",
-        "label": "UKSSSC Constable 84/2026: Pattern & Syllabus Guide"
+        "label": "UKSSSC Police Constable 2026 syllabus and physical test guide"
       }
     ]
   },
@@ -417,7 +425,7 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
     "links": [
       {
         "href": "/mock-test/haryana",
-        "label": "Haryana Group D practice"
+        "label": "Haryana CET Group C, Group D and Police mock tests"
       },
       {
         "href": "/haryana-gk",
@@ -440,12 +448,12 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
     "source": "https://www.hssc.gov.in/Syllabus/CET-012025.pdf",
     "links": [
       {
-        "href": "/exams/hssc-cet",
-        "label": "HSSC CET preparation"
+        "href": "/mock-test/haryana",
+        "label": "Haryana CET Group C, Group D and Police mock tests"
       },
       {
-        "href": "/mock-test/haryana",
-        "label": "Group C practice sets"
+        "href": "/exams/hssc-cet",
+        "label": "HSSC CET preparation"
       },
       {
         "href": "/haryana-cet-group-d-syllabus",
@@ -465,7 +473,7 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
     "links": [
       {
         "href": "/mock-test/haryana",
-        "label": "Haryana Police practice sets"
+        "label": "Haryana CET Group C, Group D and Police mock tests"
       },
       {
         "href": "/haryana-cet-group-c-syllabus",
@@ -475,7 +483,7 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
   },
   "/uksssc-exam-syllabus": {
     "title": "UKSSSC Syllabus PDF: Group C & Post-wise Guides",
-    "description": "Find UKSSSC Group C, graduate-level, VDO and Police Constable syllabus references. Match the official PDF to the recruitment notice.",
+    "description": "Browse the UKSSSC syllabus index by education level and advertised post. Open separate VDO and Police Constable guides for recruitment-specific details.",
     "primaryQuery": "uksssc syllabus",
     "question": "Where can I download the official UKSSSC syllabus PDF?",
     "questionHi": "आधिकारिक UKSSSC पाठ्यक्रम PDF कहाँ से डाउनलोड करें?",
@@ -485,7 +493,7 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
     "links": [
       {
         "href": "/uksssc-police-constable-syllabus",
-        "label": "Police Constable syllabus"
+        "label": "UKSSSC Police Constable 2026 syllabus and physical test guide"
       },
       {
         "href": "/uksssc-vdo-syllabus",
@@ -512,16 +520,16 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
     "source": null,
     "links": [
       {
+        "href": "/mock-test/haryana",
+        "label": "Haryana CET Group C, Group D and Police mock tests"
+      },
+      {
         "href": "/exams/hssc-cet",
         "label": "HSSC CET guide"
       },
       {
         "href": "/exams/uksssc",
         "label": "UKSSSC preparation"
-      },
-      {
-        "href": "/mock-test/haryana",
-        "label": "Haryana CET Mock Tests: Group C & Group D Practice"
       },
       {
         "href": "/mock-test/uttarakhand",
@@ -541,11 +549,11 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
     "links": [
       {
         "href": "/mock-test/ssc",
-        "label": "SSC mock tests"
+        "label": "Open SSC exam-wise mock tests"
       },
       {
         "href": "/exams/ssc-cgl",
-        "label": "SSC CGL and exam guide"
+        "label": "SSC CGL Tier 1 and Tier 2 exam pattern"
       }
     ]
   },
@@ -561,11 +569,11 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
     "links": [
       {
         "href": "/mock-test/railway",
-        "label": "Railway mock tests"
+        "label": "Open RRB exam-wise mock tests"
       },
       {
         "href": "/exams/railway-rrb-ntpc",
-        "label": "RRB NTPC and railway guide"
+        "label": "RRB NTPC CBT 1 and CBT 2 syllabus and pattern"
       }
     ]
   },

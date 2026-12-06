@@ -286,7 +286,7 @@ export default function HaryanaExamsPage() {
               <span>Haryana Govt Exams Preparation</span>
             </div>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4">
-              Haryana CET and HSSC Exam Preparation
+              Haryana Government Exam Preparation
             </h1>
             <p className="text-xl text-muted-foreground mb-6 max-w-2xl mx-auto">
               Browse HSSC CET and Haryana recruitment guides, Haryana GK resources, available practice tests, and listed previous-year papers. CET TEST is an independent study platform; verify current rules with HSSC.
@@ -308,7 +308,7 @@ export default function HaryanaExamsPage() {
         <section id="categories" className="py-20 px-4">
           <div className="max-w-6xl mx-auto">
             <div className="text-center mb-12">
-              <h2 className="text-3xl md:text-4xl font-bold mb-4">Explore Haryana Exam Guides and Practice</h2>
+              <h2 className="text-3xl md:text-4xl font-bold mb-4">Explore HSSC Recruitment Guides by Exam</h2>
               <p className="text-muted-foreground max-w-2xl mx-auto">
                 Choose an exam guide or practice resource. HSSC rules and test patterns can vary by post and advertisement.
               </p>
