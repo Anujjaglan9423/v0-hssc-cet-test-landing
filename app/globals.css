@@ -361,3 +361,33 @@ body:has(.batch-guidance) .dark .text-primary { color: oklch(0.81 0.1 260); }
   color: var(--foreground);
   background-color: var(--muted);
 }
+
+/* Original CET TEST action palette. The readable-blue override above remains
+   on small text and non-interactive panels, not on primary buttons. */
+body:has(.batch-guidance) :is(a, button, [role="button"]).bg-primary.text-primary-foreground {
+  background-color: oklch(0.55 0.25 260);
+  color: white;
+  transition-property: transform, box-shadow;
+}
+body:has(.batch-guidance) :is(a, button, [role="button"]).bg-primary.text-primary-foreground:hover,
+body:has(.batch-guidance) :is(a, button, [role="button"]).bg-primary.text-primary-foreground:focus-visible {
+  background-color: oklch(0.55 0.25 260);
+  color: white;
+}
+body:has(.batch-guidance) :is(a, button, [role="button"]).bg-primary.text-primary-foreground [class~="text-primary-foreground/80"],
+body:has(.batch-guidance) :is(a, button, [role="button"]).bg-primary.text-primary-foreground .text-primary-foreground {
+  color: white;
+}
+/* Original accent green on outline controls; dark text provides contrast. */
+body:has(.batch-guidance) [data-slot="button"][class~="hover:bg-accent"] {
+  transition-property: transform, box-shadow;
+}
+body:has(.batch-guidance) [data-slot="button"][class~="hover:bg-accent"]:hover {
+  background-color: oklch(0.65 0.2 160);
+  color: oklch(0.15 0.02 250);
+}
+#study [data-slot="button"].exam-outline-control:hover,
+#study [data-slot="button"].exam-outline-control:focus-visible {
+  background-color: oklch(0.65 0.2 160);
+  color: oklch(0.15 0.02 250);
+}

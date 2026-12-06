@@ -330,7 +330,7 @@ export default function RailwayExamsPage() {
                     <div className="text-xs text-muted-foreground">
                       View available tests and question sets
                     </div>
-                    <Button asChild className={`cursor-pointer text-white ${exam.color === "green" ? "bg-green-800 hover:bg-green-900" : exam.color === "orange" ? "bg-orange-800 hover:bg-orange-900" : exam.color === "purple" ? "bg-purple-700 hover:bg-purple-800" : "bg-blue-700 hover:bg-blue-800"}`}><Link href={exam.link}>
+                    <Button asChild className={`cursor-pointer transition-none ${exam.color === "green" ? "bg-green-600 text-slate-950 hover:bg-green-600" : exam.color === "orange" ? "bg-orange-600 text-slate-950 hover:bg-orange-600" : exam.color === "purple" ? "bg-purple-600 text-white hover:bg-purple-600" : "bg-blue-600 text-white hover:bg-blue-600"}`}><Link href={exam.link}>
                         {exam.link === "#" ? "Coming Soon" : "Start Practicing →"}
                       </Link></Button>
                   </div>
