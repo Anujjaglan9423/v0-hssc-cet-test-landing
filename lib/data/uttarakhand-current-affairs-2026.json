@@ -2079,35 +2079,36 @@
     "id": 62,
     "section": "september",
     "question": {
-      "hi": "स्वच्छ वायु सर्वेक्षण 2026 में 3–10 लाख जनसंख्या वाले शहरों में देहरादून का कौन-सा स्थान बताया गया?",
-      "en": "What rank was reported for Dehradun among cities with 300,000–1 million people in Swachh Vayu Survekshan 2026?"
+      "en": "What is the main purpose of Swachh Vayu Survekshan?",
+      "hi": "स्वच्छ वायु सर्वेक्षण का मुख्य उद्देश्य क्या है?"
     },
     "options": [
       {
-        "hi": "9वाँ",
-        "en": "9th"
+        "en": "Assess forest cover",
+        "hi": "वन आवरण का आकलन"
       },
       {
-        "hi": "12वाँ",
-        "en": "12th"
+        "en": "Assess urban air pollution control efforts",
+        "hi": "शहरी वायु प्रदूषण नियंत्रण प्रयासों का आकलन"
       },
       {
-        "hi": "19वाँ",
-        "en": "19th"
+        "en": "Rank drinking water supply",
+        "hi": "पेयजल आपूर्ति की रैंकिंग"
       },
       {
-        "hi": "21वाँ",
-        "en": "21st"
+        "en": "Measure agricultural output",
+        "hi": "कृषि उत्पादन का मापन"
       }
     ],
     "answerIndex": 1,
     "explanation": {
-      "hi": "स्रोत के अनुसार 2025 में देहरादून 19वें स्थान पर था।",
-      "en": "According to the source, Dehradun was 19th in 2025."
+      "en": "The survey assesses measures to reduce urban air pollution, including road dust, transport emissions and waste management. It is not a drinking-water or forest-cover survey.",
+      "hi": "यह सर्वेक्षण सड़क की धूल, परिवहन उत्सर्जन और कचरा प्रबंधन सहित शहरी वायु प्रदूषण कम करने के उपायों का आकलन करता है। यह पेयजल या वन आवरण का सर्वेक्षण नहीं है।"
     },
     "sourcePage": 20,
     "sourceAnswer": "B",
-    "editorialStatus": "source-based"
+    "editorialStatus": "official-source-checked",
+    "reference": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2307388&lang=2&reg=48"
   },
   {
     "id": 63,
@@ -2555,8 +2556,8 @@
     "id": 76,
     "section": "september",
     "question": {
-      "hi": "स्वच्छ वायु सर्वेक्षण 2026 के सही कथन चुनिए।\n1. 10 लाख या अधिक श्रेणी में लखनऊ प्रथम।\n2. 3–10 लाख श्रेणी में राउरकेला प्रथम।\n3. दूसरी श्रेणी में देहरादून 12वाँ।",
-      "en": "Choose the correct statements about Swachh Vayu Survekshan 2026.\n1. Lucknow first in the 1 million-plus category.\n2. Rourkela first in the 300,000–1 million category.\n3. Dehradun 12th in the latter category."
+      "en": "Which measures are assessed under the Swachh Vayu Survekshan framework?\n1. Road dust management.\n2. Control of vehicular emissions.\n3. Control of industrial emissions.",
+      "hi": "स्वच्छ वायु सर्वेक्षण के अंतर्गत किन उपायों का आकलन किया जाता है?\n1. सड़क की धूल का प्रबंधन।\n2. वाहनों के उत्सर्जन का नियंत्रण।\n3. औद्योगिक उत्सर्जन का नियंत्रण।"
     },
     "options": [
       {
@@ -2578,12 +2579,13 @@
     ],
     "answerIndex": 3,
     "explanation": {
-      "hi": "यह सर्वेक्षण शहरों के वायु प्रदूषण नियंत्रण प्रयासों का आकलन करता है।",
-      "en": "The survey assesses cities' air pollution control efforts."
+      "en": "All three measures are included in the framework described by the Ministry of Environment, Forest and Climate Change in its September 2026 awards release.",
+      "hi": "पर्यावरण, वन और जलवायु परिवर्तन मंत्रालय की सितंबर 2026 की पुरस्कार विज्ञप्ति में वर्णित ढाँचे में तीनों उपाय शामिल हैं।"
     },
     "sourcePage": 25,
     "sourceAnswer": "D",
-    "editorialStatus": "source-based"
+    "editorialStatus": "official-source-checked",
+    "reference": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2307388&lang=2&reg=48"
   },
   {
     "id": 77,
@@ -4006,12 +4008,13 @@
     ],
     "answerIndex": 2,
     "explanation": {
-      "hi": "तराई हाथी रिजर्व उत्तर प्रदेश में है; स्रोत की व्याख्या के अनुसार 1 और 3 सही हैं। मुद्रित D को C किया गया है।",
-      "en": "Terai Elephant Reserve is in Uttar Pradesh; the PDF explanation supports statements 1 and 3. Printed D is corrected to C."
+      "en": "The Shivalik Elephant Reserve is in Uttarakhand, while the Terai Elephant Reserve is in Uttar Pradesh. Elephants inhabit the Terai–Shivalik landscape. Statements 1 and 3 are correct.",
+      "hi": "शिवालिक हाथी रिजर्व उत्तराखंड में है, जबकि तराई हाथी रिजर्व उत्तर प्रदेश में है। हाथी तराई–शिवालिक क्षेत्र में पाए जाते हैं। कथन 1 और 3 सही हैं।"
     },
     "sourcePage": 38,
     "sourceAnswer": "D",
-    "editorialStatus": "corrected-source-key"
+    "editorialStatus": "official-source-checked",
+    "reference": "https://digitalrepository.wii.gov.in/items/c151331b-7697-4acb-be23-9ec29b1cf90c"
   },
   {
     "id": 119,
@@ -8497,12 +8500,13 @@
     ],
     "answerIndex": 0,
     "explanation": {
-      "hi": "पीडीएफ की व्याख्या में मार्च 2029 का लक्ष्य दिया है; केवल कथन 1 सही है। मुद्रित C को A किया गया है।",
-      "en": "The PDF explanation gives a March 2029 target; only statement 1 is correct. Printed C is corrected to A."
+      "en": "The project is on the Gaula River in Nainital district. The state government's 2026 project review reports a June 2029 target for completing construction, not 2027. Only statement 1 is correct; the target is not a completion guarantee.",
+      "hi": "परियोजना नैनीताल जिले में गौला नदी पर है। राज्य सरकार की 2026 की समीक्षा में निर्माण पूरा करने का लक्ष्य जून 2029 है, न कि 2027। केवल कथन 1 सही है; लक्ष्य पूर्णता की गारंटी नहीं है।"
     },
     "sourcePage": 79,
     "sourceAnswer": "C",
-    "editorialStatus": "corrected-source-key"
+    "editorialStatus": "official-source-checked",
+    "reference": "https://uttarainformation.gov.in/%E0%A4%AE%E0%A5%81%E0%A4%96%E0%A5%8D%E0%A4%AF%E0%A4%AE%E0%A4%82%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A5%80-%E0%A4%A7%E0%A4%BE%E0%A4%AE%E0%A5%80-%E0%A4%A8%E0%A5%87-%E0%A4%9C%E0%A4%AE%E0%A4%B0%E0%A4%BE/"
   },
   {
     "id": 251,
