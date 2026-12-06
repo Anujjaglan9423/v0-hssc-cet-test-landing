@@ -7,9 +7,9 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
     "primaryQuery": "government exam preparation online",
     "question": "Where should I start preparing for a government exam?",
     "questionHi": "सरकारी परीक्षा की तैयारी कहाँ से शुरू करें?",
-    "answer": "Choose the recruitment exam first, read its official syllabus, take a diagnostic mock test, and revise weak topics. Use the exam guides and practice library below to build a plan.",
+    "answer": "Choose the recruitment exam first, read its official syllabus, take a diagnostic mock test, and revise weak topics. Use the exam guides and practice library to build a plan.",
     "answerHi": "पहले भर्ती परीक्षा चुनें, आधिकारिक पाठ्यक्रम पढ़ें, एक अभ्यास टेस्ट दें और कमजोर विषयों को दोहराएँ। परीक्षा गाइड और उपलब्ध अभ्यास सेट से योजना बनाएँ।",
-    "source": "https://www.hssc.gov.in/advertisement",
+    "source": null,
     "links": [
       {
         "href": "/exams",
@@ -22,7 +22,7 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
     ]
   },
   "/exams/uksssc": {
-    "title": "UKSSSC Mock Test Free Practice & Uttarakhand Exam Guide",
+    "title": "UKSSSC Free Mock Test Guide: Practice by Post",
     "description": "Explore UKSSSC mock test practice by post, including listed Kanisth Sahayak and VDO sets, Uttarakhand GK and official syllabus guidance.",
     "primaryQuery": "uksssc mock test free",
     "question": "How can I practice UKSSSC mock tests for free?",
@@ -38,6 +38,18 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
       {
         "href": "/uksssc-exam-syllabus",
         "label": "UKSSSC syllabus guides"
+      },
+      {
+        "href": "/uksssc-police-constable-syllabus",
+        "label": "UKSSSC Constable 84/2026: Pattern & Syllabus Guide"
+      },
+      {
+        "href": "/uksssc-vdo-syllabus",
+        "label": "UKSSSC VDO Syllabus: Village Development Officer Guide"
+      },
+      {
+        "href": "/previous-year-papers",
+        "label": "HSSC & UKSSSC Previous Year Papers PDF by Topic"
       }
     ]
   },
@@ -49,7 +61,7 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
     "questionHi": "CET के लिए हरियाणा GK के कौन-से विषय पढ़ें?",
     "answer": "Start with the state's formation, districts, geography and administration. Then revise history, culture, agriculture, industry, sports and environment. Use current administrative records for district boundaries and label Census 2011 figures by year.",
     "answerHi": "राज्य गठन, जिले, भूगोल और प्रशासन से शुरू करें। फिर इतिहास, संस्कृति, कृषि, उद्योग, खेल और पर्यावरण दोहराएँ। वर्तमान जिलों के लिए प्रशासनिक रिकॉर्ड और जनगणना 2011 के आँकड़ों के साथ वर्ष देखें।",
-    "source": "https://www.haryana.gov.in/about-haryana/",
+    "source": "https://www.hssc.gov.in/Syllabus/CET-012025.pdf",
     "links": [
       {
         "href": "/haryana-gk/district-profile",
@@ -62,14 +74,14 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
     ]
   },
   "/haryana-gk/district-profile": {
-    "title": "Haryana 23 Districts List: Area, Population & Largest District",
+    "title": "Haryana’s 23 Districts: List & Census 2011 Data",
     "description": "Read Haryana district-wise GK, Hansi and district formation, area and population figures with Census 2011 boundaries clearly distinguished.",
     "primaryQuery": "haryana ke jile 2026",
     "question": "How many districts are in Haryana in 2026?",
     "questionHi": "2026 में हरियाणा में कितने जिले हैं?",
     "answer": "Haryana has 23 districts following the designation of Hansi as its 23rd district on 22 December 2025. Census 2011 district statistics refer to the boundaries then in force; compare area and population only when the data year and boundaries match. In the 2011 district boundaries, Bhiwani was largest by area (4,778 sq km); do not confuse this with present boundaries after the creation of Charkhi Dadri.",
     "answerHi": "22 दिसंबर 2025 को हांसी को 23वाँ जिला बनाए जाने के बाद हरियाणा में 23 जिले हैं। जनगणना 2011 के जिला आँकड़े उस समय की सीमाओं पर आधारित हैं; क्षेत्रफल और जनसंख्या की तुलना समान वर्ष और सीमाओं के अनुसार करें। 2011 की जिला सीमाओं में भिवानी क्षेत्रफल के आधार पर सबसे बड़ा जिला (4,778 वर्ग किमी) था; चरखी दादरी के गठन के बाद की सीमाओं से इसकी तुलना न करें।",
-    "source": "https://hansi.haryana.gov.in/about-district/",
+    "source": "https://cdnbbsr.s3waas.gov.in/s32b0f658cbffd284984fb11d90254081f/uploads/2021/02/2021021893-1.pdf#page=56",
     "links": [
       {
         "href": "/haryana-gk/demographics",
@@ -82,14 +94,14 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
     ]
   },
   "/uksssc-police-constable-syllabus": {
-    "title": "UKSSSC Police Constable Syllabus 2026 & Exam Pattern",
-    "description": "Find Uttarakhand Police Constable syllabus guidance and official PDF reference. Verify post-specific written subjects, marks and physical tests.",
+    "title": "UKSSSC Constable 84/2026: Pattern & Syllabus Guide",
+    "description": "Calculate written marks under UKSSSC 84/2026, check physical requirements and locate the separate syllabus and amendments.",
     "primaryQuery": "uksssc constable syllabus 2026",
     "question": "Is the police constable syllabus the same as Forest Guard?",
     "questionHi": "क्या पुलिस कांस्टेबल और वन रक्षक का पाठ्यक्रम एक जैसा है?",
     "answer": "Do not assume they share one syllabus. Check the advertisement number and the post-specific syllabus on UKSSSC; physical criteria, written subjects and selection rules may differ. Use the relevant official PDF rather than an older combined guide.",
     "answerHi": "दोनों पदों का पाठ्यक्रम एक जैसा न मानें। UKSSSC पर विज्ञापन संख्या और पद-विशिष्ट पाठ्यक्रम देखें; शारीरिक मानक, लिखित विषय और चयन नियम अलग हो सकते हैं। पुराने संयुक्त गाइड की जगह संबंधित आधिकारिक PDF देखें।",
-    "source": "https://sssc.uk.gov.in/document-category/syllabus/",
+    "source": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/11/20261117947374675.pdf",
     "links": [
       {
         "href": "/mock-test/uttarakhand",
@@ -129,7 +141,7 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
     "questionHi": "हरियाणा की भर्ती परीक्षा कैसे चुनें?",
     "answer": "Check the educational qualification and post in the HSSC advertisement, then choose the matching CET or recruitment syllabus. Group C, Group D and police recruitment should not be treated as a single exam pattern.",
     "answerHi": "HSSC विज्ञापन में शैक्षणिक योग्यता और पद देखें, फिर संबंधित CET या भर्ती का पाठ्यक्रम चुनें। ग्रुप C, ग्रुप D और पुलिस भर्ती का एक ही परीक्षा पैटर्न न मानें।",
-    "source": "https://www.hssc.gov.in/advertisement",
+    "source": "https://www.hssc.gov.in/Syllabus/CET-012025.pdf",
     "links": [
       {
         "href": "/exams/hssc-cet",
@@ -138,6 +150,18 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
       {
         "href": "/mock-test/haryana",
         "label": "Haryana exam practice"
+      },
+      {
+        "href": "/haryana-cet-group-d-syllabus",
+        "label": "Haryana CET Group D Syllabus & Subject-wise Pattern"
+      },
+      {
+        "href": "/haryana-cet-group-c-syllabus",
+        "label": "Haryana CET Group C Syllabus & Official PDF Guide"
+      },
+      {
+        "href": "/haryana-police-constable-syllabus",
+        "label": "Haryana Police Constable Syllabus, PST & Selection"
       }
     ]
   },
@@ -149,7 +173,7 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
     "questionHi": "UKSSSC VDO लिखित परीक्षा की तैयारी कैसे करें?",
     "answer": "Locate the Village Development Officer post in the relevant recruitment notice, copy its official subjects into a checklist, then practice the matching question sets. Confirm whether a combined advertisement covers multiple posts and which syllabus applies to VDO.",
     "answerHi": "संबंधित भर्ती विज्ञापन में ग्राम विकास अधिकारी का पद देखें, आधिकारिक विषयों की सूची बनाएँ और उसी के अभ्यास प्रश्न हल करें। संयुक्त विज्ञापन होने पर जाँचें कि VDO पर कौन-सा पाठ्यक्रम लागू है।",
-    "source": "https://sssc.uk.gov.in/document-category/syllabus/",
+    "source": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/08/202608311926073039.pdf",
     "links": [
       {
         "href": "/exams/uksssc",
@@ -169,7 +193,7 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
     "questionHi": "हरियाणा अलग राज्य कब बना?",
     "answer": "Haryana became a separate state on 1 November 1966 following the reorganisation of Punjab. The date is observed as Haryana Day. Study the events leading to reorganisation separately from later district formation dates.",
     "answerHi": "पंजाब के पुनर्गठन के बाद हरियाणा 1 नवंबर 1966 को अलग राज्य बना। इसी दिन हरियाणा दिवस मनाया जाता है। पुनर्गठन की घटनाओं और बाद में बने जिलों की तिथियों को अलग-अलग पढ़ें।",
-    "source": "https://www.indiacode.nic.in/handle/123456789/1362/simple-search?filterquery=Punjab+Reorganisation+Act%2C+1966&filtername=title&filtertype=equals",
+    "source": "https://www.indiacode.nic.in/bitstream/123456789/1645/1/196631.pdf#page=1",
     "links": [
       {
         "href": "/haryana-gk/modern-history",
@@ -189,7 +213,7 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
     "questionHi": "हरियाणा कॉमन एलिजिबिलिटी टेस्ट क्या है?",
     "answer": "Haryana CET is the Common Eligibility Test used for recruitment to specified Group C and Group D posts. The official rules provide separate CETs for the two groups. Check the advertisement and its amendments before choosing a test or syllabus.",
     "answerHi": "हरियाणा CET निर्धारित ग्रुप C और ग्रुप D पदों की भर्ती से संबंधित कॉमन एलिजिबिलिटी टेस्ट है। दोनों समूहों के लिए अलग CET का प्रावधान है। टेस्ट या पाठ्यक्रम चुनने से पहले विज्ञापन और संशोधन देखें।",
-    "source": "https://www.hssc.gov.in/examsyllabus",
+    "source": "https://www.hssc.gov.in/Syllabus/CET-012025.pdf",
     "links": [
       {
         "href": "/haryana-cet-group-c-syllabus",
@@ -198,18 +222,22 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
       {
         "href": "/haryana-cet-group-d-syllabus",
         "label": "Group D syllabus"
+      },
+      {
+        "href": "/mock-test/haryana",
+        "label": "Haryana CET Mock Tests: Group C & Group D Practice"
       }
     ]
   },
   "/haryana-gk/forest-resources": {
-    "title": "Haryana Forest Cover, Forest Area & Conservation",
-    "description": "Study Haryana forest resources, vegetation, recorded forest area and forest cover with dated official statistics.",
+    "title": "Forests of Haryana: Vegetation, Area & Cover",
+    "description": "Match sal, pine and thorn forests to Haryana regions. Distinguish recorded forest area, forest cover and vegetation types.",
     "primaryQuery": "forest resources of haryana",
     "question": "Are forest cover and recorded forest area the same?",
     "questionHi": "क्या वन आवरण और अभिलिखित वन क्षेत्र एक ही हैं?",
     "answer": "No. Recorded forest area is a legal or administrative classification; forest cover describes land with qualifying tree canopy. The figures can differ. In an exam answer, quote the report year and the definition used, especially when comparing districts.",
     "answerHi": "नहीं। अभिलिखित वन क्षेत्र कानूनी या प्रशासनिक वर्गीकरण है, जबकि वन आवरण निर्धारित वृक्ष छत्र वाले क्षेत्र को बताता है। दोनों आँकड़े अलग हो सकते हैं। तुलना करते समय रिपोर्ट वर्ष और परिभाषा लिखें।",
-    "source": "https://haryanaforest.gov.in/about-department/introduction/",
+    "source": "https://haryanaforest.gov.in/forests/",
     "links": [
       {
         "href": "/haryana-gk/national-parks",
@@ -249,7 +277,7 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
     "questionHi": "हरियाणा के औद्योगिक केंद्र कैसे याद करें?",
     "answer": "Make a table linking each district to major industries and products; separate industrial locations from production rankings. For numerical questions about factories, MSMEs or employment, use the year and definition in the State Statistical Abstract.",
     "answerHi": "हर जिले को प्रमुख उद्योगों और उत्पादों से जोड़कर तालिका बनाएँ; औद्योगिक स्थान और उत्पादन रैंकिंग अलग रखें। कारखानों, MSME या रोजगार के आँकड़ों के लिए राज्य सांख्यिकीय सार के वर्ष और परिभाषा का उपयोग करें।",
-    "source": "https://esaharyana.gov.in/document-category/state-statistical-abstract-of-haryana-english/",
+    "source": "https://msme.haryana.gov.in/textile-hub-panipat/",
     "links": [
       {
         "href": "/haryana-gk/district-profile",
@@ -289,7 +317,7 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
     "questionHi": "हरियाणा ग्रुप D का ऑनलाइन अभ्यास कैसे करें?",
     "answer": "Select the Haryana category and the listed Group D exam, then check the available mock tests against the current HSSC Group D syllabus. Use incorrect answers to plan your next Haryana GK and general-subject revision.",
     "answerHi": "हरियाणा श्रेणी में उपलब्ध ग्रुप D परीक्षा चुनें और मॉक टेस्ट का वर्तमान HSSC ग्रुप D पाठ्यक्रम से मिलान करें। गलत उत्तरों से हरियाणा GK और सामान्य विषयों की अगली पुनरावृत्ति तय करें।",
-    "source": "https://www.hssc.gov.in/examsyllabus",
+    "source": "https://www.hssc.gov.in/Syllabus/CET-012025.pdf",
     "links": [
       {
         "href": "/haryana-cet-group-d-syllabus",
@@ -298,6 +326,14 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
       {
         "href": "/haryana-gk",
         "label": "Haryana GK revision"
+      },
+      {
+        "href": "/haryana-cet-group-c-syllabus",
+        "label": "Haryana CET Group C Syllabus & Official PDF Guide"
+      },
+      {
+        "href": "/haryana-police-constable-syllabus",
+        "label": "Haryana Police Constable Syllabus, PST & Selection"
       }
     ]
   },
@@ -318,6 +354,10 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
       {
         "href": "/uksssc-vdo-syllabus",
         "label": "VDO syllabus"
+      },
+      {
+        "href": "/uksssc-police-constable-syllabus",
+        "label": "UKSSSC Constable 84/2026: Pattern & Syllabus Guide"
       }
     ]
   },
@@ -329,7 +369,7 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
     "questionHi": "हरियाणा CET ग्रुप D का पाठ्यक्रम किस स्तर का है?",
     "answer": "The CET policy specifies a secondary or matriculation-level question paper for Group D. The current advertisement and amendments govern the actual subject distribution, marks and applicable selection rules.",
     "answerHi": "CET नीति ग्रुप D के लिए माध्यमिक या मैट्रिक स्तर का प्रश्नपत्र निर्धारित करती है। वर्तमान विज्ञापन और संशोधन ही विषयवार वितरण, अंक और लागू चयन नियम तय करते हैं।",
-    "source": "https://www.hssc.gov.in/examsyllabus",
+    "source": "https://hssc.gov.in/file/ac1f23cd-9d9c-1328-819e-da8c1fe70055/advertisements#page=3",
     "links": [
       {
         "href": "/mock-test/haryana",
@@ -338,6 +378,10 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
       {
         "href": "/haryana-gk",
         "label": "Haryana GK notes"
+      },
+      {
+        "href": "/haryana-cet-group-c-syllabus",
+        "label": "Haryana CET Group C Syllabus & Official PDF Guide"
       }
     ]
   },
@@ -349,7 +393,7 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
     "questionHi": "हरियाणा CET ग्रुप C का पाठ्यक्रम किस स्तर का है?",
     "answer": "The CET policy specifies senior secondary (10+2 or equivalent) level for Group C. Verify the current common-test syllabus separately from any post-specific skill or written examination.",
     "answerHi": "CET नीति ग्रुप C के लिए वरिष्ठ माध्यमिक (10+2 या समकक्ष) स्तर निर्धारित करती है। सामान्य CET का पाठ्यक्रम और पद-विशिष्ट कौशल या लिखित परीक्षा अलग-अलग जाँचें।",
-    "source": "https://www.hssc.gov.in/examsyllabus",
+    "source": "https://www.hssc.gov.in/Syllabus/CET-012025.pdf",
     "links": [
       {
         "href": "/exams/hssc-cet",
@@ -358,6 +402,10 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
       {
         "href": "/mock-test/haryana",
         "label": "Group C practice sets"
+      },
+      {
+        "href": "/haryana-cet-group-d-syllabus",
+        "label": "Haryana CET Group D Syllabus & Subject-wise Pattern"
       }
     ]
   },
@@ -369,7 +417,7 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
     "questionHi": "क्या CET पास करने से हरियाणा पुलिस की चयन प्रक्रिया पूरी हो जाती है?",
     "answer": "No. Check the specific Haryana Police recruitment notice for applicable CET eligibility, physical tests, written or knowledge tests and other stages. Requirements can vary by advertisement and category.",
     "answerHi": "नहीं। संबंधित हरियाणा पुलिस विज्ञापन में CET पात्रता, शारीरिक परीक्षण, लिखित या ज्ञान परीक्षा और अन्य चरण देखें। विज्ञापन और श्रेणी के अनुसार नियम बदल सकते हैं।",
-    "source": "https://www.hssc.gov.in/advertisement",
+    "source": "https://hssc.gov.in/file/ac1f23cd-99c4-13a6-819b-75db7d59001d/advertisements#page=4",
     "links": [
       {
         "href": "/mock-test/haryana",
@@ -389,7 +437,7 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
     "questionHi": "UKSSSC का आधिकारिक पाठ्यक्रम PDF कहाँ मिलेगा?",
     "answer": "Use the Syllabus section of the Uttarakhand Subordinate Service Selection Commission website and match the document to your post and advertisement number. A common guide cannot replace a post-specific notification.",
     "answerHi": "उत्तराखंड अधीनस्थ सेवा चयन आयोग की पाठ्यक्रम सूची में पद और विज्ञापन संख्या से दस्तावेज़ मिलाएँ। सामान्य गाइड पद-विशिष्ट अधिसूचना की जगह नहीं ले सकता।",
-    "source": "https://sssc.uk.gov.in/document-category/syllabus/",
+    "source": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/08/202608311926073039.pdf",
     "links": [
       {
         "href": "/uksssc-police-constable-syllabus",
@@ -398,6 +446,14 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
       {
         "href": "/uksssc-vdo-syllabus",
         "label": "VDO syllabus"
+      },
+      {
+        "href": "/mock-test/uttarakhand",
+        "label": "Uttarakhand Mock Tests: UKSSSC Group C Practice"
+      },
+      {
+        "href": "/previous-year-papers",
+        "label": "HSSC & UKSSSC Previous Year Papers PDF by Topic"
       }
     ]
   },
@@ -418,6 +474,14 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
       {
         "href": "/exams/uksssc",
         "label": "UKSSSC preparation"
+      },
+      {
+        "href": "/mock-test/haryana",
+        "label": "Haryana CET Mock Tests: Group C & Group D Practice"
+      },
+      {
+        "href": "/mock-test/uttarakhand",
+        "label": "Uttarakhand Mock Tests: UKSSSC Group C Practice"
       }
     ]
   },
@@ -429,7 +493,7 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
     "questionHi": "किस SSC परीक्षा की तैयारी करनी चाहिए?",
     "answer": "Choose by qualification and target post rather than by a common SSC label. CGL, CHSL, MTS and GD have distinct eligibility and selection processes; read the relevant notification and then choose matching practice tests.",
     "answerHi": "सिर्फ SSC नाम देखकर परीक्षा न चुनें। योग्यता और लक्षित पद के अनुसार CGL, CHSL, MTS या GD का विज्ञापन पढ़ें, फिर उसी के अभ्यास टेस्ट चुनें।",
-    "source": "https://ssc.gov.in/for-candidates/syllabus",
+    "source": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf#page=25",
     "links": [
       {
         "href": "/exams/ssc-cgl",
@@ -449,7 +513,7 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
     "questionHi": "क्या RRB NTPC और ग्रुप D एक ही परीक्षा हैं?",
     "answer": "No. They are separate recruitment categories with different employment notices, eligibility and selection processes. Locate the relevant Centralised Employment Notice (CEN) before choosing a railway practice set.",
     "answerHi": "नहीं। दोनों अलग भर्ती श्रेणियाँ हैं जिनकी रोजगार सूचनाएँ, पात्रता और चयन प्रक्रियाएँ अलग हैं। रेलवे अभ्यास सेट चुनने से पहले संबंधित केंद्रीकृत रोजगार सूचना (CEN) देखें।",
-    "source": "https://www.rrbcdg.gov.in/employment-notices.php",
+    "source": "https://www.rrbcdg.gov.in/uploads/2025/07-NTPCUG/072025NTPCUG-CEN.pdf#page=19",
     "links": [
       {
         "href": "/exams/railway-rrb-ntpc",
@@ -463,13 +527,13 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
   },
   "/exams/ssc-cgl": {
     "title": "SSC CGL Tier 1 & Tier 2 Exam Pattern and Practice",
-    "description": "Review SSC CGL Tier I and Tier II preparation, subject guidance and official marking rules.",
+    "description": "Compare SSC CGL 2026 Tier I sectional timing and negative marking with Tier II papers. Work through a raw score example.",
     "primaryQuery": "ssc cgl exam pattern",
     "question": "How should I prepare differently for SSC CGL Tier I and Tier II?",
     "questionHi": "SSC CGL टियर I और टियर II की तैयारी कैसे अलग करें?",
     "answer": "Use Tier I practice for speed and accuracy across its subjects, then use the notified Tier II paper and section structure for targeted practice. Do not assume the same negative marking or time limits for both stages.",
     "answerHi": "टियर I में विषयों की गति और शुद्धता का अभ्यास करें। फिर अधिसूचित टियर II के पेपर और सेक्शन के अनुसार तैयारी करें। दोनों चरणों की नेगेटिव मार्किंग और समय सीमा समान न मानें।",
-    "source": "https://ssc.gov.in/for-candidates/syllabus",
+    "source": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf#page=25",
     "links": [
       {
         "href": "/mock-test/ssc",
@@ -483,13 +547,13 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
   },
   "/exams/railway-rrb-ntpc": {
     "title": "RRB NTPC CBT 1 & CBT 2 Exam Preparation Guide",
-    "description": "Prepare for RRB NTPC graduate and undergraduate posts with CBT stage guidance and available practice sets.",
+    "description": "Compare CBT 1 and CBT 2 under NTPC undergraduate CEN 07/2025, calculate the one-third penalty and find the separate graduate notice.",
     "primaryQuery": "rrb ntpc cbt 1 cbt 2 preparation",
     "question": "What is the difference between NTPC graduate and undergraduate recruitment?",
     "questionHi": "NTPC स्नातक और पूर्व-स्नातक भर्ती में क्या अंतर है?",
     "answer": "RRB publishes separate CENs for graduate and undergraduate NTPC posts, with distinct educational eligibility and post lists. Compare the notice for the chosen post and prepare for the specified CBT and any applicable skill or aptitude test.",
     "answerHi": "RRB स्नातक और पूर्व-स्नातक NTPC पदों के लिए अलग CEN जारी करता है, जिनकी शैक्षणिक पात्रता और पद सूची अलग हैं। संबंधित पद की सूचना देखकर निर्धारित CBT और लागू कौशल या अभिरुचि परीक्षा की तैयारी करें।",
-    "source": "https://www.rrbcdg.gov.in/employment-notices.php",
+    "source": "https://www.rrbcdg.gov.in/uploads/2025/07-NTPCUG/072025NTPCUG-CEN.pdf#page=19",
     "links": [
       {
         "href": "/mock-test/railway",

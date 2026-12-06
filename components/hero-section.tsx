@@ -81,21 +81,16 @@ export default function HeroSection({ stats, topStudents }: { stats: HeroStats; 
 
             {/* CTA Buttons */}
             <div className="flex flex-wrap gap-4">
-              <Link href="/signup">
-                <Button
-                  size="lg"
+              <Button asChild size="lg"
                   className="bg-primary hover:bg-primary/90 text-primary-foreground px-8 group animate-pulse-glow cursor-pointer"
-                >
+                ><Link href="/signup">
                   Start Practicing Free
                   <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
-                </Button>
-              </Link>
-              <Link href="/mock-test">
-                <Button size="lg" variant="outline" className="px-8 group border-border hover:bg-muted cursor-pointer bg-transparent">
+                </Link></Button>
+              <Button asChild size="lg" variant="outline" className="px-8 group border-border hover:bg-muted cursor-pointer bg-transparent"><Link href="/mock-test">
                   <Zap className="w-4 h-4 mr-2 group-hover:scale-110 transition-transform" />
                   Try Free Mock Test
-                </Button>
-              </Link>
+                </Link></Button>
               <Link href="/previous-year-papers" className="inline-flex items-center gap-2 px-2 text-sm font-semibold text-primary hover:underline">
                 <BookOpen aria-hidden="true" className="size-4" />
                 Browse previous year papers

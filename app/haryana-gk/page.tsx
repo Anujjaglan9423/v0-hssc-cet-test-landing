@@ -342,6 +342,7 @@ export default function HaryanaGKStudyMaterialPage() {
     return (
         <div className="min-h-screen bg-background">
             <FooterLinkNavbar />
+            <main id="main-content">
 
             {/* Hero Section */}
             <section className="pt-28 pb-16 md:pt-36 md:pb-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-primary/5 to-background relative overflow-hidden">
@@ -379,17 +380,13 @@ export default function HaryanaGKStudyMaterialPage() {
                     </div>
 
                     <div className="flex flex-wrap justify-center gap-4">
-                        <Link href="/signup">
-                            <Button size="lg" className="cursor-pointer gap-2">
+                        <Button asChild size="lg" className="cursor-pointer gap-2"><Link href="/mock-test/haryana"><span>
                                 Start Haryana GK Mock Test <ChevronRight className="w-4 h-4" />
-                            </Button>
-                        </Link>
-                        <Link href="/exams/haryana">
-                            <Button variant="outline" size="lg" className="cursor-pointer gap-2">
+                            </span></Link></Button>
+                        <Button asChild variant="outline" size="lg" className="cursor-pointer gap-2"><Link href="/exams/haryana"><span>
                                 <FileText className="w-4 h-4" />
                                 Exam Overview
-                            </Button>
-                        </Link>
+                            </span></Link></Button>
                     </div>
                 </div>
             </section>
@@ -405,13 +402,11 @@ export default function HaryanaGKStudyMaterialPage() {
                                 </div>
                                 <h2 className="text-2xl font-bold">Haryana GK Study Guide</h2>
                             </div>
-                            <Link href="https://hssc.gov.in" target="_blank" rel="noopener noreferrer">
-                                <Button variant="default" size="lg" className="gap-2 bg-primary hover:bg-primary/90 cursor-pointer">
+                            <Button asChild variant="default" size="lg" className="gap-2 bg-primary hover:bg-primary/90 cursor-pointer"><Link href="https://hssc.gov.in" target="_blank" rel="noopener noreferrer"><span>
                                     <FileText className="w-4 h-4" />
                                     HSSC Official Website (check latest notification)
                                     <ChevronRight className="w-4 h-4" />
-                                </Button>
-                            </Link>
+                                </span></Link></Button>
                         </div>
                         <div className="grid md:grid-cols-4 gap-4 mt-6">
                             {[
@@ -477,21 +472,17 @@ export default function HaryanaGKStudyMaterialPage() {
                                     {/* Only READ button */}
                                     {topic.slug && (
                                         <div className="p-4 pt-0 mt-auto">
-                                            <Link href={`/haryana-gk/${topic.slug}`}>
-                                                <Button className="w-full gap-2 cursor-pointer">
+                                            <Button asChild className="w-full gap-2 cursor-pointer"><Link href={`/haryana-gk/${topic.slug}`}><span>
                                                     <Eye className="w-4 h-4" />
                                                     Read Chapter {topic.id}: {topic.title}
-                                                </Button>
-                                            </Link>
+                                                </span></Link></Button>
                                         </div>)}
                                     {topic.link && (
                                         <div className="p-4 pt-0 mt-auto">
-                                            <Link href={topic.link}>
-                                                <Button className="w-full gap-2 cursor-pointer">
+                                            <Button asChild className="w-full gap-2 cursor-pointer"><Link href={topic.link}><span>
                                                     <Eye className="w-4 h-4" />
                                                     Read Chapter {topic.id}: {topic.title}
-                                                </Button>
-                                            </Link>
+                                                </span></Link></Button>
                                         </div>)}
                                 </div>
                             )
@@ -569,11 +560,9 @@ export default function HaryanaGKStudyMaterialPage() {
                             <p className="text-muted-foreground mb-6">
                                 Practise the Haryana-specific syllabus areas, review mistakes and check the current HSSC notice for selection criteria. No score can guarantee qualification.
                             </p>
-                            <Link href="/signup">
-                                <Button size="lg" className="gap-2 cursor-pointer">
+                            <Button asChild size="lg" className="gap-2 cursor-pointer"><Link href="/mock-test/haryana"><span>
                                     Start Practice Now <ChevronRight className="w-4 h-4" />
-                                </Button>
-                            </Link>
+                                </span></Link></Button>
                         </div>
                     </div>
                 </div>
@@ -601,7 +590,7 @@ export default function HaryanaGKStudyMaterialPage() {
                                 key={index}
                                 className="rounded-xl border bg-card overflow-hidden shadow-sm hover:shadow-md transition-all duration-200"
                             >
-                                <button
+                                <button type="button" aria-expanded={openFaq === index}
                                     onClick={() => toggleFaq(index)}
                                     className="w-full flex items-center justify-between p-5 md:p-6 text-left hover:bg-muted/30 transition-colors"
                                 >
@@ -629,11 +618,9 @@ export default function HaryanaGKStudyMaterialPage() {
                         <p className="text-muted-foreground mb-4">
                             Still have questions? We're here to help!
                         </p>
-                        <Link href="/contact">
-                            <Button variant="outline" className="gap-2 cursor-pointer">
+                        <Button asChild variant="outline" className="gap-2 cursor-pointer"><Link href="/contact"><span>
                                 Contact Support <ChevronRight className="w-4 h-4" />
-                            </Button>
-                        </Link>
+                            </span></Link></Button>
                     </div>
                 </div>
             </section>
@@ -657,6 +644,7 @@ export default function HaryanaGKStudyMaterialPage() {
             </section>
 
             <BatchOneSearchGuide path="/haryana-gk" />
+            </main>
             <FooterLinkFooter />
         </div>
     )

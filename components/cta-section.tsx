@@ -24,7 +24,7 @@ export default function CTASection({ stats }: { stats: PublicSiteStats }) {
 
         {/* Subheading */}
         <p className="mt-6 text-lg text-white/80 leading-relaxed max-w-2xl mx-auto">
-          Real exam-level mock tests for <span className="text-white font-medium">HSSC CET, SSC, Railway & Banking</span>.
+          Browse available practice for <span className="text-white font-medium">HSSC CET, SSC, Railway & Banking</span>.
           Built for aspirants who want results — not distractions.
         </p>
 
@@ -49,17 +49,15 @@ export default function CTASection({ stats }: { stats: PublicSiteStats }) {
 
         {/* CTA */}
         <div className="flex flex-col sm:flex-row justify-center gap-4">
-          <Link href="/signup">
-            <Button size="lg" className="bg-primary-foreground text-primary hover:bg-primary-foreground/90 hover:text-black px-8 group cursor-pointer">
+          <Button asChild size="lg" className="bg-primary-foreground text-primary hover:bg-primary-foreground/90 hover:text-black px-8 group cursor-pointer"><Link href="/signup">
               START FREE PRACTICE
-            </Button>
-          </Link>
+            </Link></Button>
 
         </div>
 
         {/* Trust */}
         <p className="mt-6 text-xs text-white/60">
-          Free mock tests and study resources; some tests require a free account
+          Free mock tests and study resources. Some tests require a free account
         </p>
       </div>
     </section>

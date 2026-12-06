@@ -1,0 +1,61 @@
+// Run after next build. Automatic checks are limited to this branch's previews.
+const { spawn, spawnSync } = require("node:child_process")
+const { setTimeout: delay } = require("node:timers/promises")
+const assert = require("node:assert/strict")
+const notes = require("../lib/batch-one-notes.json")
+const routes = Object.keys(notes)
+if (process.argv.includes("--preview") &&
+    (process.env.VERCEL_ENV !== "preview" || process.env.VERCEL_GIT_COMMIT_REF !== "google-search-rank-update")) process.exit(0)
+
+async function check() {
+  assert.equal(routes.length, 25)
+  const rows = require("../lib/haryana-census-districts.json")
+  assert.equal(new Set(rows.map(row => row[0])).size, 21)
+  assert.equal(rows.reduce((total, row) => total + Number(row[2].replaceAll(",", "")), 0), 25351462)
+  const origin = "http://127.0.0.1:43812"
+  const server = spawn(process.execPath, [require.resolve("next/dist/bin/next"), "start", "-p", "43812", "-H", "127.0.0.1"], {stdio:"ignore"})
+  const read = async path => {
+    const response = await fetch(origin + path, {redirect: "error", signal: AbortSignal.timeout(45000)})
+    assert.equal(response.status, 200, path)
+    return response.text()
+  }
+  try {
+    for (let i = 0; i < 60; i++) {
+      if (server.exitCode !== null) throw Error("Next server exited before checks")
+      try { await read("/robots.txt"); break } catch { await delay(500) }
+    }
+    const sitemap = await read("/sitemap.xml")
+    const titles = new Set()
+    for (const path of routes) {
+      const html = await read(path)
+      const url = ("https://cettest.site" + path).replace(/\/$/, "")
+      assert.equal([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].filter(m => m[1].replace(/\/$/, "") === url).length, 1, path)
+      const canonical = [...html.matchAll(/<link rel="canonical" href="([^"]+)"/g)]
+      assert.equal(canonical.length, 1, path)
+      assert.equal(canonical[0][1].replace(/\/$/, ""), url, path)
+      assert(!/<meta name="(?:robots|googlebot)"[^>]*noindex/i.test(html), path)
+      const title = html.match(/<title>([^<]+)<\/title>/)?.[1]
+      assert(title && !titles.has(title), path)
+      titles.add(title)
+      for (const tag of ["main", "h1"]) assert.equal((html.match(new RegExp("<"+tag+"[ >]", "g")) || []).length, 1, path)
+      assert(html.includes('aria-label="Bilingual revision notes"') && html.includes(notes[path].question[1]), path)
+      const graphs = [...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>(.*?)<\/script>/gs)]
+      assert(graphs.length, path)
+      for (const graph of graphs) JSON.parse(graph[1])
+    }
+    console.log("Batch 1 SSR checks passed for", titles.size, "routes")
+  } finally {
+    server.kill()
+  }
+  const check = spawnSync(process.execPath, [require.resolve("typescript/bin/tsc"), "--noEmit", "--pretty", "false"], {encoding:"utf8", maxBuffer: 16*1024*1024})
+  if (check.error || check.signal) throw Error("TypeScript did not finish")
+  const errors = check.stdout.split("\n").filter(line => /error TS\d+/.test(line))
+  const scoped = errors.filter(line => routes.some(p => line.startsWith("app" + (p === "/" ? "" : p) + "/page.tsx(")) ||
+    /^(components\/(batch-one-|navbar\.|footer-link-navbar\.|hero-section\.|cta-section\.)|lib\/(batch-one-|seo-metadata\.)|app\/(sitemap\.|mock-test\/(category-|mock-test-client|layout\.)))/.test(line))
+  console.log("Batch 1 TypeScript diagnostics:", scoped.length, "Repository total:", errors.length)
+  for (const line of scoped) console.error(line)
+  if (check.status && !errors.length) throw Error("Unexpected TypeScript failure")
+  if (scoped.length) throw Error("Batch 1 type errors")
+  if (errors.length) console.warn("Full project typecheck failed outside checked Batch 1 files.")
+}
+check().catch(error => {console.error(error); process.exitCode = 1})

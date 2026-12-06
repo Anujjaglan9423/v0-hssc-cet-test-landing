@@ -1,0 +1,789 @@
+{
+  "/": {
+    "question": [
+      "How do I turn a first mock into a study plan?",
+      "पहले मॉक से पढ़ाई की योजना कैसे बनाएँ?"
+    ],
+    "points": [
+      [
+        "Record correct, incorrect and skipped answers by topic. Separate time pressure from gaps in knowledge. Read one relevant chapter, then try new questions before repeating the mock.",
+        "हर विषय में सही, गलत और छोड़े हुए प्रश्न गिनें। समय की कमी और जानकारी की कमी अलग लिखें। संबंधित अध्याय पढ़कर पहले नए प्रश्न हल करें।"
+      ]
+    ],
+    "references": [],
+    "drill": []
+  },
+  "/exams/uksssc": {
+    "question": [
+      "Which UKSSSC practice set matches my post?",
+      "मेरे पद के लिए कौन-सा सेट उपयुक्त है?"
+    ],
+    "points": [
+      [
+        "Match the Hindi post name, paper level and subjects. For a graduate-level vacancy, use common questions for revision and check the post table for additional skill tests. A constable mock cannot measure physical qualification.",
+        "पद का हिन्दी नाम, परीक्षा स्तर और विषय मिलाएँ। स्नातक स्तर के पद की तालिका में कौशल परीक्षा अलग जाँचें। आरक्षी मॉक से शारीरिक पात्रता तय नहीं होती।"
+      ]
+    ],
+    "references": [
+      [
+        "UKSSSC • syllabus index",
+        "https://sssc.uk.gov.in/document-category/syllabus/"
+      ],
+      [
+        "UKSSSC • advertisements and amendments",
+        "https://sssc.uk.gov.in/recruitment-notification/"
+      ]
+    ],
+    "drill": [
+      [
+        "A mock is labelled graduate level. Does it cover every post?",
+        "क्या स्नातक मॉक सभी पदों को कवर करता है?"
+      ],
+      [
+        "Compare the subject list first. A typing requirement needs a separate timed drill.",
+        "पहले विषय मिलाएँ। टाइपिंग की शर्त हो तो उसका समयबद्ध अभ्यास अलग करें।"
+      ]
+    ]
+  },
+  "/haryana-gk": {
+    "question": [
+      "How should I revise district facts?",
+      "जिला संबंधी तथ्य कैसे दोहराएँ?"
+    ],
+    "points": [
+      [
+        "Make three columns for place, feature and reference year. Start with Sultanpur–Gurugram and Kalesar–Yamunanagar. Keep a separate sheet for population questions tied to Census 2011.",
+        "स्थान, विशेषता और संदर्भ वर्ष के तीन कॉलम बनाएँ। सुल्तानपुर–गुरुग्राम और कलेसर–यमुनानगर से शुरू करें। जनगणना 2011 के लिए अलग सूची रखें।"
+      ]
+    ],
+    "references": [
+      [
+        "HSSC • CET 01/2025 and policy (PDF)",
+        "https://www.hssc.gov.in/Syllabus/CET-012025.pdf"
+      ],
+      [
+        "Haryana Forest Department • protected area register",
+        "https://haryanaforest.gov.in/protected-area/"
+      ]
+    ],
+    "drill": []
+  },
+  "/haryana-gk/district-profile": {
+    "question": [
+      "Why are two districts missing from the census table?",
+      "जनगणना तालिका में दो जिले क्यों नहीं हैं?"
+    ],
+    "points": [
+      [
+        "The 21 names below plus Charkhi Dadri and Hansi make up the 23 districts. Neither had a separate district return in 2011. Gurgaon and Mewat appear here under the names Gurugram and Nuh.",
+        "नीचे के 21 नामों में चरखी दादरी और हांसी जोड़ने पर 23 जिले होते हैं। 2011 में इन दोनों के अलग जिला आँकड़े नहीं थे। गुड़गाँव और मेवात को गुरुग्राम और नूंह नाम से दिखाया गया है।"
+      ],
+      [
+        "Faridabad recorded 18,09,733 people on 741 km². Divide population by area to get about 2,442 people per km². Sex ratio counts females per 1,000 males.",
+        "फरीदाबाद में 741 वर्ग किमी पर 18,09,733 लोग थे। जनसंख्या को क्षेत्रफल से भाग देने पर घनत्व लगभग 2,442 व्यक्ति प्रति वर्ग किमी है। लिंगानुपात प्रति हज़ार पुरुषों पर महिलाओं की संख्या है।"
+      ]
+    ],
+    "references": [
+      [
+        "Haryana Statistical Abstract • Census 2011 district table (PDF)",
+        "https://cdnbbsr.s3waas.gov.in/s32b0f658cbffd284984fb11d90254081f/uploads/2021/02/2021021893-1.pdf#page=56"
+      ],
+      [
+        "Hansi district administration",
+        "https://hansi.haryana.gov.in/about-district/"
+      ]
+    ],
+    "drill": [
+      [
+        "Which district led by population in 2011?",
+        "2011 में सबसे अधिक जनसंख्या किस जिले में थी?"
+      ],
+      [
+        "Faridabad. Sort by population, not by area. Bhiwani led by area on those boundaries.",
+        "फरीदाबाद। उस समय की सीमाओं पर क्षेत्रफल में भिवानी सबसे बड़ा था।"
+      ]
+    ]
+  },
+  "/uksssc-police-constable-syllabus": {
+    "question": [
+      "How is the constable written score calculated?",
+      "आरक्षी की लिखित परीक्षा के अंक कैसे निकालें?"
+    ],
+    "points": [
+      [
+        "Advertisement 84/2026 describes a two-hour, 100-mark objective paper. A correct response earns one mark and a wrong response loses ¼ mark. With 80 correct and 20 wrong, the raw score is 80 − 20/4 = 75.",
+        "विज्ञापन 84/2026 में दो घंटे की 100 अंक की वस्तुनिष्ठ परीक्षा है। सही उत्तर पर 1 अंक मिलता है और गलत पर ¼ कटता है। 80 सही व 20 गलत का स्कोर 80 − 20/4 = 75 है।"
+      ],
+      [
+        "The advertisement directs readers to a separate syllabus. Match आरक्षी with the relevant unit. Copy physical measurements and events from the row for your post and category. Keep written marks and qualifying requirements separate.",
+        "विज्ञापन में पाठ्यक्रम अलग जारी करने का उल्लेख है। आरक्षी पद की इकाई मिलाएँ। अपने पद और श्रेणी के शारीरिक माप व स्पर्धाएँ लिखें। लिखित अंक और अर्हता शर्तें अलग रखें।"
+      ]
+    ],
+    "references": [
+      [
+        "UKSSSC • 84/2026, uniformed posts (PDF)",
+        "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/11/20261117947374675.pdf"
+      ],
+      [
+        "4 December amendment • Forest Guard and Special Tiger Guard (PDF)",
+        "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/20261204656404950.pdf#page=1"
+      ],
+      [
+        "UKSSSC • syllabus index",
+        "https://sssc.uk.gov.in/document-category/syllabus/"
+      ],
+      [
+        "UKSSSC • advertisements and amendments",
+        "https://sssc.uk.gov.in/recruitment-notification/"
+      ]
+    ],
+    "drill": [
+      [
+        "76 correct, 24 wrong. What is the raw score?",
+        "76 सही और 24 गलत का स्कोर?"
+      ],
+      [
+        "70. Four wrong answers cancel one correct answer under 84/2026.",
+        "70। विज्ञापन 84/2026 में चार गलत उत्तरों पर एक सही उत्तर जितना अंक कटता है।"
+      ]
+    ]
+  },
+  "/haryana-gk/national-parks": {
+    "question": [
+      "Is Kalesar National Park the same area as the sanctuary?",
+      "क्या कलेसर उद्यान और अभयारण्य का क्षेत्रफल एक है?"
+    ],
+    "points": [
+      [
+        "The department lists two distinct entries in Yamunanagar. The national park covers 4,682.32 ha and the wildlife sanctuary 5,435.72 ha. Divide hectares by 100 to obtain km². The park alone covers 46.8232 km².",
+        "यमुनानगर में विभाग की दो अलग प्रविष्टियाँ हैं। राष्ट्रीय उद्यान 4,682.32 हेक्टेयर और वन्यजीव अभयारण्य 5,435.72 हेक्टेयर है। हेक्टेयर को 100 से भाग दें। उद्यान का क्षेत्रफल 46.8232 वर्ग किमी है।"
+      ],
+      [
+        "For Sultanpur, the protected-area register gives 142.52 ha while the wildlife profile gives 142.25 ha. Quote the named source when asked for area. A Ramsar designation concerns a wetland and can coexist with park or sanctuary status.",
+        "सुल्तानपुर के लिए संरक्षित क्षेत्र सूची में 142.52 और वन्यजीव परिचय में 142.25 हेक्टेयर है। क्षेत्रफल बताते समय स्रोत लिखें। रामसर आर्द्रभूमि का दर्जा उद्यान या अभयारण्य के साथ हो सकता है।"
+      ]
+    ],
+    "references": [
+      [
+        "Haryana Forest Department • protected area register",
+        "https://haryanaforest.gov.in/protected-area/"
+      ],
+      [
+        "Wildlife Department • Sultanpur profile",
+        "https://wildlife.haryanaforest.gov.in/places-centres/sultanpur-national-park/"
+      ]
+    ],
+    "drill": [
+      [
+        "Which is the largest wildlife sanctuary in the state register?",
+        "सूची में सबसे बड़ा वन्यजीव अभयारण्य कौन-सा है?"
+      ],
+      [
+        "Abubshahar in Sirsa, 11,530.56 hectares. Compare sanctuary entries separately from parks and community reserves.",
+        "सिरसा का अबूबशहर, 11,530.56 हेक्टेयर। अभयारण्यों की तुलना उद्यानों और सामुदायिक रिज़र्व से अलग करें।"
+      ]
+    ]
+  },
+  "/exams/haryana": {
+    "question": [
+      "Which Haryana syllabus should I open?",
+      "हरियाणा का कौन-सा पाठ्यक्रम चुनें?"
+    ],
+    "points": [
+      [
+        "For common eligibility, select Group C or Group D from the advertisement. For constable recruitment, add the police notice and prepare separately for measurements, screening and the knowledge test.",
+        "सामान्य पात्रता के लिए विज्ञापन के अनुसार ग्रुप C या D चुनें। कांस्टेबल भर्ती में पुलिस विज्ञापन भी पढ़ें और माप, शारीरिक दक्षता व ज्ञान परीक्षा की अलग तैयारी करें।"
+      ]
+    ],
+    "references": [
+      [
+        "HSSC • CET 01/2025 and policy (PDF)",
+        "https://www.hssc.gov.in/Syllabus/CET-012025.pdf"
+      ],
+      [
+        "HSSC • Group D 05/2026, §3 and syllabus (PDF)",
+        "https://hssc.gov.in/file/ac1f23cd-9d9c-1328-819e-da8c1fe70055/advertisements#page=3"
+      ],
+      [
+        "HSSC • Constable 01/2026, pp. 4–5 (PDF)",
+        "https://hssc.gov.in/file/ac1f23cd-99c4-13a6-819b-75db7d59001d/advertisements#page=4"
+      ]
+    ],
+    "drill": [
+      [
+        "Is the police knowledge test identical to CET?",
+        "क्या पुलिस ज्ञान परीक्षा और CET एक ही हैं?"
+      ],
+      [
+        "No. Under 01/2026, measurements and screening precede the separate police knowledge test.",
+        "नहीं। 01/2026 में माप व दक्षता परीक्षण के बाद पुलिस ज्ञान परीक्षा अलग है।"
+      ]
+    ]
+  },
+  "/uksssc-vdo-syllabus": {
+    "question": [
+      "What should a VDO revision notebook contain?",
+      "ग्राम विकास अधिकारी की नोटबुक में क्या रखें?"
+    ],
+    "points": [
+      [
+        "Start with the graduate-level syllabus PDF and confirm that the notice lists ग्राम विकास अधिकारी. Keep ग्राम पंचायत विकास अधिकारी as a separate post when comparing qualifications and selection stages.",
+        "स्नातक स्तरीय पाठ्यक्रम खोलें और विज्ञापन में ग्राम विकास अधिकारी पद मिलाएँ। योग्यता और चयन चरणों की तुलना में ग्राम पंचायत विकास अधिकारी को अलग पद मानें।"
+      ],
+      [
+        "Suggested drills include Hindi sentence correction and idioms, Indian polity and local government, Uttarakhand rivers, districts and movements. Label each question by syllabus heading and year. These drills carry no prescribed weightage.",
+        "अभ्यास में वाक्य शुद्धि, मुहावरे, भारतीय राजव्यवस्था, स्थानीय शासन, उत्तराखंड की नदियाँ, जिले और आंदोलन लें। हर प्रश्न का विषय व वर्ष लिखें। इन अभ्यासों का कोई तय अंकभार नहीं है।"
+      ]
+    ],
+    "references": [
+      [
+        "UKSSSC • graduate-level syllabus, 31 August 2026 (PDF)",
+        "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/08/202608311926073039.pdf"
+      ],
+      [
+        "UKSSSC • syllabus index",
+        "https://sssc.uk.gov.in/document-category/syllabus/"
+      ],
+      [
+        "UKSSSC • advertisements and amendments",
+        "https://sssc.uk.gov.in/recruitment-notification/"
+      ]
+    ],
+    "drill": [
+      [
+        "Hindi drill. What does नौ दो ग्यारह होना mean?",
+        "नौ दो ग्यारह होना का अर्थ क्या है?"
+      ],
+      [
+        "To run away. In “चोर नौ दो ग्यारह हो गया”, the idiom describes escape.",
+        "भाग जाना। “चोर नौ दो ग्यारह हो गया” में भागने का अर्थ है।"
+      ]
+    ]
+  },
+  "/haryana-gk/formation-of-haryana": {
+    "question": [
+      "Which sections created Haryana and Chandigarh?",
+      "हरियाणा और चंडीगढ़ का गठन किन धाराओं से हुआ?"
+    ],
+    "points": [
+      [
+        "Act 31 of 1966 received assent on 18 September. Section 2 defines the appointed day as 1 November. Section 3 creates Haryana, section 4 the Union Territory of Chandigarh and section 5 transfers territory to Himachal Pradesh.",
+        "1966 के अधिनियम 31 को 18 सितंबर को स्वीकृति मिली। धारा 2 में नियत दिन 1 नवंबर है। धारा 3 से हरियाणा, धारा 4 से केंद्रशासित चंडीगढ़ बना और धारा 5 से क्षेत्र हिमाचल प्रदेश को हस्तांतरित हुए।"
+      ],
+      [
+        "Read the territorial list using the district and tehsil names of 1966. An exam asking when the state came into being refers to the appointed day. A question about the Act's date refers to September.",
+        "क्षेत्रीय सूची में 1966 के जिला और तहसील नाम पढ़ें। राज्य बनने की तारीख नियत दिन है। अधिनियम की तारीख सितंबर की है।"
+      ]
+    ],
+    "references": [
+      [
+        "India Code • Punjab Reorganisation Act, sections 2–5 (PDF)",
+        "https://www.indiacode.nic.in/bitstream/123456789/1645/1/196631.pdf#page=1"
+      ],
+      [
+        "Haryana Gazetteer • language settlement (PDF)",
+        "https://cdnbbsr.s3waas.gov.in/s3d79c6256b9bdac53a55801a066b70da3/uploads/2020/10/2020101420-1.pdf#page=335"
+      ]
+    ],
+    "drill": [
+      [
+        "What was the Sachar formula?",
+        "सच्चर फ़ॉर्मूला क्या था?"
+      ],
+      [
+        "The Sachar–Giani formula of 1 October 1949 addressed Hindi and Punjabi in education in undivided Punjab. Haryana was created later by the 1966 Act.",
+        "1 अक्टूबर 1949 का सच्चर–ज्ञानी फ़ॉर्मूला अविभाजित पंजाब में शिक्षा में हिन्दी और पंजाबी से संबंधित था। हरियाणा का गठन 1966 के अधिनियम से हुआ।"
+      ]
+    ]
+  },
+  "/exams/hssc-cet": {
+    "question": [
+      "What is common to Group C and D?",
+      "ग्रुप C और D में क्या समान है?"
+    ],
+    "points": [
+      [
+        "The CET policy assigns 25% to Haryana and 75% to the other subject block. Group C adds computer knowledge. Prepare shared language, arithmetic and reasoning notes, then switch the difficulty to the relevant school level.",
+        "CET नीति में हरियाणा को 25% और शेष विषय समूह को 75% अंकभार है। ग्रुप C में कंप्यूटर ज्ञान भी है। भाषा, गणित और तर्क के साझा नोट्स बनाएँ और स्तर के अनुसार अभ्यास चुनें।"
+      ]
+    ],
+    "references": [
+      [
+        "HSSC • CET 01/2025 and policy (PDF)",
+        "https://www.hssc.gov.in/Syllabus/CET-012025.pdf"
+      ],
+      [
+        "HSSC • Group D 05/2026, §3 and syllabus (PDF)",
+        "https://hssc.gov.in/file/ac1f23cd-9d9c-1328-819e-da8c1fe70055/advertisements#page=3"
+      ]
+    ],
+    "drill": [
+      [
+        "Does the 75% block prescribe 15 questions per subject?",
+        "क्या 75% भाग में हर विषय के 15 प्रश्न तय हैं?"
+      ],
+      [
+        "No. A combined weight does not assign equal shares. Use chapter counts for your study plan only.",
+        "नहीं। संयुक्त अंकभार से बराबर हिस्सा तय नहीं होता। अध्यायों की संख्या से अपनी योजना बनाएँ।"
+      ]
+    ]
+  },
+  "/haryana-gk/forest-resources": {
+    "question": [
+      "Where do sal, pine and thorn forests occur?",
+      "साल, चीड़ और कांटेदार वन कहाँ मिलते हैं?"
+    ],
+    "points": [
+      [
+        "Match sal with the Shivaliks of Yamunanagar, pine with the upper Morni Hills of Panchkula and thorn vegetation with the southern Aravallis. Subtropical dry deciduous forests predominate in the state.",
+        "साल को यमुनानगर के शिवालिक, चीड़ को पंचकूला की ऊँची मोरनी पहाड़ियों और कांटेदार वनस्पति को दक्षिण की अरावली से जोड़ें। राज्य में उपोष्ण शुष्क पर्णपाती वनों की प्रधानता है।"
+      ],
+      [
+        "Reserved and protected forests are administrative classes. Dry deciduous describes vegetation. A forest can therefore have both a legal class and a vegetation type. Avoid adding overlapping areas.",
+        "आरक्षित और संरक्षित वन प्रशासनिक श्रेणियाँ हैं। शुष्क पर्णपाती वनस्पति का प्रकार है। एक वन की दोनों पहचान हो सकती हैं। एक ही क्षेत्र दो बार न जोड़ें।"
+      ]
+    ],
+    "references": [
+      [
+        "Haryana Forest Department • forest types",
+        "https://haryanaforest.gov.in/forests/"
+      ],
+      [
+        "Haryana Forest Department • recorded areas",
+        "https://haryanaforest.gov.in/list-of-forest-areas-in-haryana-state/"
+      ],
+      [
+        "Haryana • State Forest Policy 2006",
+        "https://haryanaforest.gov.in/forest-policy-2006/"
+      ]
+    ],
+    "drill": [
+      [
+        "Which year is Haryana’s state forest policy?",
+        "हरियाणा की राज्य वन नीति किस वर्ष की है?"
+      ],
+      [
+        "2006. Distinguish the policy year from the publication year of a forest-cover assessment.",
+        "2006। वन नीति और वनावरण आकलन का वर्ष अलग रखें।"
+      ]
+    ]
+  },
+  "/haryana-gk/soil-resources": {
+    "question": [
+      "Can alluvial soil also be saline?",
+      "क्या जलोढ़ मिट्टी लवणीय भी हो सकती है?"
+    ],
+    "points": [
+      [
+        "Yes. Alluvial describes deposition by flowing water, sandy describes texture and saline describes soluble salt accumulation. These properties can overlap. A district may include several soil types.",
+        "हाँ। जलोढ़ का संबंध बहते पानी के निक्षेप से, रेतीली का बनावट से और लवणीय का घुलनशील लवणों के जमाव से है। एक जिले में कई प्रकार हो सकते हैं।"
+      ],
+      [
+        "Khadar refers to newer floodplain deposits and bangar to older alluvium. Compare a river floodplain with a sandy tract where water drains quickly. Sodicity concerns exchangeable sodium and differs from salinity.",
+        "खादर नए बाढ़ मैदान के निक्षेप और बांगर पुराने जलोढ़ को कहते हैं। नदी के मैदान की तुलना तेजी से पानी छोड़ने वाली रेतीली भूमि से करें। सोडिकता विनिमेय सोडियम से जुड़ी है और लवणता से अलग है।"
+      ]
+    ],
+    "references": [
+      [
+        "Haryana Government • physical geography",
+        "https://www.haryana.gov.in/geography/"
+      ],
+      [
+        "CGWB • Haryana groundwater assessment (PDF)",
+        "https://www.cgwb.gov.in/old_website/GW-Assessment/GWR-2022-Reports%20State/Haryana.pdf#page=12"
+      ]
+    ],
+    "drill": [
+      [
+        "Which is older, khadar or bangar?",
+        "खादर और बांगर में कौन पुराना है?"
+      ],
+      [
+        "Bangar. Floods replenish the newer khadar deposits.",
+        "बांगर। बाढ़ से खादर में नए निक्षेप जमा होते हैं।"
+      ]
+    ]
+  },
+  "/haryana-gk/industries": {
+    "question": [
+      "Which Haryana centres can I match to products?",
+      "हरियाणा के किन केंद्रों को उत्पादों से जोड़ें?"
+    ],
+    "points": [
+      [
+        "Panipat is a textile hub. The MSME directorate lists approved cluster projects for furniture in Sirsa, electronics in Ambala and women's knitwear in Faridabad.",
+        "पानीपत वस्त्र केंद्र है। MSME निदेशालय की स्वीकृत क्लस्टर परियोजनाओं में सिरसा का फर्नीचर, अंबाला का इलेक्ट्रॉनिक्स और फरीदाबाद का महिला निटवियर शामिल है।"
+      ],
+      [
+        "A cluster project identifies a location and activity. To rank districts by output, compare the same industry, year and unit. A count of registered enterprises cannot establish production value.",
+        "क्लस्टर परियोजना स्थान व गतिविधि बताती है। उत्पादन की रैंक के लिए उद्योग, वर्ष और इकाई समान रखें। पंजीकृत उद्यमों की संख्या से उत्पादन मूल्य तय नहीं होता।"
+      ]
+    ],
+    "references": [
+      [
+        "MSME Haryana • Panipat textile hub",
+        "https://msme.haryana.gov.in/textile-hub-panipat/"
+      ],
+      [
+        "MSME Haryana • approved cluster reports",
+        "https://msme.haryana.gov.in/approved-dpr-of-clusters/"
+      ]
+    ],
+    "drill": [
+      [
+        "Which pair fits an approved cluster, Sirsa–furniture or Sirsa–Panipat textiles?",
+        "सिरसा का स्वीकृत क्लस्टर किस उत्पाद का है?"
+      ],
+      [
+        "Sirsa–furniture. Panipat is the textile hub. These are examples, not exclusive products.",
+        "सिरसा–फर्नीचर। पानीपत वस्त्र केंद्र है। अन्य उत्पाद भी हो सकते हैं।"
+      ]
+    ]
+  },
+  "/mock-test": {
+    "question": [
+      "How do I compare two mock scores?",
+      "दो मॉक स्कोर की तुलना कैसे करें?"
+    ],
+    "points": [
+      [
+        "Track accuracy and attempts separately. With 36 correct out of 45 attempted, accuracy is 80%. If the paper has 60 questions, the attempt rate is 75%. Apply the stated penalty before comparing scores.",
+        "45 प्रयासों में 36 सही हों तो सटीकता 80% है। कुल 60 प्रश्न हों तो प्रयास दर 75% है। स्कोर की तुलना से पहले निर्धारित कटौती लगाएँ।"
+      ]
+    ],
+    "references": [],
+    "drill": []
+  },
+  "/mock-test/haryana": {
+    "question": [
+      "Can I use Group C practice for Group D?",
+      "क्या ग्रुप C से ग्रुप D का अभ्यास हो सकता है?"
+    ],
+    "points": [
+      [
+        "Use overlapping topics for revision. For timed practice, match the Group D level, duration and response instructions. A browser skip may behave differently from an unmarked OMR row.",
+        "साझा विषयों को दोहराएँ। समयबद्ध अभ्यास में ग्रुप D का स्तर, अवधि और उत्तर नियम मिलाएँ। ब्राउज़र में छोड़ा प्रश्न खाली OMR पंक्ति से अलग हो सकता है।"
+      ]
+    ],
+    "references": [
+      [
+        "HSSC • CET 01/2025 and policy (PDF)",
+        "https://www.hssc.gov.in/Syllabus/CET-012025.pdf"
+      ]
+    ],
+    "drill": []
+  },
+  "/mock-test/uttarakhand": {
+    "question": [
+      "How can I practise Uttarakhand GK by post?",
+      "पद के अनुसार उत्तराखंड GK कैसे पढ़ें?"
+    ],
+    "points": [
+      [
+        "Sort missed questions into local geography, history and administration. Match each to the post syllabus before choosing the next set. Keep common GK revision separate from any typing or physical test.",
+        "गलत प्रश्नों को स्थानीय भूगोल, इतिहास और प्रशासन में बाँटें। अगला सेट चुनने से पहले पद का पाठ्यक्रम मिलाएँ। टाइपिंग या शारीरिक परीक्षा का अभ्यास अलग रखें।"
+      ]
+    ],
+    "references": [
+      [
+        "UKSSSC • syllabus index",
+        "https://sssc.uk.gov.in/document-category/syllabus/"
+      ]
+    ],
+    "drill": []
+  },
+  "/haryana-cet-group-d-syllabus": {
+    "question": [
+      "What happens if I leave a Group D OMR row blank?",
+      "ग्रुप D में पूरी OMR पंक्ति खाली छोड़ने पर क्या होगा?"
+    ],
+    "points": [
+      [
+        "Advertisement 05/2026 sets 100 marks in 105 minutes. A wrong answer has no penalty. To skip, fill the fifth bubble. Leaving all five blank costs one mark. For example, 70 correct and two fully blank rows yield 68 marks.",
+        "विज्ञापन 05/2026 में 105 मिनट और 100 अंक हैं। गलत उत्तर पर कटौती नहीं है। प्रश्न छोड़ने पर पाँचवाँ गोला भरें। पूरी पंक्ति खाली रखने से 1 अंक कटता है। 70 सही व दो खाली पंक्तियों पर 68 अंक बनते हैं।"
+      ],
+      [
+        "The 25% Haryana block covers history, current affairs, literature, geography, environment and culture. The other 75% covers awareness, reasoning, quantitative ability, English and Hindi.",
+        "25% हरियाणा भाग में इतिहास, समसामयिकी, साहित्य, भूगोल, पर्यावरण और संस्कृति हैं। 75% में जागरूकता, तर्क, गणित, अंग्रेज़ी और हिन्दी हैं।"
+      ],
+      [
+        "For matriculation-level revision, try fractions, percentages, time and distance, analogies and number series. Read short English and Hindi passages. Keep a list of vocabulary errors separate from calculation errors.",
+        "मैट्रिक स्तर पर भिन्न, प्रतिशत, समय-दूरी, सादृश्य और संख्या शृंखला हल करें। हिन्दी और अंग्रेज़ी के छोटे गद्यांश पढ़ें। शब्दावली और गणना की गलतियाँ अलग लिखें।"
+      ]
+    ],
+    "references": [
+      [
+        "HSSC • Group D 05/2026, §3 and syllabus (PDF)",
+        "https://hssc.gov.in/file/ac1f23cd-9d9c-1328-819e-da8c1fe70055/advertisements#page=3"
+      ]
+    ],
+    "drill": [
+      [
+        "60 correct, 30 wrong, 10 marked skips. What score?",
+        "60 सही, 30 गलत, 10 पाँचवें गोले पर। कितने अंक?"
+      ],
+      [
+        "60. All rows have a response. If the 10 skips were fully blank, the score would be 50.",
+        "60। दस पूरी खाली पंक्तियाँ होतीं तो 50 अंक बनते।"
+      ]
+    ]
+  },
+  "/haryana-cet-group-c-syllabus": {
+    "question": [
+      "How is the Group C common paper divided?",
+      "ग्रुप C के सामान्य प्रश्नपत्र का विभाजन क्या है?"
+    ],
+    "points": [
+      [
+        "Advertisement 01/2025 uses 100 questions, 100 marks and 105 minutes. A wrong choice has no penalty. Mark the fifth circle when skipping. A completely blank row costs one mark. Check fresh instructions for any later post-specific paper.",
+        "विज्ञापन 01/2025 में 100 प्रश्न, 100 अंक और 105 मिनट हैं। गलत विकल्प पर कटौती नहीं है। प्रश्न छोड़ने पर पाँचवाँ गोला भरें। पूरी पंक्ति खाली रखने पर 1 अंक कटता है। पद की अगली परीक्षा के निर्देश अलग पढ़ें।"
+      ],
+      [
+        "The 25% Haryana block covers history, current affairs, literature, geography, environment and culture. The other 75% covers awareness, reasoning, quantitative ability, English and Hindi plus computer knowledge.",
+        "25% हरियाणा भाग में इतिहास, समसामयिकी, साहित्य, भूगोल, पर्यावरण और संस्कृति हैं। 75% में जागरूकता, तर्क, गणित, अंग्रेज़ी और हिन्दी के साथ कंप्यूटर ज्ञान भी है।"
+      ],
+      [
+        "Practise ratio and profit-loss with tables, then alternate coding-decoding and direction problems. For language, pair a comprehension passage with sentence correction. These exercises are examples.",
+        "तालिकाओं के साथ अनुपात व लाभ-हानि हल करें। कूटलेखन और दिशा प्रश्न बारी-बारी करें। भाषा में गद्यांश के साथ वाक्य शुद्धि लें। ये अभ्यास उदाहरण हैं।"
+      ]
+    ],
+    "references": [
+      [
+        "HSSC • CET 01/2025 and policy (PDF)",
+        "https://www.hssc.gov.in/Syllabus/CET-012025.pdf"
+      ]
+    ],
+    "drill": [
+      [
+        "Which subject does the policy add for Group C?",
+        "ग्रुप C के लिए कौन-सा अतिरिक्त विषय है?"
+      ],
+      [
+        "Computer knowledge. Try a short set on input devices, files and spreadsheet formulas.",
+        "कंप्यूटर ज्ञान। इनपुट उपकरण, फाइल और स्प्रेडशीट सूत्रों का अभ्यास करें।"
+      ]
+    ]
+  },
+  "/haryana-police-constable-syllabus": {
+    "question": [
+      "What are the PST and knowledge-test rules?",
+      "PST और ज्ञान परीक्षा के नियम क्या हैं?"
+    ],
+    "points": [
+      [
+        "Under advertisement 01/2026, PMT checks measurements before PST. The run table lists men 2.5 km in 12 minutes, women 1 km in 6 and ex-servicemen 1 km in 5. Read the accompanying category conditions.",
+        "विज्ञापन 01/2026 में PMT के बाद PST है। दौड़ की तालिका में पुरुष 2.5 किमी 12 मिनट, महिला 1 किमी 6 मिनट और भूतपूर्व सैनिक 1 किमी 5 मिनट है। श्रेणी संबंधी शर्तें भी पढ़ें।"
+      ],
+      [
+        "The 97-mark knowledge test includes general studies, science, current affairs, reasoning, numeracy, agriculture and animal husbandry. At least 10% concerns computers and 20% Haryana. A fully blank OMR row costs 0.97 mark. NCC certificates can add up to three marks.",
+        "97 अंक की ज्ञान परीक्षा में सामान्य अध्ययन, विज्ञान, समसामयिकी, तर्क, गणित, कृषि और पशुपालन हैं। कम से कम 10% कंप्यूटर व 20% हरियाणा है। पूरी खाली पंक्ति पर 0.97 अंक कटता है। NCC प्रमाणपत्र से अधिकतम तीन अंक मिल सकते हैं।"
+      ]
+    ],
+    "references": [
+      [
+        "HSSC • Constable 01/2026, pp. 4–5 (PDF)",
+        "https://hssc.gov.in/file/ac1f23cd-99c4-13a6-819b-75db7d59001d/advertisements#page=4"
+      ]
+    ],
+    "drill": [
+      [
+        "What do three fully blank OMR rows cost?",
+        "तीन पूरी खाली पंक्तियों पर कितनी कटौती है?"
+      ],
+      [
+        "3 × 0.97 = 2.91 marks under 01/2026. Follow the fifth-option instruction when skipping.",
+        "01/2026 में 2.91 अंक। छोड़ने पर पाँचवें विकल्प का निर्देश पढ़ें।"
+      ]
+    ]
+  },
+  "/uksssc-exam-syllabus": {
+    "question": [
+      "How do I match a syllabus PDF to a notification?",
+      "पाठ्यक्रम PDF को विज्ञापन से कैसे मिलाएँ?"
+    ],
+    "points": [
+      [
+        "Write down the advertisement number, post code and qualification. Open the corresponding syllabus attachment, then check later amendments. A calendar gives dates and a previous paper gives examples. Neither establishes the current topic split.",
+        "विज्ञापन संख्या, पद कोड और योग्यता लिखें। संबंधित पाठ्यक्रम खोलकर बाद के संशोधन देखें। कैलेंडर तारीखें और पुराना पेपर उदाहरण देता है। वर्तमान विषय विभाजन पाठ्यक्रम से मिलाएँ।"
+      ]
+    ],
+    "references": [
+      [
+        "UKSSSC • graduate-level syllabus, 31 August 2026 (PDF)",
+        "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/08/202608311926073039.pdf"
+      ],
+      [
+        "UKSSSC • syllabus index",
+        "https://sssc.uk.gov.in/document-category/syllabus/"
+      ],
+      [
+        "UKSSSC • advertisements and amendments",
+        "https://sssc.uk.gov.in/recruitment-notification/"
+      ]
+    ],
+    "drill": [
+      [
+        "Can a constable PDF establish a head constable syllabus?",
+        "क्या आरक्षी का PDF मुख्य आरक्षी पर लागू है?"
+      ],
+      [
+        "Only if the notice explicitly includes that post. Search the exact Hindi title and unit first.",
+        "तभी जब विज्ञापन में वह पद शामिल हो। हिन्दी पदनाम और इकाई मिलाएँ।"
+      ]
+    ]
+  },
+  "/previous-year-papers": {
+    "question": [
+      "Does a topic PDF represent a single shift?",
+      "क्या विषयवार PDF एक पाली का पेपर है?"
+    ],
+    "points": [
+      [
+        "A topic collection can combine questions from different years. Clear the year filter if a collection is missing. For shift practice, choose a full paper with the matching year and shift where available.",
+        "टॉपिक संग्रह में अलग वर्षों के प्रश्न हो सकते हैं। संग्रह न मिले तो वर्ष फ़िल्टर हटाएँ। पाली के अभ्यास के लिए उपलब्ध होने पर उसी वर्ष और पाली का पूरा प्रश्नपत्र चुनें।"
+      ]
+    ],
+    "references": [],
+    "drill": []
+  },
+  "/exams/ssc": {
+    "question": [
+      "Can I reuse CGL timing for CHSL or MTS?",
+      "क्या CGL का समय CHSL या MTS में लागू है?"
+    ],
+    "points": [
+      [
+        "Read the scheme for the selected exam and stage. Compare compulsory sections, sectional timers, wrong-answer deductions and qualifying tests. Use common arithmetic and language sets for revision before switching to a timed paper.",
+        "चुनी परीक्षा और चरण की योजना पढ़ें। अनिवार्य भाग, खंड समय, कटौती और अर्हता परीक्षाएँ मिलाएँ। समयबद्ध पेपर से पहले साझा गणित व भाषा सेट दोहराएँ।"
+      ]
+    ],
+    "references": [
+      [
+        "SSC • CGL 2026, §13 (PDF)",
+        "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf#page=25"
+      ],
+      [
+        "SSC • notices and updates",
+        "https://ssc.gov.in/"
+      ]
+    ],
+    "drill": [
+      [
+        "Do all SSC exams deduct 0.50 per error?",
+        "क्या सभी SSC परीक्षाओं में 0.50 अंक कटता है?"
+      ],
+      [
+        "No. This rate applies to CGL 2026 Tier I. Use the scheme for each exam and paper.",
+        "नहीं। यह दर CGL 2026 टियर I की है। हर पेपर की योजना अलग पढ़ें।"
+      ]
+    ]
+  },
+  "/exams/railway": {
+    "question": [
+      "How do I choose the right railway test?",
+      "सही रेलवे टेस्ट कैसे चुनें?"
+    ],
+    "points": [
+      [
+        "Start with the Centralised Employment Notice number. Distinguish NTPC graduate and undergraduate vacancies, Level 1 posts and Assistant Loco Pilot. Check later stages for typing, aptitude, physical or trade requirements before preparing.",
+        "केंद्रीकृत रोजगार सूचना संख्या से शुरू करें। NTPC स्नातक, पूर्व-स्नातक, लेवल 1 और सहायक लोको पायलट पद अलग करें। आगे के टाइपिंग, अभिरुचि, शारीरिक या ट्रेड चरण जाँचें।"
+      ]
+    ],
+    "references": [
+      [
+        "RRB • undergraduate CEN 07/2025, §13 (PDF)",
+        "https://www.rrbcdg.gov.in/uploads/2025/07-NTPCUG/072025NTPCUG-CEN.pdf#page=19"
+      ],
+      [
+        "RRB Chandigarh • notices by recruitment",
+        "https://www.rrbcdg.gov.in/"
+      ]
+    ],
+    "drill": [
+      [
+        "Can I use an NTPC mock for isolated categories?",
+        "क्या पृथक श्रेणी पदों के लिए NTPC मॉक पर्याप्त है?"
+      ],
+      [
+        "Use overlapping subjects only. Check the separate notice for professional subjects and skill requirements.",
+        "साझा विषयों का ही अभ्यास करें। व्यावसायिक विषय और कौशल शर्तें अलग सूचना में देखें।"
+      ]
+    ]
+  },
+  "/exams/ssc-cgl": {
+    "question": [
+      "What is the SSC CGL 2026 Tier I penalty and timer?",
+      "SSC CGL 2026 टियर I में कटौती और समय क्या है?"
+    ],
+    "points": [
+      [
+        "Section 13.8 gives 25 questions each in reasoning, general awareness, quantitative aptitude and English. Each section has 50 marks and 15 minutes under standard timing. Eligible scribe cases receive 20 minutes per section.",
+        "धारा 13.8 में तर्क, सामान्य जागरूकता, गणित और अंग्रेज़ी के 25-25 प्रश्न हैं। हर खंड 50 अंक और सामान्यतः 15 मिनट का है। पात्र स्क्राइब मामलों में प्रति खंड 20 मिनट हैं।"
+      ],
+      [
+        "Tier I raw marks = 2 × correct − 0.50 × wrong. With 72 correct and 12 wrong, the score is 138 before normalisation. Practise four timed blocks and record the slowest subject.",
+        "टियर I के कच्चे अंक = 2 × सही − 0.50 × गलत। 72 सही और 12 गलत पर सामान्यीकरण से पहले 138 अंक हैं। चार समयबद्ध खंड हल करके सबसे धीमा विषय लिखें।"
+      ],
+      [
+        "Tier II Paper I covers maths, reasoning, English, general awareness, computer knowledge and data entry. Section 13.9 sets separate timings and deductions. Check whether the post also requires Paper II or III.",
+        "टियर II पेपर I में गणित, तर्क, अंग्रेज़ी, सामान्य जागरूकता, कंप्यूटर और डेटा एंट्री हैं। धारा 13.9 में अलग समय व कटौती हैं। पद के अनुसार पेपर II या III की आवश्यकता जाँचें।"
+      ]
+    ],
+    "references": [
+      [
+        "SSC • CGL 2026, §13 (PDF)",
+        "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf#page=25"
+      ],
+      [
+        "SSC • notices and updates",
+        "https://ssc.gov.in/"
+      ]
+    ],
+    "drill": [
+      [
+        "20 correct and 5 wrong in one Tier I section. Raw marks?",
+        "एक खंड में 20 सही और 5 गलत पर कितने अंक?"
+      ],
+      [
+        "37.5 out of 50. Compute 20 × 2 − 5 × 0.50.",
+        "50 में से 37.5। गणना 40 − 2.5 है।"
+      ]
+    ]
+  },
+  "/exams/railway-rrb-ntpc": {
+    "question": [
+      "How do NTPC CBT 1 and CBT 2 differ?",
+      "NTPC CBT 1 और CBT 2 में क्या अंतर है?"
+    ],
+    "points": [
+      [
+        "Undergraduate CEN 07/2025 lists 100 questions in CBT 1 and 120 in CBT 2. Standard time is 90 minutes each, or 120 for eligible scribe cases. The indicative awareness, maths and reasoning split is 40/30/30 then 50/35/35.",
+        "पूर्व-स्नातक CEN 07/2025 में CBT 1 के 100 और CBT 2 के 120 प्रश्न हैं। दोनों में सामान्य समय 90 मिनट और पात्र स्क्राइब मामलों में 120 मिनट है। जागरूकता, गणित, तर्क का सांकेतिक विभाजन 40/30/30 और 50/35/35 है।"
+      ],
+      [
+        "Both CBTs deduct one-third of a mark per wrong answer. With 65 correct and 12 wrong, raw marks are 65 − 12/3 = 61. Standard average time falls from 54 to 45 seconds per question. Check the separate graduate CEN and post-specific skill stages.",
+        "दोनों CBT में गलत उत्तर पर एक तिहाई अंक कटता है। 65 सही व 12 गलत पर 65 − 12/3 = 61 अंक हैं। प्रति प्रश्न औसत समय 54 से 45 सेकंड होता है। स्नातक CEN और पद के कौशल चरण अलग देखें।"
+      ]
+    ],
+    "references": [
+      [
+        "RRB • undergraduate CEN 07/2025, §13 (PDF)",
+        "https://www.rrbcdg.gov.in/uploads/2025/07-NTPCUG/072025NTPCUG-CEN.pdf#page=19"
+      ],
+      [
+        "RRB Chandigarh • notices by recruitment",
+        "https://www.rrbcdg.gov.in/"
+      ]
+    ],
+    "drill": [
+      [
+        "Do three wrong answers cost 0.99 mark?",
+        "क्या तीन गलत उत्तरों पर 0.99 अंक कटता है?"
+      ],
+      [
+        "Exactly one mark. Keep the fraction 1/3 until the final calculation.",
+        "ठीक एक अंक। अंत तक 1/3 का उपयोग करें।"
+      ]
+    ]
+  }
+}
