@@ -343,7 +343,31 @@ code, pre { font-family: var(--font-geist-mono), ui-monospace, monospace; }
 body:has(.batch-guidance) {
   --batch-readable-blue: oklch(0.42 0.18 260);
 }
-body:has(.batch-guidance) .text-primary { color: var(--batch-readable-blue); }
+/* Original brand text on plain surfaces; stronger contrast only on tinted
+   surfaces where the original small-text color can fall below 4.5:1. */
+body:has(.batch-guidance) :is(
+  [class~="bg-primary/5"], [class~="bg-primary/10"],
+  [class~="bg-primary/15"], [class~="bg-primary/20"],
+  [class~="bg-muted"], [class~="bg-muted/30"], [class~="bg-muted/50"],
+  [class~="border-primary/20"]
+).text-primary,
+body:has(.batch-guidance) :is(
+  [class~="bg-primary/5"], [class~="bg-primary/10"],
+  [class~="bg-primary/15"], [class~="bg-primary/20"],
+  [class~="bg-muted"], [class~="bg-muted/30"], [class~="bg-muted/50"],
+  [class~="border-primary/20"]
+) .text-primary {
+  color: var(--batch-readable-blue);
+}
+/* The original hue is suitable for large headings (3:1 threshold). */
+body:has(.batch-guidance) :is(h1, h2) .text-primary,
+body:has(.batch-guidance) :is(h1, h2).text-primary {
+  color: oklch(0.55 0.25 260);
+}
+/* Preserve the approved action styles even inside tinted containers. */
+body:has(.batch-guidance) [data-slot="button"].text-primary {
+  color: var(--batch-readable-blue);
+}
 body:has(.batch-guidance) .bg-primary.text-primary-foreground { background-color: var(--batch-readable-blue); }
 body:has(.batch-guidance) .bg-primary.text-primary-foreground:hover { background-color: var(--batch-readable-blue); }
 body:has(.batch-guidance) .bg-primary [class~="text-primary-foreground/80"] { color: var(--primary-foreground); }
