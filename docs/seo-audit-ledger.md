@@ -157,18 +157,18 @@ This is an internal working checklist, not a public page or a claim of completed
 | `/haryana-cet-group-d-syllabus` | Source candidate | Discovered; not audited | Pending | Pending source lookup |
 | `/haryana-exam-syllabus` | Source candidate | Discovered; not audited | Pending | Pending source lookup |
 | `/haryana-gk` | Source candidate | Metadata corrected this batch | Haryana GK study material / हरियाणा सामान्य ज्ञान | app/haryana-gk/layout.tsx |
-| `/haryana-gk/administration` | Source candidate | Discovered; not audited | Pending | Pending source lookup |
+| `/haryana-gk/administration` | Source candidate | Source corrections committed; full fact/schema/render audit pending | Haryana administrative structure GK / हरियाणा की प्रशासनिक संरचना | app/haryana-gk/administration/layout.tsx and page.tsx |
 | `/haryana-gk/agriculture` | Source candidate | Discovered; not audited | Pending | Pending source lookup |
 | `/haryana-gk/ancient-history` | Source candidate | Discovered; not audited | Pending | Pending source lookup |
 | `/haryana-gk/archaeological-sites` | Source candidate | Discovered; not audited | Pending | Pending source lookup |
 | `/haryana-gk/art-crafts` | Source candidate | Discovered; not audited | Pending | Pending source lookup |
 | `/haryana-gk/climate` | Source candidate | Discovered; not audited | Pending | Pending source lookup |
-| `/haryana-gk/cultural-heritage` | Source candidate | Discovered; not audited | Pending | Pending source lookup |
+| `/haryana-gk/cultural-heritage` | Source candidate | Source corrections committed; full fact/schema/render audit pending | Haryana traditional dress and culture GK / हरियाणा की वेशभूषा और सांस्कृतिक विरासत | app/haryana-gk/cultural-heritage/layout.tsx and page.tsx |
 | `/haryana-gk/demographics` | Source candidate | Discovered; not audited | Pending | Pending source lookup |
 | `/haryana-gk/district-profile` | Source candidate | Metadata corrected this batch | Haryana district-wise GK / हरियाणा के जिले | app/haryana-gk/district-profile/layout.tsx |
 | `/haryana-gk/drainage-system` | Source candidate | Discovered; not audited | Pending | Pending source lookup |
 | `/haryana-gk/education-health` | Source candidate | Discovered; not audited | Pending | Pending source lookup |
-| `/haryana-gk/fairs-festivals` | Source candidate | Discovered; not audited | Pending | Pending source lookup |
+| `/haryana-gk/fairs-festivals` | Source candidate | Source corrections committed; full fact/schema/render audit pending | Haryana fairs and festivals GK / हरियाणा के मेले और त्योहार | app/haryana-gk/fairs-festivals/layout.tsx and page.tsx |
 | `/haryana-gk/famous-personalities` | Source candidate | Discovered; not audited | Pending | Pending source lookup |
 | `/haryana-gk/forest-resources` | Source candidate | Discovered; not audited | Pending | Pending source lookup |
 | `/haryana-gk/formation-of-haryana` | Source candidate | Discovered; not audited | Pending | Pending source lookup |
@@ -176,14 +176,14 @@ This is an internal working checklist, not a public page or a claim of completed
 | `/haryana-gk/haryana-basic-info` | Source candidate | Discovered; not audited | Pending | Pending source lookup |
 | `/haryana-gk/industries` | Source candidate | Discovered; not audited | Pending | Pending source lookup |
 | `/haryana-gk/irrigation` | Source candidate | Discovered; not audited | Pending | Pending source lookup |
-| `/haryana-gk/judiciary` | Source candidate | Discovered; not audited | Pending | Pending source lookup |
+| `/haryana-gk/judiciary` | Source candidate | Source corrections committed; full fact/schema/render audit pending | Haryana judiciary GK / हरियाणा की न्यायपालिका | app/haryana-gk/judiciary/layout.tsx and page.tsx |
 | `/haryana-gk/languages-literature` | Source candidate | Discovered; not audited | Pending | Pending source lookup |
 | `/haryana-gk/medieval-history` | Source candidate | Discovered; not audited | Pending | Pending source lookup |
 | `/haryana-gk/minerals-energy` | Source candidate | Discovered; not audited | Pending | Pending source lookup |
 | `/haryana-gk/modern-history` | Source candidate | Discovered; not audited | Pending | Pending source lookup |
 | `/haryana-gk/music-dance` | Source candidate | Discovered; not audited | Pending | Pending source lookup |
 | `/haryana-gk/national-parks` | Source candidate | Discovered; not audited | Pending | Pending source lookup |
-| `/haryana-gk/panchayati-raj` | Source candidate | Discovered; not audited | Pending | Pending source lookup |
+| `/haryana-gk/panchayati-raj` | Source candidate | Source corrections committed; full fact/schema/render audit pending | Panchayati Raj in Haryana / हरियाणा में पंचायती राज | app/haryana-gk/panchayati-raj/layout.tsx and page.tsx |
 | `/haryana-gk/soil-resources` | Source candidate | Discovered; not audited | Pending | Pending source lookup |
 | `/haryana-gk/sports-awards` | Source candidate | Discovered; not audited | Pending | Pending source lookup |
 | `/haryana-gk/tourism` | Source candidate | Discovered; not audited | Pending | Pending source lookup |
@@ -205,3 +205,10 @@ This is an internal working checklist, not a public page or a claim of completed
 | `/uksssc-exam-syllabus` | Source candidate | Discovered; not audited | Pending | Pending source lookup |
 | `/uksssc-police-constable-syllabus` | Source candidate | Metadata corrected; factual content deferred | UKSSSC Police Constable syllabus | app/uksssc-police-constable-syllabus/layout.tsx |
 | `/uksssc-vdo-syllabus` | Source candidate | Discovered; not audited | Pending | Pending source lookup |
+
+## Manual run — 6 December 2026 (second Haryana GK batch)
+- Five new route-level source corrections: fairs-festivals, judiciary, panchayati-raj, administration, cultural-heritage. Each layout and page inspected and re-read after commit. Distinct titles/descriptions, bilingual official-reference notes, practice directory CTA instead of signup; Panchayati Raj H1 aligned in both languages. Cultural beliefs explicitly distinguished from medical/scientific advice. Existing resource schema retained; full schema and facts not yet verified.
+- GSC evidence from Dec 5 keyword agent: fairs impressions 28→8, judiciary 37→18, panchayati raj 13→26, administration and cultural heritage no matching row; Dec 6 daily report 78 weekly clicks (−49.4%). No fresh independent Windsor query in this manual run. Analytics event issue outside this content batch.
+- Competitor evidence, searched Dec 6 in Hindi/English: https://www.handwrittennotes.store/mind-map/haryana-gk-en/polity (judiciary/administration/local government notes), https://gk24.in/state-exams/haryana/gk/ (local body act notes), https://gkdailyquiz.com/gk/art-and-culture-of-haryana-folk-dances-music-fairs-and-festivals/ (fair/place table), https://gk24.in/gk/haryana/costumes-customs-and-cuisine-of-haryana-exam-notes/ (dress/food), https://suyogacademy.com/notes/haryana/haryana-ki-veshbhusha-abhushan (Hindi dress/jewellery). Suggested queries, not measured volumes. Distinguish fairs from dress/food, judiciary from state legislature, local government from state administration.
+- Official references: https://haryanatourism.gov.in/fair-and-festivals/ ; https://www.highcourtchd.gov.in/index.php/include/hclscc/regular_list.php?mod=history ; https://haryanadp.gov.in/?page_id=1267 ; https://haryanaassembly.gov.in/ ; https://haryanatourism.gov.in/about-us/ . Verified directory/topic context only, not every individual claim. No new unverified counts.
+- Page commits: 64192b465d440e3b6700e85286a695e1f751fa92, 0668d65bd8fb9722e58b7a59c04ab1cde41c44f0, de71c01bf968f76c1993cd0e7104d09ed5ebfc37, 680e2631b399ac9520b67557d52d2e7cd1f52f99, fa8880fcac3fa6c9cb7a4ba09f928b10211c30fd. Previous automatic preview READY at 4f4adff4cbe87c1d41f0721ad045e94211ae5263. New build and rendered checks pending. Public sitemap could not be fetched in web tool; 183 candidate count remains provisional. Continue NEW routes outside Haryana GK next; revisit deferred detailed facts after first breadth pass.
