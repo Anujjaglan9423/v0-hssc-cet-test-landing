@@ -2,6 +2,7 @@
 
 import FooterLinkNavbar from "@/components/footer-link-navbar";
 import FooterLinkFooter from "@/components/footer-link-footer";
+import BatchTwoRevision from "@/components/batch-two-revision";
 import Link from "next/link";
 import { useState } from "react";
 import {
@@ -59,8 +60,8 @@ export default function HaryanaCulturalHeritagePage() {
         {
             questionHindi: "हरियाणा की प्रसिद्ध फुलकारी कला क्या है?",
             questionEnglish: "What is the famous Phulkari art of Haryana?",
-            answerHindi: "फुलकारी हरियाणा की प्रसिद्ध शॉल बनाने की कला है। फुलकारी ओढ़नी में बॉक्स जैसी कढ़ाई होती है और यह घनी कढ़ाई वाली होती है।",
-            answerEnglish: "Phulkari is the famous art of making shawls in Haryana. Phulkari Odhani has box-like embroidery work and has dense embroidery."
+            answerHindi: "फुलकारी कपड़े पर फूलों की कढ़ाई की क्षेत्रीय परंपरा है। फुलकारी ओढ़नी में बॉक्स जैसी कढ़ाई होती है और यह घनी कढ़ाई वाली होती है।",
+            answerEnglish: "Phulkari is a regional floral embroidery tradition practised on cloth, including dupattas and shawls. Phulkari Odhani has box-like embroidery work and has dense embroidery."
         },
         {
             questionHindi: "हरियाणा में महिलाओं द्वारा नाक में पहना जाने वाला आभूषण क्या कहलाता है?",
@@ -125,7 +126,7 @@ export default function HaryanaCulturalHeritagePage() {
         { name: "Angia", nameHindi: "अंगिया", description: "Made of cotton and worn under kameez or suit by women.", descriptionHindi: "सूती कपड़े से बनी और महिलाओं द्वारा कमीज या सूट के नीचे पहनी जाती है।" },
         { name: "Odhani", nameHindi: "ओढ़नी", description: "Worn by women on their head. Corners often decorated with golden laces.", descriptionHindi: "महिलाओं द्वारा सिर पर पहनी जाती है। कोनों को अक्सर सोने के फीतों से सजाया जाता है।" },
         { name: "Chundhri", nameHindi: "छुन्दड़ी", description: "Thin muslin Odhani dyed with red colour on edges and blue in middle.", descriptionHindi: "पतली मलमल की ओढ़नी जिसके किनारे लाल और बीच का भाग नीला होता है।" },
-        { name: "Phulkari", nameHindi: "फुलकारी", description: "Odhani with box like dense embroidery work. Art of making shawl.", descriptionHindi: "बॉक्स जैसी घनी कढ़ाई वाली ओढ़नी। शॉल बनाने की कला।" },
+        { name: "Phulkari", nameHindi: "फुलकारी", description: "Odhani decorated with dense embroidery; a needlework tradition.", descriptionHindi: "घनी कढ़ाई वाली ओढ़नी; सुई से कपड़े की सजावट की परंपरा।" },
         { name: "Daaman", nameHindi: "दामन", description: "Type of Ghagra worn by women. Made of red or black cotton fabric.", descriptionHindi: "महिलाओं द्वारा पहना जाने वाला घाघरा का प्रकार। लाल या काले सूती कपड़े से बना।" },
         { name: "Leh", nameHindi: "लेह", description: "Blue coloured Ghagra embroidered by blue and yellow coloured yarns.", descriptionHindi: "नीले और पीले रंग के धागों से कढ़ाई वाला नीला घाघरा।" },
         { name: "Kairi", nameHindi: "कैरी", description: "Type of Ghagra made of blue khaddar along with red tika work.", descriptionHindi: "नीले खद्दर से बना घाघरा जिसमें लाल टीका काम होता है।" },
@@ -698,6 +699,7 @@ export default function HaryanaCulturalHeritagePage() {
                 </div>
             </section>
 
+            <BatchTwoRevision slug="cultural-heritage" />
             <FooterLinkFooter />
         </div>
     );

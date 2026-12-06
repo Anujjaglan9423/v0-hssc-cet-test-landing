@@ -1,0 +1,20 @@
+import data from "@/lib/batch-two-revision.json"
+
+export default function BatchTwoRevision({ slug }: { slug: keyof typeof data }) {
+  const lesson = data[slug]
+  return (
+    <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6" aria-label="Bilingual source-based revision">
+      <div className="rounded-2xl border bg-card p-5 sm:p-8">
+        <h2 className="text-2xl font-bold text-foreground">{lesson.en}<span lang="hi" className="mt-1 block text-lg">{lesson.hi}</span></h2>
+        <div className="mt-5 space-y-5">
+          {lesson.points.map(([en,hi]) => <div key={en} className="grid gap-4 rounded-xl border p-4 leading-7 md:grid-cols-2"><p lang="en">{en}</p><p lang="hi">{hi}</p></div>)}
+        </div>
+        <h3 className="mt-6 font-semibold">References and related reading / संदर्भ एवं संबंधित अध्ययन</h3>
+        <ul className="mt-2 list-disc space-y-2 pl-5 text-sm leading-6">
+          {lesson.refs.map(([label,href]) => <li key={href}><a href={href} className="break-words text-foreground underline underline-offset-4">{label}</a></li>)}
+        </ul>
+        <p className="mt-4 text-sm text-muted-foreground">Source-linked revision notes; historical figures retain their reference year. Additional legacy details may require further verification. <span lang="hi">स्रोत-आधारित पुनरावृत्ति; ऐतिहासिक आँकड़ों का संदर्भ वर्ष बनाए रखा गया है। अन्य पुराने विवरणों की अतिरिक्त पुष्टि आवश्यक हो सकती है।</span></p>
+      </div>
+    </section>
+  )
+}

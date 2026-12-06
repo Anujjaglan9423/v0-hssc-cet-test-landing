@@ -2,6 +2,7 @@
 
 import FooterLinkNavbar from "@/components/footer-link-navbar";
 import FooterLinkFooter from "@/components/footer-link-footer";
+import BatchTwoRevision from "@/components/batch-two-revision";
 import Link from "next/link";
 import { useState } from "react";
 import {
@@ -49,10 +50,10 @@ export default function HaryanaFamousPersonalitiesPage() {
     // FAQ data bilingual
     const faqs = [
         {
-            questionHindi: "हरियाणा के एकमात्र परमवीर चक्र विजेता कौन हैं?",
-            questionEnglish: "Who is the only Param Vir Chakra awardee from Haryana?",
-            answerHindi: "ब्रिगेडियर होशियार सिंह दहिया हरियाणा के एकमात्र परमवीर चक्र विजेता हैं। उनका जन्म 5 मई, 1937 को सोनीपत जिले के सिसाना गाँव में हुआ था।",
-            answerEnglish: "Brigadier Hoshiar Singh Dahiya is the only Param Vir Chakra awardee from Haryana. He was born on 5th May, 1937 in Sisana village of Sonipat district."
+            questionHindi: "सिसाना में जन्मे परमवीर चक्र विजेता कौन हैं?",
+            questionEnglish: "Which Param Vir Chakra recipient was born in Sisana, Haryana?",
+            answerHindi: "ब्रिगेडियर होशियार सिंह दहिया हरियाणा से संबंधित परमवीर चक्र विजेता हैं। उनका जन्म 5 मई, 1937 को सोनीपत जिले के सिसाना गाँव में हुआ था।",
+            answerEnglish: "Brigadier Hoshiar Singh Dahiya was a Param Vir Chakra recipient associated with Haryana. He was born on 5th May, 1937 in Sisana village of Sonipat district."
         },
         {
             questionHindi: "हरियाणा के 'आधुनिक हरियाणा के शिल्पकार' किसे कहा जाता है?",
@@ -69,10 +70,10 @@ export default function HaryanaFamousPersonalitiesPage() {
         },
 
         {
-            questionHindi: "हरियाणा से भारत रत्न पाने वाले एकमात्र व्यक्ति कौन हैं?",
-            questionEnglish: "Who is the only Bharat Ratna awardee from Haryana?",
-            answerHindi: "गुलजारीलाल नंदा हरियाणा से एकमात्र भारत रत्न पुरस्कार विजेता हैं। उन्हें 24 जुलाई, 1977 को भारत रत्न से सम्मानित किया गया था। वे दो बार कार्यवाहक प्रधानमंत्री भी रहे।",
-            answerEnglish: "Gulzarilal Nanda is the only Bharat Ratna awardee from Haryana. He was honoured with Bharat Ratna on 24th July, 1977. He also served as Acting Prime Minister of India twice."
+            questionHindi: "हरियाणा से जुड़े किस पूर्व कार्यवाहक प्रधानमंत्री को भारत रत्न मिला?",
+            questionEnglish: "Which former acting Prime Minister associated with Haryana received Bharat Ratna?",
+            answerHindi: "प्रधानमंत्री संग्रहालय के अनुसार गुलजारीलाल नंदा का भारत रत्न पुरस्कार वर्ष 1997 है; औपचारिक राजपत्र 1 मार्च 1998 का है। उनका जन्म सियालकोट में हुआ और वे दो बार कार्यवाहक प्रधानमंत्री रहे।",
+            answerEnglish: "The Prime Ministers Museum records Gulzarilal Nanda's Bharat Ratna award year as 1997; the formal Gazette notification is dated 1 March 1998. He was born in Sialkot and served twice as acting Prime Minister."
         },
         {
             questionHindi: "हरियाणा के प्रसिद्ध सम्राट हर्षवर्धन ने कौन से संस्कृत नाटक लिखे?",
@@ -95,8 +96,8 @@ export default function HaryanaFamousPersonalitiesPage() {
         {
             questionHindi: "मिस वर्ल्ड 2017 का खिताब जीतने वाली हरियाणा की बेटी कौन हैं?",
             questionEnglish: "Who is the daughter of Haryana who won the Miss World 2017 title?",
-            answerHindi: "मानुषी छिल्लर ने 2017 में मिस वर्ल्ड का खिताब जीता था। उनका जन्म 14 मई, 1997 को रोहतक जिले में हुआ था। वह 2001 (प्रियंका चोपड़ा) के बाद यह खिताब जीतने वाली पहली भारतीय हैं।",
-            answerEnglish: "Manushi Chhillar won the Miss World title in 2017. She was born on 14th May, 1997 in Rohtak district. She is the first Indian to win this title after Priyanka Chopra in 2001."
+            answerHindi: "मानुषी छिल्लर ने 2017 में मिस वर्ल्ड का खिताब जीता था। उनका जन्म 14 मई, 1997 को रोहतक जिले में हुआ था। वह 2000 (प्रियंका चोपड़ा) के बाद यह खिताब जीतने वाली पहली भारतीय हैं।",
+            answerEnglish: "Manushi Chhillar won the Miss World title in 2017. She was born on 14th May, 1997 in Rohtak district. She is the first Indian to win this title after Priyanka Chopra in 2000."
         }
     ];
 
@@ -112,7 +113,7 @@ export default function HaryanaFamousPersonalitiesPage() {
 
     // Political Personalities
     const politicalPersonalities = [
-        { name: "Gulzarilal Nanda", born: "4th July, 1898 (Sialkot)", achievements: "Bharat Ratna (1977), Acting Prime Minister twice (1964 & 1966), Union Home Minister, elected from Kaithal LS (1967), founded Kurukshetra Development Board (1968)" },
+        { name: "Gulzarilal Nanda", born: "4th July, 1898 (Sialkot)", achievements: "Bharat Ratna (1997 award year; Gazette 1 March 1998), Acting Prime Minister twice (1964 & 1966), Union Home Minister, elected from Kaithal LS (1967), founded Kurukshetra Development Board (1968)" },
         { name: "Sucheta Kripalani", born: "25th June, 1908 (Ambala)", achievements: "First woman Chief Minister of Haryana, Chief Minister of UP (1963), Member of Constituent Assembly (1946), General Secretary of INC (1948-60)" },
         { name: "Chaudhary Bansi Lal", born: "26th August, 1927 (Bhiwani)", achievements: "Architect of Modern Haryana, Iron Man of Haryana, CM of Haryana four times (1968,1972,1986,1996), Defense Minister (1975-77), formed Haryana Vikas Party (1996)" },
         { name: "Chandravati", born: "3rd September, 1928 (Charkhi-Dadri)", achievements: "First woman Lieutenant Governor of India, first woman MP from Haryana, Lt Governor of Puducherry (1990-91), first woman in North India to study Law" },
@@ -143,7 +144,7 @@ export default function HaryanaFamousPersonalitiesPage() {
     const miscellaneousPersonalities = [
         { name: "Kalpana Chawla", born: "17th March, 1962 (Karnal)", achievements: "First woman of Indian origin in space (Columbia spacecraft, 1997), died in Columbia crash (1st Feb, 2003)" },
         { name: "Santosh Yadav", born: "1969 (Rewari)", achievements: "Only Indian woman to conquer Mount Everest twice (May 1992 & May 1993), Padma Shri (2000), Deputy Superintendent in ITBP" },
-        { name: "Manushi Chhillar", born: "14th May, 1997 (Rohtak)", achievements: "Miss World 2017, Femina Miss India 2017, first Indian to win Miss World after Priyanka Chopra (2001)" },
+        { name: "Manushi Chhillar", born: "14th May, 1997 (Rohtak)", achievements: "Miss World 2017, Femina Miss India 2017, first Indian to win Miss World after Priyanka Chopra (2000)" },
         { name: "Shekhar Gupta", achievements: "Chief Editor of The Indian Express, anchored 'Walk the Talk' on NDTV, Padma Bhushan (2009) in journalism" },
         { name: "Magician Samrat Shankar", born: "6th September, 1950 (Sirsa)", achievements: "Famous magician, original name Shiv Kumar Modi, started magic shows from 1974" },
         { name: "Daryao Singh Malik", born: "11th July, 1938 (Panipat)", achievements: "Played comic role of 'Khunda' in first Haryanvi film Chandrawal" }
@@ -354,11 +355,11 @@ export default function HaryanaFamousPersonalitiesPage() {
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div className="bg-card rounded-xl p-4 border">
                                 <h3 className="text-lg font-semibold text-purple-600">🏆 भारत रत्न</h3>
-                                <p className="text-sm text-muted-foreground">गुलजारीलाल नंदा - हरियाणा से एकमात्र भारत रत्न विजेता (1977)</p>
+                                <p className="text-sm text-muted-foreground">गुलजारीलाल नंदा — भारत रत्न (1997 पुरस्कार वर्ष; राजपत्र 1 मार्च 1998)</p>
                             </div>
                             <div className="bg-card rounded-xl p-4 border">
                                 <h3 className="text-lg font-semibold text-purple-600">🎖️ परमवीर चक्र</h3>
-                                <p className="text-sm text-muted-foreground">ब्रिगेडियर होशियार सिंह - हरियाणा के एकमात्र परमवीर चक्र विजेता</p>
+                                <p className="text-sm text-muted-foreground">ब्रिगेडियर होशियार सिंह - हरियाणा से संबंधित परमवीर चक्र विजेता</p>
                             </div>
                             <div className="bg-card rounded-xl p-4 border">
                                 <h3 className="text-lg font-semibold text-purple-600">🚀 अंतरिक्ष यात्री</h3>
@@ -510,6 +511,7 @@ export default function HaryanaFamousPersonalitiesPage() {
                 </div>
             </section>
 
+            <BatchTwoRevision slug="famous-personalities" />
             <FooterLinkFooter />
         </div>
     );

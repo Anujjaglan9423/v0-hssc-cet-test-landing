@@ -2,6 +2,7 @@
 
 import FooterLinkNavbar from "@/components/footer-link-navbar";
 import FooterLinkFooter from "@/components/footer-link-footer";
+import BatchTwoRevision from "@/components/batch-two-revision";
 import Link from "next/link";
 import { useState } from "react";
 import {
@@ -49,20 +50,20 @@ export default function HaryanaJudiciaryPage() {
         {
             questionHindi: "पंजाब और हरियाणा उच्च न्यायालय के पहले मुख्य न्यायाधीश कौन थे?",
             questionEnglish: "Who was the first Chief Justice of Punjab and Haryana High Court?",
-            answerHindi: "न्यायमूर्ति राम लाल पंजाब और हरियाणा उच्च न्यायालय के पहले मुख्य न्यायाधीश थे। पुनर्गठन के बाद 1 नवंबर, 1966 को पहले मुख्य न्यायाधीश न्यायमूर्ति मेहर सिंह थे।",
-            answerEnglish: "Justice Ram Lal was the first Chief Justice of Punjab and Haryana High Court. After reorganisation on 1st November, 1966, the first Chief Justice was Justice Mehar Singh."
+            answerHindi: "न्यायमूर्ति राम लाल पूर्वी पंजाब उच्च न्यायालय के पहले मुख्य न्यायाधीश थे। 1 नवंबर 1966 के पुनर्गठन के समय न्यायमूर्ति मेहर सिंह मुख्य न्यायाधीश थे।",
+            answerEnglish: "Justice Ram Lal was the first Chief Justice of the East Punjab High Court. Justice Mehar Singh was Chief Justice at the 1 November 1966 reorganisation."
         },
         {
             questionHindi: "हरियाणा में पहला स्थायी लोक अदालत कब और कहाँ स्थापित किया गया?",
             questionEnglish: "When and where was the first Permanent Lok Adalat established in Haryana?",
-            answerHindi: "हरियाणा का पहला स्थायी लोक अदालत 7 अगस्त, 1998 को चंडीगढ़ में स्थापित किया गया था।",
-            answerEnglish: "The first Permanent Lok Adalat of Haryana was set up on 7th August, 1998 in Chandigarh."
+            answerHindi: "1998 में पहली स्थायी लोक अदालत का दावा वर्तमान HALSA निर्देशिका से पुष्ट नहीं है। सामान्य लोक अदालत और सार्वजनिक उपयोगिता सेवाओं की स्थायी लोक अदालत अलग हैं।",
+            answerEnglish: "The 1998 first-PLA claim is not confirmed by HALSA's current directory. Distinguish ordinary Lok Adalats from Permanent Lok Adalats for public utility services."
         },
         {
             questionHindi: "हरियाणा में कितने स्थायी लोक अदालत हैं?",
             questionEnglish: "How many Permanent Lok Adalats are there in Haryana?",
-            answerHindi: "हरियाणा में 11 स्थायी लोक अदालत हैं - अंबाला, पंचकूला, रोहतक, हिसार, गुरुग्राम, भिवानी, सिरसा, सोनीपत, रेवाड़ी, करनाल और फरीदाबाद में।",
-            answerEnglish: "There are 11 Permanent Lok Adalats in Haryana - in Ambala, Panchkula, Rohtak, Hisar, Gurugram, Bhiwani, Sirsa, Sonipat, Rewari, Karnal and Faridabad."
+            answerHindi: "HALSA के 2 फरवरी 2026 को अद्यतन PLA/PUS पृष्ठ पर सार्वजनिक उपयोगिता सेवाओं के लिए 15 कार्यरत स्थायी लोक अदालतें और छह अन्य स्थानों पर कैंप अदालतें दर्ज हैं। यह दिनांकित सूची है, प्रत्येक वर्तमान प्रशासनिक जिले की अदालतों की संख्या नहीं।",
+            answerEnglish: "HALSA's PLA/PUS page, updated 2 February 2026, reports 15 functional Permanent Lok Adalats for public utility services and camp courts at six further stations. This directory is dated, not a count of courts in every present administrative district."
         },
         {
             questionHindi: "हरियाणा में पर्यावरण न्यायालय कहाँ-कहाँ स्थापित किए गए हैं?",
@@ -73,14 +74,14 @@ export default function HaryanaJudiciaryPage() {
         {
             questionHindi: "हरियाणा के पहले लोकायुक्त कौन थे?",
             questionEnglish: "Who was the first Lokayukta of Haryana?",
-            answerHindi: "प्रीतम पाल सिंह हरियाणा के पहले लोकायुक्त थे, जिन्हें 2011 में नियुक्त किया गया था।",
-            answerEnglish: "Pritam Pal Singh was the first Lokayukta of Haryana, appointed in 2011."
+            answerHindi: "न्यायमूर्ति प्रीतम पाल ने 2011 से हरियाणा लोकायुक्त का कार्य किया; पहले पदाधिकारी की पुष्टि आधिकारिक नियुक्ति अभिलेख से आवश्यक है।",
+            answerEnglish: "Justice Pritam Pal served as Haryana Lokayukta from 2011; the first-officeholder claim requires an official appointment record."
         },
         {
             questionHindi: "हरियाणा राज्य विधिक सेवा प्राधिकरण का मुख्यालय कहाँ है?",
             questionEnglish: "Where is the headquarters of Haryana State Legal Services Authority?",
-            answerHindi: "हरियाणा राज्य विधिक सेवा प्राधिकरण का मुख्यालय चंडीगढ़ में है।",
-            answerEnglish: "The headquarters of Haryana State Legal Services Authority is in Chandigarh."
+            answerHindi: "हरियाणा राज्य विधिक सेवा प्राधिकरण का मुख्यालय सेक्टर 14, पंचकूला में है।",
+            answerEnglish: "Haryana State Legal Services Authority is based at Institutional Plot 9, Sector 14, Panchkula."
         },
         {
             questionHindi: "हरियाणा पुलिस में सबसे ऊंचा पद कौन सा है?",
@@ -207,7 +208,7 @@ export default function HaryanaJudiciaryPage() {
         {
             name: "Lokayukta",
             nameHindi: "लोकायुक्त",
-            details: "Quasi-judicial institution. Haryana Lokayukta Act passed in 1997 (cancelled in 1999). Haryana Lokayukta Act, 2002 came into force on 27th January, 2002. Tenure: 5 years, appointed by Governor. Pritam Pal Singh was first Lokayukta (2011). Has right to hear complaints against Chief Minister, MLAs, Municipal officials, Panchayati Raj officers, Chancellor/Vice-Chancellor of Universities."
+            details: "Quasi-judicial institution. Haryana Lokayukta Act passed in 1997 (cancelled in 1999). Haryana Lokayukta Act, 2002 came into force on 27th January, 2002. Tenure: 5 years, appointed by Governor. Justice Pritam Pal served from 2011; verify the earliest appointment separately. Has right to hear complaints against Chief Minister, MLAs, Municipal officials, Panchayati Raj officers, Chancellor/Vice-Chancellor of Universities."
         },
         {
             name: "State Vigilance Bureau",
@@ -258,8 +259,8 @@ export default function HaryanaJudiciaryPage() {
     const lokAdalats = {
         titleHindi: "लोक अदालतें",
         titleEnglish: "Lok Adalats",
-        contentHindi: "अनुच्छेद 39(A) को 1976 में 42वें संशोधन के माध्यम से राज्य नीति के निदेशक सिद्धांतों में जोड़ा गया था। इस अनुच्छेद में कमजोर वर्गों के लिए मुफ्त कानूनी सहायता का प्रावधान है। लोक अदालतों को विधिक सेवा प्राधिकरण अधिनियम 1987 के तहत वैधानिक दर्जा दिया गया है। हरियाणा का पहला स्थायी लोक अदालत 7 अगस्त, 1998 को चंडीगढ़ में स्थापित किया गया था। हरियाणा में 11 स्थायी लोक अदालत हैं - अंबाला, पंचकूला, रोहतक, हिसार, गुरुग्राम, भिवानी, सिरसा, सोनीपत, रेवाड़ी, करनाल और फरीदाबाद में। सभी जिलों में लोक अदालतें कार्यरत हैं, जिनमें एक न्यायाधीश, एक अधिवक्ता और एक सामाजिक कार्यकर्ता होते हैं।",
-        contentEnglish: "Article 39(A) has been added in the Directive Principles of State Policy through the 42nd Amendment to the Indian Constitution in 1976. This article has a provision of free legal aid for weaker sections. Lok Adalats are given statutory status under the Legal Services Authorities Act 1987. First Permanent Lok Adalat of Haryana was set up on 7th August, 1998 in Chandigarh. In Haryana, there are 11 permanent Lok Adalats - in Ambala, Panchkula, Rohtak, Hisar, Gurugram, Bhiwani, Sirsa, Sonipat, Rewari, Karnal and Faridabad. In all the districts of Haryana, Lok Adalats are functional which consist of one judge, one advocate and one social worker."
+        contentHindi: "अनुच्छेद 39(A) को 1976 में 42वें संशोधन के माध्यम से राज्य नीति के निदेशक सिद्धांतों में जोड़ा गया था। इस अनुच्छेद में कमजोर वर्गों के लिए मुफ्त कानूनी सहायता का प्रावधान है। लोक अदालतों को विधिक सेवा प्राधिकरण अधिनियम 1987 के तहत वैधानिक दर्जा दिया गया है। 1998 में पहली स्थायी लोक अदालत का दावा वर्तमान HALSA निर्देशिका से पुष्ट नहीं है। सामान्य लोक अदालत और सार्वजनिक उपयोगिता सेवाओं की स्थायी लोक अदालत अलग हैं। HALSA के 2 फरवरी 2026 को अद्यतन PLA/PUS पृष्ठ पर सार्वजनिक उपयोगिता सेवाओं के लिए 15 कार्यरत स्थायी लोक अदालतें और छह अन्य स्थानों पर कैंप अदालतें दर्ज हैं। यह दिनांकित सूची है, प्रत्येक वर्तमान प्रशासनिक जिले की अदालतों की संख्या नहीं। सभी जिलों में लोक अदालतें कार्यरत हैं, जिनमें एक न्यायाधीश, एक अधिवक्ता और एक सामाजिक कार्यकर्ता होते हैं।",
+        contentEnglish: "Article 39(A) has been added in the Directive Principles of State Policy through the 42nd Amendment to the Indian Constitution in 1976. This article has a provision of free legal aid for weaker sections. Lok Adalats are given statutory status under the Legal Services Authorities Act 1987. Ordinary Lok Adalats and Permanent Lok Adalats for public utility services are distinct. HALSA's PLA/PUS page (updated 2 February 2026) records 15 functional permanent Lok Adalats and six camp stations. In all the districts of Haryana, Lok Adalats are functional which consist of one judge, one advocate and one social worker."
     };
 
     // Section 10: Police Administration
@@ -650,8 +651,8 @@ export default function HaryanaJudiciaryPage() {
                             <p className="text-xs text-muted-foreground">{language === "hindi" ? "उच्च न्यायालय न्यायाधीश" : "High Court Judges"}</p>
                         </div>
                         <div className="bg-card rounded-xl p-4 border text-center">
-                            <div className="text-xl font-bold text-indigo-600">11</div>
-                            <p className="text-xs text-muted-foreground">{language === "hindi" ? "स्थायी लोक अदालत" : "Permanent Lok Adalats"}</p>
+                            <div className="text-xl font-bold text-indigo-600">15</div>
+                            <p className="text-xs text-muted-foreground">{language === "hindi" ? "स्थायी लोक अदालतें (HALSA, फरवरी 2026)" : "Functional PLAs (HALSA, Feb 2026)"}</p>
                         </div>
                         <div className="bg-card rounded-xl p-4 border text-center">
                             <div className="text-xl font-bold text-indigo-600">2</div>
@@ -767,6 +768,7 @@ export default function HaryanaJudiciaryPage() {
                 </div>
             </section>
 
+            <BatchTwoRevision slug="judiciary" />
             <FooterLinkFooter />
         </div>
     );

@@ -2,6 +2,7 @@
 
 import FooterLinkNavbar from "@/components/footer-link-navbar";
 import FooterLinkFooter from "@/components/footer-link-footer";
+import BatchTwoRevision from "@/components/batch-two-revision";
 import Link from "next/link";
 import { useState } from "react";
 import {
@@ -125,7 +126,7 @@ export default function ModernHistoryOfHaryanaPage() {
         { date: "605 AD", event: "Harshavardhana became King" },
         { date: "634-635 AD", event: "War between Harsha and Chalukya Naresh Pulakeshin" },
         { date: "805 AD", event: "Prathara Ruler Nagabhatta-II occupied Haryana" },
-        { date: "1009 AD", event: "Mahmud of Ghazni invaded India for the first time" },
+        { date: "1014 CE (Karnal Gazetteer)", event: "Mahmud of Ghazni raided Thanesar; chronologies differ" },
         { date: "1191 AD", event: "Prithviraj Chauhan defeated invaded Mohammad Ghori in Taraori" },
         { date: "1192 AD", event: "For the second time in Taraori, Chauhan's defeat at the hands of Ghori" },
         { date: "1194 AD", event: "Mohammad Ghori invaded Rohtak and targeted the temples here" },
@@ -703,6 +704,7 @@ export default function ModernHistoryOfHaryanaPage() {
                 </div>
             </section>
 
+            <BatchTwoRevision slug="modern-history" />
             <FooterLinkFooter />
         </div>
     );

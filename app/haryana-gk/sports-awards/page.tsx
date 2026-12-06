@@ -2,6 +2,7 @@
 
 import FooterLinkNavbar from "@/components/footer-link-navbar";
 import FooterLinkFooter from "@/components/footer-link-footer";
+import BatchTwoRevision from "@/components/batch-two-revision";
 import Link from "next/link";
 import { useState } from "react";
 import {
@@ -68,10 +69,10 @@ export default function HaryanaSportsPage() {
             answerEnglish: "Vijender Singh Beniwal is the first Olympic medal winning boxer from Haryana. He won a Bronze medal in the 2008 Beijing Olympics."
         },
         {
-            questionHindi: "हरियाणा का एकमात्र परमवीर चक्र विजेता कौन है?",
-            questionEnglish: "Who is the only Param Vir Chakra awardee from Haryana?",
-            answerHindi: "मेजर होशियार सिंह (बाद में ब्रिगेडियर) हरियाणा के एकमात्र परमवीर चक्र विजेता हैं। उनका जन्म सोनीपत जिले के सिसाना गाँव में हुआ था।",
-            answerEnglish: "Major Hoshiar Singh (later Brigadier) is the only Param Vir Chakra awardee from Haryana. He was born in Sisana village of Sonipat district."
+            questionHindi: "सिसाना में जन्मे परमवीर चक्र विजेता कौन थे?",
+            questionEnglish: "Which Param Vir Chakra recipient was born in Sisana, Haryana?",
+            answerHindi: "मेजर होशियार सिंह (बाद में ब्रिगेडियर) हरियाणा से संबंधित परमवीर चक्र विजेता हैं। उनका जन्म सोनीपत जिले के सिसाना गाँव में हुआ था।",
+            answerEnglish: "Major Hoshiar Singh (later Brigadier) was a Param Vir Chakra recipient associated with Haryana. He was born in Sisana village of Sonipat district."
         },
         {
             questionHindi: "ओलंपिक पदक जीतने वाली हरियाणा की पहली महिला पहलवान कौन हैं?",
@@ -88,8 +89,8 @@ export default function HaryanaSportsPage() {
         {
             questionHindi: "हरियाणा राज्य खेल नीति किस वर्ष लागू की गई थी?",
             questionEnglish: "In which year was the Haryana State Sports Policy implemented?",
-            answerHindi: "हरियाणा राज्य खेल नीति 2015 में लागू की गई थी। इस नीति के तहत ओलंपिक स्वर्ण पदक विजेता को 6 करोड़ रुपये का नकद पुरस्कार दिया जाता है।",
-            answerEnglish: "The Haryana State Sports Policy was implemented in 2015. Under this policy, an Olympic Gold medal winner gets a cash prize of 6 crore rupees."
+            answerHindi: "हरियाणा राज्य खेल नीति 2015 में लागू की गई थी। यह ऐतिहासिक नीति है; वर्तमान नकद पुरस्कार के लिए लागू नीति और संशोधन देखें।",
+            answerEnglish: "The Haryana State Sports Policy was implemented in 2015. The 2015 policy is a historical reference; verify the applicable current cash-incentive policy and amendments before quoting an amount."
         },
         {
             questionHindi: "हरियाणा के प्रसिद्ध क्रिकेटर 'हरियाणा हरिकेन' के नाम से कौन जाने जाते हैं?",
@@ -572,7 +573,7 @@ export default function HaryanaSportsPage() {
                         </div>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div className="bg-card rounded-xl p-4 border">
-                                <h3 className="text-lg font-semibold text-emerald-600">{language === "hindi" ? "पुरस्कार राशि" : "Cash Prize"}</h3>
+                                <h3 className="text-lg font-semibold text-emerald-600">{language === "hindi" ? "पुरानी नीति की संदर्भ राशि (वर्तमान पात्रता नहीं)" : "Historical policy figures (not current entitlement)"}</h3>
                                 <ul className="list-disc list-inside text-sm text-muted-foreground space-y-1">
                                     <li>Olympics Gold: ₹6 crore | Silver: ₹4 crore | Bronze: ₹2.5 crore</li>
                                     <li>Asian/Para Asian Games Gold: ₹3 crore | Silver: ₹1.5 crore | Bronze: ₹75 lakh</li>
@@ -725,6 +726,7 @@ export default function HaryanaSportsPage() {
                 </div>
             </section>
 
+            <BatchTwoRevision slug="sports-awards" />
             <FooterLinkFooter />
         </div>
     );

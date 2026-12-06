@@ -2,6 +2,7 @@
 
 import FooterLinkNavbar from "@/components/footer-link-navbar";
 import FooterLinkFooter from "@/components/footer-link-footer";
+import BatchTwoRevision from "@/components/batch-two-revision";
 import Link from "next/link";
 import { useState } from "react";
 import {
@@ -43,10 +44,10 @@ export default function HaryanaArchitectureArtCraftsPage() {
             answerEnglish: "Sheikh Chilli's Tomb, located in Thanesar, Kurukshetra district, is known as the Taj Mahal of Haryana. It is built in marble, red sandstone, bricks, limestone and coloured tiles."
         },
         {
-            questionHindi: "हरियाणा में फुलकारी शॉल कहाँ बुनी जाती है?",
-            questionEnglish: "Where is Phulkari shawl woven in Haryana?",
-            answerHindi: "फुलकारी शॉल ग्रामीण हरियाणा में विशेष रूप से जींद, कैथल, फतेहाबाद और अंबाला जिलों में महिलाओं द्वारा बुनी जाती है। इसका अर्थ है 'फूलों का काम' और यह कश्मीरी शॉल के समान है।",
-            answerEnglish: "Phulkari shawl is woven by women in rural Haryana specially in Jind, Kaithal, Fatehabad and Ambala districts. Its meaning is 'work of flower' and it is similar to Kashmiri shawls."
+            questionHindi: "हरियाणा की फुलकारी कढ़ाई क्या है?",
+            questionEnglish: "What is Phulkari embroidery in Haryana?",
+            answerHindi: "फुलकारी कपड़े पर फूलों की कढ़ाई है। हरियाणा पर्यटन रंगीन फुलकारी दुपट्टे का उल्लेख करता है। यह क्षेत्रीय शिल्प है, केवल शॉल बुनने की तकनीक नहीं।",
+            answerEnglish: "Phulkari is floral embroidery on cloth. Haryana Tourism highlights colourful Phulkari dupattas as a regional craft; embroidery is not the same as weaving a shawl."
         },
         {
             questionHindi: "हरियाणा का सबसे प्राचीन बौद्ध स्तूप कौन सा है?",
@@ -57,8 +58,8 @@ export default function HaryanaArchitectureArtCraftsPage() {
         {
             questionHindi: "हरियाणा का पहला नियोजित शहर कौन सा है?",
             questionEnglish: "Which is the first planned city of Haryana?",
-            answerHindi: "करनाल हरियाणा का पहला शहर है जो पूर्व-नियोजित और आधुनिक तकनीक पर बना है। चंडीगढ़ भारत का पहला नियोजित शहर है, जिसे फ्रांसीसी वास्तुकार ले कोर्बुसीयर द्वारा डिजाइन किया गया था।",
-            answerEnglish: "Karnal is the first city in Haryana which is formed on a pre-planned and modern technique. Chandigarh is the first planned city of India, designed by French architect Le Corbusier."
+            answerHindi: "करनाल में नियोजित शहरी विकास है, लेकिन इसे राज्य का पहला नियोजित शहर बताने का पर्याप्त प्रमाण नहीं मिला। चंडीगढ़ अलग केंद्रशासित प्रदेश और नियोजित राजधानी है।",
+            answerEnglish: "Karnal has planned urban development, but an exclusive first-planned-city ranking has not been established by the cited sources. Chandigarh is a separate Union Territory, designed as a planned capital."
         },
         {
             questionHindi: "सांझी लोक कला क्या है?",
@@ -103,14 +104,14 @@ export default function HaryanaArchitectureArtCraftsPage() {
         {
             period: "British & Modern Architecture",
             periodHindi: "ब्रिटिश एवं आधुनिक वास्तुकला",
-            features: "Karnal first pre-planned city. Chandigarh designed by Le Corbusier. Open Hand Monument by Le Corbusier. Birla Temple (Gita Mandir) in Kurukshetra (1952).",
+            features: "Karnal has planned urban development; an exclusive first-city claim needs evidence. Chandigarh designed by Le Corbusier. Open Hand Monument by Le Corbusier. Birla Temple (Gita Mandir) in Kurukshetra (1952).",
             featuresHindi: "करनाल पहला पूर्व-नियोजित शहर। चंडीगढ़ ले कोर्बुसीयर द्वारा डिजाइन किया गया। ओपन हैंड मॉन्यूमेंट ले कोर्बुसीयर द्वारा। कुरुक्षेत्र में बिरला मंदिर (गीता मंदिर) 1952 में।"
         }
     ];
 
     // Famous Buildings Data
     const famousBuildings = [
-        { name: "Chaneti Stupa", location: "Yamunanagar", period: "Ashoka Period", features: "20m height, baked bricks, spherical structure, Akbari style" },
+        { name: "Chaneti Stupa", location: "Yamunanagar", period: "Ashoka Period", features: "Brick Buddhist stupa, approximately 8 m high according to Yamunanagar district; not an Akbari-style monument" },
         { name: "Gujri Mahal", location: "Hisar", period: "1354 AD", features: "Built by Feroz Shah Tughlaq for Gujri Rani, black stone" },
         { name: "Jal Mahal", location: "Narnaul, Mahendragarh", period: "1591 AD", features: "Shah Quli Khan, red & yellow sandstone, Akbari style" },
         { name: "Rang Mahal", location: "Buria, Yamunanagar", period: "1630 AD", features: "Three-storeyed, no wood used, beautiful paintings" },
@@ -165,91 +166,91 @@ export default function HaryanaArchitectureArtCraftsPage() {
             nameHindi: "फुलकारी शॉल",
             meaning: "Work of flower",
             locations: "Jind, Kaithal, Fatehabad, Ambala",
-            features: "Similar to Kashmiri shawls, embroidered with birds, animals, flowers, human figures"
+            features: "Similar to Kashmiri shawls, embroidered with birds, animals, flowers, human figures", featuresHindi: "पक्षी, पशु, फूल और मानव आकृतियों की कढ़ाई"
         },
         {
             name: "Bagh Shawl",
             nameHindi: "बाग शॉल",
             meaning: "Garden",
             locations: "Haryana",
-            features: "Intricate embroidery, geometric patterns, green colour cloth, designs of elephants, houses, crops, sun, moon"
+            features: "Intricate embroidery, geometric patterns, green colour cloth, designs of elephants, houses, crops, sun, moon", featuresHindi: "जटिल कढ़ाई, ज्यामितीय आकृतियाँ, हरा कपड़ा तथा हाथी, घर, फसल, सूर्य और चंद्रमा के चित्र"
         },
         {
             name: "Chope Shawl",
             nameHindi: "चोप शॉल",
             meaning: "-",
             locations: "Haryana",
-            features: "Simple design, gifted to newly married bride by maternal grandmother"
+            features: "Simple design, gifted to newly married bride by maternal grandmother", featuresHindi: "सरल डिजाइन, विवाह में नानी द्वारा दुल्हन को भेंट देने की परंपरा"
         },
         {
             name: "Darshan Dwar Shawl",
             nameHindi: "दर्शन द्वार शॉल",
             meaning: "Gateway to the divine",
             locations: "Haryana",
-            features: "Religious shawl, gifted to temples, bands of wheat design, five colours border"
+            features: "Religious shawl, gifted to temples, bands of wheat design, five colours border", featuresHindi: "धार्मिक ओढ़नी, मंदिर में भेंट, गेहूँ की आकृतियाँ और पाँच रंगों का किनारा"
         },
         {
             name: "Punja Durries",
             nameHindi: "पुंजा दरी",
             meaning: "-",
             locations: "Panipat (City of Weavers)",
-            features: "Geometric designs, stripes, check boards, squares, bird and animal figures"
+            features: "Geometric designs, stripes, check boards, squares, bird and animal figures", featuresHindi: "ज्यामितीय डिजाइन, धारियाँ, चौखाने, पक्षी और पशु आकृतियाँ"
         },
         {
             name: "Juttis (Leather Craft)",
             nameHindi: "जूतियाँ (चमड़ा शिल्प)",
             meaning: "-",
             locations: "Rewari, Jhajjar, Karnal, Hisar (Zari Juttis), Rohtak (leather work)",
-            features: "Copper, silver and silk threads, mirrors, beads"
+            features: "Copper, silver and silk threads, mirrors, beads", featuresHindi: "ताँबे, चाँदी और रेशम के धागे, शीशे और मनके"
         },
         {
             name: "Metal Work (Brass)",
             nameHindi: "धातु शिल्प (पीतल)",
             meaning: "-",
             locations: "Gurugram, Rewari",
-            features: "Kitchen utensils, bride's wedding gifts"
+            features: "Kitchen utensils, bride's wedding gifts", featuresHindi: "रसोई के बर्तन और विवाह में दुल्हन को दिए जाने वाले उपहार"
         },
         {
             name: "Lac Bangles",
             nameHindi: "लाख की चूड़ियाँ",
             meaning: "-",
             locations: "Mahendragarh",
-            features: "Filigree work, decorative work"
+            features: "Filigree work, decorative work", featuresHindi: "महीन तार जैसी सजावट और अलंकरण"
         },
         {
             name: "Pidi (Footstool Craft)",
             nameHindi: "पीढ़ी",
             meaning: "Low stool",
             locations: "Sonipat",
-            features: "Pacchisi design, Giani Chor ka Chatta design"
+            features: "Pacchisi design, Giani Chor ka Chatta design", featuresHindi: "पच्चीसी तथा ज्ञानी चोर का छत्ता जैसे पारंपरिक डिजाइन"
         },
         {
             name: "Mudhas (Round Stools)",
             nameHindi: "मुड़हा",
             meaning: "-",
             locations: "Farrukhnagar",
-            features: "Made of sarkandas (reed)"
+            features: "Made of sarkandas (reed)", featuresHindi: "सरकंडे से बनाया जाता है"
         },
         {
             name: "Pottery",
             nameHindi: "मिट्टी के बर्तन",
             meaning: "-",
             locations: "Rewari, Jhajjar, Pinjore, Bahadurgarh, Rohtak",
-            features: "Surahi (slim-necked pitcher) in Jhajjar, terracotta items"
+            features: "Surahi (slim-necked pitcher) in Jhajjar, terracotta items", featuresHindi: "झज्जर की सुराही और पकी मिट्टी की वस्तुएँ"
         },
         {
             name: "Wood Craft",
             nameHindi: "लकड़ी शिल्प",
             meaning: "-",
             locations: "Bhiwani, Mahendragarh, Rohtak, Panchkula",
-            features: "Kundaladar Pakkhi (hand fans), bamboo curtains, Changeri craft"
+            features: "Kundaladar Pakkhi (hand fans), bamboo curtains, Changeri craft", featuresHindi: "कुंडलदार पक्खी (हाथ के पंखे), बाँस के पर्दे और चंगेरी शिल्प"
         },
         {
             name: "Toy Making",
             nameHindi: "खिलौने बनाना",
             meaning: "-",
             locations: "Gurugram, Faridabad",
-            features: "Bright coloured wooden dolls, Babushka dolls, lacquer dolls, string puppets"
+            features: "Bright coloured wooden dolls, Babushka dolls, lacquer dolls, string puppets", featuresHindi: "रंगीन लकड़ी की गुड़िया, बाबुश्का गुड़िया, लाख की गुड़िया और धागे की कठपुतलियाँ"
         }
     ];
 
@@ -489,7 +490,7 @@ export default function HaryanaArchitectureArtCraftsPage() {
                                 <div key={idx} className="bg-card rounded-xl p-4 border hover:shadow-md transition-all">
                                     <h3 className="text-lg font-semibold text-green-600">{language === "hindi" ? craft.nameHindi : craft.name}</h3>
                                     <p className="text-xs text-muted-foreground">{craft.locations}</p>
-                                    <p className="text-sm text-muted-foreground mt-1">{language === "hindi" ? craft.features : craft.features}</p>
+                                    <p className="text-sm text-muted-foreground mt-1">{language === "hindi" ? craft.featuresHindi : craft.features}</p>
                                 </div>
                             ))}
                         </div>
@@ -656,6 +657,7 @@ export default function HaryanaArchitectureArtCraftsPage() {
                 </div>
             </section>
 
+            <BatchTwoRevision slug="art-crafts" />
             <FooterLinkFooter />
         </div>
     );

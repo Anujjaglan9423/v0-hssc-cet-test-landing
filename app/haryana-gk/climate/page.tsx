@@ -2,6 +2,7 @@
 
 import FooterLinkNavbar from "@/components/footer-link-navbar";
 import FooterLinkFooter from "@/components/footer-link-footer";
+import BatchTwoRevision from "@/components/batch-two-revision";
 import Link from "next/link";
 import { useState } from "react";
 import {
@@ -46,8 +47,8 @@ export default function ClimateOfHaryanaPage() {
         {
             questionHindi: "हरियाणा का सबसे गर्म जिला कौन सा है?",
             questionEnglish: "Which is the hottest district of Haryana?",
-            answerHindi: "हरियाणा का सबसे गर्म जिला हिसार है। यहाँ गर्मियों में तापमान 46°C तक पहुँच जाता है।",
-            answerEnglish: "Hisar is the hottest district of Haryana. The temperature here reaches up to 46°C during summers."
+            answerHindi: "हिसार में गर्मियों में तीव्र गर्मी होती है; सबसे गर्म जिले के क्रम के लिए निर्धारित अवधि और समान मौसम माप चाहिए।",
+            answerEnglish: "Hisar experiences severe summer heat; a hottest-district ranking requires a specified period and comparable meteorological observations."
         },
         {
             questionHindi: "हरियाणा का चेरापूंजी किसे कहा जाता है?",
@@ -58,14 +59,14 @@ export default function ClimateOfHaryanaPage() {
         {
             questionHindi: "हरियाणा में सबसे अधिक वर्षा कहाँ होती है?",
             questionEnglish: "Where does the highest rainfall occur in Haryana?",
-            answerHindi: "हरियाणा के उत्तर-पूर्वी भाग में सबसे अधिक वर्षा होती है। अंबाला राज्य में सबसे अधिक वर्षा प्राप्त करता है।",
-            answerEnglish: "The North-Eastern part of Haryana receives the highest rainfall. Ambala receives the highest rainfall in the state."
+            answerHindi: "हरियाणा के उत्तर-पूर्वी भाग में सबसे अधिक वर्षा होती है। जिला क्रम संदर्भ अवधि और आँकड़ों पर निर्भर है।",
+            answerEnglish: "The North-Eastern part of Haryana receives the highest rainfall. The district ranking varies with the reference period and dataset."
         },
         {
             questionHindi: "हरियाणा में सबसे कम वर्षा कहाँ होती है?",
             questionEnglish: "Where does the lowest rainfall occur in Haryana?",
-            answerHindi: "हरियाणा के दक्षिण-पश्चिमी भाग में सबसे कम वर्षा होती है। सिरसा जिला राज्य में सबसे कम वर्षा प्राप्त करता है।",
-            answerEnglish: "The South-Western part of Haryana receives the lowest rainfall. Sirsa district receives the least rainfall in the state."
+            answerHindi: "हरियाणा के दक्षिण-पश्चिमी भाग में सबसे कम वर्षा होती है। जिला क्रम संदर्भ अवधि और आँकड़ों पर निर्भर है।",
+            answerEnglish: "The South-Western part of Haryana receives the lowest rainfall. The district ranking varies with the reference period and dataset."
         },
         {
             questionHindi: "हरियाणा में लू क्या है?",
@@ -123,8 +124,8 @@ export default function ClimateOfHaryanaPage() {
     const summerSeason = {
         titleHindi: "1. ग्रीष्म ऋतु (Summer Season)",
         titleEnglish: "1. Summer Season",
-        contentHindi: "राज्य में ग्रीष्म ऋतु अप्रैल से जून के अंत तक रहती है। इस ऋतु में औसत तापमान लगभग 35°C होता है। राज्य में सबसे अधिक तापमान केवल मई-जून में दर्ज किया जाता है। इस ऋतु में राज्य में अंबाला में 40°C और हिसार में 46°C तापमान दर्ज किया जाता है। हिसार राज्य का सबसे गर्म जिला है। यह ऋतु आम तौर पर शुष्क होती है अर्थात आर्द्रता बहुत कम होती है। इस ऋतु में उच्च तापमान के कारण, राज्य में धूल भरी आंधी या लू चलती है, जो गर्म, शुष्क और तेज़ हवा होती है। यह आंधी राज्य के दक्षिण और दक्षिण-पश्चिम में चलती है। लू आम तौर पर गर्मियों में उत्तर भारत में चलती है। लू या आंधी फसलों की नमी को सोख लेती है, जिससे फसलों को नुकसान होता है। यह आंधी मानव स्वास्थ्य को भी प्रभावित करती है क्योंकि यह निर्जलीकरण (शरीर में पानी की कमी) और बुखार का कारण बनती है।",
-        contentEnglish: "The summer season in the state starts from April to the end of June. The average temperature in this season is around 35°C. The highest temperature in the state is recorded only in May-June. This season records a temperature of 40°C in Ambala and 46°C in Hisar in the state. Hisar is the hottest district of the state. This season is generally dry i.e. humidity is very low. Due to high temperature in this season, dust storm or Loo blows in the state, which is hot, dry and strong wind. This storm blows in the South and South-West of the state. Loo normally blows in North India during summers. Loo or storm absorbs the moisture of the crops, causing damaging of crops. This storm also affects human health as it causes dehydration (lack of water in the body) and fever."
+        contentHindi: "राज्य में ग्रीष्म ऋतु अप्रैल से जून के अंत तक रहती है। इस ऋतु में औसत तापमान लगभग 35°C होता है। राज्य में उच्चतम ग्रीष्म तापमान सामान्यतः मई-जून के आसपास दर्ज होता है। इस ऋतु में राज्य में अंबाला में 40°C और हिसार में 46°C तापमान दर्ज किया जाता है। हिसार में तीव्र ग्रीष्मकालीन गर्मी होती है; जिला क्रम हेतु वर्षवार आँकड़े आवश्यक हैं। यह ऋतु आम तौर पर शुष्क होती है अर्थात आर्द्रता बहुत कम होती है। इस ऋतु में उच्च तापमान के कारण, राज्य में धूल भरी आंधी या लू चलती है, जो गर्म, शुष्क और तेज़ हवा होती है। यह आंधी राज्य के दक्षिण और दक्षिण-पश्चिम में चलती है। लू आम तौर पर गर्मियों में उत्तर भारत में चलती है। लू या आंधी फसलों की नमी को सोख लेती है, जिससे फसलों को नुकसान होता है। यह आंधी मानव स्वास्थ्य को भी प्रभावित करती है क्योंकि यह निर्जलीकरण (शरीर में पानी की कमी) और बुखार का कारण बनती है।",
+        contentEnglish: "The summer season in the state starts from April to the end of June. The average temperature in this season is around 35°C. Peak summer temperatures typically occur around May and June. This season records a temperature of 40°C in Ambala and 46°C in Hisar in the state. Hisar experiences severe summer heat; rankings require a dated dataset. This season is generally dry i.e. humidity is very low. Due to high temperature in this season, dust storm or Loo blows in the state, which is hot, dry and strong wind. This storm blows in the South and South-West of the state. Loo normally blows in North India during summers. Loo or storm absorbs the moisture of the crops, causing damaging of crops. This storm also affects human health as it causes dehydration (lack of water in the body) and fever."
     };
 
     const winterSeason = {
@@ -364,7 +365,7 @@ export default function ClimateOfHaryanaPage() {
                         </div>
                         <div className="bg-card rounded-xl p-5 border text-center">
                             <div className="text-3xl font-bold text-primary mb-2">46°C</div>
-                            <p className="text-sm text-muted-foreground">{language === "hindi" ? "हिसार (सबसे गर्म जिला)" : "Hisar (Hottest District)"}</p>
+                            <p className="text-sm text-muted-foreground">{language === "hindi" ? "हिसार (ग्रीष्म तापमान का उदाहरण)" : "Hisar (summer temperature example)"}</p>
                         </div>
                         <div className="bg-card rounded-xl p-5 border text-center">
                             <div className="text-3xl font-bold text-primary mb-2">110 सेमी</div>
@@ -468,6 +469,7 @@ export default function ClimateOfHaryanaPage() {
                 </div>
             </section>
 
+            <BatchTwoRevision slug="climate" />
             <FooterLinkFooter />
         </div>
     );

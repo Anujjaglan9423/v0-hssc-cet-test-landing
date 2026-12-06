@@ -2,6 +2,7 @@
 
 import FooterLinkNavbar from "@/components/footer-link-navbar";
 import FooterLinkFooter from "@/components/footer-link-footer";
+import BatchTwoRevision from "@/components/batch-two-revision";
 import Link from "next/link";
 import { useState } from "react";
 import {
@@ -81,8 +82,8 @@ export default function HaryanaMusicDancePage() {
         {
             questionHindi: "हरियाणा में स्वांग मंचन की शुरुआत कब हुई?",
             questionEnglish: "When did Swang theatre begin in Haryana?",
-            answerHindi: "हरियाणा में स्वांग परंपरा 1730 ईस्वी में शुरू हुई। मेरठ के किशनलाल भाट को पहला स्वांगी माना जाता है। स्वांग मंचन के लिए इकतारा, खरताल, ढोलक, सारंगी, हारमोनियम, खंजरी, चिमटा, डेरू, दफ आदि वाद्य यंत्रों का उपयोग किया जाता है।",
-            answerEnglish: "The Swang tradition began in Haryana in 1730 AD. Kishanlal Bhaat of Meerut is considered as the first Swangi. Musical instruments such as iktara, khartal, dholak, sarangi, harmonium, khanjari, chimta, deru, daph are used to perform swang."
+            answerHindi: "स्वांग एक ऐतिहासिक लोकनाट्य परंपरा है; 1730 और किशनलाल भाट से जुड़ा आरंभ पारंपरिक श्रेय है, जिसकी दिनांकित स्रोत से पुष्टि चाहिए। स्वांग मंचन के लिए इकतारा, खरताल, ढोलक, सारंगी, हारमोनियम, खंजरी, चिमटा, डेरू, दफ आदि वाद्य यंत्रों का उपयोग किया जाता है।",
+            answerEnglish: "Swang is a historical folk-theatre tradition; 1730 and Kishanlal Bhaat are traditional attributions requiring a dated historical source. Musical instruments such as iktara, khartal, dholak, sarangi, harmonium, khanjari, chimta, deru, daph are used to perform swang."
         },
         {
             questionHindi: "हरियाणा में कितने प्रकार के लोक वाद्य यंत्र प्रचलित हैं?",
@@ -217,8 +218,8 @@ export default function HaryanaMusicDancePage() {
 
     // Swang Theatre
     const swangInfo = {
-        origin: "Swang tradition began in Haryana in 1730 AD. First Swangi - Kishanlal Bhaat of Meerut",
-        originHindi: "हरियाणा में स्वांग परंपरा 1730 ईस्वी में शुरू हुई। पहले स्वांगी - मेरठ के किशनलाल भाट",
+        origin: "Traditional attribution: Kishanlal Bhaat of Meerut, often associated with 1730; precise origin unverified",
+        originHindi: "पारंपरिक श्रेय: मेरठ के किशनलाल भाट, प्रायः 1730 से जुड़े; सटीक आरंभ अपुष्ट",
         features: "Themes: morality, folk tales, inspiring personalities, Indian mythology. Performed on wooden platform (3m²). Begins with Gugga dance. No loudspeakers. Imitation/mimicry important (Nakali)",
         featuresHindi: "विषय: नैतिकता, लोक कथाएँ, प्रेरणादायक व्यक्तित्व, भारतीय पौराणिक कथाएँ। लकड़ी के मंच (3m²) पर प्रदर्शन। गुग्गा नृत्य से शुरू। लाउडस्पीकर का उपयोग नहीं। अनुकरण/नकल महत्वपूर्ण (नकली)",
         instruments: "Iktara, khartal, dholak, sarangi, harmonium, khanjari, chimta, deru, daph",
@@ -226,7 +227,7 @@ export default function HaryanaMusicDancePage() {
     };
 
     const famousSwangis = [
-        { name: "Kishanlal Bhaat", contribution: "First Swangi (1730 AD). Famous swangs: Heer-Ranjha, Laila-Majnu, Nautanki" },
+        { name: "Kishanlal Bhaat", contribution: "Traditionally associated with early Swang (1730 attribution). Famous swangs: Heer-Ranjha, Laila-Majnu, Nautanki" },
         { name: "Pandit Lakhmi Chand", contribution: "Swang Samrat, Surya Kavi, Shakespeare of Haryana. Works: Raja Bhoj, Chandra Kiran, Gyani Chor, Heer-Ranjha" },
         { name: "Netaram", contribution: "His play 'Seela Sethani' considered first successful swang of Haryana (19th century)" },
         { name: "Pt Deepchand", contribution: "From Khandwa, Sonipat. Given title 'Rai Sahab' by British. Works: Sorath, Gyani Chor, Nal-Damyanti" },
@@ -533,7 +534,7 @@ export default function HaryanaMusicDancePage() {
                         </div>
                         <div className="bg-card rounded-xl p-5 border text-center">
                             <div className="text-3xl font-bold text-purple-600 mb-2">1730</div>
-                            <p className="text-sm text-muted-foreground">{language === "hindi" ? "स्वांग की शुरुआत" : "Swang Beginning"}</p>
+                            <p className="text-sm text-muted-foreground">{language === "hindi" ? "स्वांग का परंपरागत वर्ष (अपुष्ट)" : "Traditional Swang date (unverified)"}</p>
                         </div>
                         <div className="bg-card rounded-xl p-5 border text-center">
                             <div className="text-3xl font-bold text-purple-600 mb-2">1478</div>
@@ -645,6 +646,7 @@ export default function HaryanaMusicDancePage() {
                 </div>
             </section>
 
+            <BatchTwoRevision slug="music-dance" />
             <FooterLinkFooter />
         </div>
     );

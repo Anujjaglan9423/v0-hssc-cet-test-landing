@@ -2,6 +2,7 @@
 
 import FooterLinkNavbar from "@/components/footer-link-navbar";
 import FooterLinkFooter from "@/components/footer-link-footer";
+import BatchTwoRevision from "@/components/batch-two-revision";
 import Link from "next/link";
 import { useState } from "react";
 import {
@@ -44,32 +45,32 @@ export default function AncientHistoryOfHaryanaPage() {
         {
             questionHindi: "हरियाणा में मानव अस्तित्व का सबसे पुराना प्रमाण क्या है?",
             questionEnglish: "What is the oldest evidence of human existence in Haryana?",
-            answerHindi: "गाय एलकॉक पिलग्रिम को पिंजौर से एक खोपड़ी मिली जिससे साबित हुआ कि लगभग 15 मिलियन वर्ष पहले, हरियाणा में आदिम मानव थे।",
-            answerEnglish: "Guy Ellcock Pilgrim found a skull from Pinjore which proved that about 15 million years ago, there were primitive human beings in Haryana."
+            answerHindi: "शिवालिक के प्राचीन प्राइमेट जीवाश्म पुराजीव विज्ञान के लिए महत्वपूर्ण हैं, लेकिन उनसे 15 मिलियन वर्ष पहले मानव उपस्थिति सिद्ध नहीं होती।",
+            answerEnglish: "Early primate fossils from the Shivaliks are relevant to palaeontology, but they do not establish the presence of humans 15 million years ago."
         },
         {
             questionHindi: "हरियाणा में सिंधु घाटी सभ्यता का सबसे बड़ा स्थल कौन सा है?",
             questionEnglish: "Which is the largest Indus Valley Civilisation site in Haryana?",
-            answerHindi: "हिसार जिले में राखीगढ़ी हरियाणा का सबसे बड़ा सिंधु घाटी सभ्यता स्थल है, जो 350 हेक्टेयर क्षेत्र में फैला है।",
-            answerEnglish: "Rakhigarhi in Hisar district is the largest Indus Valley Civilisation site in Haryana, spread over an area of 350 hectares."
+            answerHindi: "हिसार का राखीगढ़ी प्रमुख हड़प्पा स्थल है। हिसार जिला प्रशासन की स्थल-परिचय सूची 224 हेक्टेयर बताती है; अन्य सर्वेक्षणों की सीमाएँ अलग हो सकती हैं।",
+            answerEnglish: "Rakhigarhi in Hisar is a major Harappan site. The district's site profile gives 224 hectares; other surveys may use different boundaries."
         },
         {
             questionHindi: "हरियाणा में पहली पुरातात्विक खुदाई कहाँ की गई थी?",
             questionEnglish: "Where was the first archaeological excavation done in Haryana?",
-            answerHindi: "हरियाणा में पहली पुरातात्विक खुदाई डी.डी. स्नूपर ने 1921-22 में राजा कर्ण के किले के पास एक टीले पर की थी।",
-            answerEnglish: "The first archaeological excavation in Haryana was done by D.D. Snooper in 1921-22 on a mound near the fort of King Karna."
+            answerHindi: "राजा कर्ण के किले के निकट टीले से प्रारंभिक खुदाई का संबंध बताया जाता है। पहली खुदाई और खुदाईकर्ता की पुष्टि मूल रिपोर्ट से आवश्यक है।",
+            answerEnglish: "Early excavation work is associated with the mound near the fort of King Karna. The exact first excavation and attribution require an original excavation report."
         },
         {
             questionHindi: "कुरुक्षेत्र का प्राचीन नाम क्या है?",
             questionEnglish: "What is the ancient name of Kurukshetra?",
-            answerHindi: "कुरुक्षेत्र का प्राचीन नाम स्थानीश्वर (थानेसर) था। यह पुष्यभूति (वर्धन) वंश की राजधानी थी।",
-            answerEnglish: "The ancient name of Kurukshetra was Sthanishvara (Thanesar). It was the capital of the Pushyabhuti (Vardhana) dynasty."
+            answerHindi: "स्थानीश्वर (थानेसर) कुरुक्षेत्र क्षेत्र का ऐतिहासिक नगर है और पुष्यभूति (वर्धन) वंश की राजधानी था।",
+            answerEnglish: "Sthanishvara (Thanesar) is a historic town in the Kurukshetra region and was a capital of the Pushyabhuti (Vardhana) dynasty."
         },
         {
             questionHindi: "हरियाणा में आर्यों का पहला राजा कौन था?",
             questionEnglish: "Who was the first king of Aryans in Haryana?",
-            answerHindi: "ऋग्वैदिक काल (1500-1000 ईसा पूर्व) के दौरान, आर्यों का पहला राजा मनु वैवस्वत था। उनके पुत्र सुधुमन और शर्याति हरियाणा से संबंधित थे।",
-            answerEnglish: "During the Rigvedic period (1500-1000 BC), the first king of Aryans was Mainu Vaivasvata. His sons Sudhuman and Sharyati were related to Haryana."
+            answerHindi: "वैवस्वत मनु धार्मिक और वंशावली परंपरा के पात्र हैं; उन्हें हरियाणा का प्रथम आर्य राजा सिद्ध करने वाला पुरातात्विक अभिलेख उपलब्ध नहीं है।",
+            answerEnglish: "Vaivasvata Manu belongs to religious and genealogical tradition; an archaeological record establishing him as Haryana's first Aryan king has not been identified."
         },
         {
             questionHindi: "पानीपत का प्राचीन नाम क्या है?",
@@ -80,8 +81,8 @@ export default function AncientHistoryOfHaryanaPage() {
         {
             questionHindi: "अग्रोहा शहर की स्थापना किसने की थी?",
             questionEnglish: "Who founded the city of Agroha?",
-            answerHindi: "प्राचीन अग्रोहा शहर की स्थापना महाराजा अग्रसेन ने की थी, जो अग्रवाल समुदाय के आदि पुरुष थे। अग्रवाल समुदाय अग्रोहा को अपना मूल स्थान मानता है।",
-            answerEnglish: "The ancient Agroha city was founded by Maharaja Agrasen, the primitive man of Agarwal community (Agar). The Agarwal community considers Agroha as their place of origin."
+            answerHindi: "अग्रोहा का पारंपरिक संबंध महाराजा अग्रसेन से है, जिन्हें अग्रवाल समुदाय अपना पूर्वज मानता है। अग्रवाल समुदाय अग्रोहा को अपना मूल स्थान मानता है।",
+            answerEnglish: "Agroha is traditionally associated with Maharaja Agrasen, regarded by the Agarwal community as an ancestral figure. The Agarwal community considers Agroha as their place of origin."
         },
         {
             questionHindi: "हर्ष के काल में हरियाणा का दौरा करने वाला चीनी यात्री कौन था?",
@@ -114,8 +115,8 @@ export default function AncientHistoryOfHaryanaPage() {
             titleEnglish: "Archaeological Sources",
             firstExplorerHindi: "सर अलेक्जेंडर कनिंघम (भारतीय पुरातत्व के जनक) ने 1862 ईस्वी में हरियाणा का दौरा किया।",
             firstExplorerEnglish: "Sir Alexander Cunningham (Father of Indian Archaeology) visited Haryana in 1862 AD.",
-            firstExcavationHindi: "पहली पुरातात्विक खुदाई डी.डी. स्नूपर ने 1921-22 में राजा कर्ण के किले के पास की थी।",
-            firstExcavationEnglish: "First archaeological excavation was done by D.D. Snooper in 1921-22 near fort of King Karna.",
+            firstExcavationHindi: "राजा कर्ण के किले के निकट प्रारंभिक खुदाई का उल्लेख मिलता है; पहली खुदाई का वर्ष और खुदाईकर्ता मूल अभिलेख से सत्यापित करें।",
+            firstExcavationEnglish: "Early excavation is reported near the fort of King Karna; confirm the first season and excavator against an original report.",
             keySitesHindi: "बनावली, दौलतपुर, भगवानपुर, अग्रोहा, कुनाल, राखीगढ़ी, मिताथल, सिसवाल, बालू, फरमाना, गिरावड़",
             keySitesEnglish: "Banawali, Daulatpur, Bhagwanpur, Agroha, Kunal, Rakhigarhi, Mitathal, Siswal, Balu, Farmana, Giravad"
         }
@@ -145,7 +146,7 @@ export default function AncientHistoryOfHaryanaPage() {
 
     // Indus Valley Sites - Bilingual
     const indusValleySites = [
-        { name: "राखीगढ़ी", nameEn: "Rakhigarhi", location: "हिसार", locationEn: "Hisar", highlightsHindi: "हरियाणा में सबसे बड़ा सिंधु स्थल (350 हेक्टेयर)। सबसे पुराना हड़प्पा स्थल। पूर्व-हड़प्पा और परिपक्व हड़प्पा साक्ष्य। सोने-चांदी से सजा कांस्य बर्तन।", highlightsEnglish: "Largest Indus Valley site in Haryana (350 hectares). Oldest Harappan site. Pre-Harappan and mature Harappan evidences. Bronze pot decorated with gold and silver." },
+        { name: "राखीगढ़ी", nameEn: "Rakhigarhi", location: "हिसार", locationEn: "Hisar", highlightsHindi: "प्रमुख हड़प्पा स्थल (हिसार जिला परिचय: 224 हेक्टेयर)। पूर्व-हड़प्पा और परिपक्व हड़प्पा साक्ष्य। सोने-चांदी से सजा कांस्य बर्तन।", highlightsEnglish: "Major Harappan site (Hisar district profile: 224 hectares). Pre-Harappan and mature Harappan evidences. Bronze pot decorated with gold and silver." },
         { name: "बनावली", nameEn: "Banawali", location: "फतेहाबाद", locationEn: "Fatehabad", highlightsHindi: "शतरंज की बिसात पैटर्न पर बसा शहर। मिट्टी का हल का खिलौना, पहली मातृदेवी मूर्ति, अग्नि वेदियां। कोई जल निकासी व्यवस्था नहीं।", highlightsEnglish: "City planned on chess board pattern. Clay toy plough, first mother goddess terracotta figurine, fire altars. No drainage system." },
         { name: "मिताथल", nameEn: "Mitathal", location: "भिवानी", locationEn: "Bhiwani", highlightsHindi: "तीन संस्कृतियाँ - प्रारंभिक, परिपक्व और उत्तर हड़प्पा। गुप्त और कुषाण सिक्के मिले। तुस्क पिन, तांबे के हापून।", highlightsEnglish: "Three cultures - Early, Mature and Late Harappan. Gupta and Kushana coins found. Tusk pins, copper harpoons." },
         { name: "भगवानपुरा", nameEn: "Bhagwanpura", location: "कुरुक्षेत्र", locationEn: "Kurukshetra", highlightsHindi: "सफेद, काले और नीले रंग के कांच और तांबे के चूड़े।", highlightsEnglish: "Glass and copper bangles of white, black and blue colour." },
@@ -332,7 +333,7 @@ export default function AncientHistoryOfHaryanaPage() {
                         </div>
                         <h2 className="text-2xl font-bold">{language === "hindi" ? "प्रागैतिहासिक काल" : "Pre-Historic Period"}</h2>
                     </div>
-                    <p className="text-muted-foreground mb-6">{language === "hindi" ? "वह काल जिसके कोई लिखित प्रमाण नहीं हैं। गाय एलकॉक पिलग्रिम को पिंजौर से एक खोपड़ी मिली जिससे साबित हुआ कि लगभग 15 मिलियन वर्ष पहले, हरियाणा में आदिम मानव थे।" : "The period which has no written evidences. Guy Ellcock Pilgrim found a skull from Pinjore proving primitive humans existed 15 million years ago in Haryana."}</p>
+                    <p className="text-muted-foreground mb-6">{language === "hindi" ? "वह काल जिसके कोई लिखित प्रमाण नहीं हैं। शिवालिक के प्राचीन प्राइमेट जीवाश्म पुराजीव विज्ञान के लिए महत्वपूर्ण हैं, लेकिन उनसे 15 मिलियन वर्ष पहले मानव उपस्थिति सिद्ध नहीं होती।" : "The period which has no written evidences. Early Shivalik primate fossils do not establish the presence of humans 15 million years ago."}</p>
                     <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
                         {prehistoricPeriods.map((period, idx) => (
                             <div key={idx} className="bg-card rounded-xl p-4 border shadow-sm hover:shadow-md transition-all">
@@ -603,6 +604,7 @@ export default function AncientHistoryOfHaryanaPage() {
                 </div>
             </section>
 
+            <BatchTwoRevision slug="ancient-history" />
             <FooterLinkFooter />
         </div>
     );
