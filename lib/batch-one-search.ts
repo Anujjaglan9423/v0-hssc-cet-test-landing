@@ -3,7 +3,7 @@ export type BatchOneEntry = { title: string; description: string; primaryQuery: 
 export const batchOneSearch: Record<string, BatchOneEntry> = {
   "/": {
     "title": "Government Exam Preparation & Online Mock Tests",
-    "description": "Prepare for Haryana CET, UKSSSC, SSC and RRB with online mock tests, syllabus guides, Haryana GK, current affairs and available HSSC/UKSSSC papers.",
+    "description": "Prepare for government exams online: HSSC CET, UKSSSC, SSC, railway and banking practice, syllabus guides, GK notes and HSSC/UKSSSC papers.",
     "primaryQuery": "government exam preparation online",
     "question": "Where should I start preparing for a government exam?",
     "questionHi": "सरकारी परीक्षा की तैयारी कहाँ से शुरू करें?",
@@ -26,12 +26,20 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
       {
         "href": "/mock-test/uttarakhand",
         "label": "Uttarakhand mock tests by post"
+      },
+      {
+        "href": "/previous-year-papers",
+        "label": "HSSC and UKSSSC previous-year PDFs"
+      },
+      {
+        "href": "/syllabus",
+        "label": "Exam-wise syllabus guides"
       }
     ]
   },
   "/exams/uksssc": {
     "title": "UKSSSC Free Mock Test Guide: Practice by Post",
-    "description": "Explore UKSSSC mock test practice by post, including listed Kanisth Sahayak and VDO sets, Uttarakhand GK and official syllabus guidance.",
+    "description": "UKSSSC mock test free practice guide: choose Kanisth Sahayak, VDO or another listed post, revise Uttarakhand GK and find official syllabus references.",
     "primaryQuery": "uksssc mock test free",
     "question": "How can I practice UKSSSC mock tests for free?",
     "questionHi": "UKSSSC का मुफ्त मॉक टेस्ट कैसे दें?",
@@ -62,8 +70,8 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
     ]
   },
   "/haryana-gk": {
-    "title": "Haryana GK 2026: Hindi & English Chapter-wise Notes",
-    "description": "Study Haryana GK for HSSC CET: district-wise facts, history, geography, culture, economy and revision questions in Hindi and English.",
+    "title": "Haryana GK 2026: Syllabus & Notes in Hindi and English",
+    "description": "Study Haryana GK syllabus topics for HSSC CET with Hindi and English chapter notes on history, districts, geography, culture and economy.",
     "primaryQuery": "haryana gk 2026",
     "question": "Which Haryana GK topics should I study for CET?",
     "questionHi": "CET के लिए हरियाणा GK के कौन-से विषय पढ़ें?",
@@ -78,12 +86,28 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
       {
         "href": "/haryana-gk/formation-of-haryana",
         "label": "Formation of Haryana"
+      },
+      {
+        "href": "/haryana-gk/national-parks",
+        "label": "Haryana national parks and wildlife"
+      },
+      {
+        "href": "/haryana-gk/forest-resources",
+        "label": "Haryana forest cover"
+      },
+      {
+        "href": "/haryana-gk/soil-resources",
+        "label": "Haryana soil types"
+      },
+      {
+        "href": "/haryana-gk/industries",
+        "label": "Haryana industries"
       }
     ]
   },
   "/haryana-gk/district-profile": {
-    "title": "Haryana’s 23 Districts: List & Census 2011 Data",
-    "description": "Read Haryana district-wise GK, Hansi and district formation, area and population figures with Census 2011 boundaries clearly distinguished.",
+    "title": "Haryana 23 Districts List: Largest & Smallest District",
+    "description": "Find Haryana’s 23 districts, Hansi, largest and smallest district questions, and area and population data with Census 2011 boundaries distinguished.",
     "primaryQuery": "haryana ke jile 2026",
     "question": "How many districts are in Haryana in 2026?",
     "questionHi": "2026 में हरियाणा में कितने जिले हैं?",
@@ -102,8 +126,8 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
     ]
   },
   "/uksssc-police-constable-syllabus": {
-    "title": "UKSSSC Constable 84/2026: Pattern & Syllabus Guide",
-    "description": "UKSSSC Police Constable 2026 advertisement 84/2026: 100-mark written exam, 120 minutes, physical standards and negative marking. Check separate official syllabus updates.",
+    "title": "UKSSSC Police Constable Syllabus 2026: Pattern & PDF Notice",
+    "description": "Review UKSSSC Police Constable 84/2026 written pattern, physical height and running standards, marking rules and the official notice PDF. Check separate syllabus updates.",
     "primaryQuery": "uksssc constable syllabus 2026",
     "question": "Is the police constable syllabus the same as Forest Guard?",
     "questionHi": "क्या पुलिस कांस्टेबल और वन रक्षक का पाठ्यक्रम एक जैसा है?",
@@ -122,8 +146,8 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
     ]
   },
   "/haryana-gk/national-parks": {
-    "title": "National Parks in Haryana: List & Wildlife Sanctuaries",
-    "description": "Learn about Sultanpur and Kalesar national parks, wildlife sanctuaries and Ramsar sites in Haryana for HSSC CET GK.",
+    "title": "National Parks & Largest Wildlife Sanctuary in Haryana",
+    "description": "Learn Haryana national parks, wildlife sanctuaries, largest sanctuary Abubshahar, Sultanpur, Kalesar and Ramsar sites with official area references.",
     "primaryQuery": "national parks in haryana",
     "question": "How many national parks are there in Haryana?",
     "questionHi": "हरियाणा में कितने राष्ट्रीय उद्यान हैं?",
@@ -143,7 +167,7 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
   },
   "/exams/haryana": {
     "title": "Haryana Government Exams: HSSC Recruitment Preparation",
-    "description": "Explore Haryana CET, Group C, Group D and police exam guides, syllabus references and available practice tests.",
+    "description": "Find Haryana government exam preparation guides for HSSC CET, Group C, Group D and Police recruitment, official syllabus references and available practice.",
     "primaryQuery": "haryana government exam preparation",
     "question": "How do I choose a Haryana recruitment exam?",
     "questionHi": "हरियाणा की भर्ती परीक्षा कैसे चुनें?",
@@ -174,8 +198,8 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
     ]
   },
   "/uksssc-vdo-syllabus": {
-    "title": "UKSSSC VDO Syllabus: Subject-wise 20/40/40 Pattern & PDF",
-    "description": "UKSSSC VDO syllabus from advertisement 70/2025: Hindi 20, GK/GS 40 and Uttarakhand GK 40 marks. Read bilingual topics and the official PDF; check later notices.",
+    "title": "UKSSSC VDO Syllabus: Gram Vikas Adhikari PDF & Marks",
+    "description": "Uttarakhand VDO syllabus from notice 70/2025: Hindi 20, GK/GS 40 and Uttarakhand GK 40 marks, bilingual topics and official PDF.",
     "primaryQuery": "uksssc vdo syllabus",
     "question": "How do I prepare for the UKSSSC VDO written exam?",
     "questionHi": "UKSSSC VDO लिखित परीक्षा की तैयारी कैसे करें?",
@@ -194,8 +218,8 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
     ]
   },
   "/haryana-gk/formation-of-haryana": {
-    "title": "Formation of Haryana: History & Punjab Reorganisation Act 1966",
-    "description": "Learn Haryana formation date, Punjab Reorganisation Act, Haryana Day and historical milestones for HSSC CET.",
+    "title": "Haryana Formation: 1966, Sachar & Regional Formula",
+    "description": "Learn Haryana formation date, Sachar Formula, Regional Formula and the Punjab Reorganisation Act with Hindi-English revision notes.",
     "primaryQuery": "haryana formation date",
     "question": "When was Haryana formed as a separate state?",
     "questionHi": "हरियाणा अलग राज्य कब बना?",
@@ -214,9 +238,9 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
     ]
   },
   "/exams/hssc-cet": {
-    "title": "HSSC CET Preparation: Haryana CET Practice Sets",
-    "description": "Prepare for HSSC CET Group C and Group D with listed practice sets, Haryana GK and official syllabus references.",
-    "primaryQuery": "hssc cet mock test",
+    "title": "HSSC CET Preparation: Group C vs Group D Exam Guide",
+    "description": "Compare Haryana CET Group C and Group D preparation, syllabus level, marking rules and official HSSC notices; find available practice sets.",
+    "primaryQuery": "haryana cet preparation",
     "question": "What is the Haryana Common Eligibility Test?",
     "questionHi": "हरियाणा कॉमन एलिजिबिलिटी टेस्ट क्या है?",
     "answer": "Haryana CET is the Common Eligibility Test used for recruitment to specified Group C and Group D posts. The official rules provide separate CETs for the two groups. Check the advertisement and its amendments before choosing a test or syllabus.",
@@ -238,8 +262,8 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
     ]
   },
   "/haryana-gk/forest-resources": {
-    "title": "Forests of Haryana: Vegetation, Area & Cover",
-    "description": "Match sal, pine and thorn forests to Haryana regions. Distinguish recorded forest area, forest cover and vegetation types.",
+    "title": "Haryana Forest Cover, Forest Types & Van Vikas Nigam",
+    "description": "Study Haryana forest cover (ISFR 2023), forest types, state forest policy and Haryana Forest Development Corporation establishment.",
     "primaryQuery": "forest resources of haryana",
     "question": "Are forest cover and recorded forest area the same?",
     "questionHi": "क्या वन आवरण और अभिलिखित वन क्षेत्र एक ही हैं?",
@@ -258,8 +282,8 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
     ]
   },
   "/haryana-gk/soil-resources": {
-    "title": "Types of Soil in Haryana: Alluvial, Sandy & Saline",
-    "description": "Revise Haryana soil types, distribution, farming and soil salinity concepts for HSSC CET and Haryana GK.",
+    "title": "Haryana Soil Types: Khadar, Bangar, Sandy & Kallar",
+    "description": "Learn types of soil in Haryana, Khadar and Bangar alluvium, sandy soils, Kallar/Reh and salinity with bilingual geography notes.",
     "primaryQuery": "haryana soil types",
     "question": "Which soil is common in Haryana?",
     "questionHi": "हरियाणा में कौन-सी मिट्टी सामान्य रूप से पाई जाती है?",
@@ -278,8 +302,8 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
     ]
   },
   "/haryana-gk/industries": {
-    "title": "Haryana Industries: District-wise Industrial Centres",
-    "description": "Study major industrial centres, district-wise industries and Haryana economic development using dated official statistics.",
+    "title": "Haryana Industries: District-wise Centres & Industrial Hubs",
+    "description": "Revise district-wise industries in Haryana, Panipat textiles, Ambala engineering and the Gurugram–Manesar–Bawal automobile belt.",
     "primaryQuery": "haryana industries and industrial centres",
     "question": "How should I remember Haryana's industrial centres?",
     "questionHi": "हरियाणा के औद्योगिक केंद्र कैसे याद करें?",
@@ -298,8 +322,8 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
     ]
   },
   "/mock-test": {
-    "title": "Free Online Mock Tests for Competitive Exams",
-    "description": "Browse available government exam mock tests for HSSC CET, UKSSSC, SSC, RRB and banking; check access and test details.",
+    "title": "Free Online Government Exam Mock Tests & Practice Sets",
+    "description": "Browse available online mock tests for HSSC CET, UKSSSC, SSC, RRB and banking. Choose an exam and check free access and test details.",
     "primaryQuery": "free online government exam mock test",
     "question": "Are all mock tests available without registration?",
     "questionHi": "क्या सभी मॉक टेस्ट बिना रजिस्ट्रेशन उपलब्ध हैं?",
@@ -314,13 +338,25 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
       {
         "href": "/mock-test/uttarakhand",
         "label": "Uttarakhand mock tests"
+      },
+      {
+        "href": "/mock-test/ssc",
+        "label": "SSC mock tests"
+      },
+      {
+        "href": "/mock-test/railway",
+        "label": "Railway mock tests"
+      },
+      {
+        "href": "/mock-test/bank",
+        "label": "Banking mock tests"
       }
     ]
   },
   "/mock-test/haryana": {
-    "title": "Haryana CET Mock Tests: Group C & Group D Practice",
-    "description": "Find available HSSC CET Group C, Group D and Haryana police mock tests, question counts and timing.",
-    "primaryQuery": "haryana group d mock test free",
+    "title": "Haryana CET Group C & Group D Mock Tests | HSSC Practice",
+    "description": "Find available HSSC CET Group C, Group D and Haryana Police mock tests. Check free practice access, question counts and timing.",
+    "primaryQuery": "hssc group d mock test free",
     "question": "How can I practice for Haryana Group D online?",
     "questionHi": "हरियाणा ग्रुप D का ऑनलाइन अभ्यास कैसे करें?",
     "answer": "Select the Haryana category and the listed Group D exam, then check the available mock tests against the current HSSC Group D syllabus. Use incorrect answers to plan your next Haryana GK and general-subject revision.",
@@ -346,8 +382,8 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
     ]
   },
   "/mock-test/uttarakhand": {
-    "title": "Uttarakhand Mock Tests: UKSSSC Group C Practice",
-    "description": "Explore available UKSSSC exam-wise mock tests, Uttarakhand GK and practice sets for listed recruitment posts.",
+    "title": "Uttarakhand Mock Tests: UKSSSC Post-wise Practice",
+    "description": "Find available Uttarakhand mock tests and UKSSSC post-wise practice sets. Check free access, subject coverage and test timing.",
     "primaryQuery": "uttarakhand mock test",
     "question": "Which Uttarakhand mock test should I take?",
     "questionHi": "उत्तराखंड का कौन-सा मॉक टेस्ट दें?",
@@ -370,8 +406,8 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
     ]
   },
   "/haryana-cet-group-d-syllabus": {
-    "title": "Haryana CET Group D Syllabus & Subject-wise Pattern",
-    "description": "Review the Haryana CET Group D syllabus reference, subject topics and official HSSC exam pattern notices.",
+    "title": "Haryana CET Group D Syllabus PDF & Exam Pattern",
+    "description": "Read HSSC Group D CET 05/2026 subject-wise syllabus, 100-mark pattern, 105-minute duration and fifth OMR option rules with official PDF reference.",
     "primaryQuery": "haryana cet group d syllabus",
     "question": "What level is the Haryana CET Group D syllabus?",
     "questionHi": "हरियाणा CET ग्रुप D का पाठ्यक्रम किस स्तर का है?",
@@ -394,8 +430,8 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
     ]
   },
   "/haryana-cet-group-c-syllabus": {
-    "title": "Haryana CET Group C Syllabus & Official PDF Guide",
-    "description": "Review HSSC CET Group C subject-wise syllabus and find official notification references for marks and rules.",
+    "title": "Haryana CET Group C Syllabus PDF: Computer & Exam Pattern",
+    "description": "Review Group C CET 01/2025 subject-wise syllabus, computer knowledge, Haryana GK and OMR marking rules with official PDF references.",
     "primaryQuery": "haryana cet group c syllabus",
     "question": "What level is the Haryana CET Group C syllabus?",
     "questionHi": "हरियाणा CET ग्रुप C का पाठ्यक्रम किस स्तर का है?",
@@ -418,8 +454,8 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
     ]
   },
   "/haryana-police-constable-syllabus": {
-    "title": "Haryana Police Constable Syllabus, PST & Selection",
-    "description": "Review Haryana Police Constable syllabus and selection guidance; confirm physical and written test requirements in the official notice.",
+    "title": "Haryana Police Constable Syllabus PDF, PMT & PST",
+    "description": "Review HSSC Constable 01/2026 syllabus, physical measurement, running standards, 97-mark knowledge test and NCC marks with official notice reference.",
     "primaryQuery": "haryana police constable syllabus",
     "question": "Does passing CET complete the Haryana Police selection process?",
     "questionHi": "क्या CET पास करने से हरियाणा पुलिस की चयन प्रक्रिया पूरी हो जाती है?",
@@ -438,8 +474,8 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
     ]
   },
   "/uksssc-exam-syllabus": {
-    "title": "UKSSSC Post-wise Syllabus & Official PDF Guide",
-    "description": "Find UKSSSC post-wise syllabus guides for listed posts including VDO and Police Constable, with official syllabus references.",
+    "title": "UKSSSC Syllabus PDF: Group C & Post-wise Guides",
+    "description": "Find UKSSSC Group C, graduate-level, VDO and Police Constable syllabus references. Match the official PDF to the recruitment notice.",
     "primaryQuery": "uksssc syllabus",
     "question": "Where can I find the official UKSSSC syllabus PDF?",
     "questionHi": "UKSSSC का आधिकारिक पाठ्यक्रम PDF कहाँ मिलेगा?",
@@ -466,8 +502,8 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
     ]
   },
   "/previous-year-papers": {
-    "title": "HSSC & UKSSSC Previous Year Papers PDF by Topic",
-    "description": "Browse available HSSC and UKSSSC previous-year question paper PDFs by exam, subject and topic.",
+    "title": "HSSC & UKSSSC Previous Year Question Papers PDF by Topic",
+    "description": "Find available HSSC and UKSSSC previous year question paper PDFs by exam, subject and topic; preview or download listed resources.",
     "primaryQuery": "hssc uksssc previous year question papers pdf",
     "question": "Can I download topic-wise previous-year papers?",
     "questionHi": "क्या विषयवार पिछले वर्षों के प्रश्नपत्र डाउनलोड कर सकते हैं?",
@@ -495,7 +531,7 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
   },
   "/exams/ssc": {
     "title": "SSC Exam Preparation: CGL, CHSL, MTS & GD",
-    "description": "Explore SSC exam guides and available practice sets by exam, with official syllabus and recruitment notice references.",
+    "description": "Prepare for SSC CGL, CHSL, MTS and GD with exam-specific guides, official notice references and available practice tests.",
     "primaryQuery": "ssc exam preparation",
     "question": "Which SSC examination should I prepare for?",
     "questionHi": "किस SSC परीक्षा की तैयारी करनी चाहिए?",
@@ -515,7 +551,7 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
   },
   "/exams/railway": {
     "title": "Railway Exam Preparation: RRB NTPC, Group D & ALP",
-    "description": "Explore RRB railway exam guides and available practice sets for NTPC, Group D and ALP recruitment.",
+    "description": "Explore railway exam preparation guides for RRB NTPC, Group D, ALP CBT stages and Technician, with available practice tests.",
     "primaryQuery": "railway rrb exam preparation",
     "question": "Are RRB NTPC and Group D the same examination?",
     "questionHi": "क्या RRB NTPC और ग्रुप D एक ही परीक्षा हैं?",
@@ -534,8 +570,8 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
     ]
   },
   "/exams/ssc-cgl": {
-    "title": "SSC CGL Tier 1 & Tier 2 Exam Pattern and Practice",
-    "description": "Compare SSC CGL 2026 Tier I sectional timing and negative marking with Tier II papers. Work through a raw score example.",
+    "title": "SSC CGL Tier 1 & Tier 2 Exam Pattern, Timing & Negative Marking",
+    "description": "Read SSC CGL 2026 Tier I sectional timing, 0.50 negative marking and Tier II paper rules with official notice reference.",
     "primaryQuery": "ssc cgl exam pattern",
     "question": "How should I prepare differently for SSC CGL Tier I and Tier II?",
     "questionHi": "SSC CGL टियर I और टियर II की तैयारी कैसे अलग करें?",
@@ -554,8 +590,8 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
     ]
   },
   "/exams/railway-rrb-ntpc": {
-    "title": "RRB NTPC CBT 1 & CBT 2 Exam Preparation Guide",
-    "description": "Compare CBT 1 and CBT 2 under NTPC undergraduate CEN 07/2025, calculate the one-third penalty and find the separate graduate notice.",
+    "title": "RRB NTPC Syllabus & CBT 1, CBT 2 Exam Pattern",
+    "description": "Compare NTPC graduate and undergraduate notices, CBT 1 and CBT 2 questions, subject distribution and one-third negative marking.",
     "primaryQuery": "rrb ntpc cbt 1 cbt 2 preparation",
     "question": "What is the difference between NTPC graduate and undergraduate recruitment?",
     "questionHi": "NTPC स्नातक और पूर्व-स्नातक भर्ती में क्या अंतर है?",
