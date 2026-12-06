@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import catalog from "./resource-catalog-data.json";
 import { batchOneSearch } from "./batch-one-search";
 import batchTwoData from "./batch-two-search.json";
+import { batchThreeStudy } from "./batch-three-study";
 const batchTwoSearch: Record<string, {title: string; description: string}> = Object.fromEntries(Object.entries(batchTwoData).map(([slug, copy]) => [`/haryana-gk/${slug}`, copy]));
 
 export const SITE_URL = "https://cettest.site";
@@ -25,6 +26,22 @@ export function cleanTitle(title: string): string {
   return title.replace(/(?:\s*[|–—-]\s*CET\s*TEST)+\s*$/gi, "").trim();
 }
 
+const batchThreeSeoCopy: Record<string, { title: string; description: string }> = {
+  "/haryana-gk/welfare-schemes": batchThreeStudy["welfare-schemes"],
+  "/current-affairs": batchThreeStudy["current-affairs"],
+  "/current-affairs/by-topic/abraham-accords": batchThreeStudy["abraham-accords"],
+  "/current-affairs/by-topic/adi-shankaracharya": batchThreeStudy["adi-shankaracharya"],
+  "/current-affairs/by-topic/artemis-ii": batchThreeStudy["artemis-ii"],
+  "/current-affairs/by-topic/awards-honours-2026": batchThreeStudy["awards-honours-2026"],
+  "/current-affairs/by-topic/biodiversity-project": batchThreeStudy["biodiversity-project"],
+  "/current-affairs/by-topic/brics-summit-2026": batchThreeStudy["brics-summit-2026"],
+  "/current-affairs/by-topic/capf-act-2026": batchThreeStudy["capf-act-2026"],
+  "/current-affairs/by-topic/coal-gasification": batchThreeStudy["coal-gasification"],
+  "/current-affairs/by-topic/commonwealth-games-2026": batchThreeStudy["commonwealth-games-2026"],
+  "/current-affairs/by-topic/constitution-131st-amendment": batchThreeStudy["constitution-131st-amendment"],
+  "/current-affairs/by-topic/defence": batchThreeStudy["defence"],
+};
+
 const routeCopy: Record<string, { title: string; description: string }> = {
   "/": {
     title: "Haryana CET, UKSSSC and SSC Exam Practice",
@@ -35,11 +52,6 @@ const routeCopy: Record<string, { title: string; description: string }> = {
     title: "Government Exam Preparation Guides",
     description:
       "Browse practical study plans, revision methods and exam-day guidance for Haryana CET, UKSSSC, SSC and railway recruitment exams.",
-  },
-  "/current-affairs": {
-    title: "Current Affairs for Competitive Exams",
-    description:
-      "Browse monthly and topic-wise current affairs with study notes, source links and revision questions. Check cited sources for facts that can change.",
   },
   "/current-affairs/september-2026": {
     title: "September 2026 Current Affairs: Topic Notes and Revision",
@@ -191,7 +203,7 @@ function pageDescription(
   fallbackDescription?: string | null,
   item?: (typeof catalog)[number],
 ): string {
-  const override = batchTwoSearch[path] || batchOneSearch[path] || routeCopy[path];
+  const override = batchThreeSeoCopy[path] || batchTwoSearch[path] || batchOneSearch[path] || routeCopy[path];
   if (override) return override.description;
   if (item?.group === "Haryana GK chapters") {
     const topic = chapterLabel(path, item.title);
@@ -221,7 +233,7 @@ export function resolveSeoCopy(
 ): { title: string; description: string } {
   const pathname = new URL(canonicalUrl(path)).pathname;
   const item = catalog.find((resource) => resource.path === pathname);
-  const override = batchTwoSearch[pathname] || batchOneSearch[pathname] || routeCopy[pathname];
+  const override = batchThreeSeoCopy[pathname] || batchTwoSearch[pathname] || batchOneSearch[pathname] || routeCopy[pathname];
   const title = cleanTitle(
     override?.title ||
       (item?.group === "Haryana GK chapters"

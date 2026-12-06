@@ -1,5 +1,7 @@
 "use client"
 
+import BatchThreeStudyNotes from "@/components/batch-three-study-notes"
+
 import TopicPage, { type TopicData } from "../topic-page-template"
 
 const topic: TopicData = {
@@ -12,13 +14,13 @@ const topic: TopicData = {
         "India finished fourth at the Glasgow Commonwealth Games 2026 with 39 medals.",
         "India's tally was 13 gold, 17 silver and 9 bronze medals.",
         "The mascot was Finnie, a unicorn inspired by Scotland's national animal.",
-        "The PDF names Ahmedabad, Gujarat, as the host city for the 2030 Games.",
+        "Commonwealth Sport confirmed Amdavad (Ahmedabad), Gujarat, as host of the scheduled 2030 Games.",
     ],
     overviewHi: [
         "ग्लासगो राष्ट्रमंडल खेल 2026 में भारत 39 पदकों के साथ चौथे स्थान पर रहा।",
         "भारत ने 13 स्वर्ण, 17 रजत और 9 कांस्य पदक जीते।",
         "खेलों का शुभंकर स्कॉटलैंड के राष्ट्रीय पशु यूनिकॉर्न पर आधारित 'फिनी' था।",
-        "PDF के अनुसार 2030 राष्ट्रमंडल खेलों की मेज़बानी अहमदाबाद करेगा।",
+        "कॉमनवेल्थ स्पोर्ट ने निर्धारित 2030 राष्ट्रमंडल खेलों के मेजबान के रूप में गुजरात के अहमदाबाद की पुष्टि की।",
     ],
     features: [
         { title: "India's Major Achievements / भारत की उपलब्धियाँ", points: [
@@ -51,10 +53,10 @@ const topic: TopicData = {
     ],
     backgroundTitle: "Medal Highlights / पदक संबंधी तथ्य",
     background: [
-        "Gold: 13 | Silver: 17 | Bronze: 9 | Total: 39. The medal table and athlete names above reproduce the figures in the uploaded PDF.",
-        "स्वर्ण: 13 | रजत: 17 | कांस्य: 9 | कुल: 39। उपरोक्त विवरण PDF से लिया गया है।",
+        "Gold: 13 | Silver: 17 | Bronze: 9 | Total: 39. The Indian Olympic Association publishes the medal table and athlete results.",
+        "स्वर्ण: 13 | रजत: 17 | कांस्य: 9 | कुल: 39। भारतीय ओलंपिक संघ की पदक तालिका में ये आँकड़े दिए गए हैं।",
     ],
-    pyq: ["The PDF contains a PYQ heading without a legible past-paper question. / स्रोत में PYQ शीर्षक है, पर कोई स्पष्ट प्रश्न नहीं है।"],
+    pyq: ["Practise matching the athlete, weight class or event, and medal colour. / खिलाड़ी, भार वर्ग या स्पर्धा और पदक का मिलान करें।"],
     mcqs: [
         {
             id: "cwg-q1",
@@ -71,12 +73,12 @@ const topic: TopicData = {
             questionHi: "स्वर्ण पदक विजेताओं का खेल से मिलान करें: 1. अस्मिता डे — जूडो। 2. अंकुश पंघाल — मुक्केबाज़ी। 3. मीराबाई चानू — भारोत्तोलन। 4. अरुंधति चौधरी — मुक्केबाज़ी। कितने युग्म सही हैं?",
             options: [{ key: "a", en: "Only one", hi: "केवल एक" }, { key: "b", en: "Only two", hi: "केवल दो" }, { key: "c", en: "Only three", hi: "केवल तीन" }, { key: "d", en: "All four", hi: "सभी चार" }],
             correctKey: "d",
-            explanationEn: "All four athletes are correctly paired with their sports, as listed in the PDF.",
-            explanationHi: "PDF के अनुसार चारों खिलाड़ियों का उनके खेल से मिलान सही है।",
+            explanationEn: "All four pairings match the Indian Olympic Association’s results.",
+            explanationHi: "भारतीय ओलंपिक संघ के परिणामों के अनुसार चारों खिलाड़ियों का उनके खेल से मिलान सही है।",
         },
     ],
     previous: { title: "Ramsar Site", href: "/current-affairs/by-topic/ramsar-sites-2026" },
     next: { title: "Padma Awards", href: "/current-affairs/by-topic/padma-awards-2026" },
 }
 
-export default function CommonwealthGamesPage() { return <TopicPage topic={topic} /> }
+export default function CommonwealthGamesPage() { return <TopicPage topic={topic} studyNotes={<BatchThreeStudyNotes studyKey="commonwealth-games-2026" />} /> }

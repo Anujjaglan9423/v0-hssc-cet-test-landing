@@ -1,3 +1,4 @@
+import { batchThreeStudy } from "@/lib/batch-three-study"
 import { withPageMetadata } from "@/lib/seo-metadata"
 
 import type { Metadata } from "next";
@@ -7,11 +8,7 @@ const SITE_URL = "https://cettest.site";
 const PAGE_PATH = "/current-affairs/by-topic/abraham-accords";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
-const TITLE =
-  "Abraham Accords Explained: Countries, Facts & MCQs | CET Test";
-
-const DESCRIPTION =
-  "What are the Abraham Accords? Learn the 2020 agreement, signatory countries, objectives, history and importance in Hindi and English, with MCQs for exams.";
+const { title: TITLE, description: DESCRIPTION } = batchThreeStudy["abraham-accords"];
 
 export const metadata: Metadata = withPageMetadata({
   metadataBase: new URL(SITE_URL),

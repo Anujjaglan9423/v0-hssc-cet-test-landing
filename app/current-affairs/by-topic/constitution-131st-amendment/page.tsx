@@ -1,5 +1,7 @@
 "use client"
 
+import BatchThreeStudyNotes from "@/components/batch-three-study-notes"
+
 import CurrentAffairsExamNotes from "@/components/current-affairs-exam-notes"
 import FooterLinkNavbar from "@/components/footer-link-navbar"
 import FooterLinkFooter from "@/components/footer-link-footer"
@@ -53,9 +55,9 @@ const mcqs: MCQ[] = [
     {
         id: "ca131-q3",
         questionEn:
-            "Consider the Constitution (131st Amendment) Bill, 2026: 1. It was defeated in the Lok Sabha on 17 April 2026 for lack of Special Majority. 2. It proposed to expand the Lok Sabha from 543 to 850 seats. 3. It sought to fast-track the 33% Women's Reservation using 2011 Census data for immediate delimitation. Which statements are correct?",
+            "Consider the Constitution (131st Amendment) Bill, 2026: 1. It was defeated in the Lok Sabha on 17 April 2026 for lack of Special Majority. 2. It proposed raising the constitutional cap on Lok Sabha seats from 550 to 850. 3. The accompanying delimitation proposal allowed the next exercise to use the 2011 Census. Which statements are correct?",
         questionHi:
-            "संविधान (131वां संशोधन) विधेयक, 2026 पर विचार करें: 1. विशेष बहुमत के अभाव में 17 अप्रैल 2026 को लोकसभा में पराजित। 2. लोकसभा को 543 से 850 सीटों तक बढ़ाने का प्रस्ताव। 3. 2011 जनगणना डेटा से तत्काल परिसीमन कर 33% महिला आरक्षण शीघ्र लागू करने का प्रयास। कौन सही हैं?",
+            "संविधान (131वां संशोधन) विधेयक, 2026 पर विचार करें: 1. विशेष बहुमत के अभाव में 17 अप्रैल 2026 को लोकसभा में पराजित। 2. लोकसभा की संवैधानिक सीट सीमा 550 से 850 करने का प्रस्ताव था। 3. साथ के परिसीमन प्रस्ताव में अगले परिसीमन के लिए 2011 की जनगणना के उपयोग की अनुमति थी। कौन सही हैं?",
         options: [
             { key: "a", en: "1 and 2 only", hi: "केवल 1 और 2" },
             { key: "b", en: "2 and 3 only", hi: "केवल 2 और 3" },
@@ -63,8 +65,8 @@ const mcqs: MCQ[] = [
             { key: "d", en: "1, 2 and 3", hi: "1, 2 और 3" },
         ],
         correctKey: "d",
-        explanationEn: "All three statements are correct.",
-        explanationHi: "तीनों कथन सही हैं।",
+        explanationEn: "All three statements are correct. The Bill failed on 17 April. The 850 figure was a proposed constitutional cap. Use of 2011 Census data came from the accompanying delimitation proposal.",
+        explanationHi: "तीनों कथन सही हैं। विधेयक 17 अप्रैल को असफल रहा। 850 प्रस्तावित संवैधानिक सीमा थी। 2011 की जनगणना के उपयोग का प्रावधान साथ के परिसीमन प्रस्ताव में था।",
     },
 ]
 
@@ -120,6 +122,7 @@ export default function Constitution131Page() {
             </section>
 
             <main className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+                <BatchThreeStudyNotes studyKey="constitution-131st-amendment" />
                 <section className="mb-10">
                     <div className="flex items-center gap-2 mb-4"><Languages className="w-5 h-5 text-amber-600" /><h2 className="text-2xl font-bold">Overview / अवलोकन</h2></div>
                     <div className="grid md:grid-cols-2 gap-4">
@@ -128,7 +131,7 @@ export default function Constitution131Page() {
                             <ul className="space-y-2 text-sm">
                                 <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />The Bill failed to pass the Lok Sabha on 17 April 2026 — unable to secure the constitutionally mandated Special Majority under Article 368.</li>
                                 <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />Garnered 298 votes in favour and 230 against — well short of the ~352-vote threshold (two-thirds of members present and voting).</li>
-                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />First defeat of a government-backed constitutional amendment bill in the Lower House since the Lokpal Bill in 2011.</li>
+                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />A later 132nd Amendment Bill followed a separate parliamentary process.</li>
                             </ul>
                         </div>
                         <div className="bg-rose-50/60 rounded-xl p-5 border border-rose-100">
@@ -136,7 +139,7 @@ export default function Constitution131Page() {
                             <ul className="space-y-2 text-sm">
                                 <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-rose-500 mt-0.5 shrink-0" />अनुच्छेद 368 के तहत विशेष बहुमत हासिल करने में विफलता के कारण 17 अप्रैल 2026 को विधेयक लोकसभा में पारित नहीं हो सका।</li>
                                 <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-rose-500 mt-0.5 shrink-0" />पक्ष में 298 और विरोध में 230 वोट मिले — लगभग 352 वोटों की सीमा से बहुत कम।</li>
-                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-rose-500 mt-0.5 shrink-0" />2011 के लोकपाल विधेयक के बाद पहली बार सरकार समर्थित संवैधानिक संशोधन विधेयक निचले सदन में विफल हुआ।</li>
+                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-rose-500 mt-0.5 shrink-0" />बाद के 132वें संशोधन विधेयक की संसदीय प्रक्रिया अलग थी।</li>
                             </ul>
                         </div>
                     </div>
@@ -148,8 +151,8 @@ export default function Constitution131Page() {
                         <div className="bg-card rounded-xl border p-5">
                             <h3 className="text-xs font-semibold uppercase text-muted-foreground mb-3">English</h3>
                             <ul className="space-y-2 text-sm">
-                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Core Objective: fast-track the 33% Women's Reservation (106th Amendment, 2023) by delinking it from the post-2026 Census and using 2011 Census data for immediate delimitation.</li>
-                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Proposed expansion of Lok Sabha from 543 to 850 seats (815 States + 35 UTs).</li>
+                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />The proposals sought to bring forward one-third women’s reservation under the 106th Amendment. The accompanying delimitation Bill allowed use of the 2011 Census.</li>
+                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Proposed constitutional ceiling of 850 seats, comprising up to 815 from states and up to 35 from union territories.</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Shift in Parliamentary Balance: With Rajya Sabha at 250, the LS:RS ratio shifts from 2.2:1 to 3.4:1 — giving the Lower House dominance in Joint Sittings (Art 108).</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />"Demographic Penalty": Southern states (TN, Kerala) argued any delimitation using old data would dilute their political weight.</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Critics called it a "penalty" for states that successfully implemented population control — their seat share would stagnate vs. high-growth northern states.</li>
@@ -159,8 +162,8 @@ export default function Constitution131Page() {
                         <div className="bg-card rounded-xl border p-5">
                             <h3 className="text-xs font-semibold uppercase text-muted-foreground mb-3">हिन्दी</h3>
                             <ul className="space-y-2 text-sm">
-                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />मुख्य उद्देश्य: 2011 जनगणना डेटा से तत्काल परिसीमन कर 2026 जनगणना से जोड़े बिना 33% महिला आरक्षण (106वां संशोधन, 2023) शीघ्र लागू करना।</li>
-                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />लोकसभा को 543 से 850 सीटों (815 राज्य + 35 UT) तक बढ़ाने का प्रस्ताव।</li>
+                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />प्रस्तावों का उद्देश्य 106वें संशोधन के तहत एक-तिहाई महिला आरक्षण पहले लागू करना था। साथ के परिसीमन विधेयक में 2011 की जनगणना के उपयोग की अनुमति थी।</li>
+                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />प्रस्तावित संवैधानिक सीमा 850 सीटें थी, जिसमें राज्यों से अधिकतम 815 और केंद्रशासित प्रदेशों से अधिकतम 35 सीटें थीं।</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />संसदीय संतुलन: राज्यसभा 250 पर स्थिर रहने से LS:RS अनुपात 2.2:1 से 3.4:1 हो जाता है — संयुक्त बैठकों (अनु. 108) में निचले सदन का प्रभुत्व।</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />"डेमोग्राफिक पेनाल्टी": दक्षिणी राज्यों (तमिलनाडु, केरल) ने तर्क दिया कि पुराने डेटा पर परिसीमन उनका राजनीतिक महत्व कम करेगा।</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />आलोचकों ने इसे उन राज्यों के लिए "दंड" कहा जिन्होंने जनसंख्या नियंत्रण सफलतापूर्वक लागू किया।</li>

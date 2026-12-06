@@ -1,5 +1,7 @@
 "use client"
 
+import BatchThreeStudyNotes from "@/components/batch-three-study-notes"
+
 
 import FooterLinkNavbar from "@/components/footer-link-navbar"
 import FooterLinkFooter from "@/components/footer-link-footer"
@@ -94,7 +96,7 @@ export default function AbrahamAccordsPage() {
                 <div className="max-w-5xl mx-auto relative z-10">
                     <Link href="/current-affairs" className="inline-flex items-center gap-2 text-sm font-medium text-indigo-700 hover:text-indigo-900 mb-6"><ArrowLeft className="w-4 h-4" /> Back to Current Affairs</Link>
                     <div className="inline-flex items-center gap-2 mb-4 px-4 py-2 rounded-full bg-indigo-100 text-indigo-700 text-sm font-medium"><Sparkles className="w-4 h-4" /> Topic Digest · International Relations</div>
-                    <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight mb-3">The Abraham Accords</h1>
+                    <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight mb-3">Abraham Accords: Countries and Signing Date</h1>
                     <p className="text-xl text-muted-foreground mb-6">अब्राहम अकॉर्ड्स</p>
                     <div className="flex flex-wrap gap-4 text-sm">
                         <div className="flex items-center gap-2 bg-card px-4 py-2 rounded-full border"><Calendar className="w-4 h-4 text-indigo-600" /><span>Signed Sept 2020</span></div>
@@ -105,6 +107,7 @@ export default function AbrahamAccordsPage() {
             </section>
 
             <main className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+                <BatchThreeStudyNotes studyKey="abraham-accords" />
                 <section className="mb-10">
                     <div className="flex items-center gap-2 mb-4"><Languages className="w-5 h-5 text-indigo-600" /><h2 className="text-2xl font-bold">Overview / अवलोकन</h2></div>
                     <div className="grid md:grid-cols-2 gap-4">

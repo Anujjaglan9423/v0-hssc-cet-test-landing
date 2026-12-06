@@ -5,7 +5,7 @@ Allocation is fixed by the [25-route manifest](batch-03-page-manifest.json). The
 | Phase | Branch | State | Exit evidence |
 | --- | --- | --- | --- |
 | 1 | `batch-3-phase-1` | Partial | 25/25 route audits and keyword maps, live Search Console analysis, competitor evidence, intent ownership, editorial question and snippet candidates, source findings and baseline checks. Live Google PAA remains unverified. |
-| 2 | `batch-3-phase-2` | Pending approval | Route-specific visible bilingual text, metadata, competitor gaps, resolved high-impact claims, preserved functionality and tested internal links. |
+| 2 | `batch-3-phase-2` | Implemented with legacy review open | 25 unique titles and descriptions, 25 rendered bilingual study units, source-linked factual fixes, contextual links and a route-wide regression check. |
 | 3 | `batch-3-phase-3` | Pending | Sourced answer-first content, editorial details, bilingual question and answer coverage, supported structured data and checks for all 25 pages. |
 | 4 | `batch-3-phase-4` | Pending | Technical SEO, browser and accessibility results, performance measurements where available and AdSense review. |
 | 5 | `batch-3-phase-5` | Pending | Complete claim and question verification, translations, release regressions, and verified preview and build. |
@@ -50,3 +50,20 @@ The Uttarakhand dataset has 300 unique IDs, four options and a valid answer inde
 | Release and factual verification | Phase 1 research baseline only. Mobile and assistive technology checks, implementation and full verification are pending. |
 
 Read the [Google Search people-first content guidance](https://developers.google.com/search/docs/fundamentals/creating-helpful-content) and [AdSense programme policies](https://support.google.com/adsense/answer/48182?hl=en-IN) when translating findings into user-facing changes.
+
+## Phase 2 implementation
+
+This branch starts from Phase 1 commit `d41c5bd47678f5d0dcedabf6095f7edc981b6950`. It uses the same route manifest. The 25 routes have distinct titles and descriptions and serve the corresponding study headings, summaries and exam notes in Hindi and English. Metadata and visible copy use the specific topic, region and date range. The national hub targets topic discovery and the national September digest. The Uttarakhand hub targets the state study book, each chapter targets its own month, and mixed revision targets multi-topic practice. Awards and Honours addresses the winners-list search intent with a table of selected winners linked to official records. The Padma page remains the separate destination for Padma recipients.
+
+| Updated area | Evidence and implementation |
+| --- | --- |
+| Haryana welfare | Update Old Age Samman Allowance and Haryana Divyang Pension from the old rates to ₹3,200 monthly effective 1 November 2025. State the older residents’ combined-income limit and remove the fixed monthly payment-day claim from the affected welfare entries. [Old Age Samman Allowance](https://sewa.haryana.gov.in/old-age-samman-allowance-scheme/), [Divyang Pension](https://sewa.haryana.gov.in/haryana-divyang-pension-schemes/) |
+| Biodiversity | The quiz credits the GEF’s 1991 pilot and changes the answer to statement 1 only. Remove the repeated quiz prompt from the same page. [UNEP](https://www.unep.org/en/news-and-stories/speech/gef-and-unep-enabling-environmental-action), [GEF Instrument and replenishment record](https://www.thegef.org/sites/default/files/documents/2025-04/GEF%20Instrument%203-26-25.pdf#page=160) |
+| CAPF | Align the hub, topic and Act identifier on Act 9 of 2026. The Act is dated 9 April and commenced on 8 October. [India Code, Section 1 and the commencement footnote](https://indiacode.gov.in/server/api/core/bitstreams/d724393c-3251-45f7-91b9-0ca4be6311f0/content) |
+| Constitution | Update the hub and the question to identify 550 and 850 as the current and proposed constitutional ceilings. Separate the 2011 Census provision of the accompanying delimitation proposal from the amendment text. Remove the unsupported first-defeat comparison. [PRS Bill and text](https://prsindia.org/billtrack/the-constitution-131st-amendment-bill-2026) |
+| Uttarakhand | Add direct official references to questions 1, 5, 137, 175, 180 and 277 in the question bank, rendered chapters and study-book answers. Reconcile the October and revision PMAY-U 2.0 award items. Rewrite the Governor’s oath question around verified dates, venue and administering official. Explain the budget surplus, corridor length and litchi shipment using the cited records. |
+| Awards and sports | Add the three-row awards table with organiser references and distinguish the Dadasaheb Phalke Award cycle and ceremony. Identify Amdavad as the confirmed future host and Glasgow as the completed medal-table edition. [PIB](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2313663&lang=2&reg=48), [IOA](https://olympic.ind.in/cwg-2026/), [Commonwealth Sport](https://www.commonwealthsport.com/news/4408937/amdavad-india-confirmed-as-host-of-the-2030-centenary-games) |
+
+The Phase 2 study units are bilingual and route-specific. Longer legacy sections, changing claims and the full 300-question bank still require line-by-line translation, factual and conceptual-duplication review. Six questions have new independent references. PAA verification remains open from Phase 1. Existing quiz IDs and links are maintained, including the IDs of the two reworded items. Phase 2 adds no new downloadable asset.
+
+Run `npm run build` followed by `node scripts/check-batch-three-content.cjs` to verify rendered content, metadata, internal links, question anchors and targeted fixes. The repository lint command requires an ESLint binary that the current dependency tree does not install.

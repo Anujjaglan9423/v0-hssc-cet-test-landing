@@ -1,5 +1,7 @@
 "use client"
 
+import BatchThreeStudyNotes from "@/components/batch-three-study-notes"
+
 import CurrentAffairsExamNotes from "@/components/current-affairs-exam-notes"
 import FooterLinkNavbar from "@/components/footer-link-navbar"
 import FooterLinkFooter from "@/components/footer-link-footer"
@@ -99,7 +101,7 @@ export default function CAPFAct2026Page() {
                     <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight mb-3">CAPF (General Administration) Act, 2026</h1>
                     <p className="text-xl text-muted-foreground mb-6">केंद्रीय सशस्त्र पुलिस बल (सामान्य प्रशासन) अधिनियम, 2026</p>
                     <div className="flex flex-wrap gap-4 text-sm">
-                        <div className="flex items-center gap-2 bg-card px-4 py-2 rounded-full border"><Calendar className="w-4 h-4 text-stone-600" /><span>Notified 10 April 2026</span></div>
+                        <div className="flex items-center gap-2 bg-card px-4 py-2 rounded-full border"><Calendar className="w-4 h-4 text-stone-600" /><span>In force from 8 October 2026</span></div>
                         <div className="flex items-center gap-2 bg-card px-4 py-2 rounded-full border"><Shield className="w-4 h-4 text-stone-600" /><span>Ministry of Home Affairs</span></div>
                         <div className="flex items-center gap-2 bg-card px-4 py-2 rounded-full border"><Target className="w-4 h-4 text-stone-600" /><span>{mcqs.length} MCQs</span></div>
                     </div>
@@ -107,13 +109,14 @@ export default function CAPFAct2026Page() {
             </section>
 
             <main className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+                <BatchThreeStudyNotes studyKey="capf-act-2026" />
                 <section className="mb-10">
                     <div className="flex items-center gap-2 mb-4"><Languages className="w-5 h-5 text-stone-600" /><h2 className="text-2xl font-bold">Overview / अवलोकन</h2></div>
                     <div className="grid md:grid-cols-2 gap-4">
                         <div className="bg-stone-50/60 rounded-xl p-5 border border-stone-100">
                             <h3 className="text-xs font-semibold uppercase text-stone-700 mb-3">English</h3>
                             <ul className="space-y-2 text-sm">
-                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-stone-500 mt-0.5 shrink-0" />The Central Armed Police Forces (General Administration) Act, 2026 was officially notified in the Gazette on 10 April 2026 after receiving the President's assent.</li>
+                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-stone-500 mt-0.5 shrink-0" />The Act is dated 9 April 2026. The commencement notification brought it into force on 8 October 2026.</li>
                                 <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-stone-500 mt-0.5 shrink-0" />It serves as a new "umbrella law" for India's major paramilitary forces, administered by the Ministry of Home Affairs (MHA).</li>
                                 <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-stone-500 mt-0.5 shrink-0" />Core objective: establish a uniform legal framework for recruitment, promotion and service conditions across the CAPFs and legally codify the command and leadership structure.</li>
                             </ul>
@@ -121,7 +124,7 @@ export default function CAPFAct2026Page() {
                         <div className="bg-amber-50/60 rounded-xl p-5 border border-amber-100">
                             <h3 className="text-xs font-semibold uppercase text-amber-700 mb-3">हिन्दी</h3>
                             <ul className="space-y-2 text-sm">
-                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />यह अधिनियम राष्ट्रपति की सहमति के बाद 10 अप्रैल 2026 को राजपत्र में अधिसूचित किया गया।</li>
+                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />अधिनियम की तारीख 9 अप्रैल 2026 है। लागू होने की अधिसूचना के अनुसार यह 8 अक्टूबर 2026 से प्रभावी है।</li>
                                 <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />यह भारत के प्रमुख अर्धसैनिक बलों के लिए एक नया "अम्ब्रेला कानून" है, जो गृह मंत्रालय (MHA) द्वारा प्रशासित है।</li>
                                 <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />मुख्य उद्देश्य: भर्ती, पदोन्नति और सेवा शर्तों के लिए एक समान विधिक ढांचा स्थापित करना तथा कमांड और नेतृत्व संरचना को विधिक रूप से परिभाषित करना।</li>
                             </ul>

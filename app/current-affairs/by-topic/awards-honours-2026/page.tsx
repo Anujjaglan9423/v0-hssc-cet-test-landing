@@ -1,5 +1,7 @@
 "use client";
 
+import BatchThreeStudyNotes from "@/components/batch-three-study-notes"
+
 import CurrentAffairsExamNotes from "@/components/current-affairs-exam-notes";
 import FooterLinkNavbar from "@/components/footer-link-navbar";
 import FooterLinkFooter from "@/components/footer-link-footer";
@@ -38,6 +40,27 @@ type MCQ = {
   explanationEn: string;
   explanationHi: string;
 };
+
+const awardHighlights = [
+  {
+    award: ["Dadasaheb Phalke Award", "दादासाहेब फाल्के पुरस्कार"],
+    winner: ["Anant Nag", "अनंत नाग"],
+    cycle: ["2024 award, conferred in 2026", "2024 का पुरस्कार, 2026 में प्रदान किया गया"],
+    source: "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2313663&lang=2&reg=48",
+  },
+  {
+    award: ["98th Academy Awards, Best Picture", "98वें ऑस्कर, सर्वश्रेष्ठ फ़िल्म"],
+    winner: ["One Battle after Another", "वन बैटल आफ्टर अनदर"],
+    cycle: ["2026 ceremony", "2026 का समारोह"],
+    source: "https://www.oscars.org/oscars/ceremonies/2026",
+  },
+  {
+    award: ["International Booker Prize", "अंतरराष्ट्रीय बुकर पुरस्कार"],
+    winner: ["Taiwan Travelogue, Yáng Shuāng-zǐ and translator Lin King", "ताइवान ट्रैवलॉग, यांग शुआंग-ज़ी और अनुवादक लिन किंग"],
+    cycle: ["2026 prize", "2026 का पुरस्कार"],
+    source: "https://thebookerprizes.com/the-booker-library/prize-years/international/2026",
+  },
+] as const;
 
 // Study notes transcribed and rewritten from Award.pdf (printed pages 184–195).
 // They describe the supplied study material; independently verify award results before publishing as news.
@@ -888,7 +911,7 @@ export default function AwardsHonours2026Page() {
             </span>
           </div>
           <h1 className="mb-3 text-3xl font-bold tracking-tight md:text-4xl lg:text-5xl">
-            Awards & Honours Current Affairs 2026
+            Awards and Honours 2026 Winners List
           </h1>
           <p lang="hi" className="mb-6 text-xl text-muted-foreground">
             पुरस्कार एवं सम्मान 2026 — विजेता, महत्वपूर्ण तथ्य और प्रश्नोत्तर
@@ -908,6 +931,41 @@ export default function AwardsHonours2026Page() {
       </header>
 
       <main className="mx-auto max-w-5xl px-4 pb-16 sm:px-6 lg:px-8">
+        <BatchThreeStudyNotes studyKey="awards-honours-2026" />
+        <div className="mb-8 overflow-x-auto rounded-xl border">
+          <table className="w-full min-w-[26rem] text-left text-sm">
+            <caption className="px-4 py-3 text-left font-semibold">
+              Selected award winners / <span lang="hi">चुनिंदा पुरस्कार विजेता</span>
+            </caption>
+            <thead className="bg-muted">
+              <tr>
+                <th scope="col" className="p-3">Award / <span lang="hi">पुरस्कार</span></th>
+                <th scope="col" className="p-3">Winner / <span lang="hi">विजेता</span></th>
+                <th scope="col" className="p-3">Cycle / <span lang="hi">पुरस्कार चक्र</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              {awardHighlights.map(({ award, winner, cycle, source }) => (
+                <tr key={source} className="border-t align-top">
+                  <th scope="row" className="p-3">
+                    <a href={source} className="underline underline-offset-4">
+                      <span lang="en">{award[0]}</span>
+                      <span lang="hi" className="block">{award[1]}</span>
+                    </a>
+                  </th>
+                  <td className="p-3">
+                    <span lang="en">{winner[0]}</span>
+                    <span lang="hi" className="block">{winner[1]}</span>
+                  </td>
+                  <td className="p-3">
+                    <span lang="en">{cycle[0]}</span>
+                    <span lang="hi" className="block">{cycle[1]}</span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
         <section className="mb-10">
           <div className="mb-4 flex items-center gap-2">
             <Languages className="h-5 w-5 text-amber-700" />

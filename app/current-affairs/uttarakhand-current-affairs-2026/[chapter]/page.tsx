@@ -1,3 +1,5 @@
+import BatchThreeStudyNotes from "@/components/batch-three-study-notes"
+import { batchThreeStudy } from "@/lib/batch-three-study"
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -23,11 +25,8 @@ function info(slug: string) {
   return c;
 }
 function details(c: ReturnType<typeof info>) {
-  return {
-    title: `${c.en} ${c.slug === "revision" ? "" : "2026 "}Uttarakhand Current Affairs | CET TEST`,
-    description: `Read ${c.count} bilingual Uttarakhand current affairs MCQs in the ${c.en} chapter of the 2026 study book, with Hindi and English answers and explanations for UKPSC and UKSSSC.`,
-    url: `${UK_URL}/${c.slug}`,
-  };
+  const { title, description } = batchThreeStudy[c.slug];
+  return { title: `${title} | CET TEST`, description, url: `${UK_URL}/${c.slug}` };
 }
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const d = details(info((await params).chapter));
@@ -61,7 +60,7 @@ export default async function ChapterPage({ params }: Props) {
         </nav>
         <header className="mb-6 space-y-3">
           <h1 className="text-3xl font-bold">
-            Uttarakhand Current Affairs 2026 — {c.en}
+            {c.slug === "revision" ? "Uttarakhand Current Affairs 2026 Mixed Revision" : `Uttarakhand Current Affairs ${c.en} 2026`}
           </h1>
           <p lang="hi" className="text-xl font-semibold">
             उत्तराखंड करेंट अफेयर्स 2026 — {c.hi}
@@ -78,6 +77,7 @@ export default async function ChapterPage({ params }: Props) {
             Open interactive study book / अध्ययन पुस्तक खोलें
           </Link>
         </header>
+        <BatchThreeStudyNotes studyKey={c.slug} />
         <nav aria-label="Question index" className="mb-6 rounded-xl border p-4">
           <h2 className="mb-3 font-semibold">
             Jump to question / प्रश्न चुनें
@@ -154,9 +154,12 @@ export default async function ChapterPage({ params }: Props) {
                   <p lang="en" className="mt-2 whitespace-pre-line">
                     {q.explanation.en}
                   </p>
-                  {/* <p className="mt-2 text-xs">
-                    Source PDF page {q.sourcePage ?? "—"} · {q.editorialStatus}
-                  </p> */}
+                  {q.reference && (
+                    <a href={q.reference} className="mt-2 inline-block text-sm font-medium underline underline-offset-4">
+                      <span lang="en">Official reference</span>{" / "}
+                      <span lang="hi">आधिकारिक स्रोत</span>
+                    </a>
+                  )}
                 </div>
                 <a
                   href={`#question-${q.id}`}

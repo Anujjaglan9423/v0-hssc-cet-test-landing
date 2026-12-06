@@ -1,3 +1,4 @@
+import { batchThreeStudy } from "@/lib/batch-three-study"
 import { withPageMetadata } from "@/lib/seo-metadata"
 
 import type { Metadata } from "next";
@@ -10,11 +11,7 @@ const PAGE_PATH =
 
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
-const TITLE =
-  "MoEFCC–NBA Biodiversity Project 2025–2030: Notes & MCQs | CET Test";
-
-const DESCRIPTION =
-  "Learn about the MoEFCC–NBA 5-year biodiversity project (2025–2030), GEF–UNDP funding, Tamil Nadu, Meghalaya, ABS and conservation goals. Free Hindi-English MCQs.";
+const { title: TITLE, description: DESCRIPTION } = batchThreeStudy["biodiversity-project"];
 
 export const metadata: Metadata = withPageMetadata({
   metadataBase: new URL(SITE_URL),

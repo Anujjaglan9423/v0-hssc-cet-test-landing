@@ -1,5 +1,7 @@
 "use client"
 
+import BatchThreeStudyNotes from "@/components/batch-three-study-notes"
+
 import FooterLinkNavbar from "@/components/footer-link-navbar"
 import FooterLinkFooter from "@/components/footer-link-footer"
 import Link from "next/link"
@@ -96,8 +98,8 @@ export default function CurrentAffairsPage() {
             titleEn: "CAPF Act, 2026",
             titleHi: "CAPF अधिनियम, 2026",
             category: "Polity & Governance",
-            shortDescEn: "Umbrella law for 5 core CAPFs (CRPF, BSF, CISF, ITBP, SSB) — notified 10 April 2026. 100% DG/SDG posts for IPS on deputation; overrides SC 2025 verdict.",
-            shortDescHi: "5 प्रमुख CAPF के लिए अम्ब्रेला कानून — 10 अप्रैल 2026 को अधिसूचित। DG/SDG के 100% पद IPS के लिए; SC 2025 के फैसले को ओवरराइड।",
+            shortDescEn: "Act 9 of 2026 covers CRPF, BSF, CISF, ITBP and SSB. It came into force on 8 October 2026 and sets IPS deputation provisions.",
+            shortDescHi: "2026 का अधिनियम संख्या 9 CRPF, BSF, CISF, ITBP और SSB पर लागू है। यह 8 अक्टूबर 2026 से प्रभावी हुआ और IPS प्रतिनियुक्ति के प्रावधान तय करता है।",
             tag: "Law",
             color: "from-stone-600 to-stone-800",
             mcqCount: 2,
@@ -156,8 +158,8 @@ export default function CurrentAffairsPage() {
             titleEn: "Constitution (131st Amendment) Bill, 2026",
             titleHi: "संविधान (131वां संशोधन) विधेयक, 2026",
             category: "Polity & Constitution",
-            shortDescEn: "Defeated in Lok Sabha on 17 April 2026 (298 vs 230, short of ~352 Special Majority). Sought to expand LS to 850 seats and fast-track 33% Women's Reservation using 2011 Census.",
-            shortDescHi: "17 अप्रैल 2026 को लोकसभा में पराजित (298 बनाम 230, ~352 विशेष बहुमत से कम)। लोकसभा 850 सीटें और 2011 जनगणना से 33% महिला आरक्षण शीघ्र लागू करने का प्रस्ताव।",
+            shortDescEn: "Defeated in the Lok Sabha on 17 April 2026. The Bill proposed a maximum of 850 Lok Sabha seats and changes to delimitation and the timeline for women’s reservation.",
+            shortDescHi: "विधेयक 17 अप्रैल 2026 को लोकसभा में असफल रहा। इसमें अधिकतम 850 लोकसभा सीटें और परिसीमन व महिला आरक्षण की समय-सीमा में बदलाव प्रस्तावित थे।",
             tag: "Constitution",
             color: "from-amber-600 to-amber-800",
             mcqCount: 3,
@@ -542,7 +544,7 @@ export default function CurrentAffairsPage() {
         <div className="min-h-screen bg-background">
             <FooterLinkNavbar />
 
-            {/* Current affairs collections and state-wise editorial preview. */}
+            {/* Current affairs collections and state-wise study resources. */}
             <section className="relative overflow-hidden bg-gradient-to-b from-primary/5 to-background px-4 pb-16 pt-28 sm:px-6 lg:px-8 md:pb-20 md:pt-36">
                 <div className="pointer-events-none absolute left-10 top-20 h-72 w-72 rounded-full bg-primary/5 blur-3xl" />
                 <div className="pointer-events-none absolute bottom-10 right-10 h-96 w-96 rounded-full bg-primary/10 blur-3xl" />
@@ -552,13 +554,14 @@ export default function CurrentAffairsPage() {
                         Current Affairs Study Hub
                     </div>
                     <h1 className="mb-6 text-4xl font-bold tracking-tight md:text-5xl lg:text-6xl">
-                        Current Affairs <span className="text-primary">2026</span>
+                        Current Affairs <span className="text-primary">2026</span> for Competitive Exams
                     </h1>
                     <p className="mx-auto mb-8 max-w-3xl text-lg leading-relaxed text-muted-foreground md:text-xl">
                         Explore bilingual, exam-oriented current affairs <strong className="text-foreground">by topic</strong> or
                         read the <strong className="text-foreground">September 2026</strong> monthly digest.
                         Study notes and practice MCQs for HSSC CET, UKSSSC, SSC and other competitive exams.
                     </p>
+                    <p lang="hi" className="mx-auto mb-6 max-w-3xl text-muted-foreground">HSSC CET, UKSSSC और SSC के लिए विषयवार द्विभाषी नोट्स, सितंबर का राष्ट्रीय संकलन और उत्तराखंड के महीनेवार अभ्यास प्रश्न पढ़ें।</p>
                     <div className="flex flex-wrap justify-center gap-4">
                         <a href="#by-topic">
                             <Button size="lg" className="cursor-pointer gap-2">
@@ -579,7 +582,7 @@ export default function CurrentAffairsPage() {
                 <Link href="/current-affairs/uttarakhand-current-affairs-2026" className="block rounded-2xl border bg-card p-6 transition-colors hover:bg-muted/40">
                     <div className="flex items-center justify-between gap-4">
                         <div>
-                            <p className="text-xs font-semibold uppercase tracking-wide text-primary">State-wise · Editorial preview</p>
+                            <p className="text-xs font-semibold uppercase tracking-wide text-primary">State-wise exam preparation / राज्यवार परीक्षा तैयारी</p>
                             <h2 className="mt-2 text-xl font-bold sm:text-2xl">Uttarakhand Current Affairs 2026</h2>
                             <p lang="hi" className="mt-1 font-medium">उत्तराखंड करेंट अफेयर्स 2026</p>
                             <p className="mt-2 text-sm text-muted-foreground">January–October · 300 bilingual MCQs · Answers and explanations</p>
@@ -588,6 +591,10 @@ export default function CurrentAffairsPage() {
                     </div>
                 </Link>
             </section>
+
+            <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+                <BatchThreeStudyNotes studyKey="current-affairs" />
+            </div>
 
             {/* Existing by-topic collection. */}
             <section id="by-topic" className="scroll-mt-24 bg-gradient-to-b from-white to-muted/10 px-4 py-12 sm:px-6 lg:px-8">

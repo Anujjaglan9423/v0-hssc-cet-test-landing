@@ -1,3 +1,5 @@
+import BatchThreeStudyNotes from "@/components/batch-three-study-notes"
+import { batchThreeStudy } from "@/lib/batch-three-study"
 import {
   UK_CHAPTERS,
   UK_PATH,
@@ -10,9 +12,8 @@ import FooterLinkNavbar from "@/components/footer-link-navbar";
 import FooterLinkFooter from "@/components/footer-link-footer";
 import UttarakhandCurrentAffairsQuiz from "@/components/uttarakhand-current-affairs-quiz";
 
-const title = "Uttarakhand Current Affairs 2026: 300 MCQs | CET TEST";
-const description =
-  "Read 300 Uttarakhand current affairs MCQs (January–October 2026) in Hindi and English, with answers, explanations and monthly chapters for UKPSC and UKSSSC.";
+const { title: studyTitle, description } = batchThreeStudy["uttarakhand-current-affairs-2026"];
+const title = `${studyTitle} | CET TEST`;
 export const metadata = ukMetadata(title, description, UK_URL);
 
 export default function UttarakhandCurrentAffairsPage() {
@@ -88,6 +89,7 @@ export default function UttarakhandCurrentAffairsPage() {
             ))}
           </div>
         </section>
+        <BatchThreeStudyNotes studyKey="uttarakhand-current-affairs-2026" />
         <UttarakhandCurrentAffairsQuiz />
         <section
           className="mt-8 space-y-4 rounded-xl border bg-card p-5"

@@ -1,3 +1,4 @@
+import { batchThreeStudy } from "@/lib/batch-three-study"
 import { withPageMetadata } from "@/lib/seo-metadata"
 
 import type { Metadata } from "next";
@@ -10,11 +11,7 @@ const PAGE_PATH =
 
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
-const TITLE =
-  "131st Amendment Bill 2026: Women's Quota & MCQs | CET Test";
-
-const DESCRIPTION =
-  "Understand the Constitution 131st Amendment Bill 2026, women's reservation, Lok Sabha seat expansion, delimitation and Article 368. Hindi-English notes and MCQs for UKPSC, UKSSSC and UPSC.";
+const { title: TITLE, description: DESCRIPTION } = batchThreeStudy["constitution-131st-amendment"];
 
 export const metadata: Metadata = withPageMetadata({
   metadataBase: new URL(SITE_URL),

@@ -1,33 +1,13 @@
+import { batchThreeStudy } from "@/lib/batch-three-study"
 import { withPageMetadata } from "@/lib/seo-metadata"
 // app/current-affairs/layout.tsx
 import type { Metadata } from "next"
 
+const { title: TITLE, description: DESCRIPTION } = batchThreeStudy["current-affairs"];
+
 export const metadata: Metadata = withPageMetadata({
-    title: "Monthly Current Affairs 2026 | Complete Bilingual Digest for Competitive Exams",
-    description: "Study monthly current affairs 2026 in English & Hindi. Complete coverage of national, international, economy, science & tech, environment news. Exam-oriented analysis for UPSC, SSC, Banking, HSSC, UKSSSC, and all state exams.",
-    keywords: [
-        "current affairs 2026",
-        "monthly current affairs",
-        "September 2026 current affairs",
-        "current affairs in Hindi",
-        "मासिक करेंट अफेयर्स",
-        "current affairs for competitive exams",
-        "current affairs digest",
-        "current affairs PDF download",
-        "current affairs for UPSC",
-        "current affairs for SSC",
-        "current affairs for Banking",
-        "current affairs for HSSC",
-        "current affairs for UKSSSC",
-        "current affairs for Haryana CET",
-        "current affairs for Uttarakhand exams",
-        "current affairs monthly compilation",
-        "current affairs quiz",
-        "important days 2026",
-        "bilingual current affairs",
-        "current affairs with static GK",
-        "exam-oriented current affairs"
-    ],
+    title: TITLE,
+    description: DESCRIPTION,
     authors: [{ name: "CET TEST" }],
     creator: "CET TEST",
     publisher: "CET TEST",
@@ -48,8 +28,8 @@ export const metadata: Metadata = withPageMetadata({
         },
     },
     openGraph: {
-        title: "Monthly Current Affairs 2026 | Complete Bilingual Digest for Competitive Exams",
-        description: "Free monthly current affairs digest in English & Hindi. Exam-oriented analysis, static GK, important days, and practice questions. Read the digest for UPSC, SSC, Banking, HSSC, UKSSSC.",
+        title: TITLE,
+        description: DESCRIPTION,
         url: "https://cettest.site/current-affairs",
         siteName: "CET TEST",
         locale: "en_IN",
@@ -59,14 +39,14 @@ export const metadata: Metadata = withPageMetadata({
                 url: "/og-current-affairs.jpg",
                 width: 1200,
                 height: 630,
-                alt: "Monthly Current Affairs 2026 - Complete Bilingual Digest",
+                alt: "CET TEST Current Affairs 2026",
             },
         ],
     },
     twitter: {
         card: "summary_large_image",
-        title: "Monthly Current Affairs 2026 | Bilingual Digest",
-        description: "Explore available Current Affairs digests, bilingual study notes, subject-wise revision and practice questions for government exams.",
+        title: TITLE,
+        description: DESCRIPTION,
         images: ["/og-current-affairs.jpg"],
         creator: "@cettest",
         site: "@cettest",

@@ -1,5 +1,7 @@
 "use client"
 
+import BatchThreeStudyNotes from "@/components/batch-three-study-notes"
+
 import CurrentAffairsExamNotes from "@/components/current-affairs-exam-notes"
 import FooterLinkNavbar from "@/components/footer-link-navbar"
 import FooterLinkFooter from "@/components/footer-link-footer"
@@ -1905,7 +1907,7 @@ export default function DefenceCurrentAffairsPage() {
                 <div className="max-w-5xl mx-auto relative z-10">
                     <Link href="/current-affairs" className="inline-flex items-center gap-2 text-sm font-medium text-purple-700 hover:text-purple-900 mb-6"><ArrowLeft className="w-4 h-4" /> Back to Current Affairs</Link>
                     <div className="flex"><span className="inline-flex items-center gap-2 mb-4 px-4 py-2 rounded-full bg-purple-100 text-purple-700 text-sm font-medium"><Sparkles className="w-4 h-4" /> Complete Topic Digest · Defence</span></div>
-                    <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight mb-3">Important Defence Current Affairs 2026</h1>
+                    <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight mb-3">India Defence Current Affairs 2026</h1>
                     <p className="text-xl text-muted-foreground mb-6">रक्षा समसामयिकी 2026 — हथियार, नौसेना, सैन्य अभ्यास और प्रश्नोत्तर</p>
                     <div className="flex flex-wrap gap-4 text-sm">
                         <div className="flex items-center gap-2 bg-card px-4 py-2 rounded-full border"><Landmark className="w-4 h-4 text-purple-600" /><span>{schemes.length} Detailed Topics</span></div>
@@ -1914,6 +1916,7 @@ export default function DefenceCurrentAffairsPage() {
                 </div>
             </section>
             <main className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+                <BatchThreeStudyNotes studyKey="defence" />
                 <section id="topic-index" className="scroll-mt-28 mb-10">
                     <div className="flex items-center gap-2 my-4"><BookOpen className="w-5 h-5 text-purple-600" /><h2 className="text-2xl font-bold">Topic-wise List / विषयवार सूची</h2></div>
                     <div className="rounded-xl border bg-card p-4 md:p-5">

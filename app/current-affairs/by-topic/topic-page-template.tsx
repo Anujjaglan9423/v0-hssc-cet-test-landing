@@ -76,7 +76,7 @@ export function MCQBlock({ mcq }: { mcq: MCQ }) {
     )
 }
 
-export default function TopicPage({ topic }: { topic: TopicData }) {
+export default function TopicPage({ topic, studyNotes }: { topic: TopicData; studyNotes?: React.ReactNode }) {
     const pathname = usePathname()
     const slug = pathname.split("/").filter(Boolean).pop() ?? ""
     return (
@@ -97,6 +97,7 @@ export default function TopicPage({ topic }: { topic: TopicData }) {
                 </div>
             </section>
             <main className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 pt-8">
+                {studyNotes}
                 <section className="mb-10">
                     <div className="flex items-center gap-2 mb-4"><Languages className="w-5 h-5 text-purple-600" /><h2 className="text-2xl font-bold">Overview / अवलोकन</h2></div>
                     <div className="grid md:grid-cols-2 gap-4">

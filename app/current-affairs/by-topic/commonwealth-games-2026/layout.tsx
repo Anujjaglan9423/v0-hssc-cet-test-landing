@@ -1,3 +1,4 @@
+import { batchThreeStudy } from "@/lib/batch-three-study"
 import { withPageMetadata } from "@/lib/seo-metadata"
 
 import type { Metadata } from "next";
@@ -7,11 +8,7 @@ const SITE_URL = "https://cettest.site";
 const PAGE_PATH = "/current-affairs/by-topic/commonwealth-games-2026";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
-const TITLE =
-  "Commonwealth Games 2026: India Medals, Winners & MCQs | CET Test";
-
-const DESCRIPTION =
-  "Glasgow Commonwealth Games 2026: India's 39 medals, 13 golds, 4th rank, winners and medal table. Free Hindi-English GK and MCQs for UKPSC, UKSSSC, UPSC and SSC.";
+const { title: TITLE, description: DESCRIPTION } = batchThreeStudy["commonwealth-games-2026"];
 
 export const metadata: Metadata = withPageMetadata({
   metadataBase: new URL(SITE_URL),
