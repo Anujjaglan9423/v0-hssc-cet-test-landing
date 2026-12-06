@@ -3,8 +3,8 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo-metadata";
 
 export const metadata: Metadata = pageMetadata(
-  "Administration | Haryana GK Study Material | CET TEST",
-  "Administration Haryana GK notes, important facts and practice questions for government exam preparation on CET TEST.",
+  "Haryana Administrative Structure: Assembly, Governor & CM",
+  "Study Haryana's legislature, executive, Vidhan Sabha, governors and chief ministers, with Hindi and English explanations for Haryana GK and HSSC CET.",
   "/haryana-gk/administration",
 );
 
