@@ -266,7 +266,7 @@ export default function HaryanaDistrictsPage() {
             division: "Hisar Division",
             established: "26th August, 1975",
             touristPlaces: "Dera Sacha Sauda, Gurudwara Chormar Sahib",
-            facts: "Sirsa is the largest district in terms of area in the state. It has the lowest population density (303 per sq km). Chaudhary Devi Lal University is located here. Sirsa has the highest world record for blood donation."
+            facts: "Sirsa is a major western district. Its population density was 303 per sq km according to Census 2011; current area comparisons require consistent district boundaries. Chaudhary Devi Lal University is located here. Sirsa has the highest world record for blood donation."
         },
         {
             name: "Fatehabad",
@@ -350,7 +350,7 @@ export default function HaryanaDistrictsPage() {
             established: "1st November, 1989",
             river: "Yamuna",
             touristPlaces: "Ibrahim Lodi's Tomb, Kala Amb, Devi Talab Temple",
-            facts: "Three main battles were fought here - First, Second and Third War of Panipat. Panipat is the largest center for the production of blankets and handloom items. Beti Bachao Beti Padhao program was started on 22nd January, 2016 from Panipat."
+            facts: "Three main battles were fought here - First, Second and Third War of Panipat. Panipat is the largest center for the production of blankets and handloom items. Beti Bachao Beti Padhao program was started on 22 January 2015 in Panipat (PIB launch release)."
         },
         {
             name: "Kaithal",

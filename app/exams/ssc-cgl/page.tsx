@@ -252,7 +252,7 @@ export default function AllSSCExamsPage() {
             <div className="bg-muted/30 p-8 rounded-2xl border border-dashed">
               <h3 className="text-xl font-bold mb-3 text-primary">How can I access SSC previous year papers?</h3>
               <p className="text-muted-foreground leading-relaxed">
-                You can access solved previous year question papers directly from our dashboard. We provide them in a "Test Format" so you can practice them with a live timer to simulate real exam pressure.
+                The dedicated previous-year PDF library currently focuses on HSSC and UKSSSC. For SSC CGL, use official SSC question papers and answer-key notices where available, and check the SSC mock-test library for practice sets.
               </p>
             </div>
           </div>
