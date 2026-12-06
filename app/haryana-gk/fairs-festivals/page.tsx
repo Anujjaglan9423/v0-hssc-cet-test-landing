@@ -697,9 +697,9 @@ export default function HaryanaFairsFestivalsPage() {
                         <p className="text-muted-foreground mb-4">
                             {language === "hindi" ? "अपने हरियाणा के मेले और त्यौहार के ज्ञान का परीक्षण करना चाहते हैं?" : "Want to test your knowledge about Haryana Fairs & Festivals?"}
                         </p>
-                        <Link href="/signup">
+                        <Link href="/mock-test/haryana">
                             <Button className="gap-2 cursor-pointer bg-orange-600 hover:bg-orange-700">
-                                {language === "hindi" ? "हरियाणा मेले एवं त्यौहार क्विज़ लें" : "Take Haryana Fairs & Festivals Quiz"} <ChevronRight className="w-4 h-4" />
+                                {language === "hindi" ? "हरियाणा के मॉक टेस्ट देखें" : "Explore Haryana mock tests"} <ChevronRight className="w-4 h-4" />
                             </Button>
                         </Link>
                     </div>
@@ -725,9 +725,12 @@ export default function HaryanaFairsFestivalsPage() {
                             ? "यह पृष्ठ हरियाणा के हिंदू त्यौहारों (नव संवत्सर, सिली सातें, गणगौर, तीज, रक्षा बंधन, नाग पंचमी, गोगा नवमी, दशहरा, दीपावली, होली आदि), सिख त्यौहारों (बैसाखी, गुरु नानक जयंती, लोहड़ी आदि), महत्वपूर्ण व्रतों (करवा चौथ, अहोई माता, निर्जला एकादशी आदि), और प्रमुख मेलों (सूरजकुंड शिल्प मेला, अंतर्राष्ट्रीय गीता महोत्सव, पिंजौर आम महोत्सव, सूर्य ग्रहण मेला) के बारे में व्यापक जानकारी प्रदान करता है। हरियाणा CET, HSSC परीक्षाओं और अन्य प्रतियोगी परीक्षाओं की तैयारी करने वाले छात्रों के लिए एक संपूर्ण संदर्भ।"
                             : "This page provides comprehensive information about Haryana's Hindu festivals (Nav Samvatsar, Sili Sate, Gangaur, Teej, Raksha Bandhan, Nag Panchami, Goga Navami, Dusshera, Deepavali, Holi etc.), Sikh festivals (Baisakhi, Guru Nanak Jayanti, Lohri etc.), important fasts (Karwa Chauth, Ahoi Mata, Nirjala Ekadashi etc.), and major fairs (Surajkund Craft Fair, International Gita Festival, Pinjore Mango Fair, Surya Grahan Fair). A complete reference for students preparing for Haryana CET, HSSC exams, and other competitive exams that include Haryana GK."}
                     </p>
-                    <p className="text-xs text-muted-foreground mt-4">
-                        © 2026 CET TEST | {language === "hindi" ? "जानकारी हरियाणा सरकार के आधिकारिक प्रकाशनों से स्रोतित" : "Information sourced from official Government of Haryana publications"}
-                    </p>
+                    <div className="mt-5 space-y-2 text-sm text-muted-foreground">
+                        <p>{language === "hindi" ? "वर्तमान तिथियों और आयोजन स्थलों की पुष्टि आधिकारिक सूची से करें। वार्षिक कार्यक्रम बदल सकते हैं।" : "Review announced dates and venues on the official event listings; annual schedules can change."}</p>
+                        <p>{language === "hindi" ? "आधिकारिक संदर्भ:" : "Official reference:"}{" "}
+                            <a href="https://haryanatourism.gov.in/fair-and-festivals/" className="font-medium text-primary underline underline-offset-4">{language === "hindi" ? "हरियाणा पर्यटन — मेले और त्योहार" : "Haryana Tourism — Fairs and festivals"}</a>
+                        </p>
+                    </div>
                 </div>
             </section>
 
