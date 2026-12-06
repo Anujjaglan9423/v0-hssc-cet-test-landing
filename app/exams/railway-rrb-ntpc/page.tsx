@@ -281,7 +281,7 @@ export default function RRBNTPCPage() {
 
                   <div className="space-y-6 flex-grow">
                     <div>
-                      <h4 className="text-[11px] font-semibold text-blue-600 uppercase tracking-widest mb-2 flex items-center gap-2">
+                      <h4 className="text-[11px] font-semibold text-blue-800 uppercase tracking-widest mb-2 flex items-center gap-2">
                         <Target className="w-3 h-3" /> Target Posts
                       </h4>
                       <p className="text-sm text-gray-700">{exam.posts}</p>
@@ -289,7 +289,7 @@ export default function RRBNTPCPage() {
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                       <div>
-                        <h4 className="text-[11px] font-semibold text-green-600 uppercase tracking-widest mb-2 flex items-center gap-2">
+                        <h4 className="text-[11px] font-semibold text-green-800 uppercase tracking-widest mb-2 flex items-center gap-2">
                           <GraduationCap className="w-3 h-3" /> Eligibility / Age
                         </h4>
                         <p className="text-sm text-gray-700 leading-relaxed">
@@ -299,7 +299,7 @@ export default function RRBNTPCPage() {
                         </p>
                       </div>
                       <div>
-                        <h4 className="text-[11px] font-semibold text-purple-600 uppercase tracking-widest mb-2 flex items-center gap-2">
+                        <h4 className="text-[11px] font-semibold text-purple-800 uppercase tracking-widest mb-2 flex items-center gap-2">
                           <FileText className="w-3 h-3" /> Exam Pattern
                         </h4>
                         <p className="text-sm text-gray-700 leading-relaxed">
@@ -401,7 +401,7 @@ export default function RRBNTPCPage() {
         <section className="py-16 px-4 md:px-6 lg:px-8">
           <div className="max-w-4xl mx-auto bg-primary text-primary-foreground rounded-lg p-12 text-center">
             <h2 className="text-3xl font-bold mb-4">Ready to Crack Your Railway Exam?</h2>
-            <p className="text-lg mb-8 opacity-90">Join learners and start your free preparation today</p>
+            <p className="text-lg mb-8">Join learners and start your free preparation today</p>
             <Button asChild size="lg" variant="secondary" className="cursor-pointer"><Link href="/signup">
                 Start Practicing for Free
               </Link></Button>

@@ -330,7 +330,7 @@ export default function RailwayExamsPage() {
                     <div className="text-xs text-muted-foreground">
                       View available tests and question sets
                     </div>
-                    <Button asChild className={`cursor-pointer bg-${exam.color}-600 hover:bg-${exam.color}-700`}><Link href={exam.link}>
+                    <Button asChild className={`cursor-pointer text-white ${exam.color === "green" ? "bg-green-800 hover:bg-green-900" : exam.color === "orange" ? "bg-orange-800 hover:bg-orange-900" : exam.color === "purple" ? "bg-purple-700 hover:bg-purple-800" : "bg-blue-700 hover:bg-blue-800"}`}><Link href={exam.link}>
                         {exam.link === "#" ? "Coming Soon" : "Start Practicing →"}
                       </Link></Button>
                   </div>
@@ -454,7 +454,7 @@ export default function RailwayExamsPage() {
           <div className="max-w-4xl mx-auto bg-primary text-primary-foreground rounded-xl p-12 text-center">
             <Train className="w-12 h-12 mx-auto mb-4 opacity-90" />
             <h2 className="text-3xl font-bold mb-4">Ready to Crack Your Railway Exam?</h2>
-            <p className="text-lg mb-8 opacity-90">Join learners and start your free preparation today</p>
+            <p className="text-lg mb-8">Join learners and start your free preparation today</p>
             <Button asChild size="lg" variant="secondary" className="cursor-pointer"><Link href="/signup">
                 Start Practicing for Free
               </Link></Button>

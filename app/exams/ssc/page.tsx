@@ -208,7 +208,7 @@ export default function SSCExamsPage() {
           {/* CHSL */}
           <div className="group p-6 rounded-2xl border bg-white hover:shadow-xl transition-all duration-300">
             <div className="mb-4">
-              <span className="text-xs font-medium bg-green-50 text-green-600 px-3 py-1 rounded-full">
+              <span className="text-xs font-medium bg-green-50 text-green-800 px-3 py-1 rounded-full">
                 10+2 Level
               </span>
             </div>
@@ -321,7 +321,7 @@ export default function SSCExamsPage() {
       <section className="py-16 px-4 md:px-6 lg:px-8">
         <div className="max-w-4xl mx-auto bg-primary text-primary-foreground rounded-2xl p-12 text-center shadow-xl">
           <h2 className="text-3xl md:text-4xl font-bold mb-4">Start Your SSC Journey Today</h2>
-          <p className="text-lg mb-8 opacity-90">Unlock free practice questions and detailed performance analytics.</p>
+          <p className="text-lg mb-8 opacity-100">Unlock free practice questions and detailed performance analytics.</p>
           <Button asChild size="lg" variant="secondary" className="cursor-pointer font-bold px-8"><Link href="/signup">
               Access All Mock Tests Now
             </Link></Button>

@@ -337,3 +337,15 @@ code, pre { font-family: var(--font-geist-mono), ui-monospace, monospace; }
 /* Restore the homepage’s entrance motion without hiding its LCP content. */
 @keyframes legacy-hero-enter { from { transform: translateY(12px); } to { transform: translateY(0); } }
 @media (prefers-reduced-motion: no-preference) { .legacy-hero-entrance { animation: legacy-hero-enter 0.6s ease-out both; } .legacy-hero-secondary { animation-duration: 0.85s; } }
+
+/* Accessible interactive/text colors on Batch 1 routes. Keep the original brand token
+   for decorative gradients, illustrations, borders and background tints. */
+body:has(.batch-guidance) {
+  --batch-readable-blue: oklch(0.42 0.18 260);
+}
+body:has(.batch-guidance) .text-primary { color: var(--batch-readable-blue); }
+body:has(.batch-guidance) .bg-primary.text-primary-foreground { background-color: var(--batch-readable-blue); }
+body:has(.batch-guidance) .bg-primary.text-primary-foreground:hover { background-color: var(--batch-readable-blue); }
+body:has(.batch-guidance) .bg-primary .text-primary-foreground\\/80 { color: var(--primary-foreground); }
+body:has(.batch-guidance) [data-slot="button"].hover\\:bg-accent:hover { background-color: oklch(0.39 0.12 160); color: white; }
+body:has(.batch-guidance) .dark .text-primary { color: oklch(0.81 0.1 260); }
