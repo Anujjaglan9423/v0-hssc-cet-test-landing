@@ -20,7 +20,7 @@ export const metadata: Metadata = withPageMetadata(
   {
     title: {
       absolute:
-        "About CET TEST | Independent exam practice and study resources",
+        "About: Independent Exam Practice and Study Resources",
     },
     description:
       "Learn how CET TEST creates practice tests and study resources for Haryana CET, HSSC, SSC, Railway, and related competitive exams.",
