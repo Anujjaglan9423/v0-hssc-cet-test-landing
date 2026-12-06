@@ -1,0 +1,193 @@
+{
+  "website": "https://cettest.site",
+  "batch": 3,
+  "baseMainAtAllocation": "c55f995105fd37cc1fb7851a6116aa0945257842",
+  "allocationChecks": {
+    "batch1": {
+      "file": "lib/batch-one-notes.json",
+      "routes": 25,
+      "overlap": []
+    },
+    "batch2": {
+      "file": "lib/batch-two-revision.json",
+      "routes": 25,
+      "overlap": []
+    }
+  },
+  "routes": [
+    {
+      "route": "/haryana-gk/welfare-schemes",
+      "url": "https://cettest.site/haryana-gk/welfare-schemes",
+      "pageSource": "app/haryana-gk/welfare-schemes/page.tsx",
+      "metadataSource": "app/haryana-gk/welfare-schemes/layout.tsx"
+    },
+    {
+      "route": "/current-affairs",
+      "url": "https://cettest.site/current-affairs",
+      "pageSource": "app/current-affairs/page.tsx",
+      "metadataSource": "app/current-affairs/layout.tsx"
+    },
+    {
+      "route": "/current-affairs/uttarakhand-current-affairs-2026",
+      "url": "https://cettest.site/current-affairs/uttarakhand-current-affairs-2026",
+      "pageSource": "app/current-affairs/uttarakhand-current-affairs-2026/page.tsx",
+      "metadataSource": "app/current-affairs/uttarakhand-current-affairs-2026/page.tsx",
+      "contentData": "lib/data/uttarakhand-current-affairs-2026.json",
+      "metadataHelper": "lib/data/uttarakhand-current-affairs-seo.ts"
+    },
+    {
+      "route": "/current-affairs/uttarakhand-current-affairs-2026/january",
+      "url": "https://cettest.site/current-affairs/uttarakhand-current-affairs-2026/january",
+      "pageSource": "app/current-affairs/uttarakhand-current-affairs-2026/[chapter]/page.tsx",
+      "metadataSource": "app/current-affairs/uttarakhand-current-affairs-2026/[chapter]/page.tsx",
+      "contentData": "lib/data/uttarakhand-current-affairs-2026.json",
+      "metadataHelper": "lib/data/uttarakhand-current-affairs-seo.ts"
+    },
+    {
+      "route": "/current-affairs/uttarakhand-current-affairs-2026/february",
+      "url": "https://cettest.site/current-affairs/uttarakhand-current-affairs-2026/february",
+      "pageSource": "app/current-affairs/uttarakhand-current-affairs-2026/[chapter]/page.tsx",
+      "metadataSource": "app/current-affairs/uttarakhand-current-affairs-2026/[chapter]/page.tsx",
+      "contentData": "lib/data/uttarakhand-current-affairs-2026.json",
+      "metadataHelper": "lib/data/uttarakhand-current-affairs-seo.ts"
+    },
+    {
+      "route": "/current-affairs/uttarakhand-current-affairs-2026/march",
+      "url": "https://cettest.site/current-affairs/uttarakhand-current-affairs-2026/march",
+      "pageSource": "app/current-affairs/uttarakhand-current-affairs-2026/[chapter]/page.tsx",
+      "metadataSource": "app/current-affairs/uttarakhand-current-affairs-2026/[chapter]/page.tsx",
+      "contentData": "lib/data/uttarakhand-current-affairs-2026.json",
+      "metadataHelper": "lib/data/uttarakhand-current-affairs-seo.ts"
+    },
+    {
+      "route": "/current-affairs/uttarakhand-current-affairs-2026/april",
+      "url": "https://cettest.site/current-affairs/uttarakhand-current-affairs-2026/april",
+      "pageSource": "app/current-affairs/uttarakhand-current-affairs-2026/[chapter]/page.tsx",
+      "metadataSource": "app/current-affairs/uttarakhand-current-affairs-2026/[chapter]/page.tsx",
+      "contentData": "lib/data/uttarakhand-current-affairs-2026.json",
+      "metadataHelper": "lib/data/uttarakhand-current-affairs-seo.ts"
+    },
+    {
+      "route": "/current-affairs/uttarakhand-current-affairs-2026/may",
+      "url": "https://cettest.site/current-affairs/uttarakhand-current-affairs-2026/may",
+      "pageSource": "app/current-affairs/uttarakhand-current-affairs-2026/[chapter]/page.tsx",
+      "metadataSource": "app/current-affairs/uttarakhand-current-affairs-2026/[chapter]/page.tsx",
+      "contentData": "lib/data/uttarakhand-current-affairs-2026.json",
+      "metadataHelper": "lib/data/uttarakhand-current-affairs-seo.ts"
+    },
+    {
+      "route": "/current-affairs/uttarakhand-current-affairs-2026/june",
+      "url": "https://cettest.site/current-affairs/uttarakhand-current-affairs-2026/june",
+      "pageSource": "app/current-affairs/uttarakhand-current-affairs-2026/[chapter]/page.tsx",
+      "metadataSource": "app/current-affairs/uttarakhand-current-affairs-2026/[chapter]/page.tsx",
+      "contentData": "lib/data/uttarakhand-current-affairs-2026.json",
+      "metadataHelper": "lib/data/uttarakhand-current-affairs-seo.ts"
+    },
+    {
+      "route": "/current-affairs/uttarakhand-current-affairs-2026/july",
+      "url": "https://cettest.site/current-affairs/uttarakhand-current-affairs-2026/july",
+      "pageSource": "app/current-affairs/uttarakhand-current-affairs-2026/[chapter]/page.tsx",
+      "metadataSource": "app/current-affairs/uttarakhand-current-affairs-2026/[chapter]/page.tsx",
+      "contentData": "lib/data/uttarakhand-current-affairs-2026.json",
+      "metadataHelper": "lib/data/uttarakhand-current-affairs-seo.ts"
+    },
+    {
+      "route": "/current-affairs/uttarakhand-current-affairs-2026/august",
+      "url": "https://cettest.site/current-affairs/uttarakhand-current-affairs-2026/august",
+      "pageSource": "app/current-affairs/uttarakhand-current-affairs-2026/[chapter]/page.tsx",
+      "metadataSource": "app/current-affairs/uttarakhand-current-affairs-2026/[chapter]/page.tsx",
+      "contentData": "lib/data/uttarakhand-current-affairs-2026.json",
+      "metadataHelper": "lib/data/uttarakhand-current-affairs-seo.ts"
+    },
+    {
+      "route": "/current-affairs/uttarakhand-current-affairs-2026/september",
+      "url": "https://cettest.site/current-affairs/uttarakhand-current-affairs-2026/september",
+      "pageSource": "app/current-affairs/uttarakhand-current-affairs-2026/[chapter]/page.tsx",
+      "metadataSource": "app/current-affairs/uttarakhand-current-affairs-2026/[chapter]/page.tsx",
+      "contentData": "lib/data/uttarakhand-current-affairs-2026.json",
+      "metadataHelper": "lib/data/uttarakhand-current-affairs-seo.ts"
+    },
+    {
+      "route": "/current-affairs/uttarakhand-current-affairs-2026/october",
+      "url": "https://cettest.site/current-affairs/uttarakhand-current-affairs-2026/october",
+      "pageSource": "app/current-affairs/uttarakhand-current-affairs-2026/[chapter]/page.tsx",
+      "metadataSource": "app/current-affairs/uttarakhand-current-affairs-2026/[chapter]/page.tsx",
+      "contentData": "lib/data/uttarakhand-current-affairs-2026.json",
+      "metadataHelper": "lib/data/uttarakhand-current-affairs-seo.ts"
+    },
+    {
+      "route": "/current-affairs/uttarakhand-current-affairs-2026/revision",
+      "url": "https://cettest.site/current-affairs/uttarakhand-current-affairs-2026/revision",
+      "pageSource": "app/current-affairs/uttarakhand-current-affairs-2026/[chapter]/page.tsx",
+      "metadataSource": "app/current-affairs/uttarakhand-current-affairs-2026/[chapter]/page.tsx",
+      "contentData": "lib/data/uttarakhand-current-affairs-2026.json",
+      "metadataHelper": "lib/data/uttarakhand-current-affairs-seo.ts"
+    },
+    {
+      "route": "/current-affairs/by-topic/abraham-accords",
+      "url": "https://cettest.site/current-affairs/by-topic/abraham-accords",
+      "pageSource": "app/current-affairs/by-topic/abraham-accords/page.tsx",
+      "metadataSource": "app/current-affairs/by-topic/abraham-accords/layout.tsx"
+    },
+    {
+      "route": "/current-affairs/by-topic/adi-shankaracharya",
+      "url": "https://cettest.site/current-affairs/by-topic/adi-shankaracharya",
+      "pageSource": "app/current-affairs/by-topic/adi-shankaracharya/page.tsx",
+      "metadataSource": "app/current-affairs/by-topic/adi-shankaracharya/layout.tsx"
+    },
+    {
+      "route": "/current-affairs/by-topic/artemis-ii",
+      "url": "https://cettest.site/current-affairs/by-topic/artemis-ii",
+      "pageSource": "app/current-affairs/by-topic/artemis-ii/page.tsx",
+      "metadataSource": "app/current-affairs/by-topic/artemis-ii/layout.tsx"
+    },
+    {
+      "route": "/current-affairs/by-topic/awards-honours-2026",
+      "url": "https://cettest.site/current-affairs/by-topic/awards-honours-2026",
+      "pageSource": "app/current-affairs/by-topic/awards-honours-2026/page.tsx",
+      "metadataSource": "app/current-affairs/by-topic/awards-honours-2026/layout.tsx"
+    },
+    {
+      "route": "/current-affairs/by-topic/biodiversity-project",
+      "url": "https://cettest.site/current-affairs/by-topic/biodiversity-project",
+      "pageSource": "app/current-affairs/by-topic/biodiversity-project/page.tsx",
+      "metadataSource": "app/current-affairs/by-topic/biodiversity-project/layout.tsx"
+    },
+    {
+      "route": "/current-affairs/by-topic/brics-summit-2026",
+      "url": "https://cettest.site/current-affairs/by-topic/brics-summit-2026",
+      "pageSource": "app/current-affairs/by-topic/brics-summit-2026/page.tsx",
+      "metadataSource": "app/current-affairs/by-topic/brics-summit-2026/layout.tsx"
+    },
+    {
+      "route": "/current-affairs/by-topic/capf-act-2026",
+      "url": "https://cettest.site/current-affairs/by-topic/capf-act-2026",
+      "pageSource": "app/current-affairs/by-topic/capf-act-2026/page.tsx",
+      "metadataSource": "app/current-affairs/by-topic/capf-act-2026/layout.tsx"
+    },
+    {
+      "route": "/current-affairs/by-topic/coal-gasification",
+      "url": "https://cettest.site/current-affairs/by-topic/coal-gasification",
+      "pageSource": "app/current-affairs/by-topic/coal-gasification/page.tsx",
+      "metadataSource": "app/current-affairs/by-topic/coal-gasification/layout.tsx"
+    },
+    {
+      "route": "/current-affairs/by-topic/commonwealth-games-2026",
+      "url": "https://cettest.site/current-affairs/by-topic/commonwealth-games-2026",
+      "pageSource": "app/current-affairs/by-topic/commonwealth-games-2026/page.tsx",
+      "metadataSource": "app/current-affairs/by-topic/commonwealth-games-2026/layout.tsx"
+    },
+    {
+      "route": "/current-affairs/by-topic/constitution-131st-amendment",
+      "url": "https://cettest.site/current-affairs/by-topic/constitution-131st-amendment",
+      "pageSource": "app/current-affairs/by-topic/constitution-131st-amendment/page.tsx",
+      "metadataSource": "app/current-affairs/by-topic/constitution-131st-amendment/layout.tsx"
+    },
+    {
+      "route": "/current-affairs/by-topic/defence",
+      "url": "https://cettest.site/current-affairs/by-topic/defence",
+      "pageSource": "app/current-affairs/by-topic/defence/page.tsx",
+      "metadataSource": "app/current-affairs/by-topic/defence/layout.tsx"
+    }
+  ]
+}
