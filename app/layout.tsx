@@ -328,7 +328,7 @@
 //           }}
 //         />
 //         {children}
-//         <AdSenseLoader />
+//         <AdSenseLoader enabled={isProductionAdEnvironment()} />
 //         <InstagramFloat />
 //         <WhatsAppFloat />
 //         <div
@@ -355,6 +355,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { PWAInstallPrompt } from "@/components/pwa-install-prompt";
 import Script from "next/script";
 import AdSenseLoader from "@/components/adsense-loader";
+import { isProductionAdEnvironment } from "@/lib/ad-policy";
 import { GoogleAnalytics } from "@/components/google-analytics";
 import { WhatsAppFloat } from "@/components/whatsapp-float";
 import { InstagramFloat } from "@/components/instagram-float";

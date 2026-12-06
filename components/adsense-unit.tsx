@@ -1,6 +1,8 @@
 "use client"
 
 import { useEffect, useRef } from "react"
+import { usePathname } from "next/navigation"
+import { isAdEligiblePath } from "@/lib/ad-policy"
 
 const ADSENSE_CLIENT = "ca-pub-7892065085240733"
 // Set NEXT_PUBLIC_ADSENSE_AD_SLOT to a real responsive display ad unit ID from AdSense.
@@ -8,30 +10,32 @@ const ADSENSE_CLIENT = "ca-pub-7892065085240733"
 
 export default function AdSenseUnit({
   slot,
-  label = "Advertisement",
+  enabled = false,
 }: {
   slot?: string
-  label?: string
+  enabled?: boolean
 }) {
+  const pathname = usePathname()
   const adRef = useRef<HTMLModElement>(null)
   const configuredSlot = slot ?? process.env.NEXT_PUBLIC_ADSENSE_AD_SLOT
+  const eligible = enabled && isAdEligiblePath(pathname) && /^\d+$/.test(configuredSlot ?? "")
 
   useEffect(() => {
-    if (!configuredSlot || !adRef.current) return
+    if (!eligible || !adRef.current || adRef.current.hasAttribute("data-adsbygoogle-status")) return
 
     try {
       ;(window.adsbygoogle = window.adsbygoogle || []).push({})
     } catch {
       // AdSense can be unavailable in local previews or blocked by extensions.
     }
-  }, [configuredSlot])
+  }, [configuredSlot, eligible])
 
-  if (!configuredSlot) return null
+  if (!eligible) return null
 
   return (
-    <aside aria-label={label} className="mx-auto w-full max-w-3xl py-6">
+    <aside aria-label="Advertisement" className="mx-auto w-full max-w-3xl py-6">
       <p className="mb-2 text-center text-[11px] font-medium uppercase tracking-[0.18em] text-muted-foreground">
-        {label}
+        Advertisement
       </p>
       <ins
         ref={adRef}

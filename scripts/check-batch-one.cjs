@@ -6,10 +6,18 @@ const notes = require("../lib/batch-one-notes.json")
 const routes = Object.keys(notes)
 const evidence = require("../lib/batch-one-answer-evidence.json")
 if (process.argv.includes("--preview") &&
-    (process.env.VERCEL_ENV !== "preview" || !["google-search-rank-update", "batch-1-answer-ai-optimization", "batch-1-keyword-cannibalization", "batch-1-factual-source-audit"].includes(process.env.VERCEL_GIT_COMMIT_REF))) process.exit(0)
+    (process.env.VERCEL_ENV !== "preview" || !["google-search-rank-update", "batch-1-answer-ai-optimization", "batch-1-keyword-cannibalization", "batch-1-factual-source-audit", "batch-1-final-quality-audit"].includes(process.env.VERCEL_GIT_COMMIT_REF))) process.exit(0)
 
 async function check() {
   assert.equal(routes.length, 25)
+  const ts = require("typescript")
+  const source = require("node:fs").readFileSync("lib/ad-policy.ts", "utf8")
+  const policy = { exports: {} }
+  new Function("exports", "module", ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS } }).outputText)(policy.exports, policy)
+  for (const path of ["/admin", "/login", "/demo/test/haryana-cet", "/mock-test", "/mock-test/haryana", "/mock-test-attempt/a", "/student", "/privacy-policy", "/previous-year-papers", "/contact"]) assert.equal(policy.exports.isAdEligiblePath(path), false, path)
+  for (const path of ["/", "/haryana-gk/district-profile", "/exams/hssc-cet"]) assert.equal(policy.exports.isAdEligiblePath(path), true, path)
+  assert.equal(policy.exports.isProductionAdEnvironment(), process.env.VERCEL_ENV === "production")
+  console.log("Batch ad policy route and environment checks passed")
   for (const path of routes) {
     const lesson = notes[path]
     const pairs = [lesson.question, ...lesson.points, ...lesson.drill, ...lesson.extra.flatMap(x => [x.question, ...x.points])]

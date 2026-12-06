@@ -32,12 +32,19 @@ module.exports = async function checkUI(origin, routes) {
     const descriptions = new Set()
     const targets = new Set()
     await page.addInitScript(() => {
-      window.lab = {lcp:null, shifts:0}
+      window.lab = {lcp:null, shifts:0, session:0, firstShift:null, lastShift:null}
       new PerformanceObserver(list => {
         for (const e of list.getEntries()) window.lab.lcp = e.startTime
       }).observe({type:"largest-contentful-paint",buffered:true})
       new PerformanceObserver(list => {
-        for (const e of list.getEntries()) if (!e.hadRecentInput) window.lab.shifts += e.value
+        for (const e of list.getEntries()) if (!e.hadRecentInput) {
+          const lab = window.lab
+          if (lab.firstShift === null || e.startTime - lab.lastShift > 1000 || e.startTime - lab.firstShift > 5000) {
+            lab.firstShift = e.startTime; lab.session = 0
+          }
+          lab.lastShift = e.startTime; lab.session += e.value
+          lab.shifts = Math.max(lab.shifts, lab.session)
+        }
       }).observe({type:"layout-shift",buffered:true})
     })
     let checked = 0
@@ -61,7 +68,11 @@ module.exports = async function checkUI(origin, routes) {
         })
         if (result.overflow || result.heading !== 1) add("layout "+route+" "+result.wide,sample)
         for (const [id, selector] of result.violations) add(id+" "+selector,sample)
-        if (width===360) metrics.push(await page.evaluate(()=>window.lab))
+        if (width===360) {
+          const lab = await page.evaluate(()=>window.lab)
+          metrics.push({route,...lab})
+          console.log("Batch mobile lab", route, "LCP ms", lab.lcp === null ? "unobserved" : Math.round(lab.lcp), "CLS", lab.shifts.toFixed(3))
+        }
         checked++
       }
       const info = await page.evaluate(() => ({
@@ -135,7 +146,7 @@ module.exports = async function checkUI(origin, routes) {
         await res.body?.cancel()
       }
     }
-    console.log("Batch related destinations",targets.size,"mobile lab max LCP ms",Math.round(Math.max(...metrics.map(x=>x.lcp))),"observed",metrics.filter(x=>x.lcp!==null).length,"max shift sum",Math.max(...metrics.map(x=>x.shifts)).toFixed(3))
+    console.log("Batch related destinations",targets.size,"mobile lab max LCP ms",metrics.some(x=>x.lcp!==null) ? Math.round(Math.max(...metrics.filter(x=>x.lcp!==null).map(x=>x.lcp))) : "unobserved","observed",metrics.filter(x=>x.lcp!==null).length,"max observed CLS",Math.max(...metrics.map(x=>x.shifts)).toFixed(3))
     console.log("Batch UI viewports",checked,"issue groups",issues.size)
     for (const [key,v] of [...issues].slice(0,45)) console.log("UI finding",v.count,v.sample,key)
     const { ESLint } = load("eslint")

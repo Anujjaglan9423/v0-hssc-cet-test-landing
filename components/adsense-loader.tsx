@@ -9,9 +9,9 @@ import { isAdEligiblePath } from "@/lib/ad-policy"
  * Important: third-party Auto ads can persist after client-side navigation.
  * ALSO exclude protected/test paths in the AdSense Auto ads dashboard.
  */
-export default function AdSenseLoader() {
+export default function AdSenseLoader({ enabled = false }: { enabled?: boolean }) {
   const pathname = usePathname()
-  if (!isAdEligiblePath(pathname)) return null
+  if (!enabled || !isAdEligiblePath(pathname)) return null
 
   return (
     <Script
