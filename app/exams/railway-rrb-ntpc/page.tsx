@@ -17,7 +17,7 @@ const baseMetadata: Metadata = {
   title: "RRB NTPC, Group D, ALP & JE Mock Test 2026 | Free Railway Exam Prep | CBT Stage 1 & 2 Practice Sets",
 
   // Description optimized for Google SGE / Bing Chat (GEO)
-  description: "RRB NTPC, Group D, ALP & JE 2026: Free mock tests with latest exam pattern. practice questions, previous year solved papers, bilingual (Hindi/English), CBT Stage 1 & 2 practice. Railway Recruitment Board complete preparation for Station Master, Goods Guard, ALP, Technician, JE. Start free now!",
+  description: "RRB NTPC, Group D, ALP & JE 2026: Free mock tests with latest exam pattern. available practice questions and recruitment-specific guides. Confirm the relevant RRB notice and test availability.",
 
   // Keywords extended for long-tail & question-based queries (AEO)
   keywords: [
@@ -69,7 +69,7 @@ const baseMetadata: Metadata = {
   // Open Graph optimized
   openGraph: {
     title: "🚂 RRB NTPC, Group D, ALP & JE Mock Test 2026 | Free Railway Exam Prep | CBT Stage 1 & 2",
-    description: "✅ 4 Exams Covered (NTPC, Group D, ALP, JE) | ✅ Practice questions | ✅ Previous Year Solved Papers | ✅ Bilingual (Hindi/English) | ✅ CBT Interface Simulation | ✅ Free Unlimited Attempts",
+    description: "Explore available railway practice tests and notice-specific recruitment guides.",
     url: "https://cettest.site/exams/railway-rrb-ntpc",
     siteName: "CET TEST | Railway Exam Prep",
     locale: "en_IN",
@@ -91,7 +91,7 @@ const baseMetadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "RRB NTPC, Group D, ALP & JE Mock Test 2026 | Free Railway Exam Prep",
-    description: "Free mock tests for all RRB exams: NTPC (UG/Graduate), Group D, ALP & Technician, JE. practice questions, previous year papers, bilingual. Start free!",
+    description: "Explore NTPC, Group D, ALP, Technician and JE preparation guides and available practice tests.",
     images: ["/twitter-rrb-railway.jpg"],
     creator: "@cet__test",
     site: "@cet__test",
@@ -150,12 +150,12 @@ export default function RRBNTPCPage() {
     {
       name: "RRB NTPC (Non-Technical)",
       slug: "rrb-ntpc",
-      posts: "Station Master, Goods Guard, Commercial Apprentice, Traffic Assistant, Senior Clerk, Typist, Time Keeper.",
+      posts: "Station Master, Goods Train Manager, Chief Commercial cum Ticket Supervisor, Junior Accounts Assistant cum Typist and other posts listed in the applicable graduate or undergraduate CEN.",
       eligibility: "Undergraduate (12th) for UG posts OR Graduate degree from recognized university for Graduate posts.",
-      pattern: "CBT Stage 1 (Screening) → CBT Stage 2 (Merit) → Typing/Skill Test → Document Verification.",
+      pattern: "CBT 1 → CBT 2 → CBAT or typing test where required → document verification and medical examination.",
       subjects: "CBT 1: General Awareness 40, Mathematics 30, Reasoning 30; CBT 2: General Awareness 50, Mathematics 35, Reasoning 35 (CEN 07/2025). Both are 90 minutes, subject to notice-specific provisions.",
-      totalQuestions: 100,
-      duration: "90 minutes",
+      totalQuestions: "100 (CBT 1), 120 (CBT 2)",
+      duration: "90 minutes per CBT",
       negativeMarking: "1/3 of the allotted marks per wrong CBT answer",
       ageLimitUG: "See applicable CEN",
       ageLimitGraduate: "See applicable CEN",
@@ -176,23 +176,23 @@ export default function RRBNTPCPage() {
       name: "RRB ALP & Technician",
       slug: "rrb-alp",
       posts: "Assistant Loco Pilot (ALP) and Various Technician Grade III roles.",
-      eligibility: "Matriculation + ITI / Course Completed Act Apprentices / Diploma / B.E / B.Tech.",
+      eligibility: "Qualification depends on the post and approved trade or discipline; consult the separate ALP and Technician notices.",
       pattern: "ALP and Technician are distinct recruitments. ALP has CBT stages and CBAT; see separate CEN for Technician.",
-      subjects: "Stage 1: Maths, Reasoning, General Science, General Awareness. Stage 2 (Part A): Maths, Reasoning, Basic Science & Engineering. Stage 2 (Part B): Trade Test.",
-      totalQuestions: 75,
-      duration: "60 minutes",
+      subjects: "ALP: first CBT covers maths, reasoning, science and awareness; second CBT has Part A and qualifying trade Part B. Technician has its own post-specific CBT syllabus.",
+      totalQuestions: "ALP CBT 1: 75; CBT 2: 175; Technician: separate CEN",
+      duration: "ALP 60 / 150 minutes; Technician: separate CEN",
       negativeMarking: "1/3 of the allotted marks per wrong CBT answer",
     },
     {
       name: "RRB JE (Junior Engineer)",
       slug: "rrb-je",
       posts: "Junior Engineer (JE), JE (IT), Depot Material Superintendent (DMS), Chemical & Metallurgical Assistant.",
-      eligibility: "Diploma or Degree in Civil/Mechanical/Electrical/Electronics/Computer Science Engineering.",
+      eligibility: "Post-specific engineering or other qualification listed in Annexure A of CEN 05/2025.",
       pattern: "CBT Stage 1 (Non-Technical) → CBT Stage 2 (Technical Abilities & General Science) → Document Verification.",
-      subjects: "CBT 1: General Awareness, Maths, Reasoning. CBT 2: Technical Subject, Physics, Chemistry, Basics of Computer & Environment.",
-      totalQuestions: 150,
-      duration: "120 minutes",
-      negativeMarking: "Check the specific JE CEN",
+      subjects: "CBT 1: maths, reasoning, awareness and general science. CBT 2: technical abilities, awareness, physics and chemistry, computing and environment.",
+      totalQuestions: "100 (CBT 1), 150 (CBT 2)",
+      duration: "90 / 120 minutes (standard timing)",
+      negativeMarking: "1/3 of the allotted marks per wrong CBT answer (CEN 05/2025)",
     }
   ]
 
