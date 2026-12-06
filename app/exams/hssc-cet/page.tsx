@@ -1,3 +1,4 @@
+import BatchOneSearchGuide from "@/components/batch-one-search-guide";
 import { Metadata } from "next"
 import { withPageMetadata } from "@/lib/seo-metadata"
 import { Button } from "@/components/ui/button"
@@ -458,6 +459,7 @@ export default function HSCSCETPage() {
             </div>
           </div>
         </section>
+        <BatchOneSearchGuide path="/exams/hssc-cet" />
         <FooterLinkFooter />
       </main>
     </>

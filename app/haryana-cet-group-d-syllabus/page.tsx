@@ -1,5 +1,6 @@
 "use client"
 
+import BatchOneSearchGuide from "@/components/batch-one-search-guide";
 import FooterLinkNavbar from "@/components/footer-link-navbar"
 import FooterLinkFooter from "@/components/footer-link-footer"
 import Link from "next/link"
@@ -572,6 +573,7 @@ export default function HaryanaCETGroupDSyllabusPage() {
                 </div>
             </section>
 
+            <BatchOneSearchGuide path="/haryana-cet-group-d-syllabus" />
             <FooterLinkFooter />
         </div>
     )

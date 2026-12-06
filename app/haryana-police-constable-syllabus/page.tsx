@@ -1,5 +1,6 @@
 "use client"
 
+import BatchOneSearchGuide from "@/components/batch-one-search-guide";
 import type React from "react"
 import FooterLinkNavbar from "@/components/footer-link-navbar"
 import FooterLinkFooter from "@/components/footer-link-footer"
@@ -521,6 +522,7 @@ export default function HaryanaPoliceConstableSyllabusPage() {
                 </div>
             </section>
 
+            <BatchOneSearchGuide path="/haryana-police-constable-syllabus" />
             <FooterLinkFooter />
         </div>
     )
