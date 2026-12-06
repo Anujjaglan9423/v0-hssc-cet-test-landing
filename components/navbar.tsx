@@ -12,7 +12,6 @@ export default function Navbar() {
   const navLinks = [
     { name: "Home", href: "/" },
     { name: "Exams", href: "/#exams" },
-    { name: "Daily Quiz", href: "/#daily-quiz" },
     { name: "Mock Test", href: "/mock-test" },
     // { name: "Test Series", href: "#test-series" },
     { name: "Haryana GK", href: "/haryana-gk" },
@@ -55,14 +54,10 @@ export default function Navbar() {
 
           {/* Auth Buttons */}
           <div className="hidden lg:flex items-center gap-3">
-            <Link href="/login">
-              <Button variant="ghost" className="text-sm cursor-pointer">
+            <Button asChild variant="ghost" className="text-sm cursor-pointer"><Link href="/login">
                 Log in
-              </Button>
-            </Link>
-            <Link href="/signup">
-              <Button className="text-sm bg-primary hover:bg-primary/90 cursor-pointer">Sign up</Button>
-            </Link>
+              </Link></Button>
+            <Button asChild className="text-sm bg-primary hover:bg-primary/90 cursor-pointer"><Link href="/signup">Sign up</Link></Button>
           </div>
 
           {/* Mobile Menu Button */}
@@ -94,14 +89,10 @@ export default function Navbar() {
               </Link>
             ))}
             <div className="pt-4 flex flex-col gap-2">
-              <Link href="/login" onClick={() => setIsOpen(false)}>
-                <Button variant="outline" className="w-full bg-transparent">
+              <Button asChild variant="outline" className="w-full bg-transparent"><Link href="/login" onClick={() => setIsOpen(false)}>
                   Log in
-                </Button>
-              </Link>
-              <Link href="/signup" onClick={() => setIsOpen(false)}>
-                <Button className="w-full bg-primary">Sign up</Button>
-              </Link>
+                </Link></Button>
+              <Button asChild className="w-full bg-primary"><Link href="/signup" onClick={() => setIsOpen(false)}>Sign up</Link></Button>
             </div>
           </div>
         </div>

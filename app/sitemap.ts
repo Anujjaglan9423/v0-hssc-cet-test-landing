@@ -1,3 +1,4 @@
+import { batchOneSearch } from "@/lib/batch-one-search";
 import type { MetadataRoute } from "next";
 import { staticBlogs } from "@/lib/blog-data";
 import { resources } from "@/lib/resource-catalog";
@@ -35,6 +36,7 @@ const corePublicPaths = [
 export default function sitemap(): MetadataRoute.Sitemap {
   const publicPaths = new Set([
     ...corePublicPaths,
+    ...Object.keys(batchOneSearch),
     ...resources.map((resource) => resource.path),
     ...staticBlogs.map((post) => `/blog/${post.slug}`),
     ...ukSitemapEntries().map((entry) => new URL(entry.url).pathname),

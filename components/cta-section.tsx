@@ -11,7 +11,7 @@ export default function CTASection({ stats }: { stats: PublicSiteStats }) {
       <div className="max-w-4xl mx-auto px-6 text-center">
 
         {/* Tag */}
-        <p className="text-xs tracking-[0.25em] text-white/90 uppercase mb-6">
+        <p className="text-xs tracking-[0.25em] text-white uppercase mb-6">
           Free preparation resources
         </p>
 
@@ -23,8 +23,8 @@ export default function CTASection({ stats }: { stats: PublicSiteStats }) {
         </h2>
 
         {/* Subheading */}
-        <p className="mt-6 text-lg text-white/80 leading-relaxed max-w-2xl mx-auto">
-          Real exam-level mock tests for <span className="text-white font-medium">HSSC CET, SSC, Railway & Banking</span>.
+        <p className="mt-6 text-lg text-white leading-relaxed max-w-2xl mx-auto">
+          Browse available practice for <span className="text-white font-medium">HSSC CET, SSC, Railway & Banking</span>.
           Built for aspirants who want results — not distractions.
         </p>
 
@@ -35,31 +35,29 @@ export default function CTASection({ stats }: { stats: PublicSiteStats }) {
         <div className="flex justify-center gap-10 text-left mb-12">
           <div>
             <p className="text-2xl font-semibold text-white">{stats.students === null ? "—" : stats.students.toLocaleString("en-IN")}</p>
-            <p className="text-xs text-white/70">Students</p>
+            <p className="text-xs text-white">Students</p>
           </div>
           <div>
             <p className="text-2xl font-semibold text-white">{stats.tests === null ? "—" : stats.tests.toLocaleString("en-IN")}</p>
-            <p className="text-xs text-white/70">Tests</p>
+            <p className="text-xs text-white">Tests</p>
           </div>
           <div>
             <p className="text-2xl font-semibold text-white">{stats.questions === null ? "—" : stats.questions.toLocaleString("en-IN")}</p>
-            <p className="text-xs text-white/70">Questions</p>
+            <p className="text-xs text-white">Questions</p>
           </div>
         </div>
 
         {/* CTA */}
         <div className="flex flex-col sm:flex-row justify-center gap-4">
-          <Link href="/signup">
-            <Button size="lg" className="bg-primary-foreground text-primary hover:bg-primary-foreground/90 hover:text-black px-8 group cursor-pointer">
+          <Button asChild size="lg" className="bg-primary-foreground text-primary hover:bg-primary-foreground/90 hover:text-black px-8 group cursor-pointer"><Link href="/signup">
               START FREE PRACTICE
-            </Button>
-          </Link>
+            </Link></Button>
 
         </div>
 
         {/* Trust */}
-        <p className="mt-6 text-xs text-white/60">
-          Free mock tests and study resources; some tests require a free account
+        <p className="mt-6 text-xs text-white">
+          Free mock tests and study resources. Some tests require a free account
         </p>
       </div>
     </section>

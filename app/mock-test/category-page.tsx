@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { createClient } from "@supabase/supabase-js";
+import BatchOneSearchGuide from "@/components/batch-one-search-guide"
+import { batchOneSearch } from "@/lib/batch-one-search"
 import MockTestClient from "./mock-test-client";
 import { categorySeo, categoryMatches, type TabKey } from "./category-seo";
 import { withPageMetadata } from "@/lib/seo-metadata";
@@ -68,6 +70,8 @@ export async function CategoryPage({ category }: { category?: TabKey }) {
     ? categorySeo[key].description
     : "Browse available mock tests by exam category. Review each test’s details and account requirements before starting.";
   const url = `${origin}/mock-test${category ? `/${category}` : ""}`;
+  const path = new URL(url).pathname;
+  const copy = batchOneSearch[path];
   const schema = {
     "@context": "https://schema.org",
     "@graph": [
@@ -75,9 +79,9 @@ export async function CategoryPage({ category }: { category?: TabKey }) {
         "@type": "CollectionPage",
         "@id": url + "#page",
         url,
-        name: title,
-        description,
-        inLanguage: "en-IN",
+        name: copy?.title ?? title,
+        description: copy?.description ?? description,
+        inLanguage: copy ? ["en-IN", "hi-IN"] : "en-IN",
         isPartOf: { "@type": "WebSite", name: "CET TEST", url: origin },
       },
       {
@@ -114,6 +118,7 @@ export async function CategoryPage({ category }: { category?: TabKey }) {
       />
       <MockTestClient
         key={key}
+        guide={copy ? <BatchOneSearchGuide path={path} /> : null}
         initialKey={key}
         categoryPage={Boolean(category)}
         initialCategories={data.categories}

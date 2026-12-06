@@ -1,0 +1,79 @@
+// Run after next build. Automatic checks are limited to this branch's previews.
+const { spawn, spawnSync } = require("node:child_process")
+const { setTimeout: delay } = require("node:timers/promises")
+const assert = require("node:assert/strict")
+const notes = require("../lib/batch-one-notes.json")
+const routes = Object.keys(notes)
+if (process.argv.includes("--preview") &&
+    (process.env.VERCEL_ENV !== "preview" || process.env.VERCEL_GIT_COMMIT_REF !== "google-search-rank-update")) process.exit(0)
+
+async function check() {
+  assert.equal(routes.length, 25)
+  const rows = require("../lib/haryana-census-districts.json")
+  assert.equal(new Set(rows.map(row => row[0])).size, 21)
+  assert.equal(rows.reduce((total, row) => total + Number(row[2].replaceAll(",", "")), 0), 25351462)
+  const origin = "http://127.0.0.1:43812"
+  const server = spawn(process.execPath, [require.resolve("next/dist/bin/next"), "start", "-p", "43812", "-H", "127.0.0.1"], {stdio:"ignore"})
+  const read = async path => {
+    const response = await fetch(origin + path, {redirect: "error", signal: AbortSignal.timeout(45000)})
+    assert.equal(response.status, 200, path)
+    return response.text()
+  }
+  try {
+    for (let i = 0; i < 60; i++) {
+      if (server.exitCode !== null) throw Error("Next server exited before checks")
+      try { await read("/robots.txt"); break } catch { await delay(500) }
+    }
+    const sitemap = await read("/sitemap.xml")
+    let breadcrumbs = 0
+    const titles = new Set()
+    for (const path of routes) {
+      const html = await read(path)
+      const url = ("https://cettest.site" + path).replace(/\/$/, "")
+      assert.equal([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].filter(m => m[1].replace(/\/$/, "") === url).length, 1, path)
+      const canonical = [...html.matchAll(/<link rel="canonical" href="([^"]+)"/g)]
+      assert.equal(canonical.length, 1, path)
+      assert.equal(canonical[0][1].replace(/\/$/, ""), url, path)
+      assert(!/<meta name="(?:robots|googlebot)"[^>]*noindex/i.test(html), path)
+      const title = html.match(/<title>([^<]+)<\/title>/)?.[1]
+      assert(title && !titles.has(title), path)
+      titles.add(title)
+      for (const tag of ["main", "h1"]) assert.equal((html.match(new RegExp("<"+tag+"[ >]", "g")) || []).length, 1, path)
+      assert(html.includes('aria-label="Bilingual revision notes"') && html.includes(notes[path].question[1]), path)
+      const graphs = [...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>(.*?)<\/script>/gs)]
+      assert(graphs.length, path)
+      for (const graph of graphs) {
+        const root = JSON.parse(graph[1])
+        for (const node of root["@graph"] || [root]) {
+          if(node["@type"] !== "BreadcrumbList") continue
+          const items = node.itemListElement
+          assert(items.length >= 2, path)
+          items.forEach((it,i) => assert(it["@type"]==="ListItem" && it.name && it.position===i+1 && new URL(it.item).origin==="https://cettest.site",path))
+          assert.equal(items.at(-1).item.replace(/\/$/,""),url,path)
+          breadcrumbs++
+        }
+      }
+      const agent = await fetch(origin+path,{headers:{"User-Agent":"OAI-SearchBot/1.0"},redirect:"error",signal:AbortSignal.timeout(45000)})
+      const botHtml = await agent.text()
+      assert(agent.status===200 && !/noindex/i.test(agent.headers.get("x-robots-tag")||"") && botHtml.includes(notes[path].question[1]),path)
+    }
+    console.log("Batch breadcrumbs",breadcrumbs,"crawler responses",routes.length)
+    console.log("Batch 1 SSR checks passed for", titles.size, "routes")
+    if (process.argv.includes("--ui") || process.env.VERCEL_GIT_COMMIT_MESSAGE?.includes("[check-ui]")) {
+      await require("./check-batch-ui.cjs")(origin, routes)
+    }
+  } finally {
+    server.kill()
+  }
+  const check = spawnSync(process.execPath, [require.resolve("typescript/bin/tsc"), "--noEmit", "--pretty", "false"], {encoding:"utf8", maxBuffer: 16*1024*1024})
+  if (check.error || check.signal) throw Error("TypeScript did not finish")
+  const errors = check.stdout.split("\n").filter(line => /error TS\d+/.test(line))
+  const scoped = errors.filter(line => routes.some(p => line.startsWith("app" + (p === "/" ? "" : p) + "/page.tsx(")) ||
+    /^(components\/(batch-one-|navbar\.|footer-link-navbar\.|daily-quiz-section\.|testimonials-section\.|hero-section\.|cta-section\.)|lib\/(batch-one-|seo-metadata\.)|app\/(sitemap\.|mock-test\/(category-|mock-test-client|layout\.)))/.test(line))
+  console.log("Batch 1 TypeScript diagnostics:", scoped.length, "Repository total:", errors.length)
+  for (const line of errors.slice(0,10)) console.warn(line.slice(0,300))
+  if (check.status && !errors.length) throw Error("Unexpected TypeScript failure")
+  if (scoped.length) throw Error("Batch 1 type errors")
+  if (errors.length) throw Error("Full project typecheck failed outside checked Batch 1 files.")
+}
+check().catch(error => {console.error(error); process.exitCode = 1})

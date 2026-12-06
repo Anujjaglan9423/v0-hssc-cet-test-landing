@@ -300,3 +300,30 @@ code, pre { font-family: var(--font-geist-mono), ui-monospace, monospace; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
+/* Readable text on tinted cards and active controls in bilingual guides. */
+body:has(.batch-guidance) {
+  --primary: oklch(0.42 0.18 260);
+}
+.gk-chapters :where(.grid > *, .flex > *) {
+  min-width: 0;
+}
+.gk-chapters [data-slot="button"] {
+  height: auto;
+  min-height: 2.75rem;
+  white-space: normal;
+  text-align: center;
+}
+.gk-chapters {
+  overflow-wrap: anywhere;
+}
+.gk-chapters :where(.inline-flex, [data-slot="button"]) {
+  max-width: 100%;
+}
+
+.batch-guidance:has(input[name="lesson-language"][value="hi"]:checked) .lesson-pair > [lang="en"],
+.batch-guidance:has(input[name="lesson-language"][value="en"]:checked) .lesson-pair > [lang="hi"] {
+  display: none;
+}
+.batch-guidance:has(input[name="lesson-language"]:checked:not([value="both"])) .lesson-pair {
+  grid-template-columns: minmax(0, 1fr);
+}

@@ -1,5 +1,6 @@
 "use client"
 
+
 import { useCallback, useEffect, useMemo, useState } from "react"
 import { Card, CardContent } from "@/components/ui/card"
 import AgencyLogo from "@/components/agency-logo"
@@ -120,7 +121,7 @@ function SearchInput({ value, onChange }: { value: string; onChange: (value: str
 
 function LoadingCards() {
   return (
-    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" aria-busy="true" aria-label="Loading mock tests">
+    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" role="status" aria-busy="true" aria-label="Loading mock tests">
       {Array.from({ length: 6 }, (_, index) => (
         <div key={index} className="animate-pulse rounded-2xl border border-border bg-card p-5">
           <div className="mb-4 h-5 w-24 rounded bg-muted" />
@@ -167,7 +168,7 @@ const faqs = [
   },
 ]
 
-export default function MockTestClient({ initialCategories = [], initialKey = "haryana", categoryPage = false, initialExams = [], initialTests = [] }: { initialCategories?: Category[]; initialKey?: TabKey; categoryPage?: boolean; initialExams?: Exam[]; initialTests?: MockTest[] }) {
+export default function MockTestClient({ guide, initialCategories = [], initialKey = "haryana", categoryPage = false, initialExams = [], initialTests = [] }: { guide?: React.ReactNode; initialCategories?: Category[]; initialKey?: TabKey; categoryPage?: boolean; initialExams?: Exam[]; initialTests?: MockTest[] }) {
   const router = useRouter()
   const activeKey = initialKey
   const [categories, setCategories] = useState<Category[]>(initialCategories)
@@ -228,8 +229,7 @@ export default function MockTestClient({ initialCategories = [], initialKey = "h
     () => categories.filter((item) => categoryMatches(item, activeKey)),
     [categories, activeKey],
   )
-  const categoryIds = selectedCategories.map((item) => item.id)
-  const categoryLookup = categoryIds.join("|")
+  const categoryIds = useMemo(() => selectedCategories.map((item) => item.id), [selectedCategories])
 
   useEffect(() => {
     let active = true
@@ -284,9 +284,7 @@ export default function MockTestClient({ initialCategories = [], initialKey = "h
     }
     void fetchSelectedTests()
     return () => { active = false }
-    // categoryLookup is a stable representation of IDs; avoids fetching on unrelated rerenders.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [categoryLookup, reload])
+  }, [categoryIds, reload])
 
   const switchCategory = (key: TabKey) => router.push(`/mock-test/${key}`)
 
@@ -347,7 +345,7 @@ export default function MockTestClient({ initialCategories = [], initialKey = "h
 
           <div
   className="w-full min-w-0 overflow-x-auto overscroll-x-contain scroll-smooth px-1 py-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-  aria-label="Exam categories"
+  role="group" aria-label="Exam categories"
 >
   <div
     role="tablist"
@@ -470,7 +468,7 @@ export default function MockTestClient({ initialCategories = [], initialKey = "h
               {!loadingCategories && !categoryError && categoryIds.length > 0 && !error && (
                 <div className="mt-6 flex flex-col gap-4 border-t border-border pt-5">
                   {exams.length > 0 && (
-                    <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1" aria-label="Filter by exam section">
+                    <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1" role="group" aria-label="Filter by exam section">
                       <button
                         type="button"
                         aria-pressed={selectedExamId === "all"}
@@ -623,6 +621,7 @@ export default function MockTestClient({ initialCategories = [], initialKey = "h
             <a href="#exam-categories" className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-primary px-5 text-sm font-semibold text-primary-foreground hover:bg-primary/90">Browse mock tests <ArrowRight aria-hidden="true" className="h-4 w-4" /></a>
           </div>
         </section>
+        {guide}
       </main>
       <FooterLinkFooter />
     </div>
