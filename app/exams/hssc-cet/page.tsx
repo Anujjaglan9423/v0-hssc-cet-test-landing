@@ -121,7 +121,7 @@ export default function HSCSCETPage() {
     },
     {
       q: "Can I take HSSC practice tests in Hindi?",
-      a: "The 2026 HSSC notices specify bilingual Hindi and English question papers. Online practice resources can differ, so check the language options shown on each test before starting."
+      a: "The cited HSSC notices specify Hindi-English bilingual papers, subject to the language-testing instructions. Online practice resources can differ, so check the language options shown on each test before starting."
     },
     {
       q: "Is CET TEST an official HSSC website?",
