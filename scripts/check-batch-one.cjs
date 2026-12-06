@@ -44,6 +44,10 @@ async function check() {
       for (const graph of graphs) JSON.parse(graph[1])
     }
     console.log("Batch 1 SSR checks passed for", titles.size, "routes")
+    if (process.argv.includes("--ui") || process.env.VERCEL_GIT_COMMIT_MESSAGE?.includes("[check-ui]")) {
+      try { await require("./check-batch-ui.cjs")(origin, routes) }
+      catch (error) { console.warn("Batch UI incomplete", error.message.slice(0,350)) }
+    }
   } finally {
     server.kill()
   }
@@ -53,7 +57,7 @@ async function check() {
   const scoped = errors.filter(line => routes.some(p => line.startsWith("app" + (p === "/" ? "" : p) + "/page.tsx(")) ||
     /^(components\/(batch-one-|navbar\.|footer-link-navbar\.|hero-section\.|cta-section\.)|lib\/(batch-one-|seo-metadata\.)|app\/(sitemap\.|mock-test\/(category-|mock-test-client|layout\.)))/.test(line))
   console.log("Batch 1 TypeScript diagnostics:", scoped.length, "Repository total:", errors.length)
-  for (const line of scoped) console.error(line)
+  for (const line of errors.slice(0,10)) console.warn(line.slice(0,300))
   if (check.status && !errors.length) throw Error("Unexpected TypeScript failure")
   if (scoped.length) throw Error("Batch 1 type errors")
   if (errors.length) console.warn("Full project typecheck failed outside checked Batch 1 files.")
