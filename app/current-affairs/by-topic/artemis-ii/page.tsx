@@ -1,5 +1,7 @@
 "use client"
 
+import BatchThreeStudyNotes from "@/components/batch-three-study-notes"
+
 import CurrentAffairsExamNotes from "@/components/current-affairs-exam-notes"
 import FooterLinkNavbar from "@/components/footer-link-navbar"
 import FooterLinkFooter from "@/components/footer-link-footer"
@@ -90,7 +92,7 @@ export default function ArtemisIIPage() {
                 <div className="max-w-5xl mx-auto relative z-10">
                     <Link href="/current-affairs" className="inline-flex items-center gap-2 text-sm font-medium text-violet-700 hover:text-violet-900 mb-6"><ArrowLeft className="w-4 h-4" /> Back to Current Affairs</Link>
                     <div className="inline-flex items-center gap-2 mb-4 px-4 py-2 rounded-full bg-violet-100 text-violet-700 text-sm font-medium"><Sparkles className="w-4 h-4" /> Topic Digest · Science & Technology</div>
-                    <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight mb-3">NASA's Artemis II Mission</h1>
+                    <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight mb-3">NASA’s Artemis II Mission 2026</h1>
                     <p className="text-xl text-muted-foreground mb-6">नासा का आर्टेमिस II मिशन</p>
                     <div className="flex flex-wrap gap-4 text-sm">
                         <div className="flex items-center gap-2 bg-card px-4 py-2 rounded-full border"><Calendar className="w-4 h-4 text-violet-600" /><span>Launched 1 April 2026 · Splashdown 10 April 2026</span></div>
@@ -101,6 +103,7 @@ export default function ArtemisIIPage() {
             </section>
 
             <main className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+                <BatchThreeStudyNotes studyKey="artemis-ii" />
                 <section className="mb-10">
                     <div className="flex items-center gap-2 mb-4"><Languages className="w-5 h-5 text-violet-600" /><h2 className="text-2xl font-bold">Overview / अवलोकन</h2></div>
                     <div className="grid md:grid-cols-2 gap-4">

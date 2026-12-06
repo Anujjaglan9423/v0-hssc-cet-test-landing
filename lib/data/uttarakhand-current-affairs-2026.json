@@ -3,8 +3,8 @@
     "id": 1,
     "section": "october",
     "question": {
-      "hi": "अक्टूबर 2026 में डॉ. ढाल सिंह बिसेन के राज्यपाल पद की शपथ के संबंध में सही कथन चुनिए।\n1. उन्होंने लेफ्टिनेंट जनरल गुरमीत सिंह (सेवानिवृत्त) का स्थान लिया।\n2. उन्होंने उत्तराखंड के नौवें राज्यपाल के रूप में शपथ ली।\n3. विधानसभा अध्यक्ष ने उन्हें शपथ दिलाई।",
-      "en": "Choose the correct statements about Dr. Dhal Singh Bisen's oath as Governor in October 2026.\n1. He succeeded Lieutenant General Gurmit Singh (Retd.).\n2. He took oath as Uttarakhand's ninth Governor.\n3. The Assembly Speaker administered the oath."
+      "hi": "डॉ. ढाल सिंह बिसेन की शपथ के संबंध में सही कथन चुनें।\n1. उन्होंने 19 अक्टूबर 2026 को शपथ ली।\n2. समारोह देहरादून के लोक भवन में हुआ।\n3. विधानसभा अध्यक्ष ने शपथ दिलाई।",
+      "en": "Choose the correct statements about Dr. Dhal Singh Bisen’s oath.\n1. He took oath on 19 October 2026.\n2. The ceremony took place at Lok Bhavan, Dehradun.\n3. The Assembly Speaker administered the oath."
     },
     "options": [
       {
@@ -26,12 +26,13 @@
     ],
     "answerIndex": 0,
     "explanation": {
-      "hi": "पीडीएफ के अनुसार 19 अक्टूबर को न्यायमूर्ति मनोज कुमार तिवारी ने शपथ दिलाई।",
-      "en": "According to the PDF, Justice Manoj Kumar Tiwari administered the oath on 19 October."
+      "hi": "लोक भवन के अनुसार मुख्य न्यायाधीश मनोज कुमार तिवारी ने 19 अक्टूबर 2026 को देहरादून के लोक भवन में शपथ दिलाई। केवल कथन 1 और 2 सही हैं।",
+      "en": "Lok Bhavan records that Chief Justice Manoj Kumar Tiwari administered the oath at Lok Bhavan, Dehradun, on 19 October 2026. Only statements 1 and 2 are correct."
     },
     "sourcePage": 2,
     "sourceAnswer": "A",
-    "editorialStatus": "source-based"
+    "editorialStatus": "official-source-checked",
+    "reference": "https://governoruk.gov.in/19-10-2026dr-dhal-singh-bisen-governor-designate-of-uttarakhand-took-oath-as-the-governor-of-uttarakhand-at-lok-bhavan-on-monday/"
   },
   {
     "id": 2,
@@ -162,12 +163,13 @@
     ],
     "answerIndex": 1,
     "explanation": {
-      "hi": "पीडीएफ में इस श्रेणी में दूसरा स्थान बताया गया है; प्रश्न 277 में अलग वर्णन है। आधिकारिक परिणाम से पुष्टि करें।",
-      "en": "The PDF reports second place in this category; question 277 gives a different description. Verify against official results."
+      "hi": "आवासन और शहरी कार्य मंत्रालय ने PMAY-U 2.0 के तहत स्वीकृत आवासों के मुकाबले शुरू हुए निर्माण के लिए उत्तराखंड को पूर्वोत्तर, पर्वतीय राज्यों और केंद्रशासित प्रदेशों की श्रेणी में दूसरा स्थान दिया।",
+      "en": "The Ministry of Housing and Urban Affairs placed Uttarakhand second in the North-Eastern, Hilly States and UTs category for construction starts against sanctioned houses under PMAY-U 2.0."
     },
     "sourcePage": 3,
     "sourceAnswer": "B",
-    "editorialStatus": "verify-award-ranking"
+    "editorialStatus": "official-source-checked",
+    "reference": "https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=2319398&lang=2&reg=48"
   },
   {
     "id": 6,
@@ -4650,12 +4652,13 @@
     ],
     "answerIndex": 3,
     "explanation": {
-      "hi": "निर्यात का विवरण पीडीएफ पर आधारित है।",
-      "en": "The export details are based on the PDF."
+      "hi": "पीआईबी ने 19 जून 2026 को बताया कि यूरोपीय बाज़ार के लिए देहरादून की लीची की पहली एक मीट्रिक टन की खेप एपीडा के सहयोग से इटली भेजी गई।",
+      "en": "PIB reported on 19 June 2026 that the first one-metric-tonne consignment of Dehradun litchi for the European market was flagged off to Italy with APEDA’s support."
     },
     "sourcePage": 44,
     "sourceAnswer": "D",
-    "editorialStatus": "source-based"
+    "editorialStatus": "official-source-checked",
+    "reference": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2275271&lang=2&reg=48"
   },
   {
     "id": 138,
@@ -5942,12 +5945,13 @@
     ],
     "answerIndex": 1,
     "explanation": {
-      "hi": "स्रोत के अनुसार लंबाई 213 किमी है।",
-      "en": "The source gives a length of 213 km."
+      "hi": "पीआईबी के अनुसार प्रधानमंत्री ने 14 अप्रैल 2026 को 213 किमी लंबे दिल्ली–देहरादून आर्थिक गलियारे का उद्घाटन किया।",
+      "en": "The Prime Minister inaugurated the 213 km Delhi–Dehradun Economic Corridor on 14 April 2026, as recorded by PIB."
     },
     "sourcePage": 56,
     "sourceAnswer": "B",
-    "editorialStatus": "source-based"
+    "editorialStatus": "official-source-checked",
+    "reference": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2251855&lang=2&reg=48"
   },
   {
     "id": 176,
@@ -6112,12 +6116,13 @@
     ],
     "answerIndex": 0,
     "explanation": {
-      "hi": "स्रोत केवल पहले कथन को सही मानता है; अधिशेष की राशि मूल बजट से जाँचें।",
-      "en": "The source marks only statement 1 correct; verify the surplus figure against the budget."
+      "hi": "केवल कथन 1 सही है। राज्य के बजट सार में 2026–27 का कुल बजट ₹1,11,703.21 करोड़ और अनुमानित राजस्व अधिशेष ₹2,536.33 करोड़ है।",
+      "en": "Only statement 1 is correct. The state’s Budget at a Glance lists a total budget of ₹1,11,703.21 crore and an estimated revenue surplus of ₹2,536.33 crore for 2026–27."
     },
     "sourcePage": 58,
     "sourceAnswer": "A",
-    "editorialStatus": "source-based"
+    "editorialStatus": "official-source-checked",
+    "reference": "https://budget.uk.gov.in/budget-2026-27/"
   },
   {
     "id": 181,
@@ -9387,8 +9392,8 @@
     "id": 277,
     "section": "revision",
     "question": {
-      "hi": "अक्टूबर 2026 में PMAY-U 2.0 उपलब्धि के सही कथन चुनिए।\n1. उत्तराखंड को राष्ट्रीय स्तर पर सर्वश्रेष्ठ प्रदर्शन करने वाले राज्य के रूप में सम्मानित बताया गया।\n2. सम्मान का आधार स्वीकृत आवासों की तुलना में निर्माण आरंभ का अनुपात था।",
-      "en": "Choose the correct statements about the October 2026 PMAY-U 2.0 achievement.\n1. Uttarakhand was reported honoured nationally as a best-performing state.\n2. The award was based on the proportion of sanctioned homes where construction had started."
+      "hi": "अक्टूबर 2026 के PMAY-U 2.0 पुरस्कार पर सही कथन चुनें।\n1. उत्तराखंड पूर्वोत्तर, पर्वतीय राज्यों और केंद्रशासित प्रदेशों की श्रेणी में दूसरे स्थान पर रहा।\n2. मानदंड स्वीकृत आवासों के मुकाबले शुरू हुए निर्माण थे।",
+      "en": "Choose the correct statements about the October 2026 PMAY-U 2.0 award.\n1. Uttarakhand placed second in the North-Eastern, Hilly States and UTs category.\n2. The criterion was construction starts against sanctioned housing."
     },
     "options": [
       {
@@ -9410,12 +9415,13 @@
     ],
     "answerIndex": 2,
     "explanation": {
-      "hi": "मूल PDF का प्रश्न 5 श्रेणी में दूसरा स्थान बताता है, जबकि प्रश्न 277 सर्वश्रेष्ठ प्रदर्शन का उल्लेख करता है। पुरस्कार की सटीक श्रेणी और रैंक की आधिकारिक पुष्टि जरूरी है।",
-      "en": "Q5 in the PDF reports second place in the category, while Q277 refers to best performance. The precise award category and ranking need official confirmation."
+      "hi": "दोनों कथन सही हैं। मंत्रालय की पुरस्कार तालिका में उत्तराखंड अपनी श्रेणी में दूसरे स्थान पर है। मानदंड कुल स्वीकृत आवासों के मुकाबले शुरू हुए निर्माण की संख्या थी।",
+      "en": "Both statements are correct. The ministry’s awards table places Uttarakhand second in its category and specifies that the criterion was the number of construction starts against total housing sanctions."
     },
     "sourcePage": 87,
     "sourceAnswer": "C",
-    "editorialStatus": "verify-award-ranking"
+    "editorialStatus": "official-source-checked",
+    "reference": "https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=2319398&lang=2&reg=48"
   },
   {
     "id": 278,

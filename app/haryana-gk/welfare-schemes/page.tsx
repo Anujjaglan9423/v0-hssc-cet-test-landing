@@ -1,5 +1,7 @@
 "use client";
 
+import BatchThreeStudyNotes from "@/components/batch-three-study-notes"
+
 import FooterLinkNavbar from "@/components/footer-link-navbar";
 import FooterLinkFooter from "@/components/footer-link-footer";
 import Link from "next/link";
@@ -68,8 +70,8 @@ export default function HaryanaSocialWelfarePage() {
         {
             questionHindi: "हरियाणा में वृद्धावस्था सम्मान भत्ता योजना के तहत कितनी पेंशन दी जाती है?",
             questionEnglish: "How much pension is given under the Old Age Samman Allowance Scheme in Haryana?",
-            answerHindi: "वृद्धावस्था सम्मान भत्ता योजना के तहत 60 वर्ष या उससे अधिक आयु के वरिष्ठ नागरिकों को, जिनकी वार्षिक आय ₹2,00,000 से कम है, मासिक पेंशन दी जाती है। नवंबर 2018 से यह राशि ₹2,000 प्रति माह कर दी गई है। हरियाणा पहला राज्य है जहां सभी विधवाओं, वृद्धों और निराश्रितों को प्रत्येक माह की 7 तारीख को नियमित पेंशन मिलती है।",
-            answerEnglish: "Under Old Age Samman Allowance Scheme, senior citizens aged 60 years or above with annual income below ₹2,00,000 receive monthly pension. From November 2018, this amount has been increased to ₹2,000 per month. Haryana is the first state where all widows, elderly, and destitutes get pension regularly on the 7th of every month."
+            answerHindi: "1 नवंबर 2025 से ₹3,200 मासिक। हरियाणा के 60 वर्ष या उससे अधिक आयु के निवासियों के लिए योजना के नियम लागू हैं। आवेदक और जीवनसाथी की संयुक्त वार्षिक आय ₹3 लाख से अधिक नहीं होनी चाहिए।",
+            answerEnglish: "₹3,200 monthly from 1 November 2025. Haryana residents aged 60 or older qualify subject to scheme rules, including a combined annual income with their spouse of no more than ₹3 lakh."
         },
         {
             questionHindi: "हरियाणा की 'थारी पेंशन-थारे पास' योजना क्या है?",
@@ -80,8 +82,8 @@ export default function HaryanaSocialWelfarePage() {
         {
             questionHindi: "हरियाणा में दिव्यांगजनों के लिए कौन-सी पेंशन योजना है?",
             questionEnglish: "What pension scheme is there for differently-abled persons in Haryana?",
-            answerHindi: "दिव्यांगजनों के लिए पेंशन योजना के तहत, उन व्यक्तियों को पेंशन दी जाती है जिनकी विकलांगता 60% या अधिक है और आयु 18 वर्ष से अधिक है। 1 नवंबर, 2018 से ₹2,000 प्रति माह पेंशन दी जाती है (पहले ₹1,600 थी)।",
-            answerEnglish: "Under Pension to Differently Abled Persons scheme, those with 60% or more disability and age above 18 years receive pension. From 1st November, 2018, ₹2,000 per month is given (earlier ₹1,600)."
+            answerHindi: "1 नवंबर 2025 से ₹3,200 मासिक। योजना के नियमों के अनुसार 18 वर्ष या उससे अधिक आयु और 60–100% दिव्यांगता वाले पात्र निवासियों को सहायता मिलती है।",
+            answerEnglish: "₹3,200 monthly from 1 November 2025. It applies to eligible residents aged 18 or older with a disability rating of 60–100%, subject to scheme rules."
         },
         {
             questionHindi: "हरियाणा में किसानों के लिए भावांतर भरपाई योजना कब शुरू हुई और इसके तहत कौन-सी फसलें शामिल हैं?",
@@ -246,10 +248,10 @@ export default function HaryanaSocialWelfarePage() {
         {
             name: "Old Age Samman Allowance",
             nameHindi: "वृद्धावस्था सम्मान भत्ता",
-            launched: "Ongoing (Increased Nov 2018)",
-            launchedHindi: "जारी (नवंबर 2018 में वृद्धि)",
-            objective: "₹2,000 monthly pension to 60+ years with annual income below ₹2,00,000. Pension on 7th of every month.",
-            objectiveHindi: "₹2,00,000 से कम वार्षिक आय वाले 60+ वर्ष के लोगों को ₹2,000 मासिक पेंशन। प्रत्येक माह की 7 तारीख को पेंशन।"
+            launched: "Revised rate effective 1 November 2025",
+            launchedHindi: "संशोधित दर 1 नवंबर 2025 से प्रभावी",
+            objective: "₹3,200 monthly from 1 November 2025. Haryana residents aged 60 or older qualify subject to scheme rules, including a combined annual income with their spouse of no more than ₹3 lakh.",
+            objectiveHindi: "1 नवंबर 2025 से ₹3,200 मासिक। हरियाणा के 60 वर्ष या उससे अधिक आयु के निवासियों के लिए योजना के नियम लागू हैं। आवेदक और जीवनसाथी की संयुक्त वार्षिक आय ₹3 लाख से अधिक नहीं होनी चाहिए।"
         },
         {
             name: "Widow Pension Scheme",
@@ -262,10 +264,10 @@ export default function HaryanaSocialWelfarePage() {
         {
             name: "Pension to Differently Abled",
             nameHindi: "दिव्यांगजन पेंशन",
-            launched: "Ongoing (Increased Nov 2018)",
-            launchedHindi: "जारी (नवंबर 2018 में वृद्धि)",
-            objective: "₹2,000 monthly to persons with 60% disability, age 18+ years. (Earlier 70% disability required).",
-            objectiveHindi: "60% विकलांगता वाले 18+ वर्ष के व्यक्तियों को ₹2,000 मासिक। (पहले 70% विकलांगता आवश्यक थी)।"
+            launched: "Revised rate effective 1 November 2025",
+            launchedHindi: "संशोधित दर 1 नवंबर 2025 से प्रभावी",
+            objective: "₹3,200 monthly from 1 November 2025. It applies to eligible residents aged 18 or older with a disability rating of 60–100%, subject to scheme rules.",
+            objectiveHindi: "1 नवंबर 2025 से ₹3,200 मासिक। योजना के नियमों के अनुसार 18 वर्ष या उससे अधिक आयु और 60–100% दिव्यांगता वाले पात्र निवासियों को सहायता मिलती है।"
         },
         {
             name: "Thari Pension-Thare Pass",
@@ -628,14 +630,14 @@ export default function HaryanaSocialWelfarePage() {
                         {language === "hindi" ? "सामाजिक कल्याण योजनाएं - हरियाणा सरकार" : "Social Welfare Schemes - Government of Haryana"}
                     </div>
 
-                    <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-6">
+                    <h1 lang={language === "hindi" ? "hi" : "en"} className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-6">
                         {language === "hindi" ? "हरियाणा की" : "Social Welfare"} <span className="text-pink-600 dark:text-pink-400">{language === "hindi" ? "सामाजिक कल्याण योजनाएं" : "Schemes in Haryana"}</span>
                     </h1>
 
                     <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-3xl mx-auto mb-8">
                         {language === "hindi"
                             ? "हरियाणा में महिला एवं बाल विकास, सामाजिक न्याय एवं अधिकारिता, स्वास्थ्य, बीमा, रोजगार, अनुसूचित जाति और किसान कल्याण से संबंधित प्रमुख योजनाओं की संपूर्ण जानकारी"
-                            : "Complete information about major schemes related to Women and Child Development, Social Justice and Empowerment, Health, Insurance, Employment, Scheduled Castes, and Farmer Welfare in Haryana"}
+                            : "Exam revision notes on major schemes related to Women and Child Development, Social Justice and Empowerment, Health, Insurance, Employment, Scheduled Castes, and Farmer Welfare in Haryana"}
                     </p>
 
                     <div className="flex flex-wrap justify-center gap-6 mb-10">
@@ -662,6 +664,7 @@ export default function HaryanaSocialWelfarePage() {
             {/* Content Sections */}
             <section className="py-12 px-4 sm:px-6 lg:px-8">
                 <div className="max-w-6xl mx-auto space-y-8">
+                    <BatchThreeStudyNotes studyKey="welfare-schemes" />
                     {/* Introduction */}
                     <div className="bg-card rounded-2xl p-6 md:p-8 border shadow-sm">
                         <div className="flex items-center gap-3 mb-4">
@@ -855,8 +858,8 @@ export default function HaryanaSocialWelfarePage() {
                             <p className="text-sm text-muted-foreground">{language === "hindi" ? "आपकी बेटी-हमारी बेटी योजना" : "Apaki Beti-Hamari Beti Scheme"}</p>
                         </div>
                         <div className="bg-card rounded-xl p-5 border text-center">
-                            <div className="text-3xl font-bold text-pink-600 mb-2">₹2,000</div>
-                            <p className="text-sm text-muted-foreground">{language === "hindi" ? "वृद्धावस्था पेंशन (मासिक)" : "Old Age Pension (Monthly)"}</p>
+                            <div className="text-3xl font-bold text-pink-600 mb-2">₹3,200</div>
+                            <p className="text-sm text-muted-foreground">{language === "hindi" ? "वृद्धावस्था भत्ता, नवंबर 2025 से मासिक" : "Old Age Allowance, monthly from Nov 2025"}</p>
                         </div>
                         <div className="bg-card rounded-xl p-5 border text-center">
                             <div className="text-3xl font-bold text-pink-600 mb-2">₹2.5L</div>

@@ -470,12 +470,12 @@ export default function UttarakhandCurrentAffairsQuiz() {
                         >
                           {q.explanation.en}
                         </p>
-                        {/* <p className="mt-2 text-xs" style={{ color: p.muted }}>
-                          Source PDF page {q.sourcePage ?? "—"}
-                          {q.editorialStatus !== "source-based"
-                            ? ` · ${q.editorialStatus}`
-                            : ""}
-                        </p> */}
+                        {q.reference && (
+                          <a href={q.reference} className="mt-2 inline-block text-sm font-medium underline underline-offset-4">
+                            <span lang="en">Official reference</span>{" / "}
+                            <span lang="hi">आधिकारिक स्रोत</span>
+                          </a>
+                        )}
                       </div>
                     )}
                     <button

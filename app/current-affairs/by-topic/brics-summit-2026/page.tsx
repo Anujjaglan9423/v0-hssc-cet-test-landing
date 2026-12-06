@@ -1,5 +1,7 @@
 "use client"
 
+import BatchThreeStudyNotes from "@/components/batch-three-study-notes"
+
 import CurrentAffairsExamNotes from "@/components/current-affairs-exam-notes"
 import FooterLinkNavbar from "@/components/footer-link-navbar"
 import FooterLinkFooter from "@/components/footer-link-footer"
@@ -166,7 +168,7 @@ export default function BricsSummit2026Page() {
                     </div>
 
                     <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight mb-3">
-                        18th BRICS Summit 2026
+                        18th BRICS Summit 2026 and the New Delhi Declaration
                     </h1>
                     <p className="text-xl text-muted-foreground mb-6">18वाँ BRICS शिखर सम्मेलन 2026</p>
 
@@ -188,6 +190,7 @@ export default function BricsSummit2026Page() {
             </section>
 
             <main className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+                <BatchThreeStudyNotes studyKey="brics-summit-2026" />
                 {/* OVERVIEW */}
                 <section className="mb-10">
                     <div className="flex items-center gap-2 mb-4">

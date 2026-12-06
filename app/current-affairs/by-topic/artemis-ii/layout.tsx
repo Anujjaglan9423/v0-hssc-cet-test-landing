@@ -1,3 +1,4 @@
+import { batchThreeStudy } from "@/lib/batch-three-study"
 import { withPageMetadata } from "@/lib/seo-metadata"
 
 import type { Metadata } from "next";
@@ -7,11 +8,7 @@ const SITE_URL = "https://cettest.site";
 const PAGE_PATH = "/current-affairs/by-topic/artemis-ii";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
-const TITLE =
-  "NASA Artemis II Mission 2026: Crew, Facts & MCQs | CET Test";
-
-const DESCRIPTION =
-  "Explore NASA Artemis II Mission 2026: launch, crew, SLS rocket, Orion spacecraft, lunar flyby, records and splashdown. Free Hindi-English notes and MCQs.";
+const { title: TITLE, description: DESCRIPTION } = batchThreeStudy["artemis-ii"];
 
 export const metadata: Metadata = withPageMetadata({
   metadataBase: new URL(SITE_URL),

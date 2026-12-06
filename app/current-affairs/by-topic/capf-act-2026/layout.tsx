@@ -1,3 +1,4 @@
+import { batchThreeStudy } from "@/lib/batch-three-study"
 import { withPageMetadata } from "@/lib/seo-metadata"
 
 import type { Metadata } from "next";
@@ -10,11 +11,7 @@ const PAGE_PATH =
 
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
-const TITLE =
-  "CAPF General Administration Act 2026: Notes & MCQs | CET Test";
-
-const DESCRIPTION =
-  "Learn the CAPF General Administration Act 2026, IPS deputation quotas, five forces and key provisions. Free Hindi-English notes and MCQs for UPSC, UKPSC, UKSSSC and SSC.";
+const { title: TITLE, description: DESCRIPTION } = batchThreeStudy["capf-act-2026"];
 
 export const metadata: Metadata = withPageMetadata({
   metadataBase: new URL(SITE_URL),
@@ -257,7 +254,7 @@ const structuredData = {
         {
           "@type": "Legislation",
           name: "Central Armed Police Forces (General Administration) Act, 2026",
-          legislationIdentifier: "Act No. 14 of 2026",
+          legislationIdentifier: "Act No. 9 of 2026",
           legislationJurisdiction: {
             "@type": "Country",
             name: "India",

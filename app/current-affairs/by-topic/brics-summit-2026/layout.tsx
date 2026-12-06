@@ -1,3 +1,4 @@
+import { batchThreeStudy } from "@/lib/batch-three-study"
 import { withPageMetadata } from "@/lib/seo-metadata"
 
 import type { Metadata } from "next";
@@ -10,11 +11,7 @@ const PAGE_PATH =
 
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
-const TITLE =
-  "18th BRICS Summit 2026: India, Theme, Members & MCQs | CET Test";
-
-const DESCRIPTION =
-  "Learn about the 18th BRICS Summit 2026 in New Delhi, its theme, member countries, key outcomes, New Delhi Declaration and India’s chairship. Free Hindi-English notes and MCQs.";
+const { title: TITLE, description: DESCRIPTION } = batchThreeStudy["brics-summit-2026"];
 
 export const metadata: Metadata = withPageMetadata({
   metadataBase: new URL(SITE_URL),

@@ -1,3 +1,4 @@
+import { batchThreeStudy } from "@/lib/batch-three-study"
 import { withPageMetadata } from "@/lib/seo-metadata"
 
 import type { Metadata } from "next";
@@ -7,11 +8,7 @@ const SITE_URL = "https://cettest.site";
 const PAGE_PATH = "/current-affairs/by-topic/defence";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
-const TITLE =
-  "Defence Current Affairs 2026: Notes, GK & MCQs | CET Test";
-
-const DESCRIPTION =
-  "Study Defence Current Affairs 2026: DRDO missiles, Indian Navy ships, military exercises, defence policies and technology. Free Hindi-English notes and MCQs for UKPSC, UKSSSC, UPSC, SSC, NDA and CDS.";
+const { title: TITLE, description: DESCRIPTION } = batchThreeStudy["defence"];
 
 export const metadata: Metadata = withPageMetadata({
   metadataBase: new URL(SITE_URL),

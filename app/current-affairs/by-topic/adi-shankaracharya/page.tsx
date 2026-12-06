@@ -1,5 +1,7 @@
 "use client"
 
+import BatchThreeStudyNotes from "@/components/batch-three-study-notes"
+
 import CurrentAffairsExamNotes from "@/components/current-affairs-exam-notes"
 import FooterLinkNavbar from "@/components/footer-link-navbar"
 import FooterLinkFooter from "@/components/footer-link-footer"
@@ -93,7 +95,7 @@ export default function AdiShankaracharyaPage() {
                 <div className="max-w-5xl mx-auto relative z-10">
                     <Link href="/current-affairs" className="inline-flex items-center gap-2 text-sm font-medium text-orange-700 hover:text-orange-900 mb-6"><ArrowLeft className="w-4 h-4" /> Back to Current Affairs</Link>
                     <div className="inline-flex items-center gap-2 mb-4 px-4 py-2 rounded-full bg-orange-100 text-orange-700 text-sm font-medium"><Sparkles className="w-4 h-4" /> Topic Digest · Art & Culture</div>
-                    <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight mb-3">Adi Shankaracharya & Advaita Vedanta</h1>
+                    <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight mb-3">Adi Shankaracharya: Four Mathas and Advaita Vedanta</h1>
                     <p className="text-xl text-muted-foreground mb-6">आदि शंकराचार्य और अद्वैत वेदांत</p>
                     <div className="flex flex-wrap gap-4 text-sm">
                         <div className="flex items-center gap-2 bg-card px-4 py-2 rounded-full border"><Calendar className="w-4 h-4 text-orange-600" /><span>c. 788–820 CE</span></div>
@@ -104,6 +106,7 @@ export default function AdiShankaracharyaPage() {
             </section>
 
             <main className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+                <BatchThreeStudyNotes studyKey="adi-shankaracharya" />
                 <section className="mb-10">
                     <div className="flex items-center gap-2 mb-4"><Languages className="w-5 h-5 text-orange-600" /><h2 className="text-2xl font-bold">Overview / अवलोकन</h2></div>
                     <div className="grid md:grid-cols-2 gap-4">

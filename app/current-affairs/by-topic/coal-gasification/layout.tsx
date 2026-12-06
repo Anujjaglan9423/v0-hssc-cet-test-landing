@@ -1,3 +1,4 @@
+import { batchThreeStudy } from "@/lib/batch-three-study"
 import { withPageMetadata } from "@/lib/seo-metadata"
 
 import type { Metadata } from "next";
@@ -10,11 +11,7 @@ const PAGE_PATH =
 
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
-const TITLE =
-  "Coal Gasification Scheme 2026: ₹37,500 Cr, MCQs | CET Test";
-
-const DESCRIPTION =
-  "Learn India's Coal/Lignite Gasification Scheme 2026, ₹37,500 crore outlay, 75 MT target, syngas and incentives. Free Hindi-English MCQs for UKPSC, UKSSSC and UPSC.";
+const { title: TITLE, description: DESCRIPTION } = batchThreeStudy["coal-gasification"];
 
 export const metadata: Metadata = withPageMetadata({
   metadataBase: new URL(SITE_URL),

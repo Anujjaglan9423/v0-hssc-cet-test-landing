@@ -1,5 +1,7 @@
 "use client"
 
+import BatchThreeStudyNotes from "@/components/batch-three-study-notes"
+
 import CurrentAffairsExamNotes from "@/components/current-affairs-exam-notes"
 import FooterLinkNavbar from "@/components/footer-link-navbar"
 import FooterLinkFooter from "@/components/footer-link-footer"
@@ -7,7 +9,7 @@ import Link from "next/link"
 import { useState } from "react"
 import {
     ChevronRight, Sparkles, Target, Calendar, CheckCircle2, HelpCircle,
-    ArrowLeft, Globe2, Languages, Award, BookOpen, TreePine,
+    ArrowLeft, Globe2, Languages, Award, TreePine,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
@@ -35,20 +37,20 @@ const mcqs: MCQ[] = [
     {
         id: "bio-q2",
         questionEn:
-            "With reference to the Global Environment Facility (GEF), consider: 1. It was established in 1991. 2. Only developed countries are donors to it. Which is/are correct?",
+            "With reference to the Global Environment Facility (GEF), consider: 1. Its pilot phase began in 1991. 2. Only developed countries are donors to it. Which is/are correct?",
         questionHi:
-            "वैश्विक पर्यावरण सुविधा (GEF) के संदर्भ में: 1. यह 1991 में स्थापित हुई। 2. केवल विकसित देश ही इसमें दाता हैं। कौन सही है/हैं?",
+            "वैश्विक पर्यावरण सुविधा (GEF) के संदर्भ में: 1. इसका पायलट चरण 1991 में शुरू हुआ। 2. केवल विकसित देश ही इसमें दाता हैं। कौन सही है/हैं?",
         options: [
             { key: "a", en: "1 only", hi: "केवल 1" },
             { key: "b", en: "2 only", hi: "केवल 2" },
             { key: "c", en: "Both 1 and 2", hi: "1 और 2 दोनों" },
             { key: "d", en: "Neither 1 nor 2", hi: "न तो 1, न ही 2" },
         ],
-        correctKey: "d",
+        correctKey: "a",
         explanationEn:
-            "GEF was established in 1992 at the Rio Earth Summit (not 1991), and both developed AND some developing countries contribute to it. So neither statement is correct.",
+            "Only statement 1 is correct. The GEF pilot began in 1991. Its replenishments have received contributions from developed and developing countries.",
         explanationHi:
-            "GEF 1992 में रियो पृथ्वी सम्मेलन में स्थापित (1991 नहीं), और विकसित तथा कुछ विकासशील दोनों देश योगदान करते हैं। अतः दोनों कथन गलत हैं।",
+            "केवल कथन 1 सही है। GEF का पायलट चरण 1991 में शुरू हुआ। इसके कोष में विकसित और विकासशील दोनों प्रकार के देशों ने योगदान दिया है।",
     },
 ]
 
@@ -93,7 +95,7 @@ export default function BiodiversityProjectPage() {
                 <div className="max-w-5xl mx-auto relative z-10">
                     <Link href="/current-affairs" className="inline-flex items-center gap-2 text-sm font-medium text-green-700 hover:text-green-900 mb-6"><ArrowLeft className="w-4 h-4" /> Back to Current Affairs</Link>
                     <div className="inline-flex items-center gap-2 mb-4 px-4 py-2 rounded-full bg-green-100 text-green-700 text-sm font-medium"><Sparkles className="w-4 h-4" /> Topic Digest · Environment & Biodiversity</div>
-                    <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight mb-3">MoEFCC–NBA 5-Year Biodiversity Project</h1>
+                    <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight mb-3">India’s CONSERVE Biodiversity Project</h1>
                     <p className="text-xl text-muted-foreground mb-6">MoEFCC–NBA 5-वर्षीय जैव विविधता परियोजना</p>
                     <div className="flex flex-wrap gap-4 text-sm">
                         <div className="flex items-center gap-2 bg-card px-4 py-2 rounded-full border"><Calendar className="w-4 h-4 text-green-600" /><span>2025–2030</span></div>
@@ -104,6 +106,7 @@ export default function BiodiversityProjectPage() {
             </section>
 
             <main className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+                <BatchThreeStudyNotes studyKey="biodiversity-project" />
                 <section className="mb-10">
                     <div className="flex items-center gap-2 mb-4"><Languages className="w-5 h-5 text-green-600" /><h2 className="text-2xl font-bold">Overview / अवलोकन</h2></div>
                     <div className="grid md:grid-cols-2 gap-4">
@@ -153,14 +156,6 @@ export default function BiodiversityProjectPage() {
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />NBA: 2003 में चेन्नई में स्थापित; जैव विविधता अधिनियम, 2002 के तहत वैधानिक निकाय।</li>
                             </ul>
                         </div>
-                    </div>
-                </section>
-
-                <section className="mb-10">
-                    <div className="bg-slate-100 rounded-xl p-5 border border-slate-200">
-                        <h3 className="text-sm font-semibold mb-2 flex items-center gap-2"><BookOpen className="w-4 h-4" /> PYQ Linkage / पिछले वर्षों के प्रश्न</h3>
-                        <p className="text-sm"><strong>Q.</strong> With reference to the Global Environment Facility, which of the following statements is/are correct? 1. It was established in 1991. 2. Only the developed countries are donors to it. <em>(UPPSC Pre 2018)</em></p>
-                        <p className="text-sm text-muted-foreground mt-1"><strong>Answer:</strong> Neither 1 nor 2 (GEF established 1992; both developed and some developing countries are donors).</p>
                     </div>
                 </section>
 
