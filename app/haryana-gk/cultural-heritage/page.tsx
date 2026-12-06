@@ -664,9 +664,9 @@ export default function HaryanaCulturalHeritagePage() {
                         <p className="text-muted-foreground mb-4">
                             {language === "hindi" ? "अपने हरियाणा सांस्कृतिक विरासत के ज्ञान का परीक्षण करना चाहते हैं?" : "Want to test your knowledge about Haryana Cultural Heritage?"}
                         </p>
-                        <Link href="/signup">
+                        <Link href="/mock-test/haryana">
                             <Button className="gap-2 cursor-pointer bg-red-600 hover:bg-red-700">
-                                {language === "hindi" ? "हरियाणा संस्कृति क्विज़ लें" : "Take Haryana Culture Quiz"} <ChevronRight className="w-4 h-4" />
+                                {language === "hindi" ? "हरियाणा के मॉक टेस्ट देखें" : "Explore Haryana mock tests"} <ChevronRight className="w-4 h-4" />
                             </Button>
                         </Link>
                     </div>
@@ -692,9 +692,12 @@ export default function HaryanaCulturalHeritagePage() {
                             ? "यह पृष्ठ हरियाणा की सांस्कृतिक विरासत के बारे में व्यापक जानकारी प्रदान करता है - पुरुषों और महिलाओं के पारंपरिक परिधान, पैर, हाथ, कान, नाक, गले और कमर के आभूषण, प्रसिद्ध व्यंजन (कचरी की चटनी, मिक्स दाल, बाजरा आलू रोटी, कढ़ी पकोड़ा), शुभ और अशुभ संकेत, हरियाणवी कहावतें, मुहावरे, और सांस्कृतिक मान्यताएँ। हरियाणा CET, HSSC परीक्षाओं और अन्य प्रतियोगी परीक्षाओं की तैयारी करने वाले छात्रों के लिए एक संपूर्ण संदर्भ।"
                             : "This page provides comprehensive information about the cultural heritage of Haryana - traditional costumes of men and women, ornaments for feet, hands, ears, nose, neck and waist, popular foods (Kachri Ki Chutney, Mixed Dal, Bajra Aloo Roti, Kadhi Pakora), good and bad omens, Haryanvi proverbs, idioms, and cultural beliefs. A complete reference for students preparing for Haryana CET, HSSC exams, and other competitive exams that include Haryana GK."}
                     </p>
-                    <p className="text-xs text-muted-foreground mt-4">
-                        © 2026 CET TEST | {language === "hindi" ? "जानकारी हरियाणा सरकार के आधिकारिक प्रकाशनों और सांस्कृतिक अभिलेखों से स्रोतित" : "Information sourced from official Government of Haryana publications and cultural records"}
-                    </p>
+                    <div className="mt-5 space-y-2 text-sm text-muted-foreground">
+                        <p>{language === "hindi" ? "रीति-रिवाज समुदाय और क्षेत्र के अनुसार बदलते हैं। यहाँ वर्णित पारंपरिक मान्यताएँ सांस्कृतिक जानकारी हैं, वैज्ञानिक या चिकित्सकीय सलाह नहीं।" : "Customs vary across communities and regions. Traditional beliefs described here are cultural material, not scientific or medical advice."}</p>
+                        <p>{language === "hindi" ? "आधिकारिक संदर्भ:" : "Official reference:"}{" "}
+                            <a href="https://haryanatourism.gov.in/about-us/" className="font-medium text-primary underline underline-offset-4">{language === "hindi" ? "हरियाणा पर्यटन — संस्कृति और भोजन" : "Haryana Tourism — Culture and food"}</a>
+                        </p>
+                    </div>
                 </div>
             </section>
 
