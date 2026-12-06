@@ -543,6 +543,7 @@ export default function CurrentAffairsPage() {
     return (
         <div className="min-h-screen bg-background">
             <FooterLinkNavbar />
+            <main id="main-content" lang="en">
 
             {/* Current affairs collections and state-wise study resources. */}
             <section className="relative overflow-hidden bg-gradient-to-b from-primary/5 to-background px-4 pb-16 pt-28 sm:px-6 lg:px-8 md:pb-20 md:pt-36">
@@ -731,6 +732,7 @@ export default function CurrentAffairsPage() {
                 </div>
             </section>
 
+            </main>
             <FooterLinkFooter />
         </div>
     )
