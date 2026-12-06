@@ -63,11 +63,11 @@ module.exports = async function checkUI(origin, routes) {
             wide: [...document.querySelectorAll("main *")].filter(el=>el.getBoundingClientRect().right>innerWidth+1).slice(0,3).map(el=>el.tagName+" "+el.getAttribute("class")).join(" ").slice(0,200),
             overflow: document.documentElement.scrollWidth > innerWidth,
             heading: document.querySelectorAll("h1").length,
-            violations: audit.violations.flatMap(v => v.nodes.map(n => [v.id,n.target.join(" ").slice(0,115)]))
+            violations: audit.violations.flatMap(v => v.nodes.map(n => [v.id,n.target.join(" ").slice(0,115), (n.failureSummary || "").replace(/\s+/g, " ").slice(0,450)]))
           }
         })
         if (result.overflow || result.heading !== 1) add("layout "+route+" "+result.wide,sample)
-        for (const [id, selector] of result.violations) add(id+" "+selector,sample)
+        for (const [id, selector, detail] of result.violations) add(id+" "+selector,sample+" "+detail)
         if (width===360) {
           const lab = await page.evaluate(()=>window.lab)
           metrics.push({route,...lab})
