@@ -59,8 +59,8 @@ export default function HaryanaEducationHealthPage() {
         {
             questionHindi: "हरियाणा की साक्षरता दर क्या है?",
             questionEnglish: "What is the literacy rate of Haryana?",
-            answerHindi: "जनगणना 2011 के अनुसार, हरियाणा की साक्षरता दर 75.55% है, जिसमें पुरुष साक्षरता दर 84.06% और महिला साक्षरता दर 65.94% है। हरियाणा साक्षरता के मामले में देश में 22वें स्थान पर है। गुरुग्राम की साक्षरता दर सबसे अधिक 84.70% थी, और नूंह (तब मेवात) की सबसे कम 54.08% थी; ये 2011 की जिला सीमाएँ हैं।",
-            answerEnglish: "According to Census 2011, Haryana has a literacy rate of 75.55%, with male literacy rate of 84.06% and female literacy rate of 65.94%. Haryana ranks 22nd in the country in terms of literacy. Gurugram has the highest literacy rate i.e. 84.70%, and Nuh (then Mewat) had the lowest literacy rate, 54.08%, on 2011 district boundaries."
+            answerHindi: "जनगणना 2011 के अनुसार, हरियाणा की साक्षरता दर 75.55% है, जिसमें पुरुष साक्षरता दर 84.06% और महिला साक्षरता दर 65.94% है। गुरुग्राम की साक्षरता दर सबसे अधिक 84.70% थी, और नूंह (तब मेवात) की सबसे कम 54.08% थी; ये 2011 की जिला सीमाएँ हैं।",
+            answerEnglish: "According to Census 2011, Haryana has a literacy rate of 75.55%, with male literacy rate of 84.06% and female literacy rate of 65.94%. Gurugram has the highest literacy rate i.e. 84.70%, and Nuh (then Mewat) had the lowest literacy rate, 54.08%, on 2011 district boundaries."
         },
         {
             questionHindi: "हरियाणा में कितने राज्य विश्वविद्यालय हैं?",
@@ -83,20 +83,20 @@ export default function HaryanaEducationHealthPage() {
         {
             questionHindi: "आर्थिक सर्वेक्षण 2020–21 में स्वास्थ्य सेवाओं के क्या आँकड़े थे?",
             questionEnglish: "What health-service figures were reported in the Economic Survey 2020–21?",
-            answerHindi: "आर्थिक सर्वेक्षण 2020-21 के अनुसार, हरियाणा में 68 अस्पताल, 133 सामुदायिक स्वास्थ्य केंद्र, 537 प्राथमिक स्वास्थ्य केंद्र, 2655 उप-स्वास्थ्य केंद्र और 7 ट्रॉमा सेंटर कार्यरत हैं। राज्य में 5 सरकारी मेडिकल कॉलेज, 1 सरकारी डेंटल कॉलेज और 13 सरकारी नर्सिंग कॉलेज स्थित हैं।",
-            answerEnglish: "According to Economic Survey 2020-21, 68 hospitals, 133 Community Health Centers, 537 Primary Health Centers, 2655 Sub Health Centers and 7 Trauma Centers are functioning in Haryana. There are 5 Government Medical Colleges, 1 Government Dental College and 13 Government Nursing Colleges in the state."
+            answerHindi: "आर्थिक सर्वेक्षण 2020-21 के अनुसार, हरियाणा में 68 अस्पताल, 133 सामुदायिक स्वास्थ्य केंद्र, 537 प्राथमिक स्वास्थ्य केंद्र, 2655 उप-स्वास्थ्य केंद्र और 7 ट्रॉमा सेंटर दर्ज थे। उस सर्वेक्षण में 5 सरकारी मेडिकल कॉलेज, 1 सरकारी डेंटल कॉलेज और 13 सरकारी नर्सिंग कॉलेज दर्ज थे।",
+            answerEnglish: "According to Economic Survey 2020-21, 68 hospitals, 133 Community Health Centers, 537 Primary Health Centers, 2655 Sub Health Centers and 7 Trauma Centers were reported in Haryana. The survey recorded 5 Government Medical Colleges, 1 Government Dental College and 13 Government Nursing Colleges in the state."
         },
         {
             questionHindi: "हरियाणा का पहला मेडिकल कॉलेज कौन सा है और कब स्थापित हुआ?",
             questionEnglish: "Which is the first medical college of Haryana and when was it established?",
-            answerHindi: "हरियाणा राज्य के गठन के समय राज्य में केवल एक मेडिकल कॉलेज रोहतक में था जिसका निर्माण वर्ष 1960 में किया गया था। वर्ष 1994 में रोहतक स्थित पं. भगवत दयाल शर्मा संस्थान को चिकित्सा के क्षेत्र में स्नातकोत्तर दर्जा प्रदान किया गया। वर्तमान में यह पं. भगवत दयाल शर्मा स्वास्थ्य विज्ञान विश्वविद्यालय के नाम से जाना जाता है।",
-            answerEnglish: "At the time of formation of Haryana state, there was only one medical college in Rohtak which was constructed in the year 1960. In 1994, Pt. Bhagwat Dayal Sharma institute located in Rohtak was given postgraduate status in the field of medicine. Currently, it is known as Pt. Bhagwat Dayal Sharma University of Health Sciences."
+            answerHindi: "हरियाणा राज्य के गठन के समय राज्य में केवल एक मेडिकल कॉलेज रोहतक में था जिसका निर्माण वर्ष 1960 में किया गया था। 1995 में संस्थान को स्नातकोत्तर संस्थान का दर्जा मिला। पं. भगवत दयाल शर्मा स्वास्थ्य विज्ञान विश्वविद्यालय की स्थापना 2 जून 2008 को हुई; PGIMS और विश्वविद्यालय को एक ही स्थापना घटना न समझें।",
+            answerEnglish: "At the time of formation of Haryana state, there was only one medical college in Rohtak which was constructed in the year 1960. In 1995 the institute received postgraduate institute status. Pt. Bhagwat Dayal Sharma University of Health Sciences was established on 2 June 2008; distinguish the institute from the university."
         },
         {
             questionHindi: "हरियाणा में एम्स (AIIMS) का विस्तार केंद्र कहाँ स्थित है?",
             questionEnglish: "Where is the AIIMS extension center located in Haryana?",
-            answerHindi: "राज्य सरकार ने अखिल भारतीय आयुर्विज्ञान संस्थान (एम्स) का विस्तार केंद्र स्थापित करने के लिए झज्जर जिले के बड़सा गाँव में 300 एकड़ भूमि आवंटित की है। इस विस्तार केंद्र का बाह्य रोगी विभाग वर्ष 2012 से चालू है। इस संस्थान में एक राष्ट्रीय कैंसर संस्थान का भी निर्माण किया गया है, जिसकी आधारशिला 3 जनवरी, 2014 को तत्कालीन प्रधानमंत्री डॉ. मनमोहन सिंह ने रखी थी। यह देश का सबसे बड़ा कैंसर संस्थान है।",
-            answerEnglish: "The State Government allotted 300 acres of land at Badsa village in Jhajjar district to set up an expansion center of All India Institute of Medical Sciences (AIIMS). The outpatient department has been operational since 2012. A National Cancer Institute has also been constructed in this institute, whose foundation was laid on 3rd January, 2014 by the then Prime Minister Dr. Manmohan Singh. It is the largest cancer institute in the country."
+            answerHindi: "राज्य सरकार ने अखिल भारतीय आयुर्विज्ञान संस्थान (एम्स) का विस्तार केंद्र स्थापित करने के लिए झज्जर जिले के बड़सा गाँव में 300 एकड़ भूमि आवंटित की है। इस विस्तार केंद्र का बाह्य रोगी विभाग वर्ष 2012 से चालू है। इस संस्थान में एक राष्ट्रीय कैंसर संस्थान का भी निर्माण किया गया है, जिसकी आधारशिला 3 जनवरी, 2014 को तत्कालीन प्रधानमंत्री डॉ. मनमोहन सिंह ने रखी थी।",
+            answerEnglish: "The State Government allotted 300 acres of land at Badsa village in Jhajjar district to set up an expansion center of All India Institute of Medical Sciences (AIIMS). The outpatient department has been operational since 2012. A National Cancer Institute has also been constructed in this institute, whose foundation was laid on 3rd January, 2014 by the then Prime Minister Dr. Manmohan Singh."
         },
         {
             questionHindi: "हरियाणा में आयुष विभाग कब स्थापित हुआ और इसके क्या कार्य हैं?",
@@ -111,7 +111,7 @@ export default function HaryanaEducationHealthPage() {
         { label: "Overall Literacy", labelHindi: "कुल साक्षरता", value: "75.55%", color: "bg-blue-500" },
         { label: "Male Literacy", labelHindi: "पुरुष साक्षरता", value: "84.06%", color: "bg-green-500" },
         { label: "Female Literacy", labelHindi: "महिला साक्षरता", value: "65.94%", color: "bg-pink-500" },
-        { label: "National Rank", labelHindi: "राष्ट्रीय रैंक", value: "22nd", color: "bg-purple-500" }
+        { label: "Census Reference Year", labelHindi: "जनगणना संदर्भ वर्ष", value: "2011", color: "bg-purple-500" }
     ];
 
     const districtLiteracy = [
@@ -485,15 +485,15 @@ export default function HaryanaEducationHealthPage() {
                         </div>
                         <div className="flex items-center gap-2 text-sm bg-card/50 backdrop-blur-sm px-4 py-2 rounded-full border">
                             <School className="w-4 h-4 text-emerald-600" />
-                            <span>{language === "hindi" ? "11,990+ स्कूल" : "11,990+ Schools"}</span>
+                            <span>{language === "hindi" ? "स्कूली शिक्षा" : "School education"}</span>
                         </div>
                         <div className="flex items-center gap-2 text-sm bg-card/50 backdrop-blur-sm px-4 py-2 rounded-full border">
                             <University className="w-4 h-4 text-emerald-600" />
-                            <span>{language === "hindi" ? "43 विश्वविद्यालय" : "43 Universities"}</span>
+                            <span>{language === "hindi" ? "उच्च शिक्षा" : "Higher education"}</span>
                         </div>
                         <div className="flex items-center gap-2 text-sm bg-card/50 backdrop-blur-sm px-4 py-2 rounded-full border">
                             <Hospital className="w-4 h-4 text-emerald-600" />
-                            <span>{language === "hindi" ? "68 अस्पताल" : "68 Hospitals"}</span>
+                            <span>{language === "hindi" ? "स्वास्थ्य सेवाएँ" : "Health services"}</span>
                         </div>
                     </div>
                 </div>
@@ -838,16 +838,16 @@ export default function HaryanaEducationHealthPage() {
                             <p className="text-sm text-muted-foreground">{language === "hindi" ? "साक्षरता दर (2011)" : "Literacy Rate (2011)"}</p>
                         </div>
                         <div className="bg-card rounded-xl p-5 border text-center">
-                            <div className="text-3xl font-bold text-emerald-600 mb-2">11,990</div>
-                            <p className="text-sm text-muted-foreground">{language === "hindi" ? "कुल स्कूल" : "Total Schools"}</p>
+                            <div className="text-3xl font-bold text-emerald-600 mb-2">UDISE+</div>
+                            <p className="text-sm text-muted-foreground">{language === "hindi" ? "स्कूल आँकड़े: वर्षवार" : "School data: by year"}</p>
                         </div>
                         <div className="bg-card rounded-xl p-5 border text-center">
-                            <div className="text-3xl font-bold text-emerald-600 mb-2">43</div>
-                            <p className="text-sm text-muted-foreground">{language === "hindi" ? "विश्वविद्यालय" : "Universities"}</p>
+                            <div className="text-3xl font-bold text-emerald-600 mb-2">HE</div>
+                            <p className="text-sm text-muted-foreground">{language === "hindi" ? "विश्वविद्यालय: आधिकारिक सूची" : "Universities: official directory"}</p>
                         </div>
                         <div className="bg-card rounded-xl p-5 border text-center">
                             <div className="text-3xl font-bold text-emerald-600 mb-2">68</div>
-                            <p className="text-sm text-muted-foreground">{language === "hindi" ? "अस्पताल" : "Hospitals"}</p>
+                            <p className="text-sm text-muted-foreground">{language === "hindi" ? "अस्पताल (2020–21)" : "Hospitals (2020–21)"}</p>
                         </div>
                         <div className="bg-card rounded-xl p-5 border text-center">
                             <div className="text-3xl font-bold text-emerald-600 mb-2">1960</div>
@@ -937,8 +937,8 @@ export default function HaryanaEducationHealthPage() {
                     <h2 className="text-xl font-semibold mb-3">{language === "hindi" ? "हरियाणा में शिक्षा और स्वास्थ्य - संपूर्ण संदर्भ" : "Education and Health in Haryana - Complete Reference"}</h2>
                     <p className="text-sm text-muted-foreground leading-relaxed max-w-3xl mx-auto">
                         {language === "hindi"
-                            ? "यह पृष्ठ हरियाणा की साक्षरता दर (75.55%), प्राथमिक और माध्यमिक शिक्षा (11,990 स्कूल), उच्च शिक्षा (43 विश्वविद्यालय), तकनीकी शिक्षा (एनआईटी, आईआईएम), केंद्रीय और राज्य शिक्षा योजनाएं, स्वास्थ्य सेवाएं (68 अस्पताल, 5 सरकारी मेडिकल कॉलेज), एम्स विस्तार केंद्र, आयुष विभाग और प्रमुख स्वास्थ्य योजनाओं के बारे में व्यापक जानकारी प्रदान करता है।"
-                            : "This page provides comprehensive information about Haryana's literacy rate (75.55%), primary and secondary education (11,990 schools), higher education (43 universities), technical education (NIT, IIM), central and state education schemes, health services (68 hospitals, 5 govt medical colleges), AIIMS extension center, AYUSH department, and major health schemes."}
+                            ? "यह पृष्ठ हरियाणा की साक्षरता दर (75.55%), प्राथमिक और माध्यमिक शिक्षा, उच्च शिक्षा, तकनीकी शिक्षा (एनआईटी, आईआईएम), केंद्रीय और राज्य शिक्षा योजनाएं, स्वास्थ्य सेवाओं के ऐतिहासिक आँकड़े (2020–21), एम्स विस्तार केंद्र, आयुष विभाग और प्रमुख स्वास्थ्य योजनाओं के बारे में व्यापक जानकारी प्रदान करता है।"
+                            : "This page provides comprehensive information about Haryana's literacy rate (75.55%), primary and secondary education, higher education, technical education (NIT, IIM), central and state education schemes, historical health-service statistics (2020–21), AIIMS extension center, AYUSH department, and major health schemes."}
                     </p>
                     <p className="text-xs text-muted-foreground mt-4">
                         © 2026 CET TEST | {language === "hindi" ? "जानकारी हरियाणा सरकार के आधिकारिक प्रकाशनों और आर्थिक सर्वेक्षण 2020-21 से स्रोतित" : "Information sourced from official Government of Haryana publications and Economic Survey 2020-21"}
