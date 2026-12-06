@@ -2,10 +2,10 @@ import type { Metadata, Viewport } from "next"
 
 export const metadata: Metadata = {
     // Primary Title with Power Words & Numbers
-    title: "UKSSSC Exam Syllabus 2026 PDF Download | Police Constable & VDO Complete Syllabus | Uttarakhand Exam Pattern",
+    title: "UKSSSC Exam Syllabus: Police Constable & VDO",
 
     // Description optimized for Google SGE / Bing Chat (GEO) - Bilingual
-    description: "UKSSSC Exam Syllabus 2026: डाउनलोड करें Police Constable (5 subjects: Computer, GK, Hindi, Reasoning, Maths) और VDO (4 subjects: GK, Hindi, Reasoning, Maths) का complete syllabus PDF. Uttarakhand GK, exam pattern, negative marking (0.25), physical standards, selection process & free mock tests. Official UKSSSC syllabus for all Group C posts.",
+    description: "Explore UKSSSC Police Constable and VDO syllabus topics, exam patterns and free mock tests. Check the latest UKSSSC notice for post-specific details.",
 
     // Keywords extended for long-tail & question-based queries (AEO)
     keywords: [

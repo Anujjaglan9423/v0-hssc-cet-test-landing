@@ -2,10 +2,10 @@ import type { Metadata, Viewport } from "next"
 
 export const metadata: Metadata = {
     // Primary Title with Power Words & Numbers
-    title: "UKSSSC VDO Syllabus 2026 | Gram Vikas Adhikari Exam Pattern | Uttarakhand VDO Selection Process",
+    title: "UKSSSC VDO Syllabus 2026: Gram Vikas Adhikari",
 
     // Description optimized for Google SGE / Bing Chat (GEO) - Bilingual
-    description: "UKSSSC VDO Syllabus 2026: डाउनलोड करें Gram Vikas Adhikari complete syllabus PDF. 4 subjects: Uttarakhand GK (30-35 Qs), General Hindi (20-25 Qs), Reasoning (15-20 Qs), Numerical Ability (15-20 Qs). Exam pattern, negative marking (0.25), 100 questions, 120 minutes, selection process, eligibility, salary ₹35,000-45,000, and free mock tests. Computer Knowledge NOT included.",
+    description: "Explore the UKSSSC VDO syllabus, including Uttarakhand GK, Hindi, reasoning, maths and exam pattern. Check the latest official notice for current details.",
 
     // Keywords extended for long-tail & question-based queries (AEO)
     keywords: [

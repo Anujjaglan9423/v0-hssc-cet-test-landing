@@ -2,10 +2,10 @@ import type { Metadata, Viewport } from "next"
 
 export const metadata: Metadata = {
     // Primary Title with Power Words & Numbers
-    title: "UKSSSC Police Constable & Forest Guard Syllabus 2026 PDF | Uttarakhand Van Rakshak Exam Pattern | Computer 5 Units Complete Guide",
+    title: "UKSSSC Police Constable Syllabus 2026",
 
     // Description optimized for Google SGE / Bing Chat (GEO) - Bilingual
-    description: "UKSSSC Police Constable & Forest Guard Syllabus 2026: डाउनलोड करें complete syllabus PDF. Post-specific syllabus must be checked separately: Computer Knowledge (5 Units: Basic Concepts, OS, MS Office, Internet, Cyber Security), Uttarakhand GK, General Hindi, Reasoning, Numerical Ability. Exam pattern: 100 questions, 120 minutes, negative marking 0.25. Physical standards (168cm/81cm Male, 147cm Female). Free mock tests at CET TEST.",
+    description: "UKSSSC Police Constable syllabus, exam pattern, subject topics and physical standards. Check current requirements in the official recruitment notice.",
 
     // Keywords extended for long-tail & question-based queries (AEO)
     keywords: [
