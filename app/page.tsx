@@ -248,6 +248,7 @@
 // }
 
 
+import BatchOneSearchGuide from "@/components/batch-one-search-guide";
 import Navbar from "@/components/navbar";
 import HeroSection from "@/components/hero-section";
 import StatsSection from "@/components/stats-section";
@@ -510,6 +511,7 @@ export default async function Home() {
 
       <CTASection stats={stats} />
 
+      <BatchOneSearchGuide path="/" />
       <Footer />
     </main>
   );
