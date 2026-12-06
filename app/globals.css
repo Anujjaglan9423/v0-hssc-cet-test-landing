@@ -333,3 +333,7 @@ code, pre { font-family: var(--font-geist-mono), ui-monospace, monospace; }
 #study :where([data-slot="button"], .inline-flex) { max-width: 100%; }
 #study [data-slot="button"] { min-height: 2.75rem; height: auto; white-space: normal; text-align: center; }
 #study :where(p, li, h1, h2, h3, h4) { overflow-wrap: anywhere; }
+
+/* Restore the homepage’s entrance motion without hiding its LCP content. */
+@keyframes legacy-hero-enter { from { transform: translateY(12px); } to { transform: translateY(0); } }
+@media (prefers-reduced-motion: no-preference) { .legacy-hero-entrance { animation: legacy-hero-enter 0.6s ease-out both; } .legacy-hero-secondary { animation-duration: 0.85s; } }

@@ -23,7 +23,7 @@ export default function HeroSection({ stats, topStudents }: { stats: HeroStats; 
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           {/* Left Content */}
           <div
-            className="space-y-8"
+            className="space-y-8 legacy-hero-entrance"
           >
             {/* Badge */}
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20">
@@ -91,7 +91,7 @@ export default function HeroSection({ stats, topStudents }: { stats: HeroStats; 
 
           {/* Right Content - Hero Image/Illustration */}
           <div
-            className="relative"
+            className="relative legacy-hero-entrance legacy-hero-secondary"
           >
             <div className="relative">
               {/* Today&apos;s performance card */}

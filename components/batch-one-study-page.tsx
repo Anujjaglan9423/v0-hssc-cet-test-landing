@@ -1,4 +1,5 @@
 import Score from "@/components/batch-one-score"
+import BatchOneFactCards from "@/components/batch-one-fact-cards"
 import Link from "next/link"
 import Navbar from "@/components/footer-link-navbar"
 import Footer from "@/components/footer-link-footer"
@@ -101,7 +102,7 @@ export default function StudyPage({ path }: { path: string }) {
             <div className={`mb-6 inline-flex max-w-full items-center gap-2 rounded-full px-4 py-2 text-sm font-medium ${colors.tint} ${colors.text}`}>
               <TopicIcon aria-hidden="true" className="size-4 shrink-0" />{design?.badge ?? "CET TEST independent study guide"}
             </div>
-            <h1 className="mb-6 text-4xl font-bold tracking-tight md:text-5xl lg:text-6xl">{design ? <>{design.titleStart} <span className={colors.text}>{design.titleAccent}</span></> : item.title}</h1>
+            <h1 className="mb-6 text-4xl font-bold tracking-tight md:text-5xl lg:text-6xl">{design ? <>{design.titleStart} <span className={design.color === "primary" ? "text-primary" : colors.text}>{design.titleAccent}</span></> : item.title}</h1>
             <p className="mx-auto mb-8 max-w-3xl text-lg leading-relaxed text-foreground md:text-xl">{item.description}</p>
             {design && <div className="mb-10 flex flex-wrap justify-center gap-3 sm:gap-6">
               {design.stats.map(({text,icon:Icon}) => <div key={text} className="flex min-h-11 min-w-0 max-w-full items-center gap-2 rounded-full border bg-card/70 px-4 py-2 text-sm backdrop-blur-sm">
@@ -114,6 +115,7 @@ export default function StudyPage({ path }: { path: string }) {
             </div>
           </div>
         </header>
+        <BatchOneFactCards path={path} />
         <Guide path={path} theme={design?.color}><Score key={path} path={path} />{path === "/haryana-gk/district-profile" && <DistrictTable />}</Guide>
       </main>
       <Footer />
