@@ -10,7 +10,9 @@
       "हरियाणा का सामान्य परिचय नोट्स"
     ],
     "headingHi": "हरियाणा का सामान्य परिचय",
-    "related": "formation-of-haryana"
+    "related": "formation-of-haryana",
+    "question": "What is the capital of Haryana and when was the state formed?",
+    "questionHi": "हरियाणा की राजधानी क्या है और राज्य का गठन कब हुआ?"
   },
   "ancient-history": {
     "title": "Ancient History of Haryana: Harappan Sites & Vedic Age",
@@ -23,7 +25,9 @@
       "हरियाणा का प्राचीन इतिहास नोट्स"
     ],
     "headingHi": "हरियाणा का प्राचीन इतिहास",
-    "related": "archaeological-sites"
+    "related": "archaeological-sites",
+    "question": "Which Harappan sites are found in Haryana?",
+    "questionHi": "हरियाणा में कौन-से हड़प्पा स्थल हैं?"
   },
   "medieval-history": {
     "title": "Medieval History of Haryana: Panipat Battles & Sultanates",
@@ -36,7 +40,9 @@
       "हरियाणा का मध्यकालीन इतिहास नोट्स"
     ],
     "headingHi": "हरियाणा का मध्यकालीन इतिहास",
-    "related": "modern-history"
+    "related": "modern-history",
+    "question": "When were the three battles of Panipat fought?",
+    "questionHi": "पानीपत के तीन युद्ध कब हुए?"
   },
   "modern-history": {
     "title": "Modern History of Haryana: Revolt of 1857 & Freedom Movement",
@@ -49,7 +55,9 @@
       "हरियाणा का आधुनिक इतिहास नोट्स"
     ],
     "headingHi": "हरियाणा का आधुनिक इतिहास",
-    "related": "medieval-history"
+    "related": "medieval-history",
+    "question": "How does the 1857 revolt fit into Haryana's modern history?",
+    "questionHi": "हरियाणा के आधुनिक इतिहास में 1857 के विद्रोह का क्या स्थान है?"
   },
   "archaeological-sites": {
     "title": "Haryana Archaeological Sites & Museums: Rakhigarhi to Banawali",
@@ -62,7 +70,9 @@
       "हरियाणा के पुरातात्विक स्थल और संग्रहालय नोट्स"
     ],
     "headingHi": "हरियाणा के पुरातात्विक स्थल और संग्रहालय",
-    "related": "ancient-history"
+    "related": "ancient-history",
+    "question": "Which archaeological excavations are recorded at Banawali and Rakhigarhi?",
+    "questionHi": "बनावली और राखीगढ़ी में कौन-से उत्खनन दर्ज हैं?"
   },
   "geographical-structure": {
     "title": "Haryana Geography: Location, Boundaries & Physical Divisions",
@@ -75,7 +85,9 @@
       "हरियाणा का भूगोल और भौतिक प्रदेश नोट्स"
     ],
     "headingHi": "हरियाणा का भूगोल और भौतिक प्रदेश",
-    "related": "climate"
+    "related": "climate",
+    "question": "What are the major physical divisions of Haryana?",
+    "questionHi": "हरियाणा के प्रमुख भौतिक प्रदेश कौन-से हैं?"
   },
   "climate": {
     "title": "Climate of Haryana: Rainfall, Monsoon & Seasons",
@@ -88,7 +100,9 @@
       "हरियाणा की जलवायु और वर्षा नोट्स"
     ],
     "headingHi": "हरियाणा की जलवायु और वर्षा",
-    "related": "geographical-structure"
+    "related": "geographical-structure",
+    "question": "What are the main features of Haryana's climate?",
+    "questionHi": "हरियाणा की जलवायु की प्रमुख विशेषताएँ क्या हैं?"
   },
   "drainage-system": {
     "title": "Rivers and Lakes of Haryana: Yamuna, Ghaggar & Drainage",
@@ -101,7 +115,9 @@
       "हरियाणा की नदियाँ और झीलें नोट्स"
     ],
     "headingHi": "हरियाणा की नदियाँ और झीलें",
-    "related": "irrigation"
+    "related": "irrigation",
+    "question": "How do Haryana's rivers differ from its canals?",
+    "questionHi": "हरियाणा की नदियाँ और नहरें कैसे अलग हैं?"
   },
   "agriculture": {
     "title": "Agriculture in Haryana: Crops, Rabi, Kharif & Livestock",
@@ -114,7 +130,9 @@
       "हरियाणा की कृषि और पशुपालन नोट्स"
     ],
     "headingHi": "हरियाणा की कृषि और पशुपालन",
-    "related": "irrigation"
+    "related": "irrigation",
+    "question": "What are the major Rabi and Kharif crops of Haryana?",
+    "questionHi": "हरियाणा की प्रमुख रबी और खरीफ फसलें कौन-सी हैं?"
   },
   "irrigation": {
     "title": "Irrigation in Haryana: Canals, Tubewells & Water Projects",
@@ -127,7 +145,9 @@
       "हरियाणा की सिंचाई व्यवस्था नोट्स"
     ],
     "headingHi": "हरियाणा की सिंचाई व्यवस्था",
-    "related": "drainage-system"
+    "related": "drainage-system",
+    "question": "What are the main irrigation methods in Haryana?",
+    "questionHi": "हरियाणा में सिंचाई की प्रमुख विधियाँ कौन-सी हैं?"
   },
   "minerals-energy": {
     "title": "Haryana Minerals & Energy: Power Plants and Resources",
@@ -140,7 +160,9 @@
       "हरियाणा के खनिज और ऊर्जा संसाधन नोट्स"
     ],
     "headingHi": "हरियाणा के खनिज और ऊर्जा संसाधन",
-    "related": "industries"
+    "related": "industries",
+    "question": "What is the planned capacity of the Gorakhpur nuclear power project?",
+    "questionHi": "गोरखपुर परमाणु ऊर्जा परियोजना की प्रस्तावित क्षमता कितनी है?"
   },
   "transport": {
     "title": "Haryana Transport: Roads, Railways, Metro & Airports",
@@ -153,7 +175,9 @@
       "हरियाणा का परिवहन तंत्र नोट्स"
     ],
     "headingHi": "हरियाणा का परिवहन तंत्र",
-    "related": "geographical-structure"
+    "related": "geographical-structure",
+    "question": "When did Rapid Metro Gurgaon begin service?",
+    "questionHi": "रैपिड मेट्रो गुड़गाँव की सेवा कब शुरू हुई?"
   },
   "demographics": {
     "title": "Haryana Population, Literacy & Sex Ratio: Census 2011",
@@ -166,7 +190,9 @@
       "हरियाणा की जनसंख्या और साक्षरता नोट्स"
     ],
     "headingHi": "हरियाणा की जनसंख्या और साक्षरता",
-    "related": "district-profile"
+    "related": "district-profile",
+    "question": "What were Haryana's population and literacy rate in Census 2011?",
+    "questionHi": "जनगणना 2011 में हरियाणा की जनसंख्या और साक्षरता दर कितनी थी?"
   },
   "administration": {
     "title": "Haryana Administration: Assembly, Divisions & Executive",
@@ -179,7 +205,9 @@
       "हरियाणा की प्रशासनिक व्यवस्था नोट्स"
     ],
     "headingHi": "हरियाणा की प्रशासनिक व्यवस्था",
-    "related": "panchayati-raj"
+    "related": "panchayati-raj",
+    "question": "What are Haryana's revenue divisions?",
+    "questionHi": "हरियाणा के राजस्व मंडल कौन-से हैं?"
   },
   "judiciary": {
     "title": "Haryana Judiciary: High Court, District Courts & Lok Adalat",
@@ -192,7 +220,9 @@
       "हरियाणा की न्यायिक व्यवस्था नोट्स"
     ],
     "headingHi": "हरियाणा की न्यायिक व्यवस्था",
-    "related": "administration"
+    "related": "administration",
+    "question": "When did the Punjab and Haryana High Court take its present form?",
+    "questionHi": "पंजाब और हरियाणा उच्च न्यायालय का वर्तमान स्वरूप कब बना?"
   },
   "panchayati-raj": {
     "title": "Haryana Panchayati Raj: Gram Panchayat & Zila Parishad",
@@ -205,7 +235,9 @@
       "हरियाणा की पंचायती राज व्यवस्था नोट्स"
     ],
     "headingHi": "हरियाणा की पंचायती राज व्यवस्था",
-    "related": "administration"
+    "related": "administration",
+    "question": "What are the three tiers of Panchayati Raj in Haryana?",
+    "questionHi": "हरियाणा में पंचायती राज के तीन स्तर कौन-से हैं?"
   },
   "cultural-heritage": {
     "title": "Haryana Culture: Traditional Dress, Food & Customs",
@@ -218,7 +250,9 @@
       "हरियाणा की संस्कृति और परंपराएँ नोट्स"
     ],
     "headingHi": "हरियाणा की संस्कृति और परंपराएँ",
-    "related": "art-crafts"
+    "related": "art-crafts",
+    "question": "What are some traditional crafts of Haryana?",
+    "questionHi": "हरियाणा के कुछ पारंपरिक शिल्प कौन-से हैं?"
   },
   "art-crafts": {
     "title": "Haryana Art & Crafts: Phulkari, Pottery and Architecture",
@@ -231,7 +265,9 @@
       "हरियाणा की कला और शिल्प नोट्स"
     ],
     "headingHi": "हरियाणा की कला और शिल्प",
-    "related": "cultural-heritage"
+    "related": "cultural-heritage",
+    "question": "What is the difference between Phulkari and woven durries?",
+    "questionHi": "फुलकारी और बुनी हुई दरी में क्या अंतर है?"
   },
   "music-dance": {
     "title": "Haryana Folk Dance & Music: Ragini, Phag and Saang",
@@ -244,7 +280,9 @@
       "हरियाणा के लोक नृत्य और लोक संगीत नोट्स"
     ],
     "headingHi": "हरियाणा के लोक नृत्य और लोक संगीत",
-    "related": "cultural-heritage"
+    "related": "cultural-heritage",
+    "question": "What is the difference between Saang, Ragini and folk dance?",
+    "questionHi": "सांग, रागिनी और लोक नृत्य में क्या अंतर है?"
   },
   "fairs-festivals": {
     "title": "Haryana Fairs and Festivals: Surajkund Mela, Teej & Traditions",
@@ -257,7 +295,9 @@
       "हरियाणा के मेले और त्योहार नोट्स"
     ],
     "headingHi": "हरियाणा के मेले और त्योहार",
-    "related": "tourism"
+    "related": "tourism",
+    "question": "When did the Surajkund craft fair start?",
+    "questionHi": "सूरजकुंड शिल्प मेला कब शुरू हुआ?"
   },
   "languages-literature": {
     "title": "Haryana Languages & Literature: Haryanvi Dialects",
@@ -270,7 +310,9 @@
       "हरियाणा की भाषा और साहित्य नोट्स"
     ],
     "headingHi": "हरियाणा की भाषा और साहित्य",
-    "related": "cultural-heritage"
+    "related": "cultural-heritage",
+    "question": "Which language is official under Haryana's Official Language Act of 1969?",
+    "questionHi": "हरियाणा राजभाषा अधिनियम 1969 के अंतर्गत राजभाषा कौन-सी है?"
   },
   "famous-personalities": {
     "title": "Famous Personalities of Haryana: Leaders, Artists & Honours",
@@ -283,7 +325,9 @@
       "हरियाणा के प्रसिद्ध व्यक्तित्व नोट्स"
     ],
     "headingHi": "हरियाणा के प्रसिद्ध व्यक्तित्व",
-    "related": "sports-awards"
+    "related": "sports-awards",
+    "question": "When was Gulzari Lal Nanda awarded the Bharat Ratna?",
+    "questionHi": "गुलजारी लाल नंदा को भारत रत्न कब मिला?"
   },
   "sports-awards": {
     "title": "Haryana Sports GK: Olympic Athletes & Bhim Award",
@@ -296,7 +340,9 @@
       "हरियाणा के खिलाड़ी और खेल पुरस्कार नोट्स"
     ],
     "headingHi": "हरियाणा के खिलाड़ी और खेल पुरस्कार",
-    "related": "famous-personalities"
+    "related": "famous-personalities",
+    "question": "Which Olympic milestones did Vijender Singh and Sakshi Malik achieve?",
+    "questionHi": "विजेंदर सिंह और साक्षी मलिक की ओलंपिक उपलब्धियाँ क्या हैं?"
   },
   "tourism": {
     "title": "Haryana Tourist Places: Kurukshetra, Surajkund & Heritage",
@@ -309,7 +355,9 @@
       "हरियाणा के प्रमुख पर्यटन स्थल नोट्स"
     ],
     "headingHi": "हरियाणा के प्रमुख पर्यटन स्थल",
-    "related": "fairs-festivals"
+    "related": "fairs-festivals",
+    "question": "Where are Surajkund, Morni Hills and Karna Lake located?",
+    "questionHi": "सूरजकुंड, मोरनी पहाड़ियाँ और करना झील कहाँ स्थित हैं?"
   },
   "education-health": {
     "title": "Haryana Education & Health: Universities and Institutions",
@@ -322,6 +370,8 @@
       "हरियाणा में शिक्षा और स्वास्थ्य नोट्स"
     ],
     "headingHi": "हरियाणा में शिक्षा और स्वास्थ्य",
-    "related": "demographics"
+    "related": "demographics",
+    "question": "What was Haryana's literacy rate in Census 2011?",
+    "questionHi": "जनगणना 2011 में हरियाणा की साक्षरता दर कितनी थी?"
   }
 }
