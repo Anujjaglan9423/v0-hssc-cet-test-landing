@@ -5,10 +5,10 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
     "title": "Government Exam Preparation & Online Mock Tests",
     "description": "Prepare for government exams online: HSSC CET, UKSSSC, SSC, railway and banking practice, syllabus guides, GK notes and HSSC/UKSSSC papers.",
     "primaryQuery": "government exam preparation online",
-    "question": "Where should I start preparing for a government exam?",
-    "questionHi": "सरकारी परीक्षा की तैयारी कहाँ से शुरू करें?",
-    "answer": "Choose the recruitment exam first, read its official syllabus, take a diagnostic mock test, and revise weak topics. Use the exam guides and practice library to build a plan.",
-    "answerHi": "पहले भर्ती परीक्षा चुनें, आधिकारिक पाठ्यक्रम पढ़ें, एक अभ्यास टेस्ट दें और कमजोर विषयों को दोहराएँ। परीक्षा गाइड और उपलब्ध अभ्यास सेट से योजना बनाएँ।",
+    "question": "How should I start preparing for a government exam online?",
+    "questionHi": "ऑनलाइन सरकारी परीक्षा की तैयारी कैसे शुरू करें?",
+    "answer": "Choose the exact exam, read its official syllabus, attempt a diagnostic mock test and revise the topics where you made mistakes. CET TEST provides exam guides, available practice tests and study notes; HSSC and UKSSSC have a dedicated previous-year PDF library.",
+    "answerHi": "संबंधित परीक्षा चुनें, आधिकारिक पाठ्यक्रम पढ़ें, अपनी तैयारी जाँचने के लिए एक मॉक टेस्ट दें और गलतियों वाले विषय दोहराएँ। CET TEST पर परीक्षा गाइड, उपलब्ध अभ्यास टेस्ट और नोट्स हैं; HSSC और UKSSSC के लिए अलग पिछले वर्ष की PDF लाइब्रेरी है।",
     "source": null,
     "links": [
       {
@@ -41,10 +41,10 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
     "title": "UKSSSC Free Mock Test Guide: Practice by Post",
     "description": "UKSSSC mock test free practice guide: choose Kanisth Sahayak, VDO or another listed post, revise Uttarakhand GK and find official syllabus references.",
     "primaryQuery": "uksssc mock test free",
-    "question": "How can I practice UKSSSC mock tests for free?",
+    "question": "How can I take a UKSSSC mock test for free?",
     "questionHi": "UKSSSC का मुफ्त मॉक टेस्ट कैसे दें?",
-    "answer": "Open the Uttarakhand mock-test library, choose your post and check the available tests. The first available free test can be attempted before creating an account; additional tests may require a free account. Match the post with its official syllabus.",
-    "answerHi": "उत्तराखंड मॉक टेस्ट लाइब्रेरी में पद चुनें और उपलब्ध टेस्ट देखें। पहला उपलब्ध मुफ्त टेस्ट बिना खाता बनाए दिया जा सकता है; अतिरिक्त टेस्ट के लिए मुफ्त खाता आवश्यक हो सकता है। पद के आधिकारिक पाठ्यक्रम से मिलान करें।",
+    "answer": "Open the Uttarakhand mock-test catalog, select the listed post and check the test's access rules. Available free practice is not a promise of unrestricted access to every test. Match the selected test to the post's official syllabus before attempting it.",
+    "answerHi": "उत्तराखंड मॉक टेस्ट सूची खोलें, उपलब्ध पद चुनें और टेस्ट की प्रवेश शर्तें देखें। मुफ्त अभ्यास उपलब्ध होने का अर्थ सभी टेस्ट की असीमित पहुँच नहीं है। टेस्ट देने से पहले उसे पद के आधिकारिक पाठ्यक्रम से मिलाएँ।",
     "source": "https://sssc.uk.gov.in/document-category/syllabus/",
     "links": [
       {
@@ -73,10 +73,10 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
     "title": "Haryana GK 2026: Syllabus & Notes in Hindi and English",
     "description": "Study Haryana GK syllabus topics for HSSC CET with Hindi and English chapter notes on history, districts, geography, culture and economy.",
     "primaryQuery": "haryana gk 2026",
-    "question": "Which Haryana GK topics should I study for CET?",
-    "questionHi": "CET के लिए हरियाणा GK के कौन-से विषय पढ़ें?",
-    "answer": "Start with the state's formation, districts, geography and administration. Then revise history, culture, agriculture, industry, sports and environment. Use current administrative records for district boundaries and label Census 2011 figures by year.",
-    "answerHi": "राज्य गठन, जिले, भूगोल और प्रशासन से शुरू करें। फिर इतिहास, संस्कृति, कृषि, उद्योग, खेल और पर्यावरण दोहराएँ। वर्तमान जिलों के लिए प्रशासनिक रिकॉर्ड और जनगणना 2011 के आँकड़ों के साथ वर्ष देखें।",
+    "question": "What is the Haryana GK syllabus for HSSC CET?",
+    "questionHi": "HSSC CET के लिए हरियाणा GK का पाठ्यक्रम क्या है?",
+    "answer": "The Haryana knowledge block in the cited CET policy carries 25% weight and includes history, current affairs, literature, geography, environment and culture. Use the bilingual chapter notes to revise these areas; the recruitment notice determines the applicable syllabus.",
+    "answerHi": "उद्धृत CET नीति में हरियाणा ज्ञान का भार 25% है, जिसमें इतिहास, समसामयिकी, साहित्य, भूगोल, पर्यावरण और संस्कृति शामिल हैं। इन विषयों के लिए द्विभाषी अध्याय नोट्स पढ़ें; लागू पाठ्यक्रम भर्ती विज्ञापन से तय होगा।",
     "source": "https://www.hssc.gov.in/Syllabus/CET-012025.pdf",
     "links": [
       {
@@ -111,8 +111,8 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
     "primaryQuery": "haryana ke jile 2026",
     "question": "How many districts are in Haryana in 2026?",
     "questionHi": "2026 में हरियाणा में कितने जिले हैं?",
-    "answer": "Haryana has 23 districts following the designation of Hansi as its 23rd district on 22 December 2025. Census 2011 district statistics refer to the boundaries then in force; compare area and population only when the data year and boundaries match. In the 2011 district boundaries, Bhiwani was largest by area (4,778 sq km); do not confuse this with present boundaries after the creation of Charkhi Dadri.",
-    "answerHi": "22 दिसंबर 2025 को हांसी को 23वाँ जिला बनाए जाने के बाद हरियाणा में 23 जिले हैं। जनगणना 2011 के जिला आँकड़े उस समय की सीमाओं पर आधारित हैं; क्षेत्रफल और जनसंख्या की तुलना समान वर्ष और सीमाओं के अनुसार करें। 2011 की जिला सीमाओं में भिवानी क्षेत्रफल के आधार पर सबसे बड़ा जिला (4,778 वर्ग किमी) था; चरखी दादरी के गठन के बाद की सीमाओं से इसकी तुलना न करें।",
+    "answer": "Haryana has 23 districts. Hansi became the 23rd district on 22 December 2025. The Census 2011 table covers 21 historical districts, so it cannot establish the current area or population of every district after Charkhi Dadri and Hansi were created.",
+    "answerHi": "हरियाणा में 23 जिले हैं। हांसी 22 दिसंबर 2025 को 23वाँ जिला बना। जनगणना 2011 की तालिका उस समय के 21 जिलों की है; चरखी दादरी और हांसी के गठन के बाद यह हर जिले का वर्तमान क्षेत्रफल या जनसंख्या निर्धारित नहीं करती।",
     "source": "https://cdnbbsr.s3waas.gov.in/s32b0f658cbffd284984fb11d90254081f/uploads/2021/02/2021021893-1.pdf#page=56",
     "links": [
       {
@@ -129,10 +129,10 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
     "title": "UKSSSC Police Constable Syllabus 2026: Pattern & PDF Notice",
     "description": "Review UKSSSC Police Constable 84/2026 written pattern, physical height and running standards, marking rules and the official notice PDF. Check separate syllabus updates.",
     "primaryQuery": "uksssc constable syllabus 2026",
-    "question": "Is the police constable syllabus the same as Forest Guard?",
-    "questionHi": "क्या पुलिस कांस्टेबल और वन रक्षक का पाठ्यक्रम एक जैसा है?",
-    "answer": "Do not assume they share one syllabus. Check the advertisement number and the post-specific syllabus on UKSSSC; physical criteria, written subjects and selection rules may differ. Use the relevant official PDF rather than an older combined guide.",
-    "answerHi": "दोनों पदों का पाठ्यक्रम एक जैसा न मानें। UKSSSC पर विज्ञापन संख्या और पद-विशिष्ट पाठ्यक्रम देखें; शारीरिक मानक, लिखित विषय और चयन नियम अलग हो सकते हैं। पुराने संयुक्त गाइड की जगह संबंधित आधिकारिक PDF देखें।",
+    "question": "What is the UKSSSC Police Constable 2026 written exam pattern?",
+    "questionHi": "UKSSSC पुलिस कांस्टेबल 2026 की लिखित परीक्षा का पैटर्न क्या है?",
+    "answer": "Advertisement 84/2026 describes a 100-mark objective written test of 120 minutes, with one-quarter mark deducted per wrong response. The detailed subject-wise syllabus is separately notified; a 2026 subject-weight table has not been independently confirmed in this guide. Check the applicable post and official amendments.",
+    "answerHi": "विज्ञापन 84/2026 में 120 मिनट की 100 अंकों की वस्तुनिष्ठ लिखित परीक्षा और गलत उत्तर पर चौथाई अंक की कटौती है। विस्तृत विषयवार पाठ्यक्रम अलग जारी होता है; इस गाइड में 2026 की विषयवार अंक तालिका की स्वतंत्र पुष्टि नहीं हुई है। संबंधित पद और आधिकारिक संशोधन देखें।",
     "source": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/11/20261117947374675.pdf",
     "links": [
       {
@@ -147,12 +147,12 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
   },
   "/haryana-gk/national-parks": {
     "title": "National Parks & Largest Wildlife Sanctuary in Haryana",
-    "description": "Learn Haryana national parks, wildlife sanctuaries, largest sanctuary Abubshahar, Sultanpur, Kalesar and Ramsar sites with official area references.",
+    "description": "Study Haryana national parks, wildlife sanctuary area lists, Sultanpur, Kalesar and Ramsar sites; understand conflicting official Abubshahar classifications.",
     "primaryQuery": "national parks in haryana",
-    "question": "How many national parks are there in Haryana?",
-    "questionHi": "हरियाणा में कितने राष्ट्रीय उद्यान हैं?",
-    "answer": "Haryana has two national parks: Sultanpur in Gurugram and Kalesar in Yamunanagar. Sultanpur National Park and Bhindawas Wildlife Sanctuary became Ramsar sites in 2021; Bhindawas is a wildlife sanctuary, not a national park.",
-    "answerHi": "हरियाणा में दो राष्ट्रीय उद्यान हैं: गुरुग्राम में सुल्तानपुर और यमुनानगर में कलेसर। सुल्तानपुर राष्ट्रीय उद्यान और भिंडावास वन्यजीव अभयारण्य 2021 में रामसर स्थल बने; भिंडावास राष्ट्रीय उद्यान नहीं है।",
+    "question": "How many national parks are in Haryana and which is larger?",
+    "questionHi": "हरियाणा में कितने राष्ट्रीय उद्यान हैं और बड़ा कौन-सा है?",
+    "answer": "Haryana has two national parks: Sultanpur in Gurugram and Kalesar in Yamunanagar. Kalesar is larger; the forest department register records 4,682.32 hectares for the park. Its wildlife sanctuary is a separate protected area.",
+    "answerHi": "हरियाणा में दो राष्ट्रीय उद्यान हैं: गुरुग्राम में सुल्तानपुर और यमुनानगर में कलेसर। कलेसर बड़ा है; वन विभाग की सूची में उद्यान का क्षेत्रफल 4,682.32 हेक्टेयर है। उसका वन्यजीव अभयारण्य अलग संरक्षित क्षेत्र है।",
     "source": "https://haryanaforest.gov.in/protected-area/",
     "links": [
       {
@@ -169,10 +169,10 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
     "title": "Haryana Government Exams: HSSC Recruitment Preparation",
     "description": "Find Haryana government exam preparation guides for HSSC CET, Group C, Group D and Police recruitment, official syllabus references and available practice.",
     "primaryQuery": "haryana government exam preparation",
-    "question": "How do I choose a Haryana recruitment exam?",
-    "questionHi": "हरियाणा की भर्ती परीक्षा कैसे चुनें?",
-    "answer": "Check the educational qualification and post in the HSSC advertisement, then choose the matching CET or recruitment syllabus. Group C, Group D and police recruitment should not be treated as a single exam pattern.",
-    "answerHi": "HSSC विज्ञापन में शैक्षणिक योग्यता और पद देखें, फिर संबंधित CET या भर्ती का पाठ्यक्रम चुनें। ग्रुप C, ग्रुप D और पुलिस भर्ती का एक ही परीक्षा पैटर्न न मानें।",
+    "question": "Which HSSC recruitment syllabus should I use for Haryana government exams?",
+    "questionHi": "हरियाणा सरकारी परीक्षाओं के लिए कौन-सा HSSC पाठ्यक्रम पढ़ें?",
+    "answer": "Choose the syllabus for your advertised post and stage: Group C CET, Group D CET or a specific recruitment such as police constable. Compare qualification, physical or skill requirements and the notice's exam scheme. A common study plan does not make these examinations interchangeable.",
+    "answerHi": "विज्ञापित पद और चरण का पाठ्यक्रम चुनें: ग्रुप C CET, ग्रुप D CET या पुलिस कांस्टेबल जैसी पद-विशिष्ट भर्ती। योग्यता, शारीरिक या कौशल शर्तें और परीक्षा योजना मिलाएँ। समान अध्ययन योजना से परीक्षाएँ एक जैसी नहीं हो जातीं।",
     "source": "https://www.hssc.gov.in/Syllabus/CET-012025.pdf",
     "links": [
       {
@@ -201,10 +201,10 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
     "title": "UKSSSC VDO Syllabus: Gram Vikas Adhikari PDF & Marks",
     "description": "Uttarakhand VDO syllabus from notice 70/2025: Hindi 20, GK/GS 40 and Uttarakhand GK 40 marks, bilingual topics and official PDF.",
     "primaryQuery": "uksssc vdo syllabus",
-    "question": "How do I prepare for the UKSSSC VDO written exam?",
-    "questionHi": "UKSSSC VDO लिखित परीक्षा की तैयारी कैसे करें?",
-    "answer": "Locate the Village Development Officer post in the relevant recruitment notice, copy its official subjects into a checklist, then practice the matching question sets. Confirm whether a combined advertisement covers multiple posts and which syllabus applies to VDO.",
-    "answerHi": "संबंधित भर्ती विज्ञापन में ग्राम विकास अधिकारी का पद देखें, आधिकारिक विषयों की सूची बनाएँ और उसी के अभ्यास प्रश्न हल करें। संयुक्त विज्ञापन होने पर जाँचें कि VDO पर कौन-सा पाठ्यक्रम लागू है।",
+    "question": "What are the subject-wise marks in the Uttarakhand VDO syllabus?",
+    "questionHi": "उत्तराखंड ग्राम विकास अधिकारी के विषयवार अंक कितने हैं?",
+    "answer": "Appendix I of UKSSSC advertisement 70/2025 allocates 20 marks to General Hindi, 40 to general knowledge and studies, and 40 to Uttarakhand knowledge. The split applies to that recruitment; later VDO notices must be checked separately. VDO and VPDO are distinct posts.",
+    "answerHi": "UKSSSC विज्ञापन 70/2025 के परिशिष्ट I में सामान्य हिंदी के 20, सामान्य ज्ञान एवं अध्ययन के 40 और उत्तराखंड ज्ञान के 40 अंक हैं। यह विभाजन उसी भर्ती के लिए है; बाद के VDO विज्ञापन अलग जाँचें। VDO और VPDO अलग पद हैं।",
     "source": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2025/07/202507151954397527.pdf",
     "links": [
       {
@@ -221,10 +221,10 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
     "title": "Haryana Formation: 1966, Sachar & Regional Formula",
     "description": "Learn Haryana formation date, Sachar Formula, Regional Formula and the Punjab Reorganisation Act with Hindi-English revision notes.",
     "primaryQuery": "haryana formation date",
-    "question": "When was Haryana formed as a separate state?",
-    "questionHi": "हरियाणा अलग राज्य कब बना?",
-    "answer": "Haryana became a separate state on 1 November 1966 following the reorganisation of Punjab. The date is observed as Haryana Day. Study the events leading to reorganisation separately from later district formation dates.",
-    "answerHi": "पंजाब के पुनर्गठन के बाद हरियाणा 1 नवंबर 1966 को अलग राज्य बना। इसी दिन हरियाणा दिवस मनाया जाता है। पुनर्गठन की घटनाओं और बाद में बने जिलों की तिथियों को अलग-अलग पढ़ें।",
+    "question": "When was Haryana formed and under which Act?",
+    "questionHi": "हरियाणा का गठन कब और किस अधिनियम से हुआ?",
+    "answer": "Haryana became a separate state on 1 November 1966 under section 3 of the Punjab Reorganisation Act, 1966. The Act received assent on 18 September 1966; the state formation date is the appointed day, not the assent date.",
+    "answerHi": "हरियाणा 1 नवंबर 1966 को पंजाब पुनर्गठन अधिनियम, 1966 की धारा 3 के तहत अलग राज्य बना। अधिनियम को 18 सितंबर 1966 को स्वीकृति मिली थी; राज्य गठन की तिथि नियत दिन है, स्वीकृति की तिथि नहीं।",
     "source": "https://www.indiacode.nic.in/bitstream/123456789/1645/1/196631.pdf#page=1",
     "links": [
       {
@@ -241,10 +241,10 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
     "title": "HSSC CET Preparation: Group C vs Group D Exam Guide",
     "description": "Compare Haryana CET Group C and Group D preparation, syllabus level, marking rules and official HSSC notices; find available practice sets.",
     "primaryQuery": "haryana cet preparation",
-    "question": "What is the Haryana Common Eligibility Test?",
-    "questionHi": "हरियाणा कॉमन एलिजिबिलिटी टेस्ट क्या है?",
-    "answer": "Haryana CET is the Common Eligibility Test used for recruitment to specified Group C and Group D posts. The official rules provide separate CETs for the two groups. Check the advertisement and its amendments before choosing a test or syllabus.",
-    "answerHi": "हरियाणा CET निर्धारित ग्रुप C और ग्रुप D पदों की भर्ती से संबंधित कॉमन एलिजिबिलिटी टेस्ट है। दोनों समूहों के लिए अलग CET का प्रावधान है। टेस्ट या पाठ्यक्रम चुनने से पहले विज्ञापन और संशोधन देखें।",
+    "question": "What is the difference between Group C and Group D Haryana CET?",
+    "questionHi": "हरियाणा CET ग्रुप C और ग्रुप D में क्या अंतर है?",
+    "answer": "The cited HSSC policy provides separate CETs: Group C at senior-secondary level and Group D at matriculation level. Hindi and English are matriculation level in both; computer knowledge is included in Group C. Later post-specific recruitment tests may have different rules.",
+    "answerHi": "उद्धृत HSSC नीति में अलग CET हैं: ग्रुप C वरिष्ठ माध्यमिक स्तर और ग्रुप D मैट्रिक स्तर का है। दोनों में हिंदी और अंग्रेज़ी मैट्रिक स्तर की हैं; ग्रुप C में कंप्यूटर ज्ञान शामिल है। बाद की पद-विशिष्ट परीक्षाओं के नियम अलग हो सकते हैं।",
     "source": "https://www.hssc.gov.in/Syllabus/CET-012025.pdf",
     "links": [
       {
@@ -265,10 +265,10 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
     "title": "Haryana Forest Cover, Forest Types & Van Vikas Nigam",
     "description": "Study Haryana forest cover (ISFR 2023), forest types, state forest policy and Haryana Forest Development Corporation establishment.",
     "primaryQuery": "forest resources of haryana",
-    "question": "Are forest cover and recorded forest area the same?",
-    "questionHi": "क्या वन आवरण और अभिलिखित वन क्षेत्र एक ही हैं?",
-    "answer": "No. Recorded forest area is a legal or administrative classification; forest cover describes land with qualifying tree canopy. The figures can differ. In an exam answer, quote the report year and the definition used, especially when comparing districts.",
-    "answerHi": "नहीं। अभिलिखित वन क्षेत्र कानूनी या प्रशासनिक वर्गीकरण है, जबकि वन आवरण निर्धारित वृक्ष छत्र वाले क्षेत्र को बताता है। दोनों आँकड़े अलग हो सकते हैं। तुलना करते समय रिपोर्ट वर्ष और परिभाषा लिखें।",
+    "question": "What is Haryana's forest cover according to ISFR 2023?",
+    "questionHi": "ISFR 2023 के अनुसार हरियाणा का वनावरण कितना है?",
+    "answer": "ISFR 2023 records 1,614.26 square kilometres of forest cover in Haryana, or 3.65% of its geographical area. This is a dated canopy-cover measurement, not the legally recorded forest area. Quote the report year when using the figure.",
+    "answerHi": "ISFR 2023 में हरियाणा का वनावरण 1,614.26 वर्ग किमी यानी भौगोलिक क्षेत्र का 3.65% है। यह निर्धारित वर्ष का वृक्ष छत्र आकलन है, कानूनी रूप से अभिलिखित वन क्षेत्र नहीं। आँकड़ा बताते समय रिपोर्ट वर्ष लिखें।",
     "source": "https://haryanaforest.gov.in/forests/",
     "links": [
       {
@@ -285,10 +285,10 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
     "title": "Haryana Soil Types: Khadar, Bangar, Sandy & Kallar",
     "description": "Learn types of soil in Haryana, Khadar and Bangar alluvium, sandy soils, Kallar/Reh and salinity with bilingual geography notes.",
     "primaryQuery": "haryana soil types",
-    "question": "Which soil is common in Haryana?",
-    "questionHi": "हरियाणा में कौन-सी मिट्टी सामान्य रूप से पाई जाती है?",
-    "answer": "Alluvial soils are characteristic of the Ghaggar–Yamuna plains, while the south-west includes sandy Bagar landscapes. Distinguish soil texture from soil salinity; they describe different properties and should not be treated as mutually exclusive categories.",
-    "answerHi": "घग्घर–यमुना मैदानों में जलोढ़ मिट्टी प्रमुख है, जबकि दक्षिण-पश्चिम में रेतीले बागर क्षेत्र मिलते हैं। मिट्टी की बनावट और लवणता अलग गुण हैं; इन्हें परस्पर विरोधी श्रेणियाँ न मानें।",
+    "question": "What is the difference between Khadar and Bangar soil?",
+    "questionHi": "खादर और बांगर मिट्टी में क्या अंतर है?",
+    "answer": "Khadar is newer alluvium deposited on floodplains; Bangar is older alluvium. These terms describe the age and setting of deposits, not a fixed soil texture or salt content. A soil can be alluvial and saline at the same time.",
+    "answerHi": "खादर बाढ़ के मैदानों में जमा नवीन जलोढ़ मिट्टी है; बांगर पुरानी जलोढ़ मिट्टी है। ये शब्द जमावट की आयु और स्थान बताते हैं, कोई निश्चित बनावट या लवण मात्रा नहीं। एक मिट्टी जलोढ़ और लवणीय दोनों हो सकती है।",
     "source": "https://www.haryana.gov.in/geography/",
     "links": [
       {
@@ -305,10 +305,10 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
     "title": "Haryana Industries: District-wise Centres & Industrial Hubs",
     "description": "Revise district-wise industries in Haryana, Panipat textiles, Ambala engineering and the Gurugram–Manesar–Bawal automobile belt.",
     "primaryQuery": "haryana industries and industrial centres",
-    "question": "How should I remember Haryana's industrial centres?",
-    "questionHi": "हरियाणा के औद्योगिक केंद्र कैसे याद करें?",
-    "answer": "Make a table linking each district to major industries and products; separate industrial locations from production rankings. For numerical questions about factories, MSMEs or employment, use the year and definition in the State Statistical Abstract.",
-    "answerHi": "हर जिले को प्रमुख उद्योगों और उत्पादों से जोड़कर तालिका बनाएँ; औद्योगिक स्थान और उत्पादन रैंकिंग अलग रखें। कारखानों, MSME या रोजगार के आँकड़ों के लिए राज्य सांख्यिकीय सार के वर्ष और परिभाषा का उपयोग करें।",
+    "question": "Which industries are associated with Panipat and Gurugram–Manesar?",
+    "questionHi": "पानीपत और गुरुग्राम–मानेसर किन उद्योगों से जुड़े हैं?",
+    "answer": "Panipat is associated with textiles. The Haryana Enterprises and Employment Policy identifies the Gurugram–Manesar–Bawal automobile belt. These are industrial specialisations and locations, not a ranking of districts by total production.",
+    "answerHi": "पानीपत वस्त्र उद्योग से जुड़ा है। हरियाणा उद्यम एवं रोजगार नीति गुरुग्राम–मानेसर–बावल को ऑटोमोबाइल पट्टी के रूप में पहचानती है। ये औद्योगिक विशेषज्ञताएँ और स्थान हैं, कुल उत्पादन के आधार पर जिलों की रैंकिंग नहीं।",
     "source": "https://msme.haryana.gov.in/textile-hub-panipat/",
     "links": [
       {
@@ -325,10 +325,10 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
     "title": "Free Online Government Exam Mock Tests & Practice Sets",
     "description": "Browse available online mock tests for HSSC CET, UKSSSC, SSC, RRB and banking. Choose an exam and check free access and test details.",
     "primaryQuery": "free online government exam mock test",
-    "question": "Are all mock tests available without registration?",
-    "questionHi": "क्या सभी मॉक टेस्ट बिना रजिस्ट्रेशन उपलब्ध हैं?",
-    "answer": "The first available free test can be started without registration; additional tests require a free account. Select the examination, check question count and timing, then review incorrect answers before repeating the test.",
-    "answerHi": "पहला उपलब्ध मुफ्त टेस्ट बिना रजिस्ट्रेशन शुरू किया जा सकता है; अतिरिक्त टेस्ट के लिए मुफ्त खाता चाहिए। परीक्षा, प्रश्न संख्या और समय देखकर टेस्ट दें और गलत उत्तरों की समीक्षा करें।",
+    "question": "Are all government exam mock tests free without registration?",
+    "questionHi": "क्या सभी सरकारी परीक्षा मॉक टेस्ट बिना पंजीकरण मुफ्त हैं?",
+    "answer": "Check the individual test's access rules in the catalog. Some practice may be free, and some tests may require an account. Choose the exam category, review its question count and timer, and use the result to identify weak topics.",
+    "answerHi": "टेस्ट सूची में प्रत्येक टेस्ट की प्रवेश शर्तें देखें। कुछ अभ्यास मुफ्त हो सकते हैं और कुछ के लिए खाता आवश्यक हो सकता है। परीक्षा श्रेणी चुनें, प्रश्न संख्या और समय देखें तथा परिणाम से कमजोर विषय पहचानें।",
     "source": null,
     "links": [
       {
@@ -357,10 +357,10 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
     "title": "Haryana CET Group C & Group D Mock Tests | HSSC Practice",
     "description": "Find available HSSC CET Group C, Group D and Haryana Police mock tests. Check free practice access, question counts and timing.",
     "primaryQuery": "hssc group d mock test free",
-    "question": "How can I practice for Haryana Group D online?",
-    "questionHi": "हरियाणा ग्रुप D का ऑनलाइन अभ्यास कैसे करें?",
-    "answer": "Select the Haryana category and the listed Group D exam, then check the available mock tests against the current HSSC Group D syllabus. Use incorrect answers to plan your next Haryana GK and general-subject revision.",
-    "answerHi": "हरियाणा श्रेणी में उपलब्ध ग्रुप D परीक्षा चुनें और मॉक टेस्ट का वर्तमान HSSC ग्रुप D पाठ्यक्रम से मिलान करें। गलत उत्तरों से हरियाणा GK और सामान्य विषयों की अगली पुनरावृत्ति तय करें।",
+    "question": "Where can I practise Haryana CET Group D and Group C mock tests?",
+    "questionHi": "हरियाणा CET ग्रुप D और ग्रुप C मॉक टेस्ट कहाँ दें?",
+    "answer": "Choose the listed Group D or Group C exam in the Haryana catalog. Check the selected test's access, timing and question count, then compare it with the relevant syllabus. For police recruitment use the matching post filter if available.",
+    "answerHi": "हरियाणा सूची में उपलब्ध ग्रुप D या ग्रुप C परीक्षा चुनें। चयनित टेस्ट की उपलब्धता, समय और प्रश्न संख्या जाँचें और संबंधित पाठ्यक्रम से मिलाएँ। पुलिस भर्ती के लिए उपलब्ध होने पर संबंधित पद फ़िल्टर चुनें।",
     "source": "https://www.hssc.gov.in/Syllabus/CET-012025.pdf",
     "links": [
       {
@@ -385,10 +385,10 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
     "title": "Uttarakhand Mock Tests: UKSSSC Post-wise Practice",
     "description": "Find available Uttarakhand mock tests and UKSSSC post-wise practice sets. Check free access, subject coverage and test timing.",
     "primaryQuery": "uttarakhand mock test",
-    "question": "Which Uttarakhand mock test should I take?",
-    "questionHi": "उत्तराखंड का कौन-सा मॉक टेस्ट दें?",
-    "answer": "Choose the exact recruitment post, such as VDO or Junior Assistant if a set is listed, rather than using an unrelated test. Compare the set's subjects and timing with that post's UKSSSC notification.",
-    "answerHi": "जिस पद की तैयारी कर रहे हैं, जैसे VDO या कनिष्ठ सहायक, उसी का उपलब्ध टेस्ट चुनें। टेस्ट के विषय और समय का संबंधित UKSSSC विज्ञापन से मिलान करें।",
+    "question": "How do I select a UKSSSC post-wise mock test?",
+    "questionHi": "UKSSSC पदवार मॉक टेस्ट कैसे चुनें?",
+    "answer": "Select the exact recruitment post in the Uttarakhand catalog, where listed. Check its official syllabus and whether the set is a full mock or subject practice. A VDO, Junior Assistant or constable test should not be assumed to cover another post.",
+    "answerHi": "उत्तराखंड सूची में उपलब्ध संबंधित भर्ती पद चुनें। आधिकारिक पाठ्यक्रम और यह जाँचें कि सेट पूर्ण मॉक है या विषय अभ्यास। VDO, कनिष्ठ सहायक या कांस्टेबल के टेस्ट को दूसरे पद का पूर्ण अभ्यास न मानें।",
     "source": "https://sssc.uk.gov.in/document-category/syllabus/",
     "links": [
       {
@@ -409,10 +409,10 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
     "title": "Haryana CET Group D Syllabus PDF & Exam Pattern",
     "description": "Read HSSC Group D CET 05/2026 subject-wise syllabus, 100-mark pattern, 105-minute duration and fifth OMR option rules with official PDF reference.",
     "primaryQuery": "haryana cet group d syllabus",
-    "question": "What level is the Haryana CET Group D syllabus?",
-    "questionHi": "हरियाणा CET ग्रुप D का पाठ्यक्रम किस स्तर का है?",
-    "answer": "The CET policy specifies a secondary or matriculation-level question paper for Group D. The current advertisement and amendments govern the actual subject distribution, marks and applicable selection rules.",
-    "answerHi": "CET नीति ग्रुप D के लिए माध्यमिक या मैट्रिक स्तर का प्रश्नपत्र निर्धारित करती है। वर्तमान विज्ञापन और संशोधन ही विषयवार वितरण, अंक और लागू चयन नियम तय करते हैं।",
+    "question": "How many marks and how much time are given in Haryana CET Group D?",
+    "questionHi": "हरियाणा CET ग्रुप D में कितने अंक और कितना समय है?",
+    "answer": "HSSC advertisement 05/2026 specifies 100 marks and 105 minutes. A wrong selected option has no deduction; leaving all five OMR circles blank costs one mark. The fifth circle is used when skipping, as instructed in the notice.",
+    "answerHi": "HSSC विज्ञापन 05/2026 में 100 अंक और 105 मिनट हैं। गलत चुने विकल्प पर कटौती नहीं है; OMR के सभी पाँच गोले खाली छोड़ने पर एक अंक कटता है। प्रश्न छोड़ने पर विज्ञापन के निर्देशानुसार पाँचवाँ गोला भरें।",
     "source": "https://hssc.gov.in/file/ac1f23cd-9d9c-1328-819e-da8c1fe70055/advertisements#page=3",
     "links": [
       {
@@ -433,10 +433,10 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
     "title": "Haryana CET Group C Syllabus PDF: Computer & Exam Pattern",
     "description": "Review Group C CET 01/2025 subject-wise syllabus, computer knowledge, Haryana GK and OMR marking rules with official PDF references.",
     "primaryQuery": "haryana cet group c syllabus",
-    "question": "What level is the Haryana CET Group C syllabus?",
-    "questionHi": "हरियाणा CET ग्रुप C का पाठ्यक्रम किस स्तर का है?",
-    "answer": "The CET policy specifies senior secondary (10+2 or equivalent) level for Group C. Verify the current common-test syllabus separately from any post-specific skill or written examination.",
-    "answerHi": "CET नीति ग्रुप C के लिए वरिष्ठ माध्यमिक (10+2 या समकक्ष) स्तर निर्धारित करती है। सामान्य CET का पाठ्यक्रम और पद-विशिष्ट कौशल या लिखित परीक्षा अलग-अलग जाँचें।",
+    "question": "What is the Haryana CET Group C marks distribution?",
+    "questionHi": "हरियाणा CET ग्रुप C का अंक वितरण क्या है?",
+    "answer": "Under the cited CET 01/2025 policy, Haryana knowledge accounts for 25% and the other subject block accounts for 75%, including computer knowledge. The common test is 100 marks in 105 minutes. Check later post-specific notices for their own exam schemes.",
+    "answerHi": "उद्धृत CET 01/2025 नीति में हरियाणा ज्ञान 25% और कंप्यूटर ज्ञान सहित अन्य विषयों का भाग 75% है। सामान्य परीक्षा 100 अंक और 105 मिनट की है। बाद के पद-विशिष्ट विज्ञापनों की अलग परीक्षा योजना देखें।",
     "source": "https://www.hssc.gov.in/Syllabus/CET-012025.pdf",
     "links": [
       {
@@ -457,10 +457,10 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
     "title": "Haryana Police Constable Syllabus PDF, PMT & PST",
     "description": "Review HSSC Constable 01/2026 syllabus, physical measurement, running standards, 97-mark knowledge test and NCC marks with official notice reference.",
     "primaryQuery": "haryana police constable syllabus",
-    "question": "Does passing CET complete the Haryana Police selection process?",
-    "questionHi": "क्या CET पास करने से हरियाणा पुलिस की चयन प्रक्रिया पूरी हो जाती है?",
-    "answer": "No. Check the specific Haryana Police recruitment notice for applicable CET eligibility, physical tests, written or knowledge tests and other stages. Requirements can vary by advertisement and category.",
-    "answerHi": "नहीं। संबंधित हरियाणा पुलिस विज्ञापन में CET पात्रता, शारीरिक परीक्षण, लिखित या ज्ञान परीक्षा और अन्य चरण देखें। विज्ञापन और श्रेणी के अनुसार नियम बदल सकते हैं।",
+    "question": "What is the Haryana Police Constable 2026 selection pattern?",
+    "questionHi": "हरियाणा पुलिस कांस्टेबल 2026 की चयन प्रक्रिया क्या है?",
+    "answer": "Advertisement 01/2026 describes applicable CET eligibility, physical measurement and screening tests, a 97-mark knowledge test and up to three NCC marks under the specified conditions. Verify the category-specific standards and subsequent corrigenda rather than treating CET alone as final selection.",
+    "answerHi": "विज्ञापन 01/2026 में लागू CET पात्रता, शारीरिक माप और स्क्रीनिंग परीक्षण, 97 अंक की ज्ञान परीक्षा और निर्धारित शर्तों पर अधिकतम तीन NCC अंक हैं। केवल CET को अंतिम चयन न मानें; श्रेणीवार मानक और बाद के संशोधन देखें।",
     "source": "https://hssc.gov.in/file/ac1f23cd-99c4-13a6-819b-75db7d59001d/advertisements#page=4",
     "links": [
       {
@@ -477,10 +477,10 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
     "title": "UKSSSC Syllabus PDF: Group C & Post-wise Guides",
     "description": "Find UKSSSC Group C, graduate-level, VDO and Police Constable syllabus references. Match the official PDF to the recruitment notice.",
     "primaryQuery": "uksssc syllabus",
-    "question": "Where can I find the official UKSSSC syllabus PDF?",
-    "questionHi": "UKSSSC का आधिकारिक पाठ्यक्रम PDF कहाँ मिलेगा?",
-    "answer": "Use the Syllabus section of the Uttarakhand Subordinate Service Selection Commission website and match the document to your post and advertisement number. A common guide cannot replace a post-specific notification.",
-    "answerHi": "उत्तराखंड अधीनस्थ सेवा चयन आयोग की पाठ्यक्रम सूची में पद और विज्ञापन संख्या से दस्तावेज़ मिलाएँ। सामान्य गाइड पद-विशिष्ट अधिसूचना की जगह नहीं ले सकता।",
+    "question": "Where can I download the official UKSSSC syllabus PDF?",
+    "questionHi": "आधिकारिक UKSSSC पाठ्यक्रम PDF कहाँ से डाउनलोड करें?",
+    "answer": "Use the commission's syllabus index. Match the advertisement number, post and qualification before opening its PDF. A graduate-level syllabus does not automatically apply to a separate uniformed-post recruitment.",
+    "answerHi": "आयोग की पाठ्यक्रम सूची देखें। PDF खोलने से पहले विज्ञापन संख्या, पद और योग्यता मिलाएँ। स्नातक स्तर का पाठ्यक्रम अलग वर्दीधारी पद की भर्ती पर स्वतः लागू नहीं होता।",
     "source": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/08/202608311926073039.pdf",
     "links": [
       {
@@ -505,10 +505,10 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
     "title": "HSSC & UKSSSC Previous Year Question Papers PDF by Topic",
     "description": "Find available HSSC and UKSSSC previous year question paper PDFs by exam, subject and topic; preview or download listed resources.",
     "primaryQuery": "hssc uksssc previous year question papers pdf",
-    "question": "Can I download topic-wise previous-year papers?",
-    "questionHi": "क्या विषयवार पिछले वर्षों के प्रश्नपत्र डाउनलोड कर सकते हैं?",
-    "answer": "Use the paper library filters to find listed HSSC or UKSSSC PDFs by subject, topic or year. Check whether a file is a complete paper, a subject set or a topic compilation before downloading; availability depends on the current library.",
-    "answerHi": "प्रश्नपत्र लाइब्रेरी में HSSC या UKSSSC PDF को विषय, टॉपिक या वर्ष के आधार पर खोजें। डाउनलोड से पहले देखें कि फाइल पूर्ण प्रश्नपत्र, विषय सेट या टॉपिक संकलन है; उपलब्धता वर्तमान लाइब्रेरी पर निर्भर है।",
+    "question": "Which exams have topic-wise previous-year PDFs on CET TEST?",
+    "questionHi": "CET TEST पर किन परीक्षाओं के विषयवार पिछले वर्ष के PDF हैं?",
+    "answer": "The dedicated library is for HSSC and UKSSSC. Select an exam and subject or topic to find an available PDF. A topic compilation may contain questions from several years, not an entire official exam shift; check the file's description and source.",
+    "answerHi": "समर्पित लाइब्रेरी HSSC और UKSSSC के लिए है। उपलब्ध PDF खोजने के लिए परीक्षा और विषय या टॉपिक चुनें। विषयवार संग्रह में कई वर्षों के प्रश्न हो सकते हैं, पूरी आधिकारिक परीक्षा पाली नहीं; फ़ाइल का विवरण और स्रोत जाँचें।",
     "source": null,
     "links": [
       {
@@ -533,10 +533,10 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
     "title": "SSC Exam Preparation: CGL, CHSL, MTS & GD",
     "description": "Prepare for SSC CGL, CHSL, MTS and GD with exam-specific guides, official notice references and available practice tests.",
     "primaryQuery": "ssc exam preparation",
-    "question": "Which SSC examination should I prepare for?",
-    "questionHi": "किस SSC परीक्षा की तैयारी करनी चाहिए?",
-    "answer": "Choose by qualification and target post rather than by a common SSC label. CGL, CHSL, MTS and GD have distinct eligibility and selection processes; read the relevant notification and then choose matching practice tests.",
-    "answerHi": "सिर्फ SSC नाम देखकर परीक्षा न चुनें। योग्यता और लक्षित पद के अनुसार CGL, CHSL, MTS या GD का विज्ञापन पढ़ें, फिर उसी के अभ्यास टेस्ट चुनें।",
+    "question": "Is the SSC CGL syllabus the same as CHSL and MTS?",
+    "questionHi": "क्या SSC CGL का पाठ्यक्रम CHSL और MTS जैसा है?",
+    "answer": "No. Some arithmetic, reasoning, awareness and language topics overlap, but qualification, stages, timing and marking vary across the examinations. Choose the specific SSC notification and test catalog entry rather than treating all SSC exams as one paper.",
+    "answerHi": "नहीं। गणित, तर्कशक्ति, जागरूकता और भाषा के कुछ विषय समान हैं, लेकिन योग्यता, चरण, समय और अंक नियम अलग होते हैं। सभी SSC परीक्षाओं को एक पेपर न मानें; संबंधित विज्ञापन और टेस्ट चुनें।",
     "source": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf#page=25",
     "links": [
       {
@@ -553,10 +553,10 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
     "title": "Railway Exam Preparation: RRB NTPC, Group D & ALP",
     "description": "Explore railway exam preparation guides for RRB NTPC, Group D, ALP CBT stages and Technician, with available practice tests.",
     "primaryQuery": "railway rrb exam preparation",
-    "question": "Are RRB NTPC and Group D the same examination?",
-    "questionHi": "क्या RRB NTPC और ग्रुप D एक ही परीक्षा हैं?",
-    "answer": "No. They are separate recruitment categories with different employment notices, eligibility and selection processes. Locate the relevant Centralised Employment Notice (CEN) before choosing a railway practice set.",
-    "answerHi": "नहीं। दोनों अलग भर्ती श्रेणियाँ हैं जिनकी रोजगार सूचनाएँ, पात्रता और चयन प्रक्रियाएँ अलग हैं। रेलवे अभ्यास सेट चुनने से पहले संबंधित केंद्रीकृत रोजगार सूचना (CEN) देखें।",
+    "question": "Are RRB NTPC, ALP and Railway Group D the same exam?",
+    "questionHi": "क्या RRB NTPC, ALP और रेलवे ग्रुप D एक ही परीक्षा हैं?",
+    "answer": "No. NTPC, Assistant Loco Pilot and Level 1 are different recruitment categories with distinct Centralised Employment Notices. Eligibility and later skill, aptitude or physical tests vary by post; use the applicable CEN when planning practice.",
+    "answerHi": "नहीं। NTPC, असिस्टेंट लोको पायलट और लेवल 1 अलग भर्ती श्रेणियाँ हैं, जिनके अलग केंद्रीकृत रोजगार विज्ञापन हैं। योग्यता तथा आगे के कौशल, अभिक्षमता या शारीरिक परीक्षण पद के अनुसार बदलते हैं; अभ्यास की योजना संबंधित CEN से बनाएँ।",
     "source": "https://www.rrbcdg.gov.in/uploads/2025/07-NTPCUG/072025NTPCUG-CEN.pdf#page=19",
     "links": [
       {
@@ -573,10 +573,10 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
     "title": "SSC CGL Tier 1 & Tier 2 Exam Pattern, Timing & Negative Marking",
     "description": "Read SSC CGL 2026 Tier I sectional timing, 0.50 negative marking and Tier II paper rules with official notice reference.",
     "primaryQuery": "ssc cgl exam pattern",
-    "question": "How should I prepare differently for SSC CGL Tier I and Tier II?",
-    "questionHi": "SSC CGL टियर I और टियर II की तैयारी कैसे अलग करें?",
-    "answer": "Use Tier I practice for speed and accuracy across its subjects, then use the notified Tier II paper and section structure for targeted practice. Do not assume the same negative marking or time limits for both stages.",
-    "answerHi": "टियर I में विषयों की गति और शुद्धता का अभ्यास करें। फिर अधिसूचित टियर II के पेपर और सेक्शन के अनुसार तैयारी करें। दोनों चरणों की नेगेटिव मार्किंग और समय सीमा समान न मानें।",
+    "question": "What is the SSC CGL Tier 1 negative marking and sectional time?",
+    "questionHi": "SSC CGL टियर 1 में नकारात्मक अंक और विषयवार समय कितना है?",
+    "answer": "SSC CGL 2026 section 13.8 specifies 100 questions for 200 marks, with four standard 15-minute sections and a deduction of 0.50 mark for each wrong answer. Eligible scribe cases have different timing; Tier II rules are separate.",
+    "answerHi": "SSC CGL 2026 की धारा 13.8 में 200 अंकों के 100 प्रश्न, सामान्यतः चार 15 मिनट के भाग और प्रत्येक गलत उत्तर पर 0.50 अंक की कटौती है। पात्र लेखक सुविधा वाले मामलों का समय अलग है; टियर II के नियम अलग हैं।",
     "source": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf#page=25",
     "links": [
       {
@@ -593,10 +593,10 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
     "title": "RRB NTPC Syllabus & CBT 1, CBT 2 Exam Pattern",
     "description": "Compare NTPC graduate and undergraduate notices, CBT 1 and CBT 2 questions, subject distribution and one-third negative marking.",
     "primaryQuery": "rrb ntpc cbt 1 cbt 2 preparation",
-    "question": "What is the difference between NTPC graduate and undergraduate recruitment?",
-    "questionHi": "NTPC स्नातक और पूर्व-स्नातक भर्ती में क्या अंतर है?",
-    "answer": "RRB publishes separate CENs for graduate and undergraduate NTPC posts, with distinct educational eligibility and post lists. Compare the notice for the chosen post and prepare for the specified CBT and any applicable skill or aptitude test.",
-    "answerHi": "RRB स्नातक और पूर्व-स्नातक NTPC पदों के लिए अलग CEN जारी करता है, जिनकी शैक्षणिक पात्रता और पद सूची अलग हैं। संबंधित पद की सूचना देखकर निर्धारित CBT और लागू कौशल या अभिरुचि परीक्षा की तैयारी करें।",
+    "question": "What is the difference between RRB NTPC CBT 1 and CBT 2?",
+    "questionHi": "RRB NTPC CBT 1 और CBT 2 में क्या अंतर है?",
+    "answer": "For undergraduate CEN 07/2025, CBT 1 has 100 questions and CBT 2 has 120; each normally lasts 90 minutes. Both deduct one-third of a mark per wrong answer. This is the cited 2025 scheme; use the separate notice for your recruitment and any later changes.",
+    "answerHi": "स्नातक-पूर्व CEN 07/2025 में CBT 1 के 100 और CBT 2 के 120 प्रश्न हैं; दोनों का सामान्य समय 90 मिनट है। दोनों में गलत उत्तर पर एक-तिहाई अंक कटता है। यह उद्धृत 2025 योजना है; अपनी भर्ती का अलग विज्ञापन और बाद के संशोधन देखें।",
     "source": "https://www.rrbcdg.gov.in/uploads/2025/07-NTPCUG/072025NTPCUG-CEN.pdf#page=19",
     "links": [
       {

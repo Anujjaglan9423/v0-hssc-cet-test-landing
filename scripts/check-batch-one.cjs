@@ -4,11 +4,14 @@ const { setTimeout: delay } = require("node:timers/promises")
 const assert = require("node:assert/strict")
 const notes = require("../lib/batch-one-notes.json")
 const routes = Object.keys(notes)
+const evidence = require("../lib/batch-one-answer-evidence.json")
 if (process.argv.includes("--preview") &&
-    (process.env.VERCEL_ENV !== "preview" || process.env.VERCEL_GIT_COMMIT_REF !== "google-search-rank-update")) process.exit(0)
+    (process.env.VERCEL_ENV !== "preview" || !["google-search-rank-update", "batch-1-answer-ai-optimization"].includes(process.env.VERCEL_GIT_COMMIT_REF))) process.exit(0)
 
 async function check() {
   assert.equal(routes.length, 25)
+  assert.equal(Object.keys(evidence).length, routes.length)
+  for (const path of routes) assert(evidence[path]?.href && evidence[path]?.label, path)
   const rows = require("../lib/haryana-census-districts.json")
   assert.equal(new Set(rows.map(row => row[0])).size, 21)
   assert.equal(rows.reduce((total, row) => total + Number(row[2].replaceAll(",", "")), 0), 25351462)
@@ -25,6 +28,9 @@ async function check() {
       try { await read("/robots.txt"); break } catch { await delay(500) }
     }
     const sitemap = await read("/sitemap.xml")
+    const robots = await read("/robots.txt")
+    assert(/User-Agent: \*/i.test(robots) && /Allow: \//i.test(robots))
+    for (const privatePath of ["/admin/", "/api/", "/student/", "/auth/"]) assert(robots.includes("Disallow: " + privatePath), privatePath)
     let breadcrumbs = 0
     const titles = new Set()
     for (const path of routes) {
@@ -40,6 +46,8 @@ async function check() {
       titles.add(title)
       for (const tag of ["main", "h1"]) assert.equal((html.match(new RegExp("<"+tag+"[ >]", "g")) || []).length, 1, path)
       assert(html.includes('aria-label="Bilingual revision notes"') && html.includes(notes[path].question[1]), path)
+      assert.equal((html.match(/id="quick-answer"/g) || []).length, 1, path)
+      assert(html.includes("CET TEST Editorial Team") && html.includes("2026-12-06"), path)
       const graphs = [...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>(.*?)<\/script>/gs)]
       assert(graphs.length, path)
       for (const graph of graphs) {
@@ -53,11 +61,13 @@ async function check() {
           breadcrumbs++
         }
       }
-      const agent = await fetch(origin+path,{headers:{"User-Agent":"OAI-SearchBot/1.0"},redirect:"error",signal:AbortSignal.timeout(45000)})
-      const botHtml = await agent.text()
-      assert(agent.status===200 && !/noindex/i.test(agent.headers.get("x-robots-tag")||"") && botHtml.includes(notes[path].question[1]),path)
+      for (const ua of ["OAI-SearchBot/1.0", "Googlebot", "bingbot"]) {
+        const agent = await fetch(origin+path,{headers:{"User-Agent":ua},redirect:"error",signal:AbortSignal.timeout(45000)})
+        const botHtml = await agent.text()
+        assert(agent.status===200 && !/noindex/i.test(agent.headers.get("x-robots-tag")||"") && botHtml.includes(notes[path].question[1]) && botHtml.includes('id="quick-answer"'), path + " " + ua)
+      }
     }
-    console.log("Batch breadcrumbs",breadcrumbs,"crawler responses",routes.length)
+    console.log("Batch breadcrumbs",breadcrumbs,"crawler responses",routes.length * 3)
     console.log("Batch 1 SSR checks passed for", titles.size, "routes")
     if (process.argv.includes("--ui") || process.env.VERCEL_GIT_COMMIT_MESSAGE?.includes("[check-ui]")) {
       await require("./check-batch-ui.cjs")(origin, routes)
