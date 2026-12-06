@@ -45,10 +45,10 @@ module.exports = async function checkUI(origin, routes) {
       await page.setViewportSize({width:360,height:850})
       await page.goto(origin + route, {waitUntil:"domcontentloaded"})
       await page.addScriptTag({content:load("axe-core").source})
-      for (const width of [360,1280]) {
+      for (const width of [360,768,1280]) {
         await page.setViewportSize({width,height:850})
         await page.evaluate(() => document.fonts.ready.then(() => true))
-        await page.waitForTimeout(150)
+        await page.waitForTimeout(width===360 ? 600 : 150)
         const sample = route + " " + width
         const result = await page.evaluate(async () => {
           const audit = await window.axe.run(document, {runOnly:{type:"tag",values:["wcag2a","wcag2aa","wcag21a","wcag21aa"]}})
@@ -121,6 +121,13 @@ module.exports = async function checkUI(origin, routes) {
         if (!await summary.evaluate(el => el.parentElement.open)) add("disclosure",route)
       }
     }
+    await page.setViewportSize({width:360,height:850})
+    await page.goto(origin+"/mock-test/haryana")
+    await page.locator("#exam-tab-haryana").focus()
+    await page.keyboard.press("ArrowRight")
+    await page.waitForURL("**/mock-test/uttarakhand",{timeout:12000})
+    await page.locator('#exam-tab-uttarakhand[aria-selected="true"]').waitFor({timeout:12000})
+    console.log("Batch mock keyboard transition passed")
     for(const path of targets) {
       if(!routes.includes(path)) {
         const res=await fetch(origin+path,{redirect:"manual",signal:AbortSignal.timeout(30000)})
@@ -158,7 +165,7 @@ module.exports = async function checkUI(origin, routes) {
     const repoResults = await repoLint.lintFiles(["**/*.{ts,tsx,js,jsx,cjs,mjs}"])
     console.log("Batch repository lint",repoResults.length,"files",repoResults.reduce((n,r)=>n+r.errorCount,0),"errors")
     for(const r of repoResults.filter(x=>x.errorCount).slice(0,8)) console.log("Repository finding",path.relative(process.cwd(),r.filePath),r.messages[0].line,r.messages[0].ruleId)
-    if (issues.size || results.some(r=>r.errorCount)) throw Error("Browser or lint checks failed")
+    if (issues.size || repoResults.some(r=>r.errorCount) || results.some(r=>r.errorCount)) throw Error("Browser or lint checks failed")
   } finally {
     if (browser) await browser.close()
     fs.rmSync(tmp,{recursive:true,force:true})
