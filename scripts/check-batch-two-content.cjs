@@ -5,10 +5,17 @@ const {spawn,spawnSync} = require("node:child_process")
 const {setTimeout:delay} = require("node:timers/promises")
 const ts = require("typescript")
 const data = require("../lib/batch-two-revision.json")
-if (process.argv.includes("--preview") && (process.env.VERCEL_ENV !== "preview" || process.env.VERCEL_GIT_COMMIT_REF !== "batch-2-haryana-gk-optimization")) process.exit(0)
+if (process.argv.includes("--preview") && (process.env.VERCEL_ENV !== "preview" || !["batch-2-haryana-gk-optimization", "batch-2-phase-2"].includes(process.env.VERCEL_GIT_COMMIT_REF))) process.exit(0)
 
 async function run() {
   const slugs = Object.keys(data)
+  const search = require("../lib/batch-two-search.json")
+  assert.deepEqual(Object.keys(search).sort(), [...slugs].sort())
+  for (const field of ["title","description","primaryQuery"]) assert.equal(new Set(slugs.map(slug=>search[slug][field])).size,25,field)
+  for (const slug of slugs) {
+    assert(fs.existsSync("app/haryana-gk/"+search[slug].related+"/page.tsx"),slug)
+    assert(search[slug].secondaryQueries.length>=4,slug)
+  }
   assert.equal(slugs.length,25)
   const legacy = []
   let pairs=0, refs=0, faqObjects=0
@@ -49,7 +56,7 @@ async function run() {
   const get=async path=>{const res=await fetch(origin+path,{redirect:"error",signal:AbortSignal.timeout(45000)});assert.equal(res.status,200,path);return res.text()}
   try {
     for(let i=0;i<60;i++){if(server.exitCode!==null)throw Error("Next server exited");try{await get("/robots.txt");break}catch{await delay(500)}}
-    for(const slug of slugs){const path="/haryana-gk/"+slug,html=await get(path);assert(html.includes('aria-label="Bilingual source-based revision"'),path);assert(html.includes('lang="hi"')&&html.includes('lang="en"'),path);assert(html.includes(data[slug].hi),path)}
+    for(const slug of slugs){const path="/haryana-gk/"+slug,html=await get(path);assert(html.includes('aria-label="Bilingual source-based revision"'),path);assert(html.includes('lang="hi"')&&html.includes('lang="en"'),path);assert(html.includes(data[slug].hi),path);assert(html.includes(search[slug].headingHi),path);assert(html.includes('aria-label="Related Haryana GK study topics"'),path);assert(html.includes(search[slug].title.replace(/&/g,"&amp;")),path);assert(html.includes(search[slug].description),path);assert(html.includes("https://cettest.site"+path),path)}
     console.log("Batch 2 content SSR checks passed for",slugs.length,"routes")
   } finally {server.kill()}
   const typecheck=spawnSync(process.execPath,[require.resolve("typescript/bin/tsc"),"--noEmit","--pretty","false"],{encoding:"utf8",maxBuffer:16*1024*1024})

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import catalog from "./resource-catalog-data.json";
 import { batchOneSearch } from "./batch-one-search";
+import batchTwoData from "./batch-two-search.json";
+const batchTwoSearch: Record<string, {title: string; description: string}> = Object.fromEntries(Object.entries(batchTwoData).map(([slug, copy]) => [`/haryana-gk/${slug}`, copy]));
 
 export const SITE_URL = "https://cettest.site";
 export const ORGANIZATION_ID = `${SITE_URL}/#organization`;
@@ -189,7 +191,7 @@ function pageDescription(
   fallbackDescription?: string | null,
   item?: (typeof catalog)[number],
 ): string {
-  const override = batchOneSearch[path] || routeCopy[path];
+  const override = batchTwoSearch[path] || batchOneSearch[path] || routeCopy[path];
   if (override) return override.description;
   if (item?.group === "Haryana GK chapters") {
     const topic = chapterLabel(path, item.title);
@@ -219,7 +221,7 @@ export function resolveSeoCopy(
 ): { title: string; description: string } {
   const pathname = new URL(canonicalUrl(path)).pathname;
   const item = catalog.find((resource) => resource.path === pathname);
-  const override = batchOneSearch[pathname] || routeCopy[pathname];
+  const override = batchTwoSearch[pathname] || batchOneSearch[pathname] || routeCopy[pathname];
   const title = cleanTitle(
     override?.title ||
       (item?.group === "Haryana GK chapters"
