@@ -229,7 +229,7 @@ export default function HaryanaLocalSelfGovernmentPage() {
                     </div>
 
                     <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-6">
-                        {language === "hindi" ? "हरियाणा में" : "Local Self Government in"} <span className="text-slate-600 dark:text-slate-400">{language === "hindi" ? "स्थानीय स्वशासन" : "Haryana"}</span>
+                        {language === "hindi" ? "हरियाणा में" : "Panchayati Raj in"} <span className="text-slate-600 dark:text-slate-400">{language === "hindi" ? "पंचायती राज" : "Haryana"}</span>
                     </h1>
 
                     <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-3xl mx-auto mb-8">
@@ -643,9 +643,9 @@ export default function HaryanaLocalSelfGovernmentPage() {
                         <p className="text-muted-foreground mb-4">
                             {language === "hindi" ? "अपने हरियाणा स्थानीय स्वशासन के ज्ञान का परीक्षण करना चाहते हैं?" : "Want to test your knowledge about Haryana Local Self Government?"}
                         </p>
-                        <Link href="/signup">
+                        <Link href="/mock-test/haryana">
                             <Button className="gap-2 cursor-pointer bg-slate-600 hover:bg-slate-700">
-                                {language === "hindi" ? "हरियाणा स्थानीय स्वशासन क्विज़ लें" : "Take Haryana Local Self Government Quiz"} <ChevronRight className="w-4 h-4" />
+                                {language === "hindi" ? "हरियाणा के मॉक टेस्ट देखें" : "Explore Haryana mock tests"} <ChevronRight className="w-4 h-4" />
                             </Button>
                         </Link>
                     </div>
@@ -671,9 +671,12 @@ export default function HaryanaLocalSelfGovernmentPage() {
                             ? "यह पृष्ठ हरियाणा में पंचायती राज प्रणाली, ग्राम पंचायत, पंचायत समिति, जिला परिषद, शहरी स्थानीय निकायों, नगर निगमों और नवीनतम विकासों के बारे में व्यापक जानकारी प्रदान करता है। हरियाणा CET, HSSC परीक्षाओं और अन्य प्रतियोगी परीक्षाओं की तैयारी करने वाले छात्रों के लिए एक संपूर्ण संदर्भ।"
                             : "This page provides comprehensive information about Panchayati Raj System, Gram Panchayat, Panchayat Samiti, Zila Parishad, Urban Local Bodies, Municipal Corporations and latest developments in Haryana. A complete reference for students preparing for Haryana CET, HSSC exams, and other competitive exams that include Haryana GK."}
                     </p>
-                    <p className="text-xs text-muted-foreground mt-4">
-                        © 2026 CET TEST | {language === "hindi" ? "जानकारी हरियाणा सरकार के आधिकारिक प्रकाशनों और संवैधानिक प्रावधानों से स्रोतित" : "Information sourced from official Government of Haryana publications and constitutional provisions"}
-                    </p>
+                    <div className="mt-5 space-y-2 text-sm text-muted-foreground">
+                        <p>{language === "hindi" ? "कानूनी प्रावधानों के लिए 1994 के अधिनियम और बाद के संशोधन देखें। स्थानीय निकायों की संख्या और आरक्षण नियमों की पुष्टि वर्तमान आधिकारिक अभिलेखों से करें।" : "Use the 1994 Act and subsequent amendments for legal provisions. Local-body counts and reservation rules should be checked against current official records."}</p>
+                        <p>{language === "hindi" ? "आधिकारिक संदर्भ:" : "Official reference:"}{" "}
+                            <a href="https://haryanadp.gov.in/?page_id=1267" className="font-medium text-primary underline underline-offset-4">{language === "hindi" ? "हरियाणा विकास एवं पंचायत विभाग — अधिनियम" : "Haryana Development and Panchayats Department — Acts"}</a>
+                        </p>
+                    </div>
                 </div>
             </section>
 
