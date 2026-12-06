@@ -17,7 +17,7 @@ const baseMetadata: Metadata = {
   title: "Railway Exams Mock Tests 2026 | RRB NTPC, Group D, ALP, Technician Free Online Practice | CBT Stage 1 & 2",
 
   // Description optimized for Google SGE / Bing Chat (GEO)
-  description: "Railway Exams 2026: Free mock tests for RRB NTPC, Group D, ALP & Technician. practice questions, previous year solved papers, bilingual (Hindi/English), CBT Stage 1 & 2 simulation. Complete preparation for Station Master, Goods Guard, ALP, JE, and all Railway Recruitment Board exams. Start free now!",
+  description: "Railway Exams 2026: Free mock tests for RRB NTPC, Group D, ALP & Technician. practice questions, available practice resources and exam guides. Check the relevant RRB notice and the test catalog.",
 
   // Keywords extended for long-tail & question-based queries (AEO)
   keywords: [
@@ -69,7 +69,7 @@ const baseMetadata: Metadata = {
   // Open Graph optimized for higher CTR
   openGraph: {
     title: "🚂 Railway Exams Mock Tests 2026 | RRB NTPC, Group D, ALP, Technician | Free Online Practice",
-    description: "✅ 4 Exams Covered (NTPC, Group D, ALP, Technician) | ✅ Practice questions | ✅ Previous Year Solved Papers | ✅ Bilingual (हिंदी & English) | ✅ CBT Stage 1 & 2 Simulation | ✅ 100% Free | ✅ Unlimited Attempts",
+    description: "Explore NTPC, Group D, ALP and Technician preparation guides and available practice tests.",
     url: "https://cettest.site/exams/railway",
     siteName: "CET TEST | Railway Exam Prep",
     locale: "en_IN",
@@ -91,7 +91,7 @@ const baseMetadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Railway Exams Mock Tests 2026 | RRB NTPC, Group D, ALP, Technician | Free Practice",
-    description: "Free mock tests for all Railway exams: NTPC (UG/Graduate), Group D, ALP & Technician. practice questions, previous year papers, bilingual, CBT simulation. Start free!",
+    description: "NTPC, Group D, ALP and Technician preparation guides and available practice tests.",
     images: ["/twitter-railway-exams.jpg"],
     creator: "@cet__test",
     site: "@cet__test",
@@ -203,14 +203,14 @@ export default function RailwayExamsPage() {
     },
     "RRB ALP": {
       ageLimit: "See applicable CEN",
-      qualification: "10th + ITI / Diploma / B.E / B.Tech",
+      qualification: "Post-specific approved trade or qualification",
       negativeMarking: "1/3 of the marks allotted per wrong answer",
       totalQuestions: "75 (Stage 1) + 175 (Stage 2)",
       duration: "60 min (Stage 1) + 150 min (Stage 2)",
     },
     "RRB Technician": {
       ageLimit: "See applicable CEN",
-      qualification: "10th + ITI / Diploma / B.E / B.Tech",
+      qualification: "Post-specific approved trade or qualification",
       negativeMarking: "1/3 of the marks allotted per wrong answer",
       totalQuestions: "See Technician CEN",
       duration: "See Technician CEN",
@@ -258,7 +258,7 @@ export default function RailwayExamsPage() {
               Railway Exam Mock Tests and Preparation Guides
             </h1>
             <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
-              Browse available RRB NTPC, Group D, ALP and Technician practice resources, plus listed papers and exam guides. Use current RRB notices for official dates and rules.
+              Browse available RRB NTPC, Group D, ALP and Technician practice resources, plus exam guides. Use current RRB notices for official dates and rules.
             </p>
             <div className="flex gap-4 justify-center flex-wrap">
               <Button asChild size="lg" className="gap-2 cursor-pointer"><Link href="/signup">

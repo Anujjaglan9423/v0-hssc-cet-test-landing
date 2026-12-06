@@ -22,15 +22,15 @@ export default function AllSSCExamsPage() {
   const sscExamsDetail = [
     {
       name: "SSC CGL (Graduate Level)",
-      description: "Recruitment for Group B & C Gazetted and Non-Gazetted posts in Central Ministries.",
-      eligibility: "Bachelor's Degree in any discipline.",
+      description: "Recruitment for notified Group B and Group C posts in central government organisations.",
+      eligibility: "Bachelor’s degree; specific posts may have additional subject or qualification requirements.",
       pattern: "Tier I (objective screening) and Tier II (post-specific papers; see official notice).",
       posts: "Income Tax Inspector, ASO, Excise Inspector, Auditor."
     },
     {
       name: "SSC CHSL (10+2 Level)",
       description: "Recruitment for clerical cadre positions in various government departments.",
-      eligibility: "12th Standard Pass or equivalent.",
+      eligibility: "12th standard or equivalent; certain DEO posts have additional subject requirements.",
       pattern: "Tier 1 (Objective) + Tier 2 (Objective + Typing/Skill Test).",
       posts: "LDC, JSA, Data Entry Operator (DEO)."
     },
@@ -51,7 +51,7 @@ export default function AllSSCExamsPage() {
     {
       name: "SSC CPO (SI)",
       description: "Recruitment for Sub-Inspectors in Delhi Police and Central Armed Police Forces.",
-      eligibility: "Bachelor's Degree + Physical Endurance.",
+      eligibility: "Bachelor’s degree and applicable physical standards; check post-specific conditions.",
       pattern: "Paper I + Physical Test + Paper II (English) + Medical Examination.",
       posts: "Sub-Inspector in Delhi Police, BSF, CISF, CRPF."
     },
