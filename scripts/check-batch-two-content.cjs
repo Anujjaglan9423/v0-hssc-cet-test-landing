@@ -5,7 +5,7 @@ const {spawn,spawnSync} = require("node:child_process")
 const {setTimeout:delay} = require("node:timers/promises")
 const ts = require("typescript")
 const data = require("../lib/batch-two-revision.json")
-if (process.argv.includes("--preview") && (process.env.VERCEL_ENV !== "preview" || !["batch-2-haryana-gk-optimization", "batch-2-phase-2", "batch-2-phase-3", "batch-2-phase-4"].includes(process.env.VERCEL_GIT_COMMIT_REF))) process.exit(0)
+if (process.argv.includes("--preview") && (process.env.VERCEL_ENV !== "preview" || !["batch-2-haryana-gk-optimization", "batch-2-phase-2", "batch-2-phase-3", "batch-2-phase-4", "batch-2-phase-5"].includes(process.env.VERCEL_GIT_COMMIT_REF))) process.exit(0)
 
 async function run() {
   const slugs = Object.keys(data)
@@ -52,6 +52,11 @@ async function run() {
   console.log("Batch 2 content structure",slugs.length,"routes",pairs,"bilingual explanation pairs",refs,"reference entries",faqObjects,"legacy FAQ objects",legacy.length,"missing field findings")
   for(const item of legacy.slice(0,20))console.log("Batch 2 legacy content finding",JSON.stringify(item))
   assert.equal(legacy.length,0,"Incomplete bilingual FAQ fields")
+  const climate=fs.readFileSync("app/haryana-gk/climate/page.tsx","utf8")
+  const education=fs.readFileSync("app/haryana-gk/education-health/page.tsx","utf8")
+  assert(!/Ambala in the state receives the highest rainfall|Sirsa district of the state receives the least rainfall|Mahendragarh is the driest region|ocean effect and proximity to the equator/.test(climate),"Undated contradictory climate claims")
+  assert(!/Haryana ranks 22nd in the country in terms of literacy|In 1994, Pt\. Bhagwat|largest cancer institute in the country|11,990\+ Schools|43 Universities/.test(education),"Outdated education and health claims")
+  console.log("Batch 2 factual regression checks passed for targeted climate and education claims")
   const port=43813,origin="http://127.0.0.1:"+port
   const server=spawn(process.execPath,[require.resolve("next/dist/bin/next"),"start","-H","127.0.0.1","-p",String(port)],{stdio:"ignore"})
   const get=async path=>{const res=await fetch(origin+path,{redirect:"error",signal:AbortSignal.timeout(45000)});assert.equal(res.status,200,path);return res.text()}
@@ -80,7 +85,7 @@ async function run() {
       assert(graphs.some(x=>x["@type"]==="BreadcrumbList"&&x.itemListElement?.at(-1)?.item===url),path+" breadcrumb")
       assert(html.includes(search[slug].questionHi),path+" Hindi answer heading")
       assert(html.includes("<h1"),path+" heading")
-      if(process.env.VERCEL_GIT_COMMIT_REF==="batch-2-phase-4"){
+      if(["batch-2-phase-4","batch-2-phase-5"].includes(process.env.VERCEL_GIT_COMMIT_REF)){
         const main=tags(html,"main").filter(x=>x.id==="main-content")
         assert.equal(main.length,1,path+" main landmark")
         assert(["hi","en"].includes(main[0].lang),path+" main language")
