@@ -29,7 +29,21 @@ async function check() {
     assert.equal(new Set(studyQuestions.map((item) => item.question[language])).size, 50);
   }
   assert.equal(new Set(questions.map((question) => question.id)).size, 300);
-  assert.equal(questions.filter((question) => question.reference).length, 6);
+  assert(questions.filter((question) => question.reference).length >= 10);
+  const byId = new Map(questions.map(q => [q.id, q]));
+  for (const id of [62,76,118,250]) {
+    assert.equal(byId.get(id).editorialStatus,"official-source-checked");
+    assert(byId.get(id).reference.startsWith("https://"));
+  }
+  assert.equal(byId.get(62).answerIndex,1);
+  assert.equal(byId.get(76).answerIndex,3);
+  assert.equal(byId.get(118).answerIndex,2);
+  assert.equal(byId.get(250).answerIndex,0);
+  assert(byId.get(250).explanation.en.includes("June 2029"));
+  assert(byId.get(250).explanation.hi.includes("जून 2029"));
+  const normalizeQuestion = value => value.normalize("NFKC").toLowerCase().replace(/[\p{P}\p{Z}\s]/gu,"");
+  for (const lang of ["en","hi"]) assert.equal(new Set(questions.map(q=>normalizeQuestion(q.question[lang]))).size,300,"Duplicate question text: "+lang);
+  console.log("Batch 3 Phase 5 targeted MCQ factual and exact-duplicate checks passed");
   for (const question of questions) {
     assert.equal(question.options.length, 4, `Options for question ${question.id}`);
     assert(question.options[question.answerIndex], `Answer for question ${question.id}`);
