@@ -235,13 +235,13 @@ export default async function Home() {
 
       <PreviousYearPapersPromo />
 
-      <AdPlacement className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8" />
 
       <ExamAlertsSection />
 
       <StatsSection />
 
       <FeaturesSection />
+      <AdPlacement className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8" />
 
       <PreparationGuide />
 

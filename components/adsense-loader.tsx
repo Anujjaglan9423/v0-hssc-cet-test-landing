@@ -2,7 +2,7 @@
 
 import { usePathname } from "next/navigation"
 import Script from "next/script"
-import { isAdEligiblePath } from "@/lib/ad-policy"
+import { isAdEligiblePath, isAdServingEnabled } from "@/lib/ad-policy"
 
 /**
  * The AdSense loader is only mounted for editorial/content pages.
@@ -11,7 +11,7 @@ import { isAdEligiblePath } from "@/lib/ad-policy"
  */
 export default function AdSenseLoader() {
   const pathname = usePathname()
-  if (!isAdEligiblePath(pathname)) return null
+  if (!isAdServingEnabled() || !isAdEligiblePath(pathname)) return null
 
   return (
     <Script
