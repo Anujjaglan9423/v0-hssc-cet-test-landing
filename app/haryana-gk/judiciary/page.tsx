@@ -733,9 +733,9 @@ export default function HaryanaJudiciaryPage() {
                         <p className="text-muted-foreground mb-4">
                             {language === "hindi" ? "अपने हरियाणा न्यायपालिका के ज्ञान का परीक्षण करना चाहते हैं?" : "Want to test your knowledge about Haryana Judiciary?"}
                         </p>
-                        <Link href="/signup">
+                        <Link href="/mock-test/haryana">
                             <Button className="gap-2 cursor-pointer bg-indigo-600 hover:bg-indigo-700">
-                                {language === "hindi" ? "हरियाणा न्यायपालिका क्विज़ लें" : "Take Haryana Judiciary Quiz"} <ChevronRight className="w-4 h-4" />
+                                {language === "hindi" ? "हरियाणा के मॉक टेस्ट देखें" : "Explore Haryana mock tests"} <ChevronRight className="w-4 h-4" />
                             </Button>
                         </Link>
                     </div>
@@ -761,9 +761,12 @@ export default function HaryanaJudiciaryPage() {
                             ? "यह पृष्ठ हरियाणा की न्यायिक संरचना, उच्च न्यायालय, जिला न्यायालयों, लोक अदालतों, आयोगों और पुलिस प्रशासन के बारे में व्यापक जानकारी प्रदान करता है। हरियाणा CET, HSSC परीक्षाओं और अन्य प्रतियोगी परीक्षाओं की तैयारी करने वाले छात्रों के लिए एक संपूर्ण संदर्भ।"
                             : "This page provides comprehensive information about Haryana's judicial structure, High Court, District Courts, Lok Adalats, Commissions and Police Administration. A complete reference for students preparing for Haryana CET, HSSC exams, and other competitive exams that include Haryana GK."}
                     </p>
-                    <p className="text-xs text-muted-foreground mt-4">
-                        © 2026 CET TEST | {language === "hindi" ? "जानकारी हरियाणा सरकार के आधिकारिक प्रकाशनों और न्यायिक रिकॉर्ड से स्रोतित" : "Information sourced from official Government of Haryana publications and judicial records"}
-                    </p>
+                    <div className="mt-5 space-y-2 text-sm text-muted-foreground">
+                        <p>{language === "hindi" ? "उच्च न्यायालय अपने वर्तमान स्वरूप में 1 नवंबर 1966 से कार्यरत है। वर्तमान पदाधिकारियों की पुष्टि न्यायालय के आधिकारिक अभिलेखों से करें।" : "The High Court has operated in its present form since 1 November 1966. Check the court's official records for current officeholders."}</p>
+                        <p>{language === "hindi" ? "आधिकारिक संदर्भ:" : "Official reference:"}{" "}
+                            <a href="https://www.highcourtchd.gov.in/index.php/include/hclscc/regular_list.php?mod=history" className="font-medium text-primary underline underline-offset-4">{language === "hindi" ? "पंजाब एवं हरियाणा उच्च न्यायालय — इतिहास" : "Punjab and Haryana High Court — History"}</a>
+                        </p>
+                    </div>
                 </div>
             </section>
 
