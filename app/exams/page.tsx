@@ -1,186 +1,108 @@
-import { Metadata } from "next"
-import { withPageMetadata } from "@/lib/seo-metadata"
-import { Button } from "@/components/ui/button"
+import type { Metadata } from "next"
 import Link from "next/link"
-import { BookOpen, Users, Trophy, ArrowRight } from "lucide-react"
+import { ArrowRight, BookOpen, ClipboardList, FileText, GraduationCap, Target } from "lucide-react"
+import Navbar from "@/components/navbar"
+import Footer from "@/components/footer"
+import ExamsSection from "@/components/exams-section"
 import EditorialStandards, { ExamDisclaimer } from "@/components/editorial-standards"
+import { Button } from "@/components/ui/button"
+import { Card, CardContent } from "@/components/ui/card"
+import { withPageMetadata } from "@/lib/seo-metadata"
 
 export const metadata: Metadata = withPageMetadata(
   {
-    title: "Government Exam Preparation Resources",
-    description:
-      "Find exam guides and available practice resources for Haryana, Uttarakhand, SSC and railway recruitment. Verify current rules with the recruiting authority.",
+    title: "Government Exam Preparation | Haryana, UKSSSC, SSC, Railway & Banking",
+    description: "Choose Haryana, Uttarakhand, SSC, Railway or Banking exam preparation. Explore available mock tests, syllabus guides, Haryana GK and HSSC/UKSSSC previous-year papers on CET TEST.",
   },
   "/exams",
-);
+)
+
+const guides = [
+  { title: "Haryana exam guides", description: "HSSC CET Group C and D, Haryana Police and Haryana GK preparation.", href: "/exams/haryana", icon: GraduationCap },
+  { title: "Uttarakhand exam guides", description: "UKSSSC VDO, Police Constable and post-wise syllabus references.", href: "/exams/uksssc", icon: BookOpen },
+  { title: "SSC exam guides", description: "CGL, CHSL, MTS and other SSC exam preparation resources.", href: "/exams/ssc", icon: ClipboardList },
+  { title: "Railway exam guides", description: "RRB NTPC, Group D, ALP and Technician preparation resources.", href: "/exams/railway", icon: Target },
+  { title: "Banking practice tests", description: "Browse available banking practice tests in the IBPS, SBI and RBI category.", href: "/mock-test/bank", icon: ClipboardList },
+] as const
+
+const resources = [
+  { title: "Exam syllabus", description: "Find exam-specific syllabus guides and check the applicable notification.", href: "/syllabus", icon: BookOpen },
+  { title: "HSSC & UKSSSC previous-year papers", description: "Browse the available topic-wise and subject-wise PDF library.", href: "/previous-year-papers", icon: FileText },
+  { title: "Haryana GK", description: "Read chapter-wise Haryana general knowledge notes in Hindi and English.", href: "/haryana-gk", icon: GraduationCap },
+] as const
 
 export default function ExamsPage() {
-  const examCategories = [
-    {
-      name: "SSC Exams",
-      description: "Staff Selection Commission - CGL, CHSL, MTS, JE and other SSC recruitment exams",
-      link: "/exams/ssc",
-      icon: "📊",
-      color: "from-blue-500/10 to-blue-500/5",
-      textColor: "text-blue-600",
-      borderColor: "border-blue-200",
-      gradient: "bg-gradient-to-br from-blue-500/10 to-blue-500/5"
-    },
-    {
-      name: "Railway Exams",
-      description: "Indian Railways Recruitment - RRB NTPC, JE, ASM, Group D and other RRB exams",
-      link: "/exams/railway",
-      icon: "🚂",
-      color: "from-red-500/10 to-red-500/5",
-      textColor: "text-red-600",
-      borderColor: "border-red-200",
-      gradient: "bg-gradient-to-br from-red-500/10 to-red-500/5"
-    },
-    {
-      name: "Haryana Exams",
-      description: "HSSC CET, HTET, Haryana Police, and other state-level recruitment exams",
-      link: "/exams/haryana",
-      icon: "🏛️",
-      color: "from-green-500/10 to-green-500/5",
-      textColor: "text-green-600",
-      borderColor: "border-green-200",
-      gradient: "bg-gradient-to-br from-green-500/10 to-green-500/5"
-    },
-    {
-      name: "Uttarakhand Exams",
-      description: "UKSSSC VDO, Patwari, Police, and other Uttarakhand state exams",
-      link: "/exams/uksssc",
-      icon: "🏔️",
-      color: "from-purple-500/10 to-purple-500/5",
-      textColor: "text-purple-600",
-      borderColor: "border-purple-200",
-      gradient: "bg-gradient-to-br from-purple-500/10 to-purple-500/5"
-    },
-  ]
-
   return (
-    <main className="min-h-screen bg-gradient-to-b from-background to-muted/50 pt-24">
-      {/* Hero Section */}
-      <section className="py-20 px-4 md:px-6 lg:px-8">
-        <div className="max-w-4xl mx-auto text-center">
-          <div className="mb-6 inline-block">
-            <span className="text-5xl">🎯</span>
-          </div>
-          <h1 className="text-4xl md:text-5xl font-bold mb-4 text-balance">
-            Complete Exam Preparation Hub
-          </h1>
-          <p className="text-xl text-muted-foreground mb-8 text-pretty">
-            Browse exam-specific practice tests, syllabus guides, and study materials. Use official notices to confirm current eligibility and dates.
-          </p>
-          <div className="flex gap-4 justify-center flex-wrap">
-            <Link href="/signup">
-              <Button size="lg" className="gap-2">
-                <Trophy className="w-5 h-5" />
-                Start Your Preparation
-              </Button>
-            </Link>
-            <Link href="/about">
-              <Button variant="outline" size="lg">
-                Learn More About Us
-              </Button>
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* Exam Categories Grid */}
-      <section id="exams" className="py-20 px-4 md:px-6 lg:px-8 scroll-mt-24">
-        <div className="max-w-6xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4 text-center">Choose Your Exam</h2>
-          <p className="text-center text-muted-foreground mb-12">Select the exam category you want to prepare for</p>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {examCategories.map((exam, idx) => (
-              <Link key={idx} href={exam.link}>
-                <div className={`${exam.gradient} rounded-lg p-8 border ${exam.borderColor} hover:shadow-lg transition-all duration-300 h-full cursor-pointer group`}>
-                  <div className="flex items-start justify-between mb-4">
-                    <div className="text-5xl mb-2">{exam.icon}</div>
-                    <ArrowRight className="w-5 h-5 text-muted-foreground group-hover:translate-x-1 transition-transform" />
-                  </div>
-                  <h3 className={`text-2xl font-bold mb-2 ${exam.textColor}`}>{exam.name}</h3>
-                  <p className="text-muted-foreground mb-6">{exam.description}</p>
-                  <Button className="w-full" variant="secondary">
-                    Explore Tests
-                  </Button>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Features Section */}
-      <section className="py-20 px-4 md:px-6 lg:px-8 bg-muted/30">
-        <div className="max-w-6xl mx-auto">
-          <h2 className="text-3xl font-bold mb-12 text-center">Why Choose CET TEST?</h2>
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-            <div className="bg-background rounded-lg p-6 border text-center">
-              <BookOpen className="w-12 h-12 text-primary mx-auto mb-3" />
-              <h3 className="font-semibold mb-2">Topic-based practice</h3>
-              <p className="text-sm text-muted-foreground">Practice by subject and review the explanation after each attempt.</p>
+    <>
+      <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:rounded-lg focus:bg-background focus:p-3">Skip to main content</a>
+      <Navbar />
+      <main id="main-content" tabIndex={-1} className="min-h-screen scroll-mt-24 bg-background pt-24">
+        <section className="relative overflow-hidden bg-gradient-to-b from-primary/5 to-background px-4 py-12 sm:px-6 md:py-20">
+          <div className="mx-auto max-w-4xl text-center">
+            <div className="mx-auto mb-5 flex size-16 items-center justify-center rounded-2xl bg-primary/10">
+              <Target aria-hidden="true" className="size-8 text-primary" />
             </div>
-            <div className="bg-background rounded-lg p-6 border text-center">
-              <Trophy className="w-12 h-12 text-primary mx-auto mb-3" />
-              <h3 className="font-semibold mb-2">Honest review</h3>
-              <p className="text-sm text-muted-foreground">Use accuracy and timing feedback to plan your next study session.</p>
-            </div>
-            <div className="bg-background rounded-lg p-6 border text-center">
-              <Users className="w-12 h-12 text-primary mx-auto mb-3" />
-              <h3 className="font-semibold mb-2">Clear scope</h3>
-              <p className="text-sm text-muted-foreground">Each resource explains which exam or topic it is designed for.</p>
-            </div>
-            <div className="bg-background rounded-lg p-6 border text-center">
-              <span className="text-3xl mb-3 block">✨</span>
-              <h3 className="font-semibold mb-2">Learning first</h3>
-              <p className="text-sm text-muted-foreground">Practice resources are presented without promises of selection or rank.</p>
+            <h1 className="text-balance text-4xl font-bold tracking-tight md:text-5xl">Government Exam <span className="text-primary">Preparation</span></h1>
+            <p className="mx-auto mt-5 max-w-2xl text-pretty text-lg leading-7 text-muted-foreground">Choose your exam category to explore available mock tests, syllabus guides and study resources for Haryana, Uttarakhand, SSC, Railway and Banking exams.</p>
+            <div className="mt-7 flex flex-wrap justify-center gap-3">
+              <Button asChild size="lg" className="min-h-11 gap-2"><Link href="#exams">Choose your exam <ArrowRight aria-hidden="true" className="size-4" /></Link></Button>
+              <Button asChild size="lg" variant="outline" className="min-h-11"><Link href="/syllabus">Explore syllabus</Link></Button>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Stats Section */}
-      <section className="py-20 px-4 md:px-6 lg:px-8">
-        <div className="max-w-6xl mx-auto">
-          <div className="bg-primary text-primary-foreground rounded-lg p-12 md:p-16">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
-              <div>
-                <div className="text-4xl md:text-5xl font-bold mb-2">4</div>
-                <p className="text-lg opacity-90">Exam category hubs</p>
-              </div>
-              <div>
-                <div className="text-4xl md:text-5xl font-bold mb-2">Review</div>
-                <p className="text-lg opacity-90">After every attempt</p>
-              </div>
-              <div>
-                <div className="text-4xl md:text-5xl font-bold mb-2">4</div>
-                <p className="text-lg opacity-90">Exam Categories</p>
-              </div>
+        <ExamsSection layout="grid" />
+
+        <section aria-labelledby="exam-guides" className="px-4 py-14 sm:px-6 md:py-20">
+          <div className="mx-auto max-w-6xl">
+            <h2 id="exam-guides" className="text-2xl font-bold tracking-tight sm:text-3xl">Exam guides & preparation resources</h2>
+            <p className="mt-3 max-w-2xl leading-7 text-muted-foreground">Read the available exam guides before choosing your practice tests. Check the relevant official recruitment notice for current rules.</p>
+            <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {guides.map(({ title, description, href, icon: Icon }) => (
+                <Link key={href} href={href} className="group rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                  <Card className="h-full rounded-2xl py-0 transition-shadow hover:border-primary/40 hover:shadow-md">
+                    <CardContent className="flex h-full flex-col gap-3 p-5">
+                      <div className="flex items-center gap-3"><div className="rounded-xl bg-primary/10 p-3"><Icon aria-hidden="true" className="size-5 text-primary" /></div><h3 className="text-lg font-bold">{title}</h3></div>
+                      <p className="flex-1 text-sm leading-6 text-muted-foreground">{description}</p>
+                      <span className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary">Explore resource <ArrowRight aria-hidden="true" className="size-4" /></span>
+                    </CardContent>
+                  </Card>
+                </Link>
+              ))}
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+        <section aria-labelledby="study-resources" className="bg-muted/30 px-4 py-14 sm:px-6">
+          <div className="mx-auto max-w-6xl">
+            <h2 id="study-resources" className="text-2xl font-bold tracking-tight sm:text-3xl">Study materials</h2>
+            <div className="mt-6 grid gap-4 md:grid-cols-3">
+              {resources.map(({ title, description, href, icon: Icon }) => (
+                <Card key={href} className="h-full rounded-2xl py-0"><CardContent className="flex h-full flex-col gap-3 p-5">
+                  <Icon aria-hidden="true" className="size-7 text-primary" />
+                  <h3 className="text-lg font-bold">{title}</h3>
+                  <p className="flex-1 text-sm leading-6 text-muted-foreground">{description}</p>
+                  <Link href={href} className="inline-flex min-h-11 items-center gap-2 font-semibold underline underline-offset-4">View resource <ArrowRight aria-hidden="true" className="size-4" /></Link>
+                </CardContent></Card>
+              ))}
+            </div>
+          </div>
+        </section>
 
-      <EditorialStandards />
-      <div className="py-10"><ExamDisclaimer /></div>
+        <EditorialStandards />
+        <div className="py-8"><ExamDisclaimer /></div>
 
-      {/* CTA Section */}
-      <section className="py-20 px-4 md:px-6 lg:px-8 bg-muted/30">
-        <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-3xl font-bold mb-4">Ready to Start Your Exam Preparation?</h2>
-          <p className="text-lg text-muted-foreground mb-8">Join learners preparing with CET TEST</p>
-          <Link href="/signup">
-            <Button size="lg" className="gap-2">
-              <span>Create Free Account</span>
-              <ArrowRight className="w-5 h-5" />
-            </Button>
-          </Link>
-        </div>
-      </section>
-    </main>
+        <section className="bg-primary/5 px-4 py-14 sm:px-6">
+          <div className="mx-auto max-w-3xl text-center">
+            <h2 className="text-2xl font-bold sm:text-3xl">Ready to start practising?</h2>
+            <p className="mt-3 leading-7 text-muted-foreground">Browse available tests, choose your subject and review your performance after attempting a test.</p>
+            <div className="mt-6 flex flex-wrap justify-center gap-3">
+              <Button asChild size="lg" className="min-h-11"><Link href="/mock-test">Browse mock tests <ArrowRight aria-hidden="true" className="size-4" /></Link></Button>
+              <Button asChild size="lg" variant="outline" className="min-h-11"><Link href="/signup">Create free account</Link></Button>
+            </div>
+          </div>
+        </section>
+      </main>
+      <Footer />
+    </>
   )
 }
