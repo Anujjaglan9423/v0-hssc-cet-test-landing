@@ -265,7 +265,7 @@ export default function RailwayExamsPage() {
                   <CheckCircle2 className="w-5 h-5" />
                   Start Free Test Now
                 </Link></Button>
-              <Button asChild variant="outline" size="lg" className="cursor-pointer"><Link href="/exams/railway-rrb-ntpc">
+              <Button asChild variant="outline" size="lg" className="exam-outline-control cursor-pointer text-foreground hover:bg-muted hover:text-foreground transition-none"><Link href="/exams/railway-rrb-ntpc">
                   Explore All Exams
                 </Link></Button>
             </div>

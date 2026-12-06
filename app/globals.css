@@ -346,6 +346,18 @@ body:has(.batch-guidance) {
 body:has(.batch-guidance) .text-primary { color: var(--batch-readable-blue); }
 body:has(.batch-guidance) .bg-primary.text-primary-foreground { background-color: var(--batch-readable-blue); }
 body:has(.batch-guidance) .bg-primary.text-primary-foreground:hover { background-color: var(--batch-readable-blue); }
-body:has(.batch-guidance) .bg-primary .text-primary-foreground\\/80 { color: var(--primary-foreground); }
-body:has(.batch-guidance) [data-slot="button"].hover\\:bg-accent:hover { background-color: oklch(0.39 0.12 160); color: white; }
+body:has(.batch-guidance) .bg-primary [class~="text-primary-foreground/80"] { color: var(--primary-foreground); }
+body:has(.batch-guidance) [data-slot="button"][class~="hover:bg-accent"]:hover { background-color: oklch(0.39 0.12 160); color: white; }
 body:has(.batch-guidance) .dark .text-primary { color: oklch(0.81 0.1 260); }
+
+/* Keep both foreground and background stable during pointer/viewport changes. */
+#study [data-slot="button"].exam-outline-control {
+  color: var(--foreground);
+  background-color: var(--background);
+  transition-property: none;
+}
+#study [data-slot="button"].exam-outline-control:hover,
+#study [data-slot="button"].exam-outline-control:focus-visible {
+  color: var(--foreground);
+  background-color: var(--muted);
+}

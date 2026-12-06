@@ -84,7 +84,7 @@ export default function SSCExamsPage() {
                 <CheckCircle2 className="w-5 h-5" />
                 Exam Overview
               </Link></Button>
-            <Button asChild variant="outline" size="lg" className="cursor-pointer"><Link href="#ssc-faqs">
+            <Button asChild variant="outline" size="lg" className="exam-outline-control cursor-pointer text-foreground hover:bg-muted hover:text-foreground transition-none"><Link href="#ssc-faqs">
                 View Exam FAQs
               </Link></Button>
           </div>
