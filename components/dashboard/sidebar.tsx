@@ -28,6 +28,7 @@ import {
   PenSquare,
   BellRing,
   MessageCircle,
+  Megaphone,
 } from "lucide-react"
 import { useState, useEffect } from "react"
 import { Button } from "@/components/ui/button"
@@ -50,6 +51,7 @@ const adminLinks = [
   { href: "/admin/results", icon: Trophy, label: "Results" },
   { href: "/admin/analytics", icon: BarChart3, label: "Analytics" },
   { href: "/admin/contacts", icon: Mail, label: "Contacts" },
+  { href: "/admin/campaigns", icon: Megaphone, label: "Campaigns" },
   { href: "/admin/feedback", icon: MessageSquare, label: "Feedback" },
   { href: "/admin/settings", icon: Settings, label: "Settings" },
 ]
