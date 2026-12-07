@@ -224,6 +224,7 @@ export default function PrivacyPolicyPage() {
                   <li>Provide access to exam-preparation resources and account features.</li>
                   <li>Save and display test history, results and learning progress where supported.</li>
                   <li>Deliver exam-alert notifications only when you opt in.</li>
+                  <li>Use your account email or mobile number to send CET TEST study updates on the channels you choose in Student Settings. You can turn each channel off there at any time.</li>
                   <li>Respond to questions and support requests.</li>
                   <li>Maintain site reliability, detect misuse and protect accounts.</li>
                   <li>Understand aggregate website usage and improve educational content, where analytics are enabled.</li>
