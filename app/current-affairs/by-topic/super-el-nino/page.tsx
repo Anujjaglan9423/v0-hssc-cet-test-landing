@@ -17,9 +17,9 @@ const mcqs: MCQ[] = [
     {
         id: "elnino-q1",
         questionEn:
-            "With reference to a 'Super El Niño', consider: 1. Declared when SST anomaly in the central and eastern equatorial Pacific exceeds the long-term average by more than 2.0°C. 2. It strengthens the equatorial Trade Winds, enhancing the Walker Circulation. 3. It suppresses oceanic upwelling of nutrient-rich cold waters off the South American coast. How many are correct?",
+            "With reference to a 'Super El Niño', consider: 1. A three-month Niño-3.4 temperature anomaly of at least 2.0°C is commonly described as very strong El Niño. 2. It strengthens the equatorial Trade Winds, enhancing the Walker Circulation. 3. It suppresses oceanic upwelling of nutrient-rich cold waters off the South American coast. How many are correct?",
         questionHi:
-            "'सुपर अल नीनो' के संदर्भ में: 1. मध्य और पूर्वी भूमध्यरेखीय प्रशांत में SST विसंगति दीर्घकालिक औसत से 2.0°C से अधिक होने पर घोषित। 2. यह व्यापारिक हवाओं को मजबूत कर वॉकर सर्कुलेशन को सुदृढ़ करता है। 3. दक्षिण अमेरिकी तट पर पोषक तत्वों से भरपूर ठंडे पानी की अपवेलिंग को दबाता है। कितने सही हैं?",
+            "'सुपर अल नीनो' के संदर्भ में: 1. नीनो-3.4 क्षेत्र में तीन महीने की औसत तापमान विसंगति कम से कम 2.0°C होने पर इसे सामान्यतः अत्यंत प्रबल अल नीनो कहा जाता है। 2. यह व्यापारिक हवाओं को मजबूत कर वॉकर सर्कुलेशन को सुदृढ़ करता है। 3. दक्षिण अमेरिकी तट पर पोषक तत्वों से भरपूर ठंडे पानी की अपवेलिंग को दबाता है। कितने सही हैं?",
         options: [
             { key: "a", en: "Only one", hi: "केवल एक" },
             { key: "b", en: "Only two", hi: "केवल दो" },
@@ -35,9 +35,9 @@ const mcqs: MCQ[] = [
     {
         id: "elnino-q2",
         questionEn:
-            "Assertion (A): Super El Niño events predictably lead to severe agricultural drought stress for Kharif crops in the Indian subcontinent. Reason (R): The phenomenon establishes an anomalous high-pressure subsidence zone over India, suppressing atmospheric convection and the Southwest Monsoon.",
+            "Assertion (A): Very strong El Niño can increase drought risk for Kharif crops in India, but does not guarantee drought. Reason (R): El Niño can alter tropical atmospheric circulation and weaken the Indian summer monsoon; other climate drivers also influence rainfall.",
         questionHi:
-            "अभिकथन (A): सुपर अल नीनो घटनाएं भारतीय उपमहाद्वीप में खरीफ फसलों के लिए गंभीर सूखा तनाव लाती हैं। कारण (R): यह घटना भारत के ऊपर असामान्य उच्च-दबाव अवरोही क्षेत्र स्थापित करती है, जो संवहन और दक्षिण-पश्चिम मानसून को दबाती है।",
+            "अभिकथन (A): अत्यंत प्रबल अल नीनो भारत में खरीफ फसलों के लिए सूखे का जोखिम बढ़ा सकता है, लेकिन सूखा निश्चित नहीं है। कारण (R): अल नीनो उष्णकटिबंधीय वायुमंडलीय परिसंचरण बदलकर भारतीय ग्रीष्म मानसून को कमजोर कर सकता है; अन्य जलवायु कारक भी वर्षा को प्रभावित करते हैं।",
         options: [
             { key: "a", en: "Both A and R correct, R explains A", hi: "A और R सही, R, A की व्याख्या है" },
             { key: "b", en: "Both A and R correct, R does not explain A", hi: "A और R सही, R व्याख्या नहीं" },
@@ -94,7 +94,7 @@ export default function SuperElNinoPage() {
                     <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight mb-3">Super El Niño</h1>
                     <p className="text-xl text-muted-foreground mb-6">सुपर अल नीनो</p>
                     <div className="flex flex-wrap gap-4 text-sm">
-                        <div className="flex items-center gap-2 bg-card px-4 py-2 rounded-full border"><Calendar className="w-4 h-4 text-teal-600" /><span>Forecast by late 2026</span></div>
+                        <div className="flex items-center gap-2 bg-card px-4 py-2 rounded-full border"><Calendar className="w-4 h-4 text-teal-600" /><span>WMO update: 3 Dec 2026</span></div>
                         <div className="flex items-center gap-2 bg-card px-4 py-2 rounded-full border"><Waves className="w-4 h-4 text-teal-600" /><span>ENSO warm phase</span></div>
                         <div className="flex items-center gap-2 bg-card px-4 py-2 rounded-full border"><Target className="w-4 h-4 text-teal-600" /><span>{mcqs.length} MCQs</span></div>
                     </div>
@@ -108,17 +108,17 @@ export default function SuperElNinoPage() {
                         <div className="bg-teal-50/60 rounded-xl p-5 border border-teal-100">
                             <h3 className="text-xs font-semibold uppercase text-teal-700 mb-3">English</h3>
                             <ul className="space-y-2 text-sm">
-                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-teal-500 mt-0.5 shrink-0" />Global meteorological agencies forecast a Super El Niño event by late 2026.</li>
-                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-teal-500 mt-0.5 shrink-0" />Threatens to breach the 1.5°C global warming threshold set by the Paris Agreement.</li>
-                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-teal-500 mt-0.5 shrink-0" />Signifies an extreme intensification of the El Niño-Southern Oscillation (ENSO) warm phase.</li>
+                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-teal-500 mt-0.5 shrink-0" />WMO reported on 3 December 2026 that a very strong El Niño was underway and expected to persist through March 2027.</li>
+                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-teal-500 mt-0.5 shrink-0" />El Niño can temporarily raise global temperatures; a single year above 1.5°C does not establish that the Paris Agreement's long-term warming goal has been exceeded.</li>
+                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-teal-500 mt-0.5 shrink-0" />Signifies an extreme intensification of the El Niño-Southern Oscillation (ENSO) warm phase. Sources: <a className="underline" href="https://wmo.int/news/media-centre/record-breaking-el-nino-set-continue-until-least-march-2027">WMO (3 Dec 2026)</a>; <a className="underline" href="https://www.climate.gov/news-features/blogs/enso/december-2023-el-nino-update-adventure">NOAA (Dec 2023)</a>.</li>
                             </ul>
                         </div>
                         <div className="bg-amber-50/60 rounded-xl p-5 border border-amber-100">
                             <h3 className="text-xs font-semibold uppercase text-amber-700 mb-3">हिन्दी</h3>
                             <ul className="space-y-2 text-sm">
-                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />वैश्विक मौसम विज्ञान एजेंसियों ने 2026 के अंत तक सुपर अल नीनो का अनुमान लगाया है।</li>
-                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />पेरिस समझौते की 1.5°C सीमा को पार करने का खतरा।</li>
-                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />यह ENSO के उष्ण चरण की अत्यधिक तीव्रता को दर्शाता है।</li>
+                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />WMO ने 3 दिसंबर 2026 को बताया कि अत्यंत प्रबल अल नीनो जारी था और मार्च 2027 तक बने रहने की संभावना थी।</li>
+                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />अल नीनो वैश्विक तापमान अस्थायी रूप से बढ़ा सकता है; एक वर्ष में 1.5°C से अधिक वृद्धि पेरिस समझौते के दीर्घकालिक लक्ष्य के पार होने का प्रमाण नहीं है।</li>
+                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />यह ENSO के उष्ण चरण की अत्यधिक तीव्रता को दर्शाता है। स्रोत: <a className="underline" href="https://wmo.int/news/media-centre/record-breaking-el-nino-set-continue-until-least-march-2027">WMO (3 दिसंबर 2026)</a>; <a className="underline" href="https://www.climate.gov/news-features/blogs/enso/december-2023-el-nino-update-adventure">NOAA (दिसंबर 2023)</a>।</li>
                             </ul>
                         </div>
                     </div>
@@ -130,22 +130,22 @@ export default function SuperElNinoPage() {
                         <div className="bg-card rounded-xl border p-5">
                             <h3 className="text-xs font-semibold uppercase text-muted-foreground mb-3">English</h3>
                             <ul className="space-y-2 text-sm">
-                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />SST Anomaly: Super El Niño is declared when SST in the central and eastern equatorial Pacific exceeds the long-term average by more than 2.0°C.</li>
+                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />SST anomaly: NOAA describes a three-month Niño-3.4 anomaly of at least 2.0°C as an informal very-strong threshold, not a separate official Super El Niño declaration.</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Walker Circulation Collapse: severe weakening or complete reversal of equatorial Trade Winds; warm surface waters displaced eastward toward South America.</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Suppression of Oceanic Upwelling: anomalous eastern Pacific warming depresses the thermocline, blocking cold-water upwelling off Peru/Ecuador — collapsing the anchovy fishery.</li>
-                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Weakening of Indian Monsoon: anomalous high-pressure subsidence over India suppresses convection → SW Monsoon deficits → Kharif crop stress.</li>
-                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Standard El Niño: SST anomaly ≥ 0.5°C above average. La Niña: SST 0.5°C or more below average (strengthens Trade Winds, brings above-normal monsoon rainfall).</li>
+                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Indian monsoon: El Niño raises the risk of deficient rainfall and crop stress, but regional outcomes depend on other climate drivers too.</li>
+                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Standard El Niño: SST anomaly ≥ 0.5°C above average. La Niña: SST 0.5°C or more below average (often strengthens trade winds; above-normal Indian monsoon rainfall is not guaranteed).</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Historical Super El Niño events: 1982–83, 1997–98, 2015–16 — linked to economic disruptions, disease pattern shifts and coral bleaching.</li>
                             </ul>
                         </div>
                         <div className="bg-card rounded-xl border p-5">
                             <h3 className="text-xs font-semibold uppercase text-muted-foreground mb-3">हिन्दी</h3>
                             <ul className="space-y-2 text-sm">
-                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />SST विसंगति: मध्य/पूर्वी भूमध्यरेखीय प्रशांत में SST दीर्घकालिक औसत से 2.0°C से अधिक होने पर सुपर अल नीनो घोषित।</li>
+                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />SST विसंगति: NOAA के अनुसार नीनो-3.4 क्षेत्र में तीन महीने की औसत विसंगति कम से कम 2.0°C होना अत्यंत प्रबल श्रेणी का अनौपचारिक मानदंड है, अलग आधिकारिक सुपर अल नीनो घोषणा नहीं।</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />वॉकर सर्कुलेशन का पतन: व्यापारिक हवाओं का गंभीर कमजोर होना/उलटना; गर्म सतही जल पूर्व की ओर दक्षिण अमेरिका की ओर।</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />अपवेलिंग का दमन: थर्मोक्लाइन नीचे, पेरू/इक्वाडोर के तट पर ठंडे जल का उत्थान अवरुद्ध — एंकोवी मत्स्य उद्योग प्रभावित।</li>
-                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />भारतीय मानसून का कमजोर होना: उच्च-दाब अवरोही क्षेत्र → संवहन कम → SW मानसून में कमी → खरीफ फसल तनाव।</li>
-                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />मानक अल नीनो: SST विसंगति ≥ 0.5°C। ला नीना: SST 0.5°C या अधिक नीचे (व्यापारिक हवाएं मजबूत, सामान्य से अधिक मानसून)।</li>
+                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />भारतीय मानसून: अल नीनो कम वर्षा और फसल तनाव का जोखिम बढ़ाता है, लेकिन क्षेत्रीय परिणाम अन्य जलवायु कारकों पर भी निर्भर करते हैं।</li>
+                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />मानक अल नीनो: SST विसंगति ≥ 0.5°C। ला नीना: SST 0.5°C या अधिक नीचे (व्यापारिक हवाएँ प्रायः मजबूत होती हैं; भारत में सामान्य से अधिक मानसून वर्षा निश्चित नहीं है)।</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />ऐतिहासिक सुपर अल नीनो: 1982–83, 1997–98, 2015–16 — आर्थिक व्यवधान, रोग पैटर्न, कोरल ब्लीचिंग।</li>
                             </ul>
                         </div>
