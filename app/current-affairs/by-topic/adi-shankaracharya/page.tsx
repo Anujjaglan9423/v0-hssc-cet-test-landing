@@ -98,7 +98,7 @@ export default function AdiShankaracharyaPage() {
                     <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight mb-3">Adi Shankaracharya: Four Mathas and Advaita Vedanta</h1>
                     <p className="text-xl text-muted-foreground mb-6">आदि शंकराचार्य और अद्वैत वेदांत</p>
                     <div className="flex flex-wrap gap-4 text-sm">
-                        <div className="flex items-center gap-2 bg-card px-4 py-2 rounded-full border"><Calendar className="w-4 h-4 text-orange-600" /><span>c. 788–820 CE</span></div>
+                        <div className="flex items-center gap-2 bg-card px-4 py-2 rounded-full border"><Calendar className="w-4 h-4 text-orange-600" /><span>Conventional dates: c. 788–820 CE / प्रचलित तिथियाँ</span></div>
                         <div className="flex items-center gap-2 bg-card px-4 py-2 rounded-full border"><Sparkle className="w-4 h-4 text-orange-600" /><span>Statue of Oneness, Omkareshwar</span></div>
                         <div className="flex items-center gap-2 bg-card px-4 py-2 rounded-full border"><Target className="w-4 h-4 text-orange-600" /><span>{mcqs.length} MCQs</span></div>
                     </div>
@@ -114,8 +114,8 @@ export default function AdiShankaracharyaPage() {
                             <h3 className="text-xs font-semibold uppercase text-orange-700 mb-3">English</h3>
                             <ul className="space-y-2 text-sm">
                                 <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-orange-500 mt-0.5 shrink-0" />Recently, the PM paid tribute to 8th-century philosopher-saint Adi Shankaracharya on his Jayanti.</li>
-                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-orange-500 mt-0.5 shrink-0" />Adi Shankaracharya (c. 788–820 CE) was a philosopher, theologian and saint credited with reviving Hinduism at a time when it was declining under superstition and ritualism.</li>
-                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-orange-500 mt-0.5 shrink-0" />Born in Kerala (8th century CE); passed away at 32 in Kedarnath.</li>
+                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-orange-500 mt-0.5 shrink-0" />Adi Shankaracharya was an influential philosopher and exponent of Advaita Vedanta. The commonly cited dates 788–820 CE are debated by historians. <a className="underline" href="https://link.springer.com/article/10.1007/s40961-023-00301-4">Historical dating research</a>.</li>
+                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-orange-500 mt-0.5 shrink-0" />Tradition associates his birth with Kalady in Kerala and his death at age 32 with Kedarnath; these biographical details are not independently established.</li>
                                 <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-orange-500 mt-0.5 shrink-0" />Core philosophy (Advaita Vedanta): "Brahma Satyam Jagan Mithya, Jeevo Brahmaiva Na Parah" — Brahman alone is real, the world is Maya, Atman is non-different from Brahman.</li>
                                 <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-orange-500 mt-0.5 shrink-0" />Moksha is achieved through true knowledge (Jnana).</li>
                             </ul>
@@ -124,8 +124,8 @@ export default function AdiShankaracharyaPage() {
                             <h3 className="text-xs font-semibold uppercase text-amber-700 mb-3">हिन्दी</h3>
                             <ul className="space-y-2 text-sm">
                                 <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />हाल ही में PM ने 8वीं सदी के दार्शनिक-संत आदि शंकराचार्य को जयंती पर श्रद्धांजलि अर्पित की।</li>
-                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />आदि शंकराचार्य (लगभग 788–820 ई.) ने हिंदू धर्म को पुनर्जीवित करने का श्रेय पाया जब यह अंधविश्वास और कर्मकांड में पतनशील था।</li>
-                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />केरल (8वीं शताब्दी CE) में जन्म; 32 वर्ष की आयु में केदारनाथ में निधन।</li>
+                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />आदि शंकराचार्य अद्वैत वेदांत के प्रभावशाली दार्शनिक और व्याख्याता थे। प्रचलित 788–820 ई. की तिथियों पर इतिहासकारों में मतभेद है।</li>
+                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />परंपरा के अनुसार उनका जन्म केरल के कालड़ी में और 32 वर्ष की आयु में निधन केदारनाथ में हुआ; इन विवरणों की स्वतंत्र ऐतिहासिक पुष्टि निश्चित नहीं है।</li>
                                 <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />मूल दर्शन (अद्वैत वेदांत): "ब्रह्म सत्यं जगन्मिथ्या, जीवो ब्रह्मैव नापर:" — केवल ब्रह्म सत्य, संसार माया, आत्मा ब्रह्म से भिन्न नहीं।</li>
                                 <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />मोक्ष सच्चे ज्ञान (Jnana) से प्राप्त होता है।</li>
                             </ul>
@@ -141,7 +141,7 @@ export default function AdiShankaracharyaPage() {
                             <ul className="space-y-2 text-sm">
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Literary works: Bhashyas on the Prasthanatrayi (Upanishads, Brahma Sutras, Bhagavad Gita); Vivekachudamani, Atma Bodha; devotional hymns — Soundarya Lahari, Sivananda Lahari, Nirvana Shatakam.</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Institutional Framework: Four Mathas — North: Jyotir Math (Badrinath, Atharva Veda); South: Sringeri Math (Karnataka, Yajur Veda); East: Govardhan Math (Puri, Rig Veda); West: Sarada Math (Dwarka, Sama Veda).</li>
-                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Shannata System: worship of six primary deities (Shiva, Vishnu, Shakti, Ganesha, Surya, Murugan).</li>
+                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Shanmata System: worship of six primary deities (Shiva, Vishnu, Shakti, Ganesha, Surya, Murugan).</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Monastic Order: Dasanami Sampradaya.</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Statue of Oneness: 108-ft statue of young Adi Shankaracharya inaugurated in Omkareshwar, MP on the Narmada — where he met his Guru Govindapada.</li>
                             </ul>
