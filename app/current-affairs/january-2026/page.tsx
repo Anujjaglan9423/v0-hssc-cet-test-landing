@@ -75,169 +75,229 @@ export default function JanuaryCurrentAffairsPage() {
 
     const newsItems: NewsItem[] = [
         {
-            id: "finance-commission-jan",
-            title: "16th Finance Commission submits First Interim Report",
-            titleHi: "16वें वित्त आयोग ने पहली अंतरिम रिपोर्ट प्रस्तुत की",
-            category: "national",
-            summary: "The 16th Finance Commission, chaired by Dr. Arvind Panagariya, submitted its first interim report outlining vertical and horizontal devolution of taxes between Centre and States for the upcoming fiscal cycle.",
-            summaryHi: "डॉ. अरविंद पनगढ़िया की अध्यक्षता वाले 16वें वित्त आयोग ने आगामी वित्तीय चक्र के लिए केंद्र और राज्यों के बीच करों के ऊर्ध्वाधर और क्षैतिज हस्तांतरण की रूपरेखा तैयार करने वाली अपनी पहली अंतरिम रिपोर्ट प्रस्तुत की।",
-            detailedAnalysis: "The 16th Finance Commission was constituted under Article 280 of the Constitution to define the financial relations between the Union and the States. A primary focus of the 2026 report is the 'Performance-based Incentives' for states achieving targets in renewable energy transition and digital governance. The Commission has maintained the vertical devolution at approximately 41%, similar to the 15th FC, but has introduced a new weightage for 'Demographic Performance' to balance the concerns of southern states regarding population control versus the needs of high-population northern states. The report also addresses the augmentation of the Consolidated Fund of a State to supplement the resources of Panchayats and Municipalities. With the 16th FC's mandate extending till October 2025 for the final report, this interim submission provides the fiscal roadmap for the transition year. Key officials involved include Secretary Ritvik Ranjanam Pandey and members like Niranjan Rajadhyaksha. The Commission utilized 2021 Census data (provisional/estimated) alongside 2011 data to ensure fiscal equity.",
-            detailedAnalysisHi: "जनवरी 2026 की शुरुआत में, डॉ. अरविंद पनगढ़िया की अध्यक्षता वाले 16वें वित्त आयोग (FC) ने भारत के राष्ट्रपति को अपनी पहली अंतरिम रिपोर्ट सौंपी। यह रिपोर्ट आगामी वित्तीय चक्र के लिए केंद्र और राज्यों के बीच करों के ऊर्ध्वाधर और क्षैतिज हस्तांतरण की रूपरेखा तैयार करती है, जो 2026-27 के केंद्रीय बजट के लिए अत्यंत महत्वपूर्ण है। 16वें वित्त आयोग का गठन संविधान के अनुच्छेद 280 के तहत संघ और राज्यों के बीच वित्तीय संबंधों को परिभाषित करने के लिए किया गया था। 2026 की रिपोर्ट का प्राथमिक ध्यान अक्षय ऊर्जा संक्रमण और डिजिटल शासन में लक्ष्य हासिल करने वाले राज्यों के लिए 'प्रदर्शन-आधारित प्रोत्साहन' पर है। आयोग ने ऊर्ध्वाधर हस्तांतरण को लगभग 41% पर बनाए रखा है, जो 15वें वित्त आयोग के समान है, लेकिन जनसंख्या नियंत्रण के संबंध में दक्षिणी राज्यों की चिंताओं और उच्च जनसंख्या वाले उत्तरी राज्यों की जरूरतों के बीच संतुलन बनाने के लिए 'जनसांख्यिकीय प्रदर्शन' के लिए एक नया वेटेज पेश किया है। रिपोर्ट पंचायतों और नगर पालिकाओं के संसाधनों के पूरक के लिए राज्य संचित निधि के संवर्धन पर भी ध्यान देती है।",
-            impact: [
-                "Ensures equitable distribution of national wealth, allowing backward states to invest in human capital while rewarding performing states",
-                "Forces states to align their fiscal policies with national priorities like Green Hydrogen Mission and Net Zero 2070",
-                "Sets the stage for decentralized fiscal federalism where local bodies receive direct, performance-linked grants"
+            "id": "finance-commission-jan",
+            "title": "16th Finance Commission: report recap",
+            "titleHi": "16वां वित्त आयोग: रिपोर्ट का पुनरावलोकन",
+            "category": "national",
+            "summary": "The report was submitted to the President on 17 November 2025, not January 2026.",
+            "summaryHi": "रिपोर्ट 17 नवंबर 2025 को राष्ट्रपति को सौंपी गई, जनवरी 2026 में नहीं।",
+            "detailedAnalysis": "The award period is FY2026–27 to FY2030–31. The government announced acceptance of the 41% vertical tax share on 1 February 2026. This later decision is not a January event. Article 280 concerns the Finance Commission and Article 281 concerns laying its recommendations before Parliament.",
+            "detailedAnalysisHi": "अवधि वित्त वर्ष 2026–27 से 2030–31 है। सरकार ने 1 फरवरी 2026 को 41% कर हिस्सेदारी स्वीकार करने की घोषणा की। यह बाद का निर्णय जनवरी की घटना नहीं है। अनुच्छेद 280 वित्त आयोग और अनुच्छेद 281 संसद के समक्ष सिफारिशें रखने से संबंधित है।",
+            "impact": [
+                "17 November 2025",
+                "Arvind Panagariya"
             ],
-            impactHi: [
-                "राष्ट्रीय संपत्ति का समान वितरण सुनिश्चित करता है, जिससे पिछड़े राज्य मानव पूंजी में निवेश कर सकते हैं और प्रदर्शन करने वाले राज्यों को पुरस्कृत करता है",
-                "राज्यों को हरित हाइड्रोजन मिशन और नेट जीरो 2070 जैसी राष्ट्रीय प्राथमिकताओं के साथ अपनी राजकोषीय नीतियों को संरेखित करने के लिए मजबूर करता है",
-                "विकेन्द्रीकृत राजकोषीय संघवाद के लिए मंच तैयार करता है जहां स्थानीय निकायों को प्रत्यक्ष, प्रदर्शन-लिंक्ड अनुदान प्राप्त होते हैं"
+            "impactHi": [
+                "17 नवंबर 2025",
+                "अरविंद पनगढ़िया"
             ],
-            staticGk: [
-                { fact: "First Finance Commission", description: "Established in 1951 under the chairmanship of K.C. Neogy", factHi: "प्रथम वित्त आयोग", descriptionHi: "1951 में के.सी. नियोगी की अध्यक्षता में स्थापित" },
-                { fact: "Article 280", description: "Mandates President to constitute a Finance Commission every five years", factHi: "अनुच्छेद 280", descriptionHi: "राष्ट्रपति को प्रत्येक पांच वर्ष में वित्त आयोग का गठन करने का आदेश देता है" },
-                { fact: "15th FC Data", description: "First to use 2011 Census data exclusively, a point of contention", factHi: "15वां वित्त आयोग डेटा", descriptionHi: "पहली बार 2011 की जनगणना के डेटा का विशेष रूप से उपयोग किया, जो विवाद का विषय था" },
-                { fact: "FC Headquarters", description: "Located in New Delhi", factHi: "वित्त आयोग मुख्यालय", descriptionHi: "नई दिल्ली में स्थित" }
+            "staticGk": [
+                {
+                    "fact": "Report submitted",
+                    "description": "17 November 2025",
+                    "factHi": "रिपोर्ट सौंपी",
+                    "descriptionHi": "17 नवंबर 2025"
+                },
+                {
+                    "fact": "Chair",
+                    "description": "Arvind Panagariya",
+                    "factHi": "अध्यक्ष",
+                    "descriptionHi": "अरविंद पनगढ़िया"
+                },
+                {
+                    "fact": "Constitution",
+                    "description": "Articles 280 and 281",
+                    "factHi": "संविधान",
+                    "descriptionHi": "अनुच्छेद 280 और 281"
+                }
             ],
-            examSignificance: {
-                prelims: "Questions on Article 280, composition of FC, and devolution percentages",
-                mains: "GS Paper II (Federalism) and GS Paper III (Economy) - 'Challenges of Fiscal Federalism in India'",
-                prelimsHi: "अनुच्छेद 280, वित्त आयोग की संरचना और विकेंद्रीकरण प्रतिशत पर प्रश्न",
-                mainsHi: "जीएस पेपर II (संघवाद) और जीएस पेपर III (अर्थव्यवस्था) - 'भारत में राजकोषीय संघवाद की चुनौतियाँ'"
+            "examSignificance": {
+                "prelims": "Revise the dated facts and institutions.",
+                "mains": "Distinguish historical facts from later developments.",
+                "prelimsHi": "तिथि सहित तथ्य और संस्थाएँ दोहराएँ।",
+                "mainsHi": "ऐतिहासिक तथ्य और बाद के घटनाक्रम में अंतर करें।"
             }
         },
         {
-            id: "republic-day",
-            title: "77th Republic Day: President of Brazil as Chief Guest",
-            titleHi: "77वां गणतंत्र दिवस: ब्राजील के राष्ट्रपति मुख्य अतिथि के रूप में",
-            category: "national",
-            summary: "India celebrated its 77th Republic Day on January 26, 2026, with Brazilian President Luiz Inácio Lula da Silva as Chief Guest, marking strengthening of Global South narrative and IBSA dialogue forum.",
-            summaryHi: "भारत ने 26 जनवरी, 2026 को अपना 77वां गणतंत्र दिवस मनाया, जिसमें ब्राजील के राष्ट्रपति लुइज इनासियो लूला दा सिल्वा मुख्य अतिथि थे, जो 'ग्लोबल साउथ' विमर्श और IBSA संवाद मंच की मजबूती का प्रतीक है।",
-            detailedAnalysis: "The invitation to President Lula da Silva is strategically significant as India and Brazil are key partners in G20, BRICS+, and the G4 nations (seeking UNSC permanent seats). During the bilateral talks, both nations signed the 'Strategic Biofuels Alliance 2.0,' focusing on ethanol blending technology where Brazil is a global leader. This aligns with India's target of 20% ethanol blending by 2025-26. Furthermore, discussions centered on the expansion of the India-MERCOSUR Preferential Trade Agreement (PTA). Currently, the PTA covers only about 450 items; the 2026 talks aimed to expand this to over 2,000 items, including pharmaceuticals and defense equipment. The defense corridor between India's HAL and Brazil's Embraer was also a highlight, focusing on the joint production of medium-transport aircraft (MTA) for the Indian Air Force.",
-            detailedAnalysisHi: "भारत ने 26 जनवरी, 2026 को अपना 77वां गणतंत्र दिवस मनाया, जिसमें ब्राजील के राष्ट्रपति लुइज इनासियो लूला दा सिल्वा मुख्य अतिथि थे। यह यात्रा 'ग्लोबल साउथ' विमर्श और IBSA (भारत, ब्राजील, दक्षिण अफ्रीका) संवाद मंच की मजबूती का प्रतीक है। राष्ट्रपति लूला दा सिल्वा को आमंत्रण रणनीतिक रूप से महत्वपूर्ण है क्योंकि भारत और ब्राजील G20, BRICS+ और G4 देशों (UNSC स्थायी सीटों की मांग करने वाले) में प्रमुख भागीदार हैं। द्विपक्षीय वार्ता के दौरान, दोनों देशों ने 'स्ट्रैटेजिक बायोफ्यूल्स अलायंस 2.0' पर हस्ताक्षर किए, जो इथेनॉल ब्लेंडिंग तकनीक पर केंद्रित है, जिसमें ब्राजील वैश्विक नेता है। यह 2025-26 तक 20% इथेनॉल ब्लेंडिंग के भारत के लक्ष्य के अनुरूप है। इसके अलावा, चर्चा भारत-मर्कोसुर (MERCOSUR) अधिमान्य व्यापार समझौते (PTA) के विस्तार पर केंद्रित थी। वर्तमान में, PTA में केवल लगभग 450 वस्तुएं शामिल हैं; 2026 की वार्ता का लक्ष्य इसे फार्मास्यूटिकल्स और रक्षा उपकरणों सहित 2,000 से अधिक वस्तुओं तक विस्तारित करना था।",
-            impact: [
-                "Enhanced trade with Latin America provides new market for Indian generic drugs and IT services",
-                "Strengthens India's position as a leader of the Global South, advocating for multilateralism",
-                "Potential for trans-continental green energy grid and deeper defense manufacturing cooperation"
+            "id": "republic-day",
+            "title": "77th Republic Day: European Union leaders as Chief Guests",
+            "titleHi": "77वां गणतंत्र दिवस: यूरोपीय संघ के नेता मुख्य अतिथि",
+            "category": "international",
+            "summary": "António Costa, President of the European Council, and Ursula von der Leyen, President of the European Commission, were chief guests on 26 January 2026.",
+            "summaryHi": "26 जनवरी 2026 को यूरोपीय परिषद के अध्यक्ष एंटोनियो कोस्टा और यूरोपीय आयोग की अध्यक्ष उर्सुला वॉन डेर लेयेन मुख्य अतिथि थे।",
+            "detailedAnalysis": "The celebrations at Kartavya Path included a commemoration of 150 years of Vande Mataram. PIB records that this was the first participation of EU leaders as Republic Day chief guests. The European Council and European Commission are distinct EU institutions.",
+            "detailedAnalysisHi": "कर्तव्य पथ पर समारोह में वंदे मातरम के 150 वर्ष का स्मरण शामिल था। PIB के अनुसार यूरोपीय संघ के नेताओं ने पहली बार गणतंत्र दिवस में मुख्य अतिथि के रूप में भाग लिया। यूरोपीय परिषद और यूरोपीय आयोग अलग संस्थाएँ हैं।",
+            "impact": [
+                "26 January 2026",
+                "António Costa"
             ],
-            impactHi: [
-                "लैटिन अमेरिका के साथ बढ़ा व्यापार भारतीय जेनेरिक दवाओं और आईटी सेवाओं के लिए नया बाजार प्रदान करता है",
-                "बहुपक्षवाद की वकालत करते हुए भारत की ग्लोबल साउथ के नेता के रूप में स्थिति को मजबूत करता है",
-                "ट्रांस-कॉन्टिनेंटल ग्रीन एनर्जी ग्रिड और गहन रक्षा विनिर्माण सहयोग की संभावना"
+            "impactHi": [
+                "26 जनवरी 2026",
+                "एंटोनियो कोस्टा"
             ],
-            staticGk: [
-                { fact: "First Republic Day Chief Guest", description: "President Sukarno of Indonesia (1950)", factHi: "पहले गणतंत्र दिवस मुख्य अतिथि", descriptionHi: "इंडोनेशिया के राष्ट्रपति सुकर्णो (1950)" },
-                { fact: "India-Brazil Strategic Partnership", description: "Established in 2006", factHi: "भारत-ब्राजील रणनीतिक साझेदारी", descriptionHi: "2006 में स्थापित" },
-                { fact: "MERCOSUR", description: "South American trade bloc: Argentina, Brazil, Paraguay, Uruguay", factHi: "मर्कोसुर", descriptionHi: "दक्षिण अमेरिकी व्यापार ब्लॉक: अर्जेंटीना, ब्राजील, पैराग्वे, उरुग्वे" },
-                { fact: "COP30 Host", description: "Brazil will host COP30 climate summit", factHi: "COP30 मेजबान", descriptionHi: "ब्राजील COP30 जलवायु शिखर सम्मेलन की मेजबानी करेगा" }
+            "staticGk": [
+                {
+                    "fact": "Date",
+                    "description": "26 January 2026",
+                    "factHi": "तिथि",
+                    "descriptionHi": "26 जनवरी 2026"
+                },
+                {
+                    "fact": "European Council",
+                    "description": "António Costa",
+                    "factHi": "यूरोपीय परिषद",
+                    "descriptionHi": "एंटोनियो कोस्टा"
+                },
+                {
+                    "fact": "European Commission",
+                    "description": "Ursula von der Leyen",
+                    "factHi": "यूरोपीय आयोग",
+                    "descriptionHi": "उर्सुला वॉन डेर लेयेन"
+                }
             ],
-            examSignificance: {
-                prelims: "Facts about MERCOSUR, IBSA, and Republic Day history",
-                mains: "GS Paper II (International Relations) - 'India-Brazil Relations and the Rise of the Global South'",
-                prelimsHi: "मर्कोसुर, IBSA और गणतंत्र दिवस के इतिहास के बारे में तथ्य",
-                mainsHi: "जीएस पेपर II (अंतर्राष्ट्रीय संबंध) - 'भारत-ब्राजील संबंध और ग्लोबल साउथ का उदय'"
+            "examSignificance": {
+                "prelims": "Revise the dated facts and institutions.",
+                "mains": "Distinguish historical facts from later developments.",
+                "prelimsHi": "तिथि सहित तथ्य और संस्थाएँ दोहराएँ।",
+                "mainsHi": "ऐतिहासिक तथ्य और बाद के घटनाक्रम में अंतर करें।"
             }
         },
         {
-            id: "digital-rupee",
-            title: "RBI's Digital Rupee (e-Rupee) Scales to 5 Million Daily Transactions",
-            titleHi: "RBI का डिजिटल रुपया (ई-रुपया) 5 मिलियन दैनिक लेनदेन तक पहुंचा",
-            category: "economy",
-            summary: "RBI announced that CBDC-R has crossed 5 million daily transactions milestone, fully integrated with UPI QR codes, with offline functionality gaining traction in rural areas.",
-            summaryHi: "RBI ने घोषणा की कि CBDC-R ने 5 मिलियन दैनिक लेनदेन का मील का पत्थर पार कर लिया है, जो UPI QR कोड के साथ पूरी तरह से एकीकृत है, और ग्रामीण क्षेत्रों में ऑफलाइन कार्यक्षमता ने लोकप्रियता हासिल की है।",
-            detailedAnalysis: "Governor highlighted that the e-Rupee is no longer in the pilot phase but is now fully integrated with the Unified Payments Interface (UPI) QR codes. The RBI introduced 'Programmable CBDC' in late 2025, allowing government agencies to earmark funds for specific uses (e.g., fertilizer subsidies) that cannot be diverted. This has significantly reduced leakages in Direct Benefit Transfer (DBT) schemes. The banking sector has seen a reduction in operational costs related to physical cash management, which previously cost the RBI over ₹5,000 crores annually. Furthermore, the 2026 data shows that the 'Offline Functionality' of e-Rupee has gained traction in rural areas with poor internet connectivity, using Near Field Communication (NFC) technology. This development places India at the forefront of global CBDC implementation, ahead of the Digital Euro and the US Digital Dollar.",
-            detailedAnalysisHi: "जनवरी 2026 में, भारतीय रिजर्व बैंक (RBI) ने घोषणा की कि सेंट्रल बैंक डिजिटल करेंसी (CBDC-R) ने दैनिक 5 मिलियन लेनदेन के मील के पत्थर को पार कर लिया है, जो एक प्रोग्रामेबल, कैशलेस अर्थव्यवस्था की ओर एक बड़े बदलाव का संकेत देता है। गवर्नर ने इस बात पर प्रकाश डाला कि ई-रुपया अब पायलट चरण में नहीं है बल्कि अब यूनिफाइड पेमेंट्स इंटरफेस (UPI) QR कोड के साथ पूरी तरह से एकीकृत है। RBI ने 2025 के अंत में 'प्रोग्रामेबल CBDC' पेश किया था, जिससे सरकारी एजेंसियों को विशिष्ट उपयोगों (जैसे उर्वरक सब्सिडी) के लिए धन निर्धारित करने की अनुमति मिली, जिसे डायवर्ट नहीं किया जा सकता है। इसने प्रत्यक्ष लाभ हस्तांतरण (DBT) योजनाओं में लीकेज को काफी कम कर दिया है। बैंकिंग क्षेत्र ने भौतिक नकदी प्रबंधन से संबंधित परिचालन लागतों में कमी देखी है, जिसकी लागत पहले RBI को सालाना ₹5,000 करोड़ से अधिक होती थी। इसके अलावा, 2026 के आंकड़े बताते हैं कि ई-रुपये की 'ऑफलाइन कार्यक्षमता' ने खराब इंटरनेट कनेक्टिविटी वाले ग्रामीण क्षेत्रों में NFC तकनीक का उपयोग करके लोकप्रियता हासिल की है।",
-            impact: [
-                "Greater financial inclusion for unbanked populations through offline digital payments",
-                "Enhanced monetary policy transmission as RBI can track velocity of money in real-time",
-                "Potential replacement of physical currency for high-value inter-bank settlements (CBDC-W)"
+            "id": "digital-rupee",
+            "title": "Digital Rupee: CBDC revision",
+            "titleHi": "डिजिटल रुपया: CBDC पुनरावृत्ति",
+            "category": "economy",
+            "summary": "The RBI launched the retail digital rupee pilot on 1 December 2022. A January 2026 daily transaction milestone has not been established here.",
+            "summaryHi": "RBI ने खुदरा डिजिटल रुपया पायलट 1 दिसंबर 2022 को शुरू किया। जनवरी 2026 की दैनिक लेनदेन संख्या की पुष्टि यहाँ नहीं है।",
+            "detailedAnalysis": "The e-rupee is central bank money in digital form. Unlike a payment instruction that transfers commercial bank deposits, it represents a digital form of sovereign currency. This is background revision rather than a new January launch.",
+            "detailedAnalysisHi": "ई-रुपया केंद्रीय बैंक की डिजिटल मुद्रा है। वाणिज्यिक बैंक जमा के हस्तांतरण वाले भुगतान निर्देश के विपरीत यह संप्रभु मुद्रा का डिजिटल रूप है। यह पृष्ठभूमि की पुनरावृत्ति है, जनवरी की नई शुरुआत नहीं।",
+            "impact": [
+                "Reserve Bank of India",
+                "1 December 2022"
             ],
-            impactHi: [
-                "ऑफलाइन डिजिटल भुगतान के माध्यम से अबैंक्ड आबादी के लिए अधिक वित्तीय समावेशन",
-                "बेहतर मौद्रिक नीति प्रसारण क्योंकि RBI वास्तविक समय में धन के वेग को ट्रैक कर सकता है",
-                "उच्च-मूल्य अंतर-बैंक निपटान के लिए भौतिक मुद्रा का संभावित प्रतिस्थापन (CBDC-W)"
+            "impactHi": [
+                "भारतीय रिजर्व बैंक",
+                "1 दिसंबर 2022"
             ],
-            staticGk: [
-                { fact: "CBDC Pilot Launch", description: "Wholesale: Nov 2022, Retail: Dec 2022", factHi: "CBDC पायलट लॉन्च", descriptionHi: "थोक: नवंबर 2022, खुदरा: दिसंबर 2022" },
-                { fact: "CBDC Definition", description: "Legal tender issued by central bank in digital form", factHi: "CBDC परिभाषा", descriptionHi: "केंद्रीय बैंक द्वारा डिजिटल रूप में जारी वैध मुद्रा" },
-                { fact: "CBDC vs Crypto", description: "Backed by sovereign, distinct from private cryptocurrencies", factHi: "CBDC बनाम क्रिप्टो", descriptionHi: "संप्रभु द्वारा समर्थित, निजी क्रिप्टोकरेंसी से अलग" },
-                { fact: "CBDC Recommendation", description: "Bhide Committee recommended; formalized in Finance Bill 2022", factHi: "CBDC सिफारिश", descriptionHi: "भिडे समिति द्वारा सिफारिश; वित्त विधेयक 2022 में औपचारिक" }
+            "staticGk": [
+                {
+                    "fact": "Issuer",
+                    "description": "Reserve Bank of India",
+                    "factHi": "जारीकर्ता",
+                    "descriptionHi": "भारतीय रिजर्व बैंक"
+                },
+                {
+                    "fact": "Retail pilot",
+                    "description": "1 December 2022",
+                    "factHi": "खुदरा पायलट",
+                    "descriptionHi": "1 दिसंबर 2022"
+                },
+                {
+                    "fact": "CBDC",
+                    "description": "Central Bank Digital Currency",
+                    "factHi": "CBDC",
+                    "descriptionHi": "केंद्रीय बैंक डिजिटल मुद्रा"
+                }
             ],
-            examSignificance: {
-                prelims: "Features of CBDC, offline functionality, NFC technology",
-                mains: "GS Paper III (Economy) - Digital economy, financial inclusion, monetary policy transmission",
-                prelimsHi: "CBDC की विशेषताएं, ऑफलाइन कार्यक्षमता, NFC तकनीक",
-                mainsHi: "जीएस पेपर III (अर्थव्यवस्था) - डिजिटल अर्थव्यवस्था, वित्तीय समावेशन, मौद्रिक नीति प्रसारण"
+            "examSignificance": {
+                "prelims": "Revise the dated facts and institutions.",
+                "mains": "Distinguish historical facts from later developments.",
+                "prelimsHi": "तिथि सहित तथ्य और संस्थाएँ दोहराएँ।",
+                "mainsHi": "ऐतिहासिक तथ्य और बाद के घटनाक्रम में अंतर करें।"
             }
         },
         {
-            id: "gaganyaan",
-            title: "ISRO Launches Gaganyaan-H1: First Uncrewed Human-Rated Module",
-            titleHi: "ISRO ने गगनयान-H1 लॉन्च किया: पहला मानव-रेटेड मानवरहित मॉड्यूल",
-            category: "science",
-            summary: "ISRO successfully launched Gaganyaan-H1 mission on January 15, 2026, the final uncrewed test flight before the historic crewed mission scheduled for late 2026.",
-            summaryHi: "ISRO ने 15 जनवरी, 2026 को गगनयान-H1 मिशन को सफलतापूर्वक लॉन्च किया, जो 2026 के अंत में निर्धारित ऐतिहासिक मानवयुक्त मिशन से पहले अंतिम मानवरहित परीक्षण उड़ान है।",
-            detailedAnalysis: "The H1 mission utilized the LVM3 (Launch Vehicle Mark 3) rocket, specifically modified to be 'Human-Rated.' The primary objective was to test the 'Orbital Module,' which consists of the Crew Module (CM) and Service Module (SM). A key highlight of this mission was the successful deployment of 'Vyommitra,' the humanoid robot, which monitored the cabin parameters such as pressure, vibration, and radiation levels to ensure they are safe for human skin. The mission also validated the 'Integrated Main Parachute Awareness' system and the 'Apex Cover Separation' at an altitude of 120 km. After spending 3 days in a low-earth orbit (LEO) at 400 km, the module performed a precise de-boost and splashed down in the Arabian Sea, where it was recovered by the Indian Navy and Coast Guard. This mission proves the reliability of the Life Support System (ECLSS) developed indigenously by ISRO.",
-            detailedAnalysisHi: "15 जनवरी, 2026 को, इसरो ने सतीश धवन अंतरिक्ष केंद्र, श्रीहरिकोटा से गगनयान-H1 मिशन को सफलतापूर्वक लॉन्च किया। यह 2026 के अंत में निर्धारित ऐतिहासिक मानवयुक्त मिशन से पहले अंतिम मानवरहित परीक्षण उड़ान है। H1 मिशन में LVM3 (लॉन्च व्हीकल मार्क 3) रॉकेट का उपयोग किया गया, जिसे विशेष रूप से 'ह्यूमन-रेटेड' होने के लिए संशोधित किया गया था। इस मिशन का प्राथमिक उद्देश्य 'ऑर्बिटल मॉड्यूल' का परीक्षण करना था, जिसमें क्रू मॉड्यूल (CM) और सर्विस मॉड्यूल (SM) शामिल हैं। इस मिशन का एक मुख्य आकर्षण 'व्योममित्र' (ह्यूमनॉइड रोबोट) की सफल तैनाती थी, जिसने केबिन मापदंडों जैसे दबाव, कंपन और विकिरण स्तरों की निगरानी की। मिशन ने 120 किमी की ऊंचाई पर 'एकीकृत मुख्य पैराशूट जागरूकता' प्रणाली और 'एपेक्स कवर पृथक्करण' को भी मान्य किया। 400 किमी की निचली पृथ्वी कक्षा (LEO) में 3 दिन बिताने के बाद, मॉड्यूल ने सटीक डी-बूस्ट किया और अरब सागर में स्प्लैश-डाउन किया।",
-            impact: [
-                "Boosts national pride and inspires new generation of STEM professionals",
-                "Establishes India as 4th nation to possess independent human spaceflight capability (after USA, Russia, China)",
-                "Paves way for Indian Space Station (Bharatiya Antariksha Station) by 2035"
+            "id": "gaganyaan",
+            "title": "PSLV-C62 / EOS-N1 mission",
+            "titleHi": "PSLV-C62 / EOS-N1 मिशन",
+            "category": "science",
+            "summary": "ISRO launched PSLV-C62 carrying EOS-N1 on 12 January 2026. ISRO's spacecraft record lists the launch as unsuccessful.",
+            "summaryHi": "ISRO ने 12 जनवरी 2026 को EOS-N1 के साथ PSLV-C62 प्रक्षेपित किया। ISRO की अंतरिक्षयान सूची में प्रक्षेपण असफल दर्ज है।",
+            "detailedAnalysis": "NSIL's commercial mission included an Earth observation satellite and planned launch services for 15 co-passenger satellites. Distinguish an attempted launch from successful orbital deployment. This was not a Gaganyaan crewed or uncrewed mission.",
+            "detailedAnalysisHi": "NSIL के वाणिज्यिक मिशन में पृथ्वी अवलोकन उपग्रह और 15 सहयात्री उपग्रहों की नियोजित प्रक्षेपण सेवाएँ शामिल थीं। प्रक्षेपण प्रयास और सफल कक्षीय स्थापना में अंतर करें। यह गगनयान मिशन नहीं था।",
+            "impact": [
+                "12 January 2026",
+                "PSLV-C62"
             ],
-            impactHi: [
-                "राष्ट्रीय गौरव को बढ़ावा देता है और STEM पेशेवरों की नई पीढ़ी को प्रेरित करता है",
-                "भारत को स्वतंत्र मानव अंतरिक्ष उड़ान क्षमता रखने वाला चौथा राष्ट्र (USA, रूस, चीन के बाद) स्थापित करता है",
-                "2035 तक भारतीय अंतरिक्ष स्टेशन (भारतीय अंतरिक्ष स्टेशन) का मार्ग प्रशस्त करता है"
+            "impactHi": [
+                "12 जनवरी 2026",
+                "PSLV-C62"
             ],
-            staticGk: [
-                { fact: "Gaganyaan Announcement", description: "Announced by PM Modi in 2018 Independence Day speech", factHi: "गगनयान घोषणा", descriptionHi: "2018 के स्वतंत्रता दिवस भाषण में प्रधानमंत्री मोदी द्वारा घोषित" },
-                { fact: "Gaganauts Training", description: "Trained at Yuri Gagarin Cosmonaut Training Center, Russia", factHi: "गगनॉट्स प्रशिक्षण", descriptionHi: "रूस में यूरी गागरिन कॉस्मोनॉट प्रशिक्षण केंद्र में प्रशिक्षित" },
-                { fact: "LVM3 Rocket", description: "Human-rated version of India's heaviest rocket", factHi: "LVM3 रॉकेट", descriptionHi: "भारत के सबसे भारी रॉकेट का मानव-रेटेड संस्करण" },
-                { fact: "Vyommitra", description: "Humanoid robot for Gaganyaan mission", factHi: "व्योममित्र", descriptionHi: "गगनयान मिशन के लिए ह्यूमनॉइड रोबोट" }
+            "staticGk": [
+                {
+                    "fact": "Launch date",
+                    "description": "12 January 2026",
+                    "factHi": "प्रक्षेपण तिथि",
+                    "descriptionHi": "12 जनवरी 2026"
+                },
+                {
+                    "fact": "Vehicle",
+                    "description": "PSLV-C62",
+                    "factHi": "यान",
+                    "descriptionHi": "PSLV-C62"
+                },
+                {
+                    "fact": "Result",
+                    "description": "Launch unsuccessful",
+                    "factHi": "परिणाम",
+                    "descriptionHi": "प्रक्षेपण असफल"
+                }
             ],
-            examSignificance: {
-                prelims: "LVM3 features, Vyommitra, Gaganyaan mission phases",
-                mains: "GS Paper III (Science & Tech) - India's space exploration, international collaboration, self-reliance in space technology",
-                prelimsHi: "LVM3 विशेषताएं, व्योममित्र, गगनयान मिशन चरण",
-                mainsHi: "जीएस पेपर III (विज्ञान और प्रौद्योगिकी) - भारत की अंतरिक्ष खोज, अंतर्राष्ट्रीय सहयोग, अंतरिक्ष प्रौद्योगिकी में आत्मनिर्भरता"
+            "examSignificance": {
+                "prelims": "Revise the dated facts and institutions.",
+                "mains": "Distinguish historical facts from later developments.",
+                "prelimsHi": "तिथि सहित तथ्य और संस्थाएँ दोहराएँ।",
+                "mainsHi": "ऐतिहासिक तथ्य और बाद के घटनाक्रम में अंतर करें।"
             }
         },
         {
-            id: "renewable-energy",
-            title: "India Achieves 200 GW Non-Fossil Fuel Capacity Milestone",
-            titleHi: "भारत ने 200 GW गैर-जीवाश्म ईंधन क्षमता का मील का पत्थर हासिल किया",
-            category: "environment",
-            summary: "India's installed non-fossil fuel energy capacity crossed 200 GW, accounting for nearly 45% of total installed power capacity, driven by PM-KUSUM scheme and PLI for solar PV modules.",
-            summaryHi: "भारत की स्थापित गैर-जीवाश्म ईंधन ऊर्जा क्षमता 200 GW को पार कर गई, जो कुल स्थापित बिजली क्षमता का लगभग 45% है, जो पीएम-कुसुम योजना और सौर पीवी मॉड्यूल के लिए पीएलआई द्वारा संचालित है।",
-            detailedAnalysis: "This achievement is a significant step toward India's COP26 pledge of reaching 500 GW of non-fossil energy by 2030. The growth is driven largely by the 'PM-KUSUM' scheme and the 'Production Linked Incentive (PLI) Scheme for High-Efficiency Solar PV Modules.' In 2025 alone, India added a record 25 GW of solar and wind capacity. The data indicates that Rajasthan and Gujarat lead in solar installations, while Tamil Nadu remains the leader in wind energy. A critical component of this 200 GW is the inclusion of Large Hydro Projects, which were reclassified as renewable energy in 2019. The government is now shifting focus toward 'Battery Energy Storage Systems' (BESS) to manage the intermittency of solar and wind power, with a dedicated viability gap funding (VGF) of ₹9,400 crore.",
-            detailedAnalysisHi: "नवीन और नवीकरणीय ऊर्जा मंत्रालय (MNRE) ने जनवरी 2026 में रिपोर्ट दी कि भारत की स्थापित गैर-जीवाश्म ईंधन ऊर्जा क्षमता आधिकारिक तौर पर 200 गीगावाट (GW) के आंकड़े को पार कर गई है, जो कुल स्थापित बिजली क्षमता का लगभग 45% है। यह उपलब्धि 2030 तक 500 गीगावाट गैर-जीवाश्म ऊर्जा तक पहुंचने के भारत के COP26 संकल्प की दिशा में एक महत्वपूर्ण कदम है। यह वृद्धि मुख्य रूप से 'पीएम-कुसुम' योजना और 'उच्च दक्षता वाले सौर पीवी मॉड्यूल के लिए उत्पादन लिंक्ड प्रोत्साहन (PLI) योजना' द्वारा संचालित है। अकेले 2025 में, भारत ने रिकॉर्ड 25 गीगावाट सौर और पवन क्षमता जोड़ी। आंकड़ों से संकेत मिलता है कि राजस्थान और गुजरात सौर प्रतिष्ठानों में अग्रणी हैं, जबकि तमिलनाडु पवन ऊर्जा में अग्रणी बना हुआ है। इस 200 गीगावाट का एक महत्वपूर्ण घटक बड़ी जलविद्युत परियोजनाओं को शामिल करना है, जिन्हें 2019 में नवीकरणीय ऊर्जा के रूप में पुनर्वर्गीकृत किया गया था।",
-            impact: [
-                "Reduced dependence on coal imports, leading to better Current Account Deficit (CAD)",
-                "Strengthens India's bargaining power in international climate negotiations (COP31)",
-                "Focus on green hydrogen production using surplus renewable energy"
+            "id": "renewable-energy",
+            "title": "India's non-fossil installed power capacity: 2025 review",
+            "titleHi": "भारत की गैर-जीवाश्म स्थापित विद्युत क्षमता: 2025 समीक्षा",
+            "category": "environment",
+            "summary": "The January 2026 government release reported 266.78 GW of non-fossil installed capacity at the end of 2025.",
+            "summaryHi": "जनवरी 2026 की सरकारी विज्ञप्ति में 2025 के अंत में गैर-जीवाश्म स्थापित क्षमता 266.78 GW बताई गई।",
+            "detailedAnalysis": "Non-fossil capacity includes renewable and nuclear sources. The January release reported growth of 22.6% compared with 2024. Installed capacity is measured in GW; electricity generated over time is measured in energy units such as GWh. Do not confuse capacity share with generation share.",
+            "detailedAnalysisHi": "गैर-जीवाश्म क्षमता में नवीकरणीय और परमाणु स्रोत आते हैं। जनवरी की विज्ञप्ति में 2024 के मुकाबले 22.6% वृद्धि बताई गई। स्थापित क्षमता GW में और समय के दौरान उत्पन्न बिजली GWh जैसी ऊर्जा इकाइयों में मापी जाती है। क्षमता हिस्सेदारी और उत्पादन हिस्सेदारी को अलग रखें।",
+            "impact": [
+                "266.78 GW (January release)",
+                "22.6%"
             ],
-            impactHi: [
-                "कोयला आयात पर निर्भरता कम करता है, जिससे चालू खाता घाटा (CAD) बेहतर होता है",
-                "अंतर्राष्ट्रीय जलवायु वार्ता (COP31) में भारत की सौदेबाजी की शक्ति को मजबूत करता है",
-                "अधिशेष नवीकरणीय ऊर्जा का उपयोग करके हरित हाइड्रोजन उत्पादन पर ध्यान केंद्रित करता है"
+            "impactHi": [
+                "266.78 GW (जनवरी विज्ञप्ति)",
+                "22.6%"
             ],
-            staticGk: [
-                { fact: "International Solar Alliance", description: "Headquartered in Gurugram, India", factHi: "अंतर्राष्ट्रीय सौर गठबंधन", descriptionHi: "गुरुग्राम, भारत में मुख्यालय" },
-                { fact: "India's Global Rank", description: "4th globally in installed renewable energy capacity", factHi: "भारत की वैश्विक रैंकिंग", descriptionHi: "स्थापित नवीकरणीय ऊर्जा क्षमता में वैश्विक स्तर पर चौथा" },
-                { fact: "COP26 Pledge", description: "500 GW non-fossil energy by 2030", factHi: "COP26 संकल्प", descriptionHi: "2030 तक 500 GW गैर-जीवाश्म ऊर्जा" },
-                { fact: "Large Hydro Reclassification", description: "Reclassified as renewable energy in 2019", factHi: "बड़ी जलविद्युत पुनर्वर्गीकरण", descriptionHi: "2019 में नवीकरणीय ऊर्जा के रूप में पुनर्वर्गीकृत" }
+            "staticGk": [
+                {
+                    "fact": "End-2025 capacity",
+                    "description": "266.78 GW (January release)",
+                    "factHi": "2025 अंत क्षमता",
+                    "descriptionHi": "266.78 GW (जनवरी विज्ञप्ति)"
+                },
+                {
+                    "fact": "Year-on-year growth",
+                    "description": "22.6%",
+                    "factHi": "वार्षिक वृद्धि",
+                    "descriptionHi": "22.6%"
+                },
+                {
+                    "fact": "Unit",
+                    "description": "GW measures power capacity",
+                    "factHi": "इकाई",
+                    "descriptionHi": "GW विद्युत क्षमता की इकाई है"
+                }
             ],
-            examSignificance: {
-                prelims: "PM-KUSUM scheme, PLI for solar, renewable energy targets",
-                mains: "GS Paper III (Environment & Economy) - Energy security, climate change mitigation, renewable energy policies",
-                prelimsHi: "पीएम-कुसुम योजना, सौर के लिए पीएलआई, नवीकरणीय ऊर्जा लक्ष्य",
-                mainsHi: "जीएस पेपर III (पर्यावरण और अर्थव्यवस्था) - ऊर्जा सुरक्षा, जलवायु परिवर्तन शमन, नवीकरणीय ऊर्जा नीतियां"
+            "examSignificance": {
+                "prelims": "Revise the dated facts and institutions.",
+                "mains": "Distinguish historical facts from later developments.",
+                "prelimsHi": "तिथि सहित तथ्य और संस्थाएँ दोहराएँ।",
+                "mainsHi": "ऐतिहासिक तथ्य और बाद के घटनाक्रम में अंतर करें।"
             }
         }
     ]
 
     const awardsAndPersons = [
-        { title: "Padma Awards 2026", titleHi: "पद्म पुरस्कार 2026", winner: "106 Awards Announced", winnerHi: "106 पुरस्कार घोषित", detail: "Padma Vibhushan awarded to veteran scientist for Gaganyaan contributions and social worker from Northeast India. Padma Bhushan to CEO of major Indian semiconductor firm and classical musician.", detailHi: "पद्म विभूषण गगनयान मिशन में योगदान के लिए वरिष्ठ वैज्ञानिक और पूर्वोत्तर भारत से सामाजिक कार्यकर्ता को प्रदान किया गया। पद्म भूषण एक प्रमुख भारतीय सेमीकंडक्टर फर्म के सीईओ और एक शास्त्रीय संगीतकार को प्रदान किया गया।" },
+        { title: "Padma Awards 2026", titleHi: "पद्म पुरस्कार 2026", winner: "131 awards announced", winnerHi: "131 पुरस्कार घोषित", detail: "5 Padma Vibhushan, 13 Padma Bhushan and 113 Padma Shri, including two duo cases counted as one award each.", detailHi: "5 पद्म विभूषण, 13 पद्म भूषण और 113 पद्म श्री; दो संयुक्त मामलों को एक-एक पुरस्कार गिना गया है।" },
         { title: "Khelo India Youth Games 2026", titleHi: "खेलो इंडिया यूथ गेम्स 2026", winner: "Maharashtra topped medal tally", winnerHi: "महाराष्ट्र ने पदक तालिका में शीर्ष स्थान प्राप्त किया", detail: "8th edition hosted by Bihar/Jharkhand. Maharashtra topped for third consecutive year, followed by Haryana. New record in 100m sprint by 17-year-old athlete from Odisha.", detailHi: "8वां संस्करण बिहार/झारखंड द्वारा आयोजित। महाराष्ट्र लगातार तीसरे वर्ष शीर्ष पर रहा, उसके बाद हरियाणा। ओडिशा के 17 वर्षीय एथलीट द्वारा 100 मीटर स्प्रिंट में नया रिकॉर्ड।" }
     ]
 
@@ -250,7 +310,7 @@ export default function JanuaryCurrentAffairsPage() {
         { date: "Jan 15", day: "Indian Army Day", dayHi: "भारतीय सेना दिवस", theme: "Modernizing for the Future", themeHi: "भविष्य के लिए आधुनिकीकरण" },
         { date: "Jan 23", day: "Parakram Diwas", dayHi: "पराक्रम दिवस", theme: "Netaji: The Beacon of Courage", themeHi: "नेताजी: साहस का प्रकाश स्तंभ" },
         { date: "Jan 24", day: "National Girl Child Day", dayHi: "राष्ट्रीय बालिका दिवस", theme: "Empowering Girls for a Brighter Tomorrow", themeHi: "उज्जवल कल के लिए बालिकाओं को सशक्त बनाना" },
-        { date: "Jan 26", day: "Republic Day", dayHi: "गणतंत्र दिवस", theme: "Viksit Bharat & Nari Shakti", themeHi: "विकसित भारत और नारी शक्ति" },
+        { date: "Jan 26", day: "Republic Day", dayHi: "गणतंत्र दिवस", theme: "150 years of Vande Mataram commemorated", themeHi: "वंदे मातरम के 150 वर्ष का स्मरण" },
         { date: "Jan 30", day: "Martyrs' Day (Shaheed Diwas)", dayHi: "शहीद दिवस", theme: "Remembering the Sacrifice", themeHi: "बलिदान को याद करना" }
     ]
 
@@ -261,12 +321,42 @@ export default function JanuaryCurrentAffairsPage() {
     const selectedNewsItem = newsItems.find(item => item.id === selectedNews)
 
     const faqs = [
-        { q: "What is the vertical devolution recommended by the 16th Finance Commission?", qHi: "16वें वित्त आयोग द्वारा अनुशंसित ऊर्ध्वाधर विकेंद्रीकरण क्या है?", a: "The 16th Finance Commission has maintained vertical devolution at approximately 41%, similar to the 15th FC.", aHi: "16वें वित्त आयोग ने ऊर्ध्वाधर विकेंद्रीकरण को लगभग 41% पर बनाए रखा है, जो 15वें वित्त आयोग के समान है।" },
-        { q: "Who was the Chief Guest at India's 77th Republic Day?", qHi: "भारत के 77वें गणतंत्र दिवस पर मुख्य अतिथि कौन थे?", a: "Brazilian President Luiz Inácio Lula da Silva was the Chief Guest at the 77th Republic Day celebrations.", aHi: "ब्राजील के राष्ट्रपति लुइज इनासियो लूला दा सिल्वा 77वें गणतंत्र दिवस समारोह में मुख्य अतिथि थे।" },
-        { q: "What is the current daily transaction volume of e-Rupee?", qHi: "ई-रुपये की वर्तमान दैनिक लेनदेन मात्रा क्या है?", a: "The e-Rupee has crossed 5 million daily transactions as of January 2026.", aHi: "जनवरी 2026 तक ई-रुपये ने 5 मिलियन दैनिक लेनदेन पार कर लिए हैं।" },
-        { q: "What is Gaganyaan-H1 mission?", qHi: "गगनयान-H1 मिशन क्या है?", a: "Gaganyaan-H1 is the final uncrewed test flight of ISRO's human spaceflight program, launched on January 15, 2026, featuring Vyommitra humanoid robot.", aHi: "गगनयान-H1 ISRO के मानव अंतरिक्ष उड़ान कार्यक्रम की अंतिम मानवरहित परीक्षण उड़ान है, जिसे 15 जनवरी, 2026 को लॉन्च किया गया था, जिसमें व्योममित्र ह्यूमनॉइड रोबोट शामिल था।" },
-        { q: "What is India's current non-fossil fuel capacity?", qHi: "भारत की वर्तमान गैर-जीवाश्म ईंधन क्षमता क्या है?", a: "India's installed non-fossil fuel energy capacity has crossed 200 GW, accounting for nearly 45% of total installed power capacity.", aHi: "भारत की स्थापित गैर-जीवाश्म ईंधन ऊर्जा क्षमता 200 GW को पार कर गई है, जो कुल स्थापित बिजली क्षमता का लगभग 45% है।" },
-        { q: "What is the Strategic Biofuels Alliance 2.0?", qHi: "स्ट्रैटेजिक बायोफ्यूल्स अलायंस 2.0 क्या है?", a: "An agreement between India and Brazil focusing on ethanol blending technology, aligning with India's target of 20% ethanol blending by 2025-26.", aHi: "भारत और ब्राजील के बीच एक समझौता जो इथेनॉल ब्लेंडिंग तकनीक पर केंद्रित है, जो 2025-26 तक 20% इथेनॉल ब्लेंडिंग के भारत के लक्ष्य के अनुरूप है।" }
+        {
+            "q": "When was the 16th Finance Commission report submitted?",
+            "qHi": "16वें वित्त आयोग की रिपोर्ट कब सौंपी गई?",
+            "a": "17 November 2025.",
+            "aHi": "17 नवंबर 2025।"
+        },
+        {
+            "q": "Who were the 77th Republic Day chief guests?",
+            "qHi": "77वें गणतंत्र दिवस के मुख्य अतिथि कौन थे?",
+            "a": "António Costa and Ursula von der Leyen.",
+            "aHi": "एंटोनियो कोस्टा और उर्सुला वॉन डेर लेयेन।"
+        },
+        {
+            "q": "When did the retail e-rupee pilot begin?",
+            "qHi": "खुदरा ई-रुपया पायलट कब शुरू हुआ?",
+            "a": "1 December 2022.",
+            "aHi": "1 दिसंबर 2022।"
+        },
+        {
+            "q": "Which ISRO mission launched on 12 January 2026?",
+            "qHi": "12 जनवरी 2026 को कौन सा ISRO मिशन प्रक्षेपित हुआ?",
+            "a": "PSLV-C62 / EOS-N1; launch unsuccessful.",
+            "aHi": "PSLV-C62 / EOS-N1; प्रक्षेपण असफल।"
+        },
+        {
+            "q": "What was end-2025 non-fossil capacity in the January release?",
+            "qHi": "जनवरी विज्ञप्ति में 2025 के अंत की गैर-जीवाश्म क्षमता क्या थी?",
+            "a": "266.78 GW.",
+            "aHi": "266.78 GW।"
+        },
+        {
+            "q": "How many Padma Awards were announced in 2026?",
+            "qHi": "2026 में कितने पद्म पुरस्कार घोषित हुए?",
+            "a": "131: 5 Padma Vibhushan, 13 Padma Bhushan and 113 Padma Shri.",
+            "aHi": "131: 5 पद्म विभूषण, 13 पद्म भूषण और 113 पद्म श्री।"
+        }
     ]
 
     return (
@@ -281,7 +371,7 @@ export default function JanuaryCurrentAffairsPage() {
                 <div className="max-w-5xl mx-auto text-center relative z-10">
                     <div className="inline-flex items-center gap-2 mb-6 px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium backdrop-blur-sm">
                         <Sparkles className="w-4 h-4" />
-                        Chronos Intelligence Hub • Premium Report
+                        Chronos Intelligence Hub • Legacy source
                     </div>
 
                     <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-4">
@@ -326,7 +416,7 @@ export default function JanuaryCurrentAffairsPage() {
                         </div>
                         <div className="flex items-center gap-2 text-sm bg-card/50 px-3 py-1.5 rounded-full border">
                             <Rocket className="w-4 h-4 text-primary" />
-                            <span>{language === "en" ? "Gaganyaan-H1" : "गगनयान-H1"}</span>
+                            <span>{language === "en" ? "PSLV-C62" : "PSLV-C62"}</span>
                         </div>
                     </div>
 
@@ -347,19 +437,19 @@ export default function JanuaryCurrentAffairsPage() {
                 <div className="max-w-6xl mx-auto">
                     <div className="flex flex-wrap justify-center gap-8 md:gap-12">
                         <div className="text-center">
-                            <div className="text-2xl font-bold text-primary">41%</div>
-                            <div className="text-xs text-muted-foreground">{language === "en" ? "Vertical Devolution" : "ऊर्ध्वाधर विकेंद्रीकरण"}</div>
+                            <div className="text-2xl font-bold text-primary">17 Nov 2025</div>
+                            <div className="text-xs text-muted-foreground">{language === "en" ? "FC submission" : "वित्त आयोग रिपोर्ट"}</div>
                         </div>
                         <div className="text-center">
-                            <div className="text-2xl font-bold text-primary">5M+</div>
-                            <div className="text-xs text-muted-foreground">{language === "en" ? "Daily e-Rupee Txns" : "दैनिक ई-रुपया लेनदेन"}</div>
+                            <div className="text-2xl font-bold text-primary">Dec 2022</div>
+                            <div className="text-xs text-muted-foreground">{language === "en" ? "Retail CBDC pilot" : "खुदरा CBDC पायलट"}</div>
                         </div>
                         <div className="text-center">
-                            <div className="text-2xl font-bold text-primary">200 GW</div>
-                            <div className="text-xs text-muted-foreground">{language === "en" ? "Non-Fossil Capacity" : "गैर-जीवाश्म क्षमता"}</div>
+                            <div className="text-2xl font-bold text-primary">266.78 GW</div>
+                            <div className="text-xs text-muted-foreground">{language === "en" ? "End-2025 non-fossil" : "2025 अंत गैर-जीवाश्म"}</div>
                         </div>
                         <div className="text-center">
-                            <div className="text-2xl font-bold text-primary">106</div>
+                            <div className="text-2xl font-bold text-primary">131</div>
                             <div className="text-xs text-muted-foreground">{language === "en" ? "Padma Awards" : "पद्म पुरस्कार"}</div>
                         </div>
                     </div>
@@ -509,14 +599,14 @@ export default function JanuaryCurrentAffairsPage() {
                                     {language === "en" ? "January 2026: Key Numbers" : "जनवरी 2026: प्रमुख आंकड़े"}
                                 </h3>
                                 <div className="space-y-2 text-sm">
-                                    <div className="flex justify-between"><span>{language === "en" ? "Vertical Devolution:" : "ऊर्ध्वाधर विकेंद्रीकरण:"}</span><span className="font-bold">41%</span></div>
-                                    <div className="flex justify-between"><span>{language === "en" ? "e-Rupee Daily Txns:" : "ई-रुपया दैनिक लेनदेन:"}</span><span className="font-bold">5 Million+</span></div>
-                                    <div className="flex justify-between"><span>{language === "en" ? "Non-Fossil Capacity:" : "गैर-जीवाश्म क्षमता:"}</span><span className="font-bold">200 GW</span></div>
-                                    <div className="flex justify-between"><span>{language === "en" ? "Non-Fossil Share:" : "गैर-जीवाश्म हिस्सा:"}</span><span className="font-bold">45% of total</span></div>
-                                    <div className="flex justify-between"><span>{language === "en" ? "Solar/Wind Added (2025):" : "सौर/पवन जोड़ (2025):"}</span><span className="font-bold">25 GW</span></div>
-                                    <div className="flex justify-between"><span>{language === "en" ? "BESS VGF:" : "BESS VGF:"}</span><span className="font-bold">₹9,400 Crore</span></div>
-                                    <div className="flex justify-between"><span>{language === "en" ? "Padma Awards 2026:" : "पद्म पुरस्कार 2026:"}</span><span className="font-bold">106 Awards</span></div>
-                                    <div className="flex justify-between"><span>{language === "en" ? "Gaganyaan-H1 Date:" : "गगनयान-H1 तारीख:"}</span><span className="font-bold">Jan 15, 2026</span></div>
+                                    <div className="flex justify-between"><span>{language === "en" ? "FC submission:" : "वित्त आयोग रिपोर्ट:"}</span><span className="font-bold">17 Nov 2025</span></div>
+                                    <div className="flex justify-between"><span>{language === "en" ? "Retail pilot launch:" : "खुदरा पायलट आरंभ:"}</span><span className="font-bold">1 Dec 2022</span></div>
+                                    <div className="flex justify-between"><span>{language === "en" ? "End-2025 non-fossil:" : "2025 अंत गैर-जीवाश्म:"}</span><span className="font-bold">266.78 GW</span></div>
+                                    <div className="flex justify-between"><span>{language === "en" ? "Non-fossil capacity growth (2025):" : "गैर-जीवाश्म क्षमता वृद्धि (2025):"}</span><span className="font-bold">22.6%</span></div>
+                                    <div className="flex justify-between"><span>{language === "en" ? "Padma Vibhushan:" : "पद्म विभूषण:"}</span><span className="font-bold">5</span></div>
+                                    <div className="flex justify-between"><span>{language === "en" ? "Padma Bhushan / Shri:" : "पद्म भूषण / श्री:"}</span><span className="font-bold">13 / 113</span></div>
+                                    <div className="flex justify-between"><span>{language === "en" ? "Padma Awards 2026:" : "पद्म पुरस्कार 2026:"}</span><span className="font-bold">131 Awards</span></div>
+                                    <div className="flex justify-between"><span>{language === "en" ? "PSLV-C62 date:" : "PSLV-C62 तिथि:"}</span><span className="font-bold">12 Jan 2026</span></div>
                                 </div>
                             </div>
 
@@ -603,11 +693,11 @@ export default function JanuaryCurrentAffairsPage() {
                     </h2>
                     <p className="text-xs text-muted-foreground leading-relaxed">
                         {language === "en"
-                            ? "This comprehensive current affairs digest covers all important events of January 2026 including 16th Finance Commission interim report (41% vertical devolution), 77th Republic Day with Brazilian President as Chief Guest (Strategic Biofuels Alliance 2.0), RBI's e-Rupee crossing 5 million daily transactions (Programmable CBDC), ISRO's Gaganyaan-H1 mission (Vyommitra, final uncrewed test flight), India achieving 200 GW non-fossil fuel capacity (45% of total), Padma Awards 2026 (106 awards), and Khelo India Youth Games 2026. Perfect for UPSC, SSC, Banking, Railways, HSSC, UKSSSC, and all state-level competitive exams."
-                            : "यह व्यापक करेंट अफेयर्स डाइजेस्ट जनवरी 2026 की सभी महत्वपूर्ण घटनाओं को कवर करता है, जिसमें 16वें वित्त आयोग की अंतरिम रिपोर्ट (41% ऊर्ध्वाधर विकेंद्रीकरण), ब्राजील के राष्ट्रपति को मुख्य अतिथि के रूप में 77वां गणतंत्र दिवस (स्ट्रैटेजिक बायोफ्यूल्स अलायंस 2.0), RBI का ई-रुपया 5 मिलियन दैनिक लेनदेन पार (प्रोग्रामेबल CBDC), ISRO का गगनयान-H1 मिशन (व्योममित्र, अंतिम मानवरहित परीक्षण उड़ान), भारत द्वारा 200 GW गैर-जीवाश्म ईंधन क्षमता (कुल का 45%) हासिल करना, पद्म पुरस्कार 2026 (106 पुरस्कार), और खेलो इंडिया यूथ गेम्स 2026 शामिल हैं। UPSC, SSC, बैंकिंग, रेलवे, HSSC, UKSSSC और सभी राज्य-स्तरीय प्रतियोगी परीक्षाओं के लिए उपयुक्त।"}
+                            ? "Corrected bilingual revision notes with dated official references. Remaining legacy entries require verification before examination use."
+                            : "तिथि सहित आधिकारिक संदर्भों के साथ सुधारे गए द्विभाषी नोट्स। परीक्षा के लिए शेष पुरानी प्रविष्टियों का सत्यापन आवश्यक है।"}
                     </p>
                     <p className="text-xs text-muted-foreground mt-3">
-                        {language === "en" ? "Source: Chronos Intelligence Hub • Research Grade Analysis • For Educational Purposes" : "स्रोत: Chronos Intelligence Hub • अनुसंधान-ग्रेड विश्लेषण • शैक्षिक उद्देश्यों के लिए"}
+                        {language === "en" ? "Legacy source attribution: Chronos Intelligence Hub. Selected entries independently corrected; other entries await review." : "पुराना स्रोत: Chronos Intelligence Hub। चयनित प्रविष्टियाँ स्वतंत्र रूप से सुधारी गई हैं; शेष की समीक्षा आवश्यक है।"} <a className="underline" href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2218449&amp;lang=1&amp;reg=6">PIB Republic Day</a> · <a className="underline" href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2218547&amp;lang=1&amp;reg=3">Padma Awards</a> · <a className="underline" href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2213238&amp;lang=2&amp;reg=3">Energy</a> · <a className="underline" href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2221390&amp;lang=2&amp;reg=3">Finance Commission</a> · <a className="underline" href="https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=54773">RBI</a> · <a className="underline" href="https://www.isro.gov.in/ISRO_EN/SpacecraftMissions.html">ISRO</a>
                     </p>
                 </div>
             </section>
