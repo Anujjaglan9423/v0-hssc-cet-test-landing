@@ -111,7 +111,7 @@ export default function ArtemisIIPage() {
                             <h3 className="text-xs font-semibold uppercase text-violet-700 mb-3">English</h3>
                             <ul className="space-y-2 text-sm">
                                 <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-violet-500 mt-0.5 shrink-0" />Launched 1 April 2026 from Kennedy Space Center, Florida using the Space Launch System (SLS).</li>
-                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-violet-500 mt-0.5 shrink-0" />First crewed mission to the Moon's vicinity in over 54 years (since Apollo 17 in 1972).</li>
+                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-violet-500 mt-0.5 shrink-0" />First crewed mission to the Moon's vicinity in more than 53 years (since Apollo 17 in December 1972).</li>
                                 <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-violet-500 mt-0.5 shrink-0" />Successfully concluded on 10 April 2026 with splashdown of Orion in the Pacific Ocean off San Diego.</li>
                             </ul>
                         </div>
@@ -119,7 +119,7 @@ export default function ArtemisIIPage() {
                             <h3 className="text-xs font-semibold uppercase text-amber-700 mb-3">हिन्दी</h3>
                             <ul className="space-y-2 text-sm">
                                 <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />यह मिशन 1 अप्रैल 2026 को फ्लोरिडा के केनेडी स्पेस सेंटर से SLS का उपयोग करके लॉन्च किया गया।</li>
-                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />1972 में अपोलो 17 के बाद 54 वर्षों से अधिक समय में चंद्रमा के आसपास का पहला मानवयुक्त मिशन।</li>
+                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />दिसंबर 1972 में अपोलो 17 के बाद 53 वर्षों से अधिक समय में चंद्रमा के आसपास का पहला मानवयुक्त मिशन।</li>
                                 <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />10 अप्रैल 2026 को सैन डिएगो के तट पर प्रशांत महासागर में ओरियन के सुरक्षित स्पलैशडाउन के साथ सफलतापूर्वक संपन्न हुआ।</li>
                             </ul>
                         </div>
@@ -135,8 +135,8 @@ export default function ArtemisIIPage() {
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Trajectory: Lunar Free Return Trajectory — swung around the far side of the Moon on 6 April 2026 without entering lunar orbit.</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Record Distance: Orion reached 252,756 miles from Earth — furthest any human-rated spacecraft has traveled.</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Crew: Reid Wiseman (Commander), Victor Glover (Pilot — first Black person to fly to the Moon), Christina Koch (first woman on a lunar mission), Jeremy Hansen (CSA).</li>
-                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Final test of life support systems and communication networks before Artemis III (target 2026/27), which will land humans near the Lunar South Pole.</li>
-                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Timeline: Artemis I (2022) — uncrewed test flight; Artemis II (April 2026) — crewed flyby; Artemis III (target 2026/27) — human lunar landing.</li>
+                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Artemis II tested crewed spacecraft systems on a lunar flyby. NASA plans Artemis III as a 2027 Earth-orbit demonstration before Artemis IV's targeted 2028 lunar landing. <a className="underline" href="https://www.nasa.gov/news-release/nasa-adds-mission-to-artemis-lunar-program-updates-architecture/">NASA program update</a>.</li>
+                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Timeline: Artemis I (2022) — uncrewed test flight; Artemis II (April 2026) — crewed flyby; Artemis III (planned 2027) — Earth-orbit demonstration; Artemis IV (target 2028) — crewed lunar landing.</li>
                             </ul>
                         </div>
                         <div className="bg-card rounded-xl border p-5">
@@ -145,8 +145,8 @@ export default function ArtemisIIPage() {
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />प्रक्षेपवक्र: लूनर फ्री रिटर्न प्रक्षेपवक्र — 6 अप्रैल 2026 को चंद्र कक्षा में प्रवेश किए बिना चंद्रमा के सुदूर हिस्से के चारों ओर चक्कर लगाकर वापस आया।</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />रिकॉर्ड दूरी: ओरियन पृथ्वी से 252,756 मील की अधिकतम दूरी पर पहुंचा — किसी भी मानव-रेटेड अंतरिक्ष यान द्वारा सबसे लंबी दूरी।</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />चालक दल: रीड वाइजमैन (कमांडर), विक्टर ग्लोवर (पायलट — चंद्रमा की उड़ान भरने वाले पहले अश्वेत व्यक्ति), क्रिस्टीना कोच (चंद्र मिशन में भाग लेने वाली पहली महिला), जेरेमी हैनसन (CSA)।</li>
-                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />आर्टेमिस III (लक्ष्य 2026/27) से पहले जीवन रक्षक प्रणालियों और संचार नेटवर्क का अंतिम परीक्षण, जिसका लक्ष्य चंद्रमा के दक्षिणी ध्रुव के पास पहली बार मनुष्यों को उतारना है।</li>
-                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />टाइमलाइन: आर्टेमिस I (2022) — मानव रहित परीक्षण उड़ान; आर्टेमिस II (अप्रैल 2026) — मानवयुक्त फ्लाईबाई; आर्टेमिस III (लक्ष्य 2026/27) — मानव चंद्र लैंडिंग।</li>
+                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />आर्टेमिस II ने चंद्र फ्लाईबाई में मानवयुक्त अंतरिक्षयान प्रणालियों का परीक्षण किया। NASA की योजना में आर्टेमिस III का पृथ्वी की कक्षा में परीक्षण 2027 में और आर्टेमिस IV की चंद्र लैंडिंग का लक्ष्य 2028 है।</li>
+                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />टाइमलाइन: आर्टेमिस I (2022) — मानव रहित परीक्षण उड़ान; आर्टेमिस II (अप्रैल 2026) — मानवयुक्त फ्लाईबाई; आर्टेमिस III (योजना 2027) — पृथ्वी की कक्षा में परीक्षण; आर्टेमिस IV (लक्ष्य 2028) — मानवयुक्त चंद्र लैंडिंग।</li>
                             </ul>
                         </div>
                     </div>
