@@ -1,6 +1,7 @@
 import { SITE_URL } from "@/lib/seo-metadata"
 
 const senderAddress = "cettest.education@gmail.com"
+const subject = "Confirm your CET TEST email updates"
 
 function gmailCredentials() {
   const clientId = process.env.CETTEST_GMAIL_CLIENT_ID
@@ -10,13 +11,48 @@ function gmailCredentials() {
   return clientId && clientSecret && refreshToken ? { clientId, clientSecret, refreshToken } : null
 }
 
+function gmailAppPassword() {
+  return process.env.CETTEST_GMAIL_APP_PASSWORD?.replace(/\s/g, "") || null
+}
+
 export function hasConfirmationMailer() {
-  return gmailCredentials() !== null
+  return Boolean(gmailCredentials() || gmailAppPassword())
 }
 
 export async function sendStudentEmailConfirmation(email: string, code: string) {
+  const text = [
+    "Use this code to confirm email updates in your CET TEST student settings.",
+    "",
+    code,
+    "",
+    `Open ${SITE_URL}/student/settings and enter the code. It expires after 24 hours.`,
+    "If you did not request email updates, you can ignore this message.",
+  ].join("\r\n")
+
   const credentials = gmailCredentials()
-  if (!credentials) throw new Error("Email confirmation is not configured")
+  if (!credentials) {
+    const appPassword = gmailAppPassword()
+    if (!appPassword) throw new Error("Email confirmation is not configured")
+
+    const { createTransport } = await import("nodemailer")
+    const smtp = createTransport({
+      host: "smtp.gmail.com",
+      port: 465,
+      secure: true,
+      auth: { user: senderAddress, pass: appPassword },
+      connectionTimeout: 8_000,
+      greetingTimeout: 8_000,
+      socketTimeout: 15_000,
+    })
+    const delivery = await smtp.sendMail({
+      from: { name: "CET TEST", address: senderAddress },
+      to: email,
+      subject,
+      text,
+    })
+    if (!delivery.accepted.length) throw new Error("Gmail could not send the confirmation")
+    return
+  }
 
   const tokenResponse = await fetch("https://oauth2.googleapis.com/token", {
     method: "POST",
@@ -37,17 +73,12 @@ export async function sendStudentEmailConfirmation(email: string, code: string) 
   const message = [
     `From: CET TEST <${senderAddress}>`,
     `To: ${email}`,
-    "Subject: Confirm your CET TEST email updates",
+    `Subject: ${subject}`,
     "MIME-Version: 1.0",
     "Content-Type: text/plain; charset=UTF-8",
     "Content-Transfer-Encoding: 8bit",
     "",
-    "Use this code to confirm email updates in your CET TEST student settings.",
-    "",
-    code,
-    "",
-    `Open ${SITE_URL}/student/settings and enter the code. It expires after 24 hours.`,
-    "If you did not request email updates, you can ignore this message.",
+    text,
   ].join("\r\n")
 
   const delivery = await fetch(`https://gmail.googleapis.com/gmail/v1/users/${senderAddress}/messages/send`, {
