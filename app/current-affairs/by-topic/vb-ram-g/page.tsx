@@ -22,8 +22,8 @@ const mcqs: MCQ[] = [
             { key: "d", en: "1, 2 and 3", hi: "1, 2 और 3" },
         ],
         correctKey: "c",
-        explanationEn: "Statement 1 is wrong — it guarantees exactly 125 days (not 150). Statement 2 is wrong — funding shifts to 60:40 (or 90:10 special states). Statement 3 is correct.",
-        explanationHi: "कथन 1 गलत — ठीक 125 दिन (150 नहीं)। कथन 2 गलत — 60:40 (विशेष राज्य 90:10)। कथन 3 सही है।",
+        explanationEn: "Statement 1 is wrong — it provides a statutory guarantee of 125 days (not 150) per eligible rural household. Statement 2 is wrong — funding shifts to 60:40 (or 90:10 special states). Statement 3 is correct.",
+        explanationHi: "कथन 1 गलत — प्रति पात्र ग्रामीण परिवार 125 दिन की वैधानिक गारंटी (150 नहीं)। कथन 2 गलत — 60:40 (विशेष राज्य 90:10)। कथन 3 सही है।",
     },
     {
         id: "vb-q2",
@@ -101,7 +101,7 @@ export default function VBRAMGPage() {
                             <ul className="space-y-2 text-sm">
                                 <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-orange-500 mt-0.5 shrink-0" />Central Government notified the Viksit Bharat–Guarantee for Rozgar and Ajeevika Mission (Gramin) Act, 2025, coming into force on July 1, 2026.</li>
                                 <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-orange-500 mt-0.5 shrink-0" />Formally repeals MGNREGA, 2005.</li>
-                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-orange-500 mt-0.5 shrink-0" />Shifts from open-ended demand-driven wage model to productivity-oriented asset creation aligned with Viksit Bharat @2047.</li>
+                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-orange-500 mt-0.5 shrink-0" />Retains the legal right to request employment while introducing state-wise normative funding allocations and greater emphasis on productive rural assets (Ministry of Rural Development, 13 March 2026).</li>
                             </ul>
                         </div>
                         <div className="bg-amber-50/60 rounded-xl p-5 border border-amber-100">
@@ -109,7 +109,7 @@ export default function VBRAMGPage() {
                             <ul className="space-y-2 text-sm">
                                 <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />केंद्र सरकार ने VB-G RAM G अधिनियम 2025 की अधिसूचना जारी की — 1 जुलाई 2026 से प्रभावी।</li>
                                 <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />MGNREGA 2005 को निरस्त करता है।</li>
-                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />ओपन-एंडेड मांग-संचालित मॉडल से उत्पादकता-उन्मुख परिसंपत्ति निर्माण की ओर।</li>
+                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />रोजगार मांगने का कानूनी अधिकार बरकरार है; राज्यवार मानक वित्तीय आवंटन और उत्पादक ग्रामीण परिसंपत्तियों पर अधिक जोर है (ग्रामीण विकास मंत्रालय, 13 मार्च 2026)।</li>
                             </ul>
                         </div>
                     </div>
@@ -155,7 +155,7 @@ export default function VBRAMGPage() {
                                     <tr className="border-t"><td className="p-2">Work limit</td><td className="p-2">100 days</td><td className="p-2 font-semibold text-green-700">125 days</td></tr>
                                     <tr className="border-t"><td className="p-2">Focus</td><td className="p-2">Subsistence wage</td><td className="p-2">Assets + climate resilience + livelihood</td></tr>
                                     <tr className="border-t"><td className="p-2">Agriculture pause</td><td className="p-2">None</td><td className="p-2 font-semibold text-green-700">Up to 60 days</td></tr>
-                                    <tr className="border-t"><td className="p-2">Funding</td><td className="p-2">100% central</td><td className="p-2">60:40 / 90:10 cost-sharing</td></tr>
+                                    <tr className="border-t"><td className="p-2">Funding</td><td className="p-2">Centre: unskilled wages; shared other costs</td><td className="p-2">60:40 / 90:10 cost-sharing</td></tr>
                                 </tbody>
                             </table>
                         </div>
