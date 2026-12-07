@@ -63,6 +63,7 @@ const studentLinks = [
   { href: "/student/mistakes", icon: NotebookPen, label: "Mistake Notebook" },
   { href: "/student/analytics", icon: BarChart3, label: "My Analytics" },
   { href: "/exam-alerts", icon: BellRing, label: "Exam Alerts" },
+  { href: "/student/settings", icon: Settings, label: "Settings" },
 ]
 
 export function Sidebar({ type, user }: SidebarProps) {
@@ -143,6 +144,8 @@ export function Sidebar({ type, user }: SidebarProps) {
             <Link
               key={link.href}
               href={link.href}
+              aria-current={isActive ? "page" : undefined}
+              aria-label={collapsed && !isMobile ? link.label : undefined}
               prefetch={false}
               onClick={() => isMobile && setMobileOpen(false)}
               className={cn(
@@ -189,7 +192,7 @@ export function Sidebar({ type, user }: SidebarProps) {
             className="h-8 w-auto"
           />
         </Link>
-        <Button variant="ghost" size="icon" onClick={() => setMobileOpen(true)} className="cursor-pointer">
+        <Button variant="ghost" size="icon" aria-label="Open navigation" aria-expanded={mobileOpen} onClick={() => setMobileOpen(true)} className="cursor-pointer">
           <Menu className="w-6 h-6" />
         </Button>
       </div>
@@ -207,7 +210,7 @@ export function Sidebar({ type, user }: SidebarProps) {
           mobileOpen ? "translate-x-0" : "-translate-x-full",
         )}
       >
-        <Button variant="ghost" size="icon" className="absolute top-4 right-4 cursor-pointer" onClick={() => setMobileOpen(false)}>
+        <Button variant="ghost" size="icon" aria-label="Close navigation" className="absolute top-4 right-4 cursor-pointer" onClick={() => setMobileOpen(false)}>
           <X className="w-5 h-5" />
         </Button>
         <SidebarContent isMobile={true} />
