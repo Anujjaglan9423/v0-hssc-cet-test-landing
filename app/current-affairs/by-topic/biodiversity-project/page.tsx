@@ -136,7 +136,7 @@ export default function BiodiversityProjectPage() {
                             <h3 className="text-xs font-semibold uppercase text-muted-foreground mb-3">English</h3>
                             <ul className="space-y-2 text-sm">
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Focus landscapes: Sathyamangalam (TN) — Mudumalai & Sathyamangalam Tiger Reserves; Garo Hills (Meghalaya) — Nokrek Biosphere Reserve, Balpakram NP, Siju WLS.</li>
-                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Gram Panchayat Development Plans (GDPPs): core strategy is to mainstream biodiversity into GDPPs.</li>
+                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Gram Panchayat Development Plans (GPDPs): core strategy is to mainstream biodiversity into GPDPs.</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />ABS: operationalizes Access and Benefit Sharing under Biological Diversity Act, 2002.</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Strategic Alignment: NBSAP 2024–2030, global 30×30 goal, Paris Agreement commitments.</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />CBD (1992 Rio) — Nagoya Protocol (2010) governs ABS; Cartagena Protocol (2000) covers biosafety.</li>
@@ -148,7 +148,7 @@ export default function BiodiversityProjectPage() {
                             <h3 className="text-xs font-semibold uppercase text-muted-foreground mb-3">हिन्दी</h3>
                             <ul className="space-y-2 text-sm">
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />फोकस परिदृश्य: सत्यमंगलम (तमिलनाडु) — मुदुमलाई और सत्यमंगलम टाइगर रिजर्व; गारो हिल्स (मेघालय) — नोकरेक, बालपक्रम, सिजू।</li>
-                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />ग्राम पंचायत विकास योजनाएं (GDPPs): जैव विविधता को GDPPs में मुख्यधारा में लाना।</li>
+                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />ग्राम पंचायत विकास योजनाएं (GPDPs): जैव विविधता को GPDPs में मुख्यधारा में लाना।</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />ABS: जैव विविधता अधिनियम, 2002 के तहत ABS को क्रियान्वित करना।</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />रणनीतिक समन्वय: NBSAP 2024–2030, 30×30 लक्ष्य, पेरिस समझौता।</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />CBD (1992 रियो) — नागोया प्रोटोकॉल (2010) ABS; कार्टाजेना प्रोटोकॉल (2000) जैव सुरक्षा।</li>
