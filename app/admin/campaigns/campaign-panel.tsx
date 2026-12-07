@@ -118,49 +118,52 @@ export function CampaignPanel({ campaigns, recipients, emailReady, whatsappTempl
     <>
       <Card className="p-5 sm:p-6">
         <form className="space-y-5" onSubmit={run}>
-          <fieldset disabled={busy || Boolean(active) || startUncertain} className="min-w-0 space-y-5">
-            <legend className="mb-3 text-xl font-semibold">New campaign</legend>
+          <h2 className="text-xl font-semibold">New campaign</h2>
+          <fieldset disabled={busy} className="min-w-0 space-y-3">
+            <legend className="font-medium">Channels</legend>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <label className="flex min-w-0 gap-3 rounded-lg border p-4">
-                <input type="checkbox" className="mt-1 size-4 shrink-0 accent-primary"
+                <input type="checkbox" aria-label="Email" aria-describedby="email-channel-status"
+                  className="mt-1 size-4 shrink-0 accent-primary"
                   checked={email} disabled={!emailReady || !recipients.email} onChange={(event) => setEmail(event.target.checked)} />
                 <span className="min-w-0">
                   <span className="flex items-center gap-2 font-medium"><Mail className="size-4" /> Email</span>
-                  <span className="mt-1 block text-sm text-muted-foreground">
-                    {recipients.email} confirmed recipients
-                    {!emailReady && " · Gmail setup required"}
+                  <span id="email-channel-status" className="mt-1 block text-sm text-muted-foreground">
+                    {recipients.email} confirmed {recipients.email === 1 ? "recipient" : "recipients"}
+                    {!emailReady && " · Finish Gmail setup to enable sending"}
                   </span>
                 </span>
               </label>
               <label className="flex min-w-0 gap-3 rounded-lg border p-4">
-                <input type="checkbox" className="mt-1 size-4 shrink-0 accent-primary"
+                <input type="checkbox" aria-label="WhatsApp" aria-describedby="whatsapp-channel-status"
+                  className="mt-1 size-4 shrink-0 accent-primary"
                   checked={whatsapp} disabled={!whatsappTemplate || !recipients.whatsapp}
                   onChange={(event) => setWhatsapp(event.target.checked)} />
                 <span className="min-w-0">
                   <span className="flex items-center gap-2 font-medium"><MessageCircle className="size-4" /> WhatsApp</span>
-                  <span className="mt-1 block text-sm text-muted-foreground">{recipients.whatsapp} opted-in recipients</span>
-                  <span className="mt-1 block break-words text-xs text-muted-foreground">
-                    {whatsappTemplate ? `Template ${whatsappTemplate}` : "Meta Business API and approved template required"}
+                  <span id="whatsapp-channel-status" className="mt-1 block text-sm text-muted-foreground">
+                    {recipients.whatsapp} opted-in {recipients.whatsapp === 1 ? "recipient" : "recipients"}
+                    <span className="mt-1 block break-words text-xs">
+                      {whatsappTemplate ? `Template ${whatsappTemplate}` : "Connect the Meta Business API and an approved template to enable sending"}
+                    </span>
                   </span>
                 </span>
               </label>
             </div>
-            {email && (
-              <div className="space-y-4">
-                <div className="space-y-2">
-                  <Label htmlFor="campaign-subject">Email subject</Label>
-                  <Input id="campaign-subject" value={subject} onChange={(event) => setSubject(event.target.value)}
-                    maxLength={140} required />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="campaign-message">Email message</Label>
-                  <Textarea id="campaign-message" value={body} onChange={(event) => setBody(event.target.value)}
-                    rows={7} maxLength={4000} required />
-                  <p className="text-xs text-muted-foreground">Includes the CET TEST logo and a link to manage email preferences.</p>
-                </div>
-              </div>
-            )}
           </fieldset>
+          <div className="space-y-4">
+            <div className="space-y-2">
+              <Label htmlFor="campaign-subject">Email subject</Label>
+              <Input id="campaign-subject" value={subject} onChange={(event) => setSubject(event.target.value)}
+                maxLength={140} required={email} />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="campaign-message">Email message</Label>
+              <Textarea id="campaign-message" value={body} onChange={(event) => setBody(event.target.value)}
+                rows={7} maxLength={4000} required={email} />
+              <p className="text-xs text-muted-foreground">Includes the CET TEST logo and a link to manage email preferences.</p>
+            </div>
+          </div>
           <div className="flex flex-wrap items-center gap-3">
             <Button type="submit" className="h-auto min-h-9 max-w-full whitespace-normal" disabled={busy || Boolean(active) || !selected.length || startUncertain}>
               {busy ? <Loader2 className="animate-spin" /> : <Send />}
