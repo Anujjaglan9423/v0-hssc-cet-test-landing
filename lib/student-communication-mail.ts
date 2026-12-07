@@ -1,7 +1,5 @@
-import { SITE_URL } from "@/lib/seo-metadata"
-
 const senderAddress = "cettest.education@gmail.com"
-const subject = "Confirm your CET TEST email updates"
+const subject = "Your CET TEST code"
 
 function gmailCredentials() {
   const clientId = process.env.CETTEST_GMAIL_CLIENT_ID
@@ -20,14 +18,7 @@ export function hasConfirmationMailer() {
 }
 
 export async function sendStudentEmailConfirmation(email: string, code: string) {
-  const text = [
-    "Use this code to confirm email updates in your CET TEST student settings.",
-    "",
-    code,
-    "",
-    `Open ${SITE_URL}/student/settings and enter the code. It expires after 24 hours.`,
-    "If you did not request email updates, you can ignore this message.",
-  ].join("\r\n")
+  const text = `${code}\r\n\r\nEnter this code in Student Settings within 24 hours.`
 
   const credentials = gmailCredentials()
   if (!credentials) {
