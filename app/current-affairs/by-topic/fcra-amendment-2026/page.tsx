@@ -111,14 +111,14 @@ export default function FCRAAmendment2026Page() {
                         <div className="bg-red-50/60 rounded-xl p-5 border border-red-100">
                             <h3 className="text-xs font-semibold uppercase text-red-700 mb-3">English</h3>
                             <ul className="space-y-2 text-sm">
-                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-red-500 mt-0.5 shrink-0" />The Foreign Contribution (Regulation) Amendment Bill, 2026 was introduced in the Lok Sabha in March 2026 to tighten the Central Government's oversight of foreign-funded NGOs.</li>
+                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-red-500 mt-0.5 shrink-0" />The Foreign Contribution (Regulation) Amendment Bill, 2026 was introduced in the Lok Sabha on 25 March 2026 to tighten the Central Government's oversight of foreign-funded NGOs.</li>
                                 <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-red-500 mt-0.5 shrink-0" />Core objective: bridge legal gaps in asset management, ensure strict time-bound utilization of foreign funds, and prevent misuse for anti-national or forced religious conversion activities.</li>
                             </ul>
                         </div>
                         <div className="bg-amber-50/60 rounded-xl p-5 border border-amber-100">
                             <h3 className="text-xs font-semibold uppercase text-amber-700 mb-3">हिन्दी</h3>
                             <ul className="space-y-2 text-sm">
-                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />विदेशी वित्त पोषित NGOs पर केंद्र सरकार की निगरानी को सख्त करने के लिए विदेशी अंशदान (विनियमन) संशोधन विधेयक, 2026 को मार्च 2026 में लोकसभा में पेश किया गया।</li>
+                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />विदेशी वित्त पोषित NGOs पर केंद्र सरकार की निगरानी को सख्त करने के लिए विदेशी अंशदान (विनियमन) संशोधन विधेयक, 2026 को 25 मार्च 2026 को लोकसभा में पेश किया गया।</li>
                                 <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />मुख्य उद्देश्य: संपत्ति प्रबंधन में कानूनी खामियों को दूर करना, विदेशी धन के सख्त समयबद्ध उपयोग को सुनिश्चित करना और राष्ट्र-विरोधी या जबरन धर्म परिवर्तन गतिविधियों के लिए विदेशी योगदान के दुरुपयोग को रोकना।</li>
                             </ul>
                         </div>
@@ -132,7 +132,7 @@ export default function FCRAAmendment2026Page() {
                             <h3 className="text-xs font-semibold uppercase text-muted-foreground mb-3">English</h3>
                             <ul className="space-y-2 text-sm">
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Creation of a "Designated Authority": Central Government appoints an authority to take provisional or permanent control of assets created from foreign funds if an NGO's FCRA registration is suspended, cancelled, surrendered, or not renewed.</li>
-                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Reduced Penalties: maximum imprisonment for contravening the Act is reduced from five years to one year.</li>
+                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Proposed penalty change: the Bill would reduce the maximum imprisonment under section 35 from five years to one year.</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Central Override on Investigations: any law enforcement agency (including State police) must seek prior approval of the Central Government before initiating any investigation into FCRA-related offences.</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Asset Freeze during Suspension: NGOs under suspension are prohibited from alienating, selling, or mortgaging any assets created from foreign funds without prior MHA approval.</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Asset Disposal: Authority can transfer permanently vested assets to government departments or dispose of them via sale, with proceeds credited to the Consolidated Fund of India.</li>
@@ -143,7 +143,7 @@ export default function FCRAAmendment2026Page() {
                             <h3 className="text-xs font-semibold uppercase text-muted-foreground mb-3">हिन्दी</h3>
                             <ul className="space-y-2 text-sm">
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />"नामित प्राधिकरण" का निर्माण: यदि किसी NGO का FCRA पंजीकरण निलंबित, रद्द, सरेंडर या नवीनीकृत नहीं किया जाता, तो केंद्र सरकार विदेशी धन से निर्मित संपत्तियों का अस्थायी या स्थायी नियंत्रण लेने के लिए एक नया प्राधिकरण नियुक्त करेगी।</li>
-                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />दंडात्मक प्रावधानों में कमी: अधिनियम के उल्लंघन के लिए अधिकतम कारावास पांच वर्ष से घटाकर एक वर्ष किया गया।</li>
+                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />प्रस्तावित दंड परिवर्तन: विधेयक में धारा 35 के तहत अधिकतम कारावास पांच वर्ष से घटाकर एक वर्ष करने का प्रस्ताव है।</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />जांच पर केंद्रीय नियंत्रण: किसी भी कानून प्रवर्तन एजेंसी (राज्य पुलिस सहित) को FCRA अपराधों की जांच शुरू करने से पहले केंद्र सरकार की पूर्व मंजूरी लेनी होगी।</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />निलंबन के दौरान संपत्ति फ्रीज: निलंबित NGOs को MHA की पूर्व स्वीकृति के बिना विदेशी धन से बनाई गई किसी भी संपत्ति को अलग करने, बेचने या गिरवी रखने की सख्त मनाही है।</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />संपत्ति का निपटान: प्राधिकरण स्थायी रूप से निहित संपत्तियों को सरकारी विभागों में स्थानांतरित कर सकता है या बिक्री के माध्यम से निपटान कर सकता है, जिसकी आय भारत की संचित निधि में जमा की जाएगी।</li>
