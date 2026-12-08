@@ -36,8 +36,8 @@ const mcqs: MCQ[] = [
             { key: "d", en: "Reciprocal Economic Liberalization Organization Support", hi: "Reciprocal Economic Liberalization Organization Support" },
         ],
         correctKey: "a",
-        explanationEn: "RELOS = Reciprocal Exchange of Logistics Agreement. India-Russia RELOS operationalized in January 2026; signed in Moscow Feb 2025.",
-        explanationHi: "RELOS = Reciprocal Exchange of Logistics Agreement। भारत-रूस RELOS जनवरी 2026 में लागू; फरवरी 2025 मॉस्को में हस्ताक्षर।",
+        explanationEn: "RELOS = Reciprocal Exchange of Logistics Agreement. India's Ministry of Defence records entry into force on 29 December 2025 and signing on 18 February 2025.",
+        explanationHi: "RELOS = Reciprocal Exchange of Logistics Agreement। भारतीय रक्षा मंत्रालय के अनुसार समझौता 29 दिसंबर 2025 से प्रभावी हुआ और 18 फरवरी 2025 को हस्ताक्षर हुए।",
     },
 ]
 
@@ -100,7 +100,7 @@ export default function RELOSPage() {
                             <h3 className="text-xs font-semibold uppercase text-red-700 mb-3">English</h3>
                             <ul className="space-y-2 text-sm">
                                 <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-red-500 mt-0.5 shrink-0" />Why in news: RELOS triggered social media speculation falsely claiming it allows stationing of 3,000 Russian troops on Indian soil. It is a routine logistical arrangement, not a military alliance.</li>
-                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-red-500 mt-0.5 shrink-0" />India–Russia RELOS officially operationalized in January 2026. Formally signed by both nations in Moscow in February 2025.</li>
+                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-red-500 mt-0.5 shrink-0" />According to India's Ministry of Defence annual report 2025–26, RELOS entered into force on 29 December 2025 after ratification; it was signed on 18 February 2025.</li>
                                 <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-red-500 mt-0.5 shrink-0" />A foundational, non-offensive military cooperation framework designed purely for administrative and technical assistance.</li>
                             </ul>
                         </div>
@@ -108,7 +108,7 @@ export default function RELOSPage() {
                             <h3 className="text-xs font-semibold uppercase text-amber-700 mb-3">हिन्दी</h3>
                             <ul className="space-y-2 text-sm">
                                 <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />चर्चा में: सोशल मीडिया पर भ्रामक दावे कि 3,000 रूसी सैनिक तैनात होंगे। वास्तव में यह नियमित लॉजिस्टिक व्यवस्था है, सैन्य गठबंधन नहीं।</li>
-                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />जनवरी 2026 में आधिकारिक रूप से लागू; फरवरी 2025 में मॉस्को में हस्ताक्षर।</li>
+                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />भारतीय रक्षा मंत्रालय की 2025–26 वार्षिक रिपोर्ट के अनुसार 29 दिसंबर 2025 से प्रभावी; 18 फरवरी 2025 को हस्ताक्षर।</li>
                                 <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />गैर-आक्रामक सैन्य सहयोग ढांचा — प्रशासनिक और तकनीकी सहायता।</li>
                             </ul>
                         </div>
