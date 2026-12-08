@@ -99,7 +99,7 @@ export default function ISPPage() {
                         <div className="bg-violet-50/60 rounded-xl p-5 border border-violet-100">
                             <h3 className="text-xs font-semibold uppercase text-violet-700 mb-3">English</h3>
                             <ul className="space-y-2 text-sm">
-                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-violet-500 mt-0.5 shrink-0" />MoSPI released the first trial edition of the ISP for 19 services sub-sectors for April 2026.</li>
+                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-violet-500 mt-0.5 shrink-0" />MoSPI began its monthly trial ISP in July 2026 with 19 broad formal services sub-sectors. The expanded September index, released on 30 November, covered 22.</li>
                                 <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-violet-500 mt-0.5 shrink-0" />Definition: India's first monthly index to measure the performance of only the formal services sector.</li>
                                 <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-violet-500 mt-0.5 shrink-0" />Designed to track short-term fluctuations in services output and provide timely information on economic activity.</li>
                                 <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-violet-500 mt-0.5 shrink-0" />Expected to become for the services sector what IIP is for the industrial sector.</li>
@@ -108,7 +108,7 @@ export default function ISPPage() {
                         <div className="bg-amber-50/60 rounded-xl p-5 border border-amber-100">
                             <h3 className="text-xs font-semibold uppercase text-amber-700 mb-3">हिन्दी</h3>
                             <ul className="space-y-2 text-sm">
-                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />MoSPI ने अप्रैल 2026 के लिए 19 सेवा उप-क्षेत्रों का पहला परीक्षण ISP जारी किया।</li>
+                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />MoSPI ने जुलाई 2026 में औपचारिक सेवाओं के 19 व्यापक उपक्षेत्रों के साथ मासिक परीक्षण ISP शुरू किया। 30 नवंबर को जारी सितंबर के विस्तारित सूचकांक में 22 उपक्षेत्र थे।</li>
                                 <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />परिभाषा: भारत का पहला मासिक सूचकांक जो केवल औपचारिक सेवा क्षेत्र को मापता है।</li>
                                 <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />अल्पकालिक उतार-चढ़ाव ट्रैक करने के लिए मासिक संकेतक।</li>
                                 <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />सेवा क्षेत्र के लिए वही भूमिका जो IIP उद्योग के लिए।</li>
@@ -126,7 +126,7 @@ export default function ISPPage() {
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Released by: Ministry of Statistics and Programme Implementation (MoSPI).</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Base Year: 2024-25.</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Frequency: Monthly.</li>
-                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />First trial indices for 2025-26 & April 2026 released 14 July 2026.</li>
+                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />The September release adds health and care, education, and public administration and defence to the initial coverage.</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Regular monthly trial indices released on the 29th day of the month (or next working day if holiday).</li>
                             </ul>
                         </div>
@@ -136,7 +136,7 @@ export default function ISPPage() {
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />जारीकर्ता: सांख्यिकी एवं कार्यक्रम कार्यान्वयन मंत्रालय (MoSPI)।</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />आधार वर्ष: 2024-25।</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />आवृत्ति: मासिक।</li>
-                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />2025-26 और अप्रैल 2026 के लिए पहले परीक्षण सूचकांक 14 जुलाई 2026 को जारी।</li>
+                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />सितंबर की विज्ञप्ति में शुरुआती कवरेज के साथ स्वास्थ्य व देखभाल, शिक्षा तथा लोक प्रशासन व रक्षा जोड़े गए।</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />नियमित मासिक परीक्षण सूचकांक महीने की 29 तारीख (या अगले कार्य दिवस) पर।</li>
                             </ul>
                         </div>

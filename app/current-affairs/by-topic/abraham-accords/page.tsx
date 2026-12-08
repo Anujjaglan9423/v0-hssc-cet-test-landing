@@ -49,9 +49,9 @@ const mcqs: MCQ[] = [
         ],
         correctKey: "a",
         explanationEn:
-            "Phase 1 (Sept 2020): Israel, UAE and Bahrain signed. Phase 2 (2020–2021): Morocco and Sudan joined. Egypt (1979), Jordan (1994) and Turkey (1949) have older bilateral treaties with Israel.",
+            "Phase 1 (Sept 2020): Israel, UAE and Bahrain signed. Phase 2 (2020–2021): Morocco and Sudan joined. Egypt (1979) and Jordan (1994) signed peace treaties with Israel; Turkey recognized Israel in 1949.",
         explanationHi:
-            "चरण 1 (सितंबर 2020): इजरायल, UAE, बहरीन। चरण 2 (2020-2021): मोरक्को और सूडान। मिस्र (1979), जॉर्डन (1994), तुर्की (1949) के पुराने द्विपक्षीय समझौते।",
+            "चरण 1 (सितंबर 2020): इजरायल, UAE, बहरीन। चरण 2 (2020-2021): मोरक्को और सूडान। मिस्र (1979) और जॉर्डन (1994) ने इजरायल से शांति संधियाँ कीं; तुर्की ने 1949 में इजरायल को मान्यता दी।",
     },
 ]
 
@@ -116,7 +116,7 @@ export default function AbrahamAccordsPage() {
                             <ul className="space-y-2 text-sm">
                                 <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-indigo-500 mt-0.5 shrink-0" />The US President called upon several Muslim-majority countries — Saudi Arabia, Qatar, Pakistan, Egypt, Turkey and Jordan — to join the Abraham Accords collectively.</li>
                                 <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-indigo-500 mt-0.5 shrink-0" />Core Objective: create a joint economic and security framework in West Asia to counter maritime threats and protect global trade routes.</li>
-                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-indigo-500 mt-0.5 shrink-0" />Historical context: Turkey (1949), Egypt (1979) and Jordan (1994) already hold older bilateral peace treaties with Israel.</li>
+                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-indigo-500 mt-0.5 shrink-0" />Historical context: Egypt signed a peace treaty with Israel in 1979 and Jordan in 1994; Turkey recognized Israel in March 1949. <a className="underline" href="https://embassies.gov.il/istanbul/en/the-consulate/bilateral-relations">Diplomatic history</a>.</li>
                             </ul>
                         </div>
                         <div className="bg-amber-50/60 rounded-xl p-5 border border-amber-100">
@@ -124,7 +124,7 @@ export default function AbrahamAccordsPage() {
                             <ul className="space-y-2 text-sm">
                                 <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />अमेरिकी राष्ट्रपति ने सऊदी अरब, कतर, पाकिस्तान, मिस्र, तुर्की और जॉर्डन सहित मुस्लिम बहुसंख्यक देशों से सामूहिक रूप से अब्राहम अकॉर्ड्स में शामिल होने का आह्वान किया।</li>
                                 <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />मुख्य उद्देश्य: पश्चिम एशिया में संयुक्त आर्थिक और सुरक्षा ढांचा तैयार करना।</li>
-                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />ऐतिहासिक संदर्भ: तुर्की (1949), मिस्र (1979), जॉर्डन (1994) के इजरायल के साथ पुराने द्विपक्षीय समझौते।</li>
+                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />ऐतिहासिक संदर्भ: मिस्र ने 1979 और जॉर्डन ने 1994 में इजरायल से शांति संधि की; तुर्की ने मार्च 1949 में इजरायल को मान्यता दी।</li>
                             </ul>
                         </div>
                     </div>

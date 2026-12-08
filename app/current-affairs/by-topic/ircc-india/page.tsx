@@ -108,7 +108,7 @@ export default function IRCCIndiaPage() {
                             <h3 className="text-xs font-semibold uppercase text-lime-700 mb-3">English</h3>
                             <ul className="space-y-2 text-sm">
                                 <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-lime-500 mt-0.5 shrink-0" />India has emerged as the global leader in issuing Internationally Recognised Certificates of Compliance (IRCCs) under the Nagoya Protocol on Access and Benefit Sharing (ABS).</li>
-                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-lime-500 mt-0.5 shrink-0" />India has issued 3,561 IRCCs out of 6,288 globally — 56.63% of the world total.</li>
+                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-lime-500 mt-0.5 shrink-0" />The Ministry of Environment reported on 31 March 2026 that India accounted for 3,561 of 6,311 certificates worldwide (about 56.43%). This is a dated snapshot.</li>
                                 <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-lime-500 mt-0.5 shrink-0" />Core Objective: prevent biopiracy and guarantee fair and equitable sharing of benefits (ABS) arising from commercial use of indigenous genetic resources.</li>
                                 <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-lime-500 mt-0.5 shrink-0" />Institutional success reflects effective implementation of the Biological Diversity Act, 2002 through the National Biodiversity Authority (est. 2003).</li>
                             </ul>
@@ -117,7 +117,7 @@ export default function IRCCIndiaPage() {
                             <h3 className="text-xs font-semibold uppercase text-amber-700 mb-3">हिन्दी</h3>
                             <ul className="space-y-2 text-sm">
                                 <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />भारत ABS पर नागोया प्रोटोकॉल के तहत IRCC जारी करने में वैश्विक नेतृत्वकर्ता के रूप में उभरा है।</li>
-                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />भारत ने दुनिया भर के 6,288 में से 3,561 IRCC जारी किए — वैश्विक कुल का 56.63%।</li>
+                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />पर्यावरण मंत्रालय की 31 मार्च 2026 की रिपोर्ट के अनुसार विश्व के 6,311 प्रमाणपत्रों में भारत के 3,561 (लगभग 56.43%) थे। यह उस तारीख का आँकड़ा है।</li>
                                 <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />मुख्य उद्देश्य: बायोपायरेसी को रोकना और स्वदेशी आनुवंशिक संसाधनों के व्यावसायिक उपयोग से उत्पन्न लाभों का उचित और समान बंटवारा सुनिश्चित करना।</li>
                                 <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />संस्थागत सफलता जैविक विविधता अधिनियम, 2002 के प्रभावी कार्यान्वयन को दर्शाती है, जिसे राष्ट्रीय जैव विविधता प्राधिकरण (2003) के माध्यम से लागू किया गया।</li>
                             </ul>
@@ -136,7 +136,7 @@ export default function IRCCIndiaPage() {
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />CBD: landmark treaty from the 1992 Rio Earth Summit — primary global framework for conserving and sustainably using biological resources.</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Nagoya Protocol (2010): governs ABS of genetic resources.</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Cartagena Protocol (2000): biosafety — safe handling and transport of Living Modified Organisms (LMOs).</li>
-                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Top contributors after India: France (964), Spain (320), Argentina (257), Panama (156), Kenya (144).</li>
+                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Other leading issuers in the 31 March 2026 report: France (964), Spain (320), Argentina (257), Panama (156), Kenya (144).</li>
                             </ul>
                         </div>
                         <div className="bg-card rounded-xl border p-5">
@@ -147,7 +147,7 @@ export default function IRCCIndiaPage() {
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />CBD: 1992 के रियो पृथ्वी सम्मेलन से उत्पन्न ऐतिहासिक अंतरराष्ट्रीय संधि।</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />नागोया प्रोटोकॉल (2010): आनुवंशिक संसाधनों के ABS को नियंत्रित करता है।</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />कार्टाजेना प्रोटोकॉल (2000): जैव सुरक्षा — LMOs की सुरक्षित हैंडलिंग और परिवहन।</li>
-                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />भारत के बाद शीर्ष योगदानकर्ता: फ्रांस (964), स्पेन (320), अर्जेंटीना (257), पनामा (156), केन्या (144)।</li>
+                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />31 मार्च 2026 की रिपोर्ट में भारत के बाद प्रमुख जारीकर्ता: फ्रांस (964), स्पेन (320), अर्जेंटीना (257), पनामा (156), केन्या (144)।</li>
                             </ul>
                         </div>
                     </div>

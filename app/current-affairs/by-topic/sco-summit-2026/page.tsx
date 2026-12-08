@@ -38,9 +38,9 @@ const mcqs: MCQ[] = [
     {
         id: "sco-q1",
         questionEn:
-            "Regarding the 26th SCO Summit held in 2026, which of the following statements is/are correct? 1. It was hosted by Kazakhstan and marked the inaugural 'SCO Plus' meeting. 2. Bishkek was designated as the SCO Tourism and Cultural Capital for 2026–2027.",
+            "Regarding the 26th SCO Summit held in 2026, which of the following statements is/are correct? 1. Kazakhstan hosted the 2026 summit. 2. Bishkek was designated as the SCO Tourism and Cultural Capital for 2026–2027.",
         questionHi:
-            "2026 में आयोजित 26वें SCO शिखर सम्मेलन के संदर्भ में, निम्नलिखित में से कौन-सा/से कथन सही है/हैं? 1. इसकी मेजबानी कजाकिस्तान ने की और इसी दौरान पहली 'SCO Plus' बैठक आयोजित की गई। 2. बिश्केक को 2026–2027 के लिए SCO पर्यटन और सांस्कृतिक राजधानी घोषित किया गया था।",
+            "2026 में आयोजित 26वें SCO शिखर सम्मेलन के संदर्भ में, निम्नलिखित में से कौन-सा/से कथन सही है/हैं? 1. 2026 के शिखर सम्मेलन की मेजबानी कजाकिस्तान ने की। 2. बिश्केक को 2026–2027 के लिए SCO पर्यटन और सांस्कृतिक राजधानी घोषित किया गया था।",
         options: [
             { key: "a", en: "1 only", hi: "केवल 1" },
             { key: "b", en: "2 only", hi: "केवल 2" },
@@ -49,9 +49,9 @@ const mcqs: MCQ[] = [
         ],
         correctKey: "d",
         explanationEn:
-            "Kyrgyzstan hosted the summit and launched the 'SCO Plus' format. Lahore (not Bishkek) was designated as the Tourism and Cultural Capital for 2026–2027. Hence neither statement is correct.",
+            "Kyrgyzstan hosted the summit in Bishkek. Lahore was the designated tourism and cultural capital for 2026–2027. Astana, Kazakhstan, hosted a separate SCO Plus meeting in 2024.",
         explanationHi:
-            "किर्गिस्तान ने शिखर सम्मेलन की मेजबानी की और 'SCO Plus' प्रारूप की शुरुआत की। लाहौर (बिश्केक नहीं) को 2026–2027 के लिए पर्यटन और सांस्कृतिक राजधानी घोषित किया गया। अतः दोनों कथन सही नहीं हैं।",
+            "किर्गिस्तान ने बिश्केक में शिखर सम्मेलन की मेजबानी की। लाहौर को 2026–2027 के लिए पर्यटन और सांस्कृतिक राजधानी घोषित किया गया। कजाकिस्तान के अस्ताना में 2024 में एक अलग SCO Plus बैठक हुई थी।",
     },
     {
         id: "sco-q2",
@@ -244,8 +244,8 @@ export default function ScoSummit2026Page() {
                                 </li>
                                 <li className="flex items-start gap-2">
                                     <ChevronRight className="w-4 h-4 text-emerald-500 mt-0.5 shrink-0" />
-                                    The inaugural “SCO Plus” meeting was also held in Bishkek, alongside
-                                    the 26th CHS meeting.
+                                    Bishkek also hosted an “SCO Plus” meeting alongside the summit. The SCO Secretariat
+                                    records an earlier meeting in this format at Astana in 2024.
                                 </li>
                             </ul>
                         </div>
@@ -288,8 +288,8 @@ export default function ScoSummit2026Page() {
                                 </li>
                                 <li className="flex items-start gap-2">
                                     <ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />
-                                    “SCO Plus” की पहली बैठक भी 26वीं CHS बैठक के साथ बिश्केक में आयोजित
-                                    की गई।
+                                    शिखर सम्मेलन के साथ बिश्केक में “SCO Plus” बैठक भी हुई। SCO सचिवालय के अनुसार
+                                    इस प्रारूप की एक बैठक 2024 में अस्ताना में भी हुई थी।
                                 </li>
                             </ul>
                         </div>

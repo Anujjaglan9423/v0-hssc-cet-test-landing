@@ -108,14 +108,14 @@ export default function IndiaNDC2035Page() {
                         <div className="bg-emerald-50/60 rounded-xl p-5 border border-emerald-100">
                             <h3 className="text-xs font-semibold uppercase text-emerald-700 mb-3">English</h3>
                             <ul className="space-y-2 text-sm">
-                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-emerald-500 mt-0.5 shrink-0" />India released its updated Nationally Determined Contributions (NDCs) under the UNFCCC, covering 2031–2035 and aligned with the Paris Agreement.</li>
+                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-emerald-500 mt-0.5 shrink-0" />India submitted its updated Nationally Determined Contributions (NDCs) to the UNFCCC on 24 April 2026, covering 2031–2035 under the Paris Agreement.</li>
                                 <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-emerald-500 mt-0.5 shrink-0" />Aligned with Viksit Bharat @2047 and Net-Zero by 2070.</li>
                             </ul>
                         </div>
                         <div className="bg-amber-50/60 rounded-xl p-5 border border-amber-100">
                             <h3 className="text-xs font-semibold uppercase text-amber-700 mb-3">हिन्दी</h3>
                             <ul className="space-y-2 text-sm">
-                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />भारत ने UNFCCC के तहत संशोधित NDC जारी किए, 2031–2035 अवधि, पेरिस समझौते के अनुरूप।</li>
+                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />भारत ने 24 अप्रैल 2026 को UNFCCC में पेरिस समझौते के तहत 2031–2035 अवधि के संशोधित NDC प्रस्तुत किए।</li>
                                 <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />विकसित भारत @2047 और 2070 तक Net-Zero के अनुरूप।</li>
                             </ul>
                         </div>
@@ -129,8 +129,8 @@ export default function IndiaNDC2035Page() {
                             <h3 className="text-xs font-semibold uppercase text-muted-foreground mb-3">English</h3>
                             <ul className="space-y-2 text-sm">
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Emissions Intensity: 47% reduction by 2035 from 2005 baseline.</li>
-                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Non-Fossil Fuel Power: 60% of cumulative electric power installed capacity by 2035 from non-fossil sources.</li>
-                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Carbon Sink: 3.5–4.0 billion tonnes CO2 eq through forest and tree cover by 2035.</li>
+                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Non-Fossil Fuel Power: about 60% of installed electric power capacity by 2035, supported by technology transfer and low-cost international finance.</li>
+                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Carbon Sink: 3.5–4.0 billion tonnes CO2 equivalent through forest and tree cover by 2035, relative to 2005.</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Whole-of-Society Strategy: integrates with National Green Hydrogen Mission, PM Surya Ghar, PLI schemes, and LiFE.</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />UNFCCC: from 1992 Rio Earth Summit; in force 1994; 198 signatories. First COP — Berlin 1995.</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Paris Agreement (2015, COP21): limit global warming to well below 2°C, preferably 1.5°C, vs pre-industrial levels.</li>
@@ -140,8 +140,8 @@ export default function IndiaNDC2035Page() {
                             <h3 className="text-xs font-semibold uppercase text-muted-foreground mb-3">हिन्दी</h3>
                             <ul className="space-y-2 text-sm">
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />उत्सर्जन तीव्रता: 2005 आधार पर 2035 तक 47% कमी।</li>
-                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />गैर-जीवाश्म ईंधन विद्युत: 2035 तक कुल स्थापित क्षमता का 60%।</li>
-                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />कार्बन सिंक: 2035 तक वन एवं वृक्ष आवरण से 3.5–4.0 बिलियन टन CO2 समतुल्य।</li>
+                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />गैर-जीवाश्म विद्युत: प्रौद्योगिकी हस्तांतरण और कम लागत वाले अंतरराष्ट्रीय वित्त की सहायता से 2035 तक कुल स्थापित विद्युत क्षमता का लगभग 60%।</li>
+                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />कार्बन सिंक: 2005 के आधार वर्ष की तुलना में 2035 तक वन एवं वृक्ष आवरण से 3.5–4.0 बिलियन टन CO2 समतुल्य।</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />समग्र समाज रणनीति: नेशनल ग्रीन हाइड्रोजन मिशन, PM सूर्य घर, PLI, LiFE के साथ एकीकरण।</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />UNFCCC: 1992 रियो; 1994 प्रभावी; 198 हस्ताक्षरकर्ता। पहली COP — बर्लिन 1995।</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />पेरिस समझौता (2015, COP21): तापमान वृद्धि 2°C से नीचे, अधिमानतः 1.5°C तक।</li>

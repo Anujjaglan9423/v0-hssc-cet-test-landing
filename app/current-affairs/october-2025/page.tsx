@@ -148,67 +148,107 @@ export default function OctoberCurrentAffairsPage() {
             }
         },
         {
-            id: "rbi-mpc-oct",
-            title: "RBI MPC Review October 2025: Repo Rate at 6.25%",
-            titleHi: "RBI MPC समीक्षा अक्टूबर 2025: रेपो रेट 6.25% पर",
-            category: "economy",
-            summary: "MPC maintained Repo Rate at 6.25%, shifted to 'Neutral' stance, raised GDP forecast to 7.2%, and introduced Unified Lending Interface (ULI) nationwide.",
-            summaryHi: "MPC ने रेपो रेट 6.25% पर रखा, 'तटस्थ' रुख अपनाया, GDP पूर्वानुमान बढ़ाकर 7.2% किया, और देश भर में यूनिफाइड लेंडिंग इंटरफेस (ULI) शुरू किया।",
-            detailedAnalysis: "Governor announced that the MPC decided to maintain the Repo Rate at 6.25% for the second consecutive quarter, adopting a 'Neutral' stance, shifting away from 'Withdrawal of Accommodation.' This move was prompted by the Consumer Price Index (CPI) inflation settling within the 4% (+/- 2%) target range, specifically at 4.2% in September 2025. However, the RBI raised the GDP growth forecast for FY26 to 7.2%, citing robust rural demand and a revival in private capital expenditure (CapEx). A major technical announcement was the introduction of the 'Unified Lending Interface' (ULI) nationwide. Similar to UPI, ULI aims to digitize the appraisal process for small and marginal farmers and MSMEs by integrating data from various state governments, credit bureaus, and satellite agencies. Additionally, the RBI enhanced the limit for 'UPI Lite' transactions from ₹500 to ₹1,000 to further reduce the load on the core banking system for small-value payments.",
-            detailedAnalysisHi: "गवर्नर ने घोषणा की कि MPC ने लगातार दूसरी तिमाही के लिए रेपो रेट को 6.25% पर बनाए रखने का निर्णय लिया है, 'तटस्थ' रुख अपनाते हुए, 'आवास की वापसी' से हटकर। यह कदम उपभोक्ता मूल्य सूचकांक (CPI) मुद्रास्फीति के 4% (+/- 2%) लक्ष्य सीमा के भीतर रहने, विशेष रूप से सितंबर 2025 में 4.2% पर रहने के कारण उठाया गया था। हालांकि, RBI ने मजबूत ग्रामीण मांग और निजी पूंजीगत व्यय (CapEx) में पुनरुद्धार का हवाला देते हुए वित्त वर्ष 26 के लिए GDP विकास अनुमान को बढ़ाकर 7.2% कर दिया। एक प्रमुख तकनीकी घोषणा देश भर में 'यूनिफाइड लेंडिंग इंटरफेस' (ULI) की शुरुआत थी। UPI के समान, ULI का उद्देश्य विभिन्न राज्य सरकारों, क्रेडिट ब्यूरो और उपग्रह एजेंसियों के डेटा को एकीकृत करके छोटे और सीमांत किसानों और MSMEs के लिए मूल्यांकन प्रक्रिया को डिजिटल बनाना है। इसके अतिरिक्त, RBI ने छोटे मूल्य के भुगतानों के लिए कोर बैंकिंग प्रणाली पर भार को कम करने के लिए 'UPI लाइट' लेनदेन की सीमा ₹500 से बढ़ाकर ₹1,000 कर दी।",
-            impact: [
-                "Stable interest rates provide relief to home loan borrowers",
-                "ULI will revolutionize rural credit access, reducing dependency on informal moneylenders",
-                "Shift to 'Neutral' stance signals potential rate cuts in early 2026 if global conditions remain stable"
+            "id": "rbi-mpc-oct",
+            "title": "RBI MPC Review October 2025: Repo Rate at 5.50%",
+            "titleHi": "RBI MPC समीक्षा अक्टूबर 2025: रेपो दर 5.50%",
+            "category": "economy",
+            "summary": "On 1 October 2025 the MPC kept the repo rate at 5.50% and retained its neutral stance. The FY 2025–26 real GDP growth projection was 6.8%.",
+            "summaryHi": "1 अक्टूबर 2025 को MPC ने रेपो दर 5.50% और तटस्थ रुख बरकरार रखा। वित्त वर्ष 2025–26 के वास्तविक GDP वृद्धि का अनुमान 6.8% था।",
+            "detailedAnalysis": "The MPC met from 29 September to 1 October 2025. The repo rate was unchanged; the standing deposit facility rate was 5.25%, while the marginal standing facility and Bank Rate were 5.75%. A neutral stance allows policy decisions to respond to incoming economic data. A GDP forecast is a projection, not the final measured growth rate. Source: RBI monetary policy resolution, 1 October 2025.",
+            "detailedAnalysisHi": "MPC की बैठक 29 सितंबर से 1 अक्टूबर 2025 तक हुई। रेपो दर अपरिवर्तित रही; स्थायी जमा सुविधा (SDF) की दर 5.25% तथा सीमांत स्थायी सुविधा (MSF) और बैंक दर 5.75% रही। तटस्थ रुख में आगामी आर्थिक आँकड़ों के अनुसार निर्णय लिया जा सकता है। GDP पूर्वानुमान वास्तविक अंतिम वृद्धि दर नहीं है। स्रोत: RBI मौद्रिक नीति संकल्प, 1 अक्टूबर 2025।",
+            "impact": [
+                "Repo-linked borrowing rates may respond to policy decisions.",
+                "SDF and MSF help form the monetary policy corridor.",
+                "Forecasts must be identified by their release date."
             ],
-            impactHi: [
-                "स्थिर ब्याज दरें होम लोन उधारकर्ताओं को राहत प्रदान करती हैं",
-                "ULI ग्रामीण ऋण पहुंच में क्रांति लाएगा, अनौपचारिक साहूकारों पर निर्भरता कम करेगा",
-                "'तटस्थ' रुख में बदलाव वैश्विक परिस्थितियों के स्थिर रहने पर 2026 की शुरुआत में दरों में कटौती का संकेत देता है"
+            "impactHi": [
+                "रेपो से जुड़े ऋण की ब्याज दरें नीतिगत निर्णयों से प्रभावित हो सकती हैं।",
+                "SDF और MSF मौद्रिक नीति गलियारे के अंग हैं।",
+                "पूर्वानुमान के साथ प्रकाशन की तारीख याद रखें।"
             ],
-            staticGk: [
-                { fact: "MPC Composition", description: "6 members (3 from RBI, 3 nominated by Govt); headed by RBI Governor", factHi: "MPC संरचना", descriptionHi: "6 सदस्य (3 RBI से, 3 सरकार द्वारा नामित); RBI गवर्नर की अध्यक्षता" },
-                { fact: "Legal Basis", description: "Section 45ZB of RBI Act, 1934", factHi: "कानूनी आधार", descriptionHi: "RBI अधिनियम, 1934 की धारा 45ZB" },
-                { fact: "ULI", description: "Unified Lending Interface - digitizes loan appraisal for farmers and MSMEs", factHi: "ULI", descriptionHi: "यूनिफाइड लेंडिंग इंटरफेस - किसानों और MSMEs के लिए ऋण मूल्यांकन को डिजिटल करता है" },
-                { fact: "UPI Lite Limit", description: "Enhanced from ₹500 to ₹1,000", factHi: "UPI लाइट सीमा", descriptionHi: "₹500 से बढ़ाकर ₹1,000 किया गया" }
+            "staticGk": [
+                {
+                    "fact": "MPC",
+                    "description": "Six members; RBI Governor chairs the committee.",
+                    "factHi": "MPC",
+                    "descriptionHi": "छह सदस्य; RBI गवर्नर अध्यक्ष होते हैं।"
+                },
+                {
+                    "fact": "Legal basis",
+                    "description": "Section 45ZB, RBI Act 1934.",
+                    "factHi": "कानूनी आधार",
+                    "descriptionHi": "RBI अधिनियम 1934 की धारा 45ZB।"
+                },
+                {
+                    "fact": "Repo rate",
+                    "description": "5.50% on 1 October 2025.",
+                    "factHi": "रेपो दर",
+                    "descriptionHi": "1 अक्टूबर 2025 को 5.50%।"
+                },
+                {
+                    "fact": "FY26 projection",
+                    "description": "6.8% real GDP growth as projected in October 2025.",
+                    "factHi": "वित्त वर्ष 2025–26",
+                    "descriptionHi": "अक्टूबर 2025 में वास्तविक GDP वृद्धि का अनुमान 6.8%।"
+                }
             ],
-            examSignificance: {
-                prelims: "Repo rate, ULI features, UPI Lite limit, GDP forecast",
-                mains: "GS Paper III - Monetary policy, digital lending, financial inclusion",
-                prelimsHi: "रेपो रेट, ULI विशेषताएं, UPI लाइट सीमा, GDP पूर्वानुमान",
-                mainsHi: "जीएस पेपर III - मौद्रिक नीति, डिजिटल ऋण, वित्तीय समावेशन"
+            "examSignificance": {
+                "prelims": "Repo, SDF, MSF and dated GDP projection.",
+                "mains": "Monetary transmission and inflation management.",
+                "prelimsHi": "रेपो, SDF, MSF और तिथि सहित GDP अनुमान।",
+                "mainsHi": "मौद्रिक नीति का प्रसारण और मुद्रास्फीति प्रबंधन।"
             }
         },
         {
-            id: "nobel-prizes-2025",
-            title: "Nobel Prizes 2025: Breakthroughs in AI, Quantum Biology & mRNA",
-            titleHi: "नोबेल पुरस्कार 2025: AI, क्वांटम बायोलॉजी और mRNA में सफलताएँ",
-            category: "science",
-            summary: "2025 Nobel Prizes awarded for Epigenetic Rejuvenation Therapy (Medicine), Topological Quantum Fluids at Room Temperature (Physics), AI-driven Protein Synthesis (Chemistry), and AI Autonomy regulation (Peace).",
-            summaryHi: "2025 के नोबेल पुरस्कार एपिजेनेटिक कायाकल्प थेरेपी (चिकित्सा), कमरे के तापमान पर टोपोलॉजिकल क्वांटम फ्लुइड्स (भौतिकी), AI-संचालित प्रोटीन संश्लेषण (रसायन), और AI स्वायत्तता विनियमन (शांति) के लिए प्रदान किए गए।",
-            detailedAnalysis: "The Nobel Assembly announced the winners for 2025 during the first week of October. Medicine was awarded to Dr. Elena Rossi and Dr. Samuel Chen for their work on 'Epigenetic Rejuvenation Therapy,' which successfully reversed cellular aging markers in clinical trials, offering hope for treating age-related neurodegenerative diseases. Physics was awarded to a trio of scientists (Dr. Aris Thorne, Dr. Linda Wu, and Dr. Hiroshi Sato) for the discovery of 'Topological Quantum Fluids' at room temperature, a milestone that paves the way for stable, non-cryogenic quantum computers. Chemistry was awarded for the development of 'AI-driven Protein Synthesis,' where researchers used advanced neural networks to design entirely new enzymes that can decompose microplastics in ocean water within 48 hours. The Peace Prize was awarded to the 'International Campaign to Regulate AI Autonomy (ICRAA)' for their tireless efforts to draft the first global treaty banning Lethal Autonomous Weapons Systems (LAWS).",
-            detailedAnalysisHi: "नोबेल असेंबली ने अक्टूबर के पहले सप्ताह के दौरान 2025 के विजेताओं की घोषणा की। चिकित्सा डॉ. एलेना रॉसी और डॉ. सैमुअल चेन को 'एपिजेनेटिक कायाकल्प थेरेपी' पर उनके काम के लिए दिया गया, जिसने नैदानिक परीक्षणों में सेलुलर उम्र बढ़ने के संकेतों को सफलतापूर्वक उलट दिया। भौतिकी तीन वैज्ञानिकों को कमरे के तापमान पर 'टोपोलॉजिकल क्वांटम फ्लुइड्स' की खोज के लिए दी गई। रसायन विज्ञान 'AI-संचालित प्रोटीन संश्लेषण' के विकास के लिए दिया गया, जहाँ शोधकर्ताओं ने पूरी तरह से नए एंजाइमों को डिजाइन करने के लिए उन्नत तंत्रिका नेटवर्क का उपयोग किया जो 48 घंटों के भीतर समुद्र के पानी में माइक्रोप्लास्टिक्स को विघटित कर सकते हैं। शांति पुरस्कार 'इंटरनेशनल कैंपेन टू रेगुलेट AI ऑटोनॉमी (ICRAA)' को घातक स्वायत्त हथियार प्रणालियों पर प्रतिबंध लगाने वाली पहली वैश्विक संधि का मसौदा तैयार करने के उनके अथक प्रयासों के लिए दिया गया।",
-            impact: [
-                "Chemistry Prize discovery could solve global plastic crisis, creating multi-billion dollar waste-management industry",
-                "Peace Prize puts pressure on major powers (US, China, Russia) to sign treaty on autonomous weapons",
-                "2025 marks year where AI and quantum technologies moved from theoretical physics to Nobel-winning practical applications"
+            "id": "nobel-prizes-2025",
+            "title": "Nobel Prizes 2025: Laureates and discoveries",
+            "titleHi": "नोबेल पुरस्कार 2025: विजेता और खोजें",
+            "category": "science",
+            "summary": "The 2025 awards recognised immune regulation, quantum effects in electrical circuits, porous molecular materials, literature and democratic rights, alongside the economics prize for innovation-led growth.",
+            "summaryHi": "2025 के पुरस्कार प्रतिरक्षा नियंत्रण, विद्युत परिपथों में क्वांटम प्रभाव, छिद्रयुक्त आणविक पदार्थ, साहित्य और लोकतांत्रिक अधिकारों के लिए दिए गए। अर्थशास्त्र पुरस्कार नवाचार आधारित वृद्धि पर था।",
+            "detailedAnalysis": "Physics: John Clarke, Michel H. Devoret and John M. Martinis studied quantum tunnelling and discrete energy levels in electrical circuits. Chemistry: Susumu Kitagawa, Richard Robson and Omar M. Yaghi developed metal-organic frameworks (MOFs). Medicine: Mary E. Brunkow, Fred Ramsdell and Shimon Sakaguchi investigated peripheral immune tolerance. Literature: László Krasznahorkai. Peace: Maria Corina Machado, for her work for democracy in Venezuela. Economic sciences: Joel Mokyr, Philippe Aghion and Peter Howitt, for explaining innovation and long-run economic growth. Source: Nobel Prize official 2025 laureate list.",
+            "detailedAnalysisHi": "भौतिकी: जॉन क्लार्क, मिशेल एच. डेवोरेट और जॉन एम. मार्टिनिस ने विद्युत परिपथों में क्वांटम टनलिंग और ऊर्जा के विविक्त स्तरों का अध्ययन किया। रसायन: सुसुमु कितागावा, रिचर्ड रॉबसन और उमर एम. यागी ने धातु-कार्बनिक ढाँचे (MOF) विकसित किए। चिकित्सा: मैरी ई. ब्रंको, फ्रेड रैम्सडेल और शिमोन साकागुची ने परिधीय प्रतिरक्षा सहिष्णुता पर शोध किया। साहित्य: लास्लो क्रास्नाहोरकाई। शांति: वेनेजुएला में लोकतंत्र के लिए कार्य करने वाली मारिया कोरिना मचाडो। अर्थशास्त्र: जोएल मोकिर, फिलिप अघियों और पीटर हॉविट, नवाचार और दीर्घकालीन आर्थिक वृद्धि की व्याख्या के लिए। स्रोत: नोबेल पुरस्कार की आधिकारिक 2025 विजेता सूची।",
+            "impact": [
+                "MOFs contain pores that can be designed for selective adsorption and separation.",
+                "Regulatory T cells help prevent immune attacks on the body's own tissues.",
+                "Quantum circuit research helps explain the behaviour of engineered quantum systems."
             ],
-            impactHi: [
-                "रसायन पुरस्कार की खोज वैश्विक प्लास्टिक संकट को हल कर सकती है, जिससे बहु-अरब डॉलर का अपशिष्ट प्रबंधन उद्योग तैयार हो सकता है",
-                "शांति पुरस्कार प्रमुख शक्तियों (US, चीन, रूस) पर स्वायत्त हथियारों पर संधि पर हस्ताक्षर करने के लिए दबाव डालता है",
-                "2025 वह वर्ष है जहाँ AI और क्वांटम प्रौद्योगिकियाँ सैद्धांतिक भौतिकी से नोबेल-विजेता व्यावहारिक अनुप्रयोगों में स्थानांतरित हुईं"
+            "impactHi": [
+                "MOF के छिद्रों को चयनात्मक अधिशोषण और पृथक्करण के लिए डिजाइन किया जा सकता है।",
+                "नियामक T कोशिकाएँ शरीर के अपने ऊतकों पर प्रतिरक्षा हमले को रोकने में सहायता करती हैं।",
+                "क्वांटम परिपथों का शोध कृत्रिम क्वांटम प्रणालियों के व्यवहार को समझने में सहायक है।"
             ],
-            staticGk: [
-                { fact: "Nobel Prize Establishment", description: "Established by Alfred Nobel's will in 1895; first awarded in 1901", factHi: "नोबेल पुरस्कार स्थापना", descriptionHi: "1895 में अल्फ्रेड नोबेल की वसीयत द्वारा स्थापित; पहली बार 1901 में प्रदान किया गया" },
-                { fact: "Prize Categories", description: "Physics, Chemistry, Medicine, Literature, Peace, Economics", factHi: "पुरस्कार श्रेणियाँ", descriptionHi: "भौतिकी, रसायन, चिकित्सा, साहित्य, शांति, अर्थशास्त्र" },
-                { fact: "Award Ceremony", description: "Held annually on December 10 (anniversary of Alfred Nobel's death)", factHi: "पुरस्कार समारोह", descriptionHi: "प्रतिवर्ष 10 दिसंबर को आयोजित (अल्फ्रेड नोबेल की मृत्यु की वर्षगांठ)" },
-                { fact: "2025 Theme", description: "AI and Quantum Technologies dominate all science categories", factHi: "2025 थीम", descriptionHi: "AI और क्वांटम प्रौद्योगिकियाँ सभी विज्ञान श्रेणियों में प्रभावी" }
+            "staticGk": [
+                {
+                    "fact": "First awards",
+                    "description": "1901.",
+                    "factHi": "प्रथम पुरस्कार",
+                    "descriptionHi": "1901।"
+                },
+                {
+                    "fact": "Chemistry 2025",
+                    "description": "Metal-organic frameworks (MOFs).",
+                    "factHi": "रसायन 2025",
+                    "descriptionHi": "धातु-कार्बनिक ढाँचे (MOF)।"
+                },
+                {
+                    "fact": "Medicine 2025",
+                    "description": "Peripheral immune tolerance.",
+                    "factHi": "चिकित्सा 2025",
+                    "descriptionHi": "परिधीय प्रतिरक्षा सहिष्णुता।"
+                },
+                {
+                    "fact": "Economic sciences",
+                    "description": "The separate prize in memory of Alfred Nobel was first awarded in 1969.",
+                    "factHi": "अर्थशास्त्र",
+                    "descriptionHi": "अल्फ्रेड नोबेल की स्मृति में अलग अर्थशास्त्र पुरस्कार पहली बार 1969 में दिया गया।"
+                }
             ],
-            examSignificance: {
-                prelims: "Nobel Prize 2025 winners and their discoveries, categories",
-                mains: "GS Paper III - Scientific advancements, AI ethics, autonomous weapons regulation",
-                prelimsHi: "नोबेल पुरस्कार 2025 विजेता और उनकी खोजें, श्रेणियाँ",
-                mainsHi: "जीएस पेपर III - वैज्ञानिक प्रगति, AI नैतिकता, स्वायत्त हथियार विनियमन"
+            "examSignificance": {
+                "prelims": "Match each laureate to the award category and contribution.",
+                "mains": "Scientific research, innovation and social institutions.",
+                "prelimsHi": "विजेताओं का पुरस्कार श्रेणी और योगदान से मिलान करें।",
+                "mainsHi": "वैज्ञानिक शोध, नवाचार और सामाजिक संस्थाएँ।"
             }
         },
         {
@@ -269,7 +309,7 @@ export default function OctoberCurrentAffairsPage() {
         { q: "What is the Data Protection Board of India (DPB)?", qHi: "डेटा संरक्षण बोर्ड ऑफ इंडिया (DPB) क्या है?", a: "The DPB is the regulatory body established under DPDP Act 2023, chaired by a Union Secretary-level officer, responsible for enforcing data privacy rules and imposing penalties for breaches.", aHi: "DPB DPDP अधिनियम 2023 के तहत स्थापित नियामक निकाय है, जिसकी अध्यक्षता केंद्रीय सचिव स्तर के अधिकारी द्वारा की जाती है, जो डेटा गोपनीयता नियमों को लागू करने और उल्लंघनों के लिए दंड लगाने के लिए जिम्मेदार है।" },
         { q: "What is BRICS Pay?", qHi: "ब्रिक्स पे क्या है?", a: "BRICS Pay is a blockchain-based multicurrency payment system designed to bypass SWIFT network, facilitating intra-BRICS trade with lower transaction costs.", aHi: "ब्रिक्स पे एक ब्लॉकचेन-आधारित बहु-मुद्रा भुगतान प्रणाली है जिसे SWIFT नेटवर्क को बायपास करने के लिए डिज़ाइन किया गया है, जो कम लेनदेन लागत के साथ अंतर-ब्रिक्स व्यापार की सुविधा प्रदान करता है।" },
         { q: "What is Unified Lending Interface (ULI)?", qHi: "यूनिफाइड लेंडिंग इंटरफेस (ULI) क्या है?", a: "ULI is a digital platform launched by RBI to digitize loan appraisal for small farmers and MSMEs by integrating data from state governments, credit bureaus, and satellite agencies.", aHi: "ULI RBI द्वारा शुरू किया गया एक डिजिटल प्लेटफॉर्म है जो राज्य सरकारों, क्रेडिट ब्यूरो और उपग्रह एजेंसियों के डेटा को एकीकृत करके छोटे किसानों और MSMEs के लिए ऋण मूल्यांकन को डिजिटल करता है।" },
-        { q: "What was the 2025 Nobel Prize in Chemistry for?", qHi: "रसायन विज्ञान में 2025 का नोबेल पुरस्कार किसके लिए दिया गया?", a: "For AI-driven Protein Synthesis, where researchers designed new enzymes that can decompose microplastics in ocean water within 48 hours.", aHi: "AI-संचालित प्रोटीन संश्लेषण के लिए, जहाँ शोधकर्ताओं ने नए एंजाइम डिज़ाइन किए जो 48 घंटों के भीतर समुद्र के पानी में माइक्रोप्लास्टिक्स को विघटित कर सकते हैं।" },
+        { q: "What was the 2025 Nobel Prize in Chemistry for?", qHi: "रसायन विज्ञान में 2025 का नोबेल पुरस्कार किसके लिए दिया गया?", a: "Susumu Kitagawa, Richard Robson and Omar M. Yaghi developed metal-organic frameworks (MOFs), porous materials useful for selective capture and separation.", aHi: "सुसुमु कितागावा, रिचर्ड रॉबसन और उमर एम. यागी ने धातु-कार्बनिक ढाँचे (MOF) विकसित किए, जो चयनात्मक अवशोषण और पृथक्करण में उपयोगी छिद्रयुक्त पदार्थ हैं।" },
         { q: "What is Pusa Bio-decomposer 2.0?", qHi: "पूसा बायो-डीकंपोजर 2.0 क्या है?", a: "A fast-acting microbial spray that decomposes paddy straw in 15 days (instead of 25 days), launched to address stubble burning crisis in Punjab and Haryana.", aHi: "एक तेजी से काम करने वाला माइक्रोबियल स्प्रे जो धान के पुआल को 25 दिनों के बजाय 15 दिनों में विघटित करता है, जो पंजाब और हरियाणा में पराली जलाने के संकट को हल करने के लिए शुरू किया गया।" },
         { q: "Which state hosted the 38th National Games 2025?", qHi: "38वें राष्ट्रीय खेल 2025 की मेजबानी किस राज्य ने की?", a: "Uttarakhand hosted the 38th National Games across five cities: Dehradun, Haldwani, Rishikesh, Rudrapur, and Gairsain.", aHi: "उत्तराखंड ने पांच शहरों: देहरादून, हल्द्वानी, ऋषिकेश, रुद्रपुर और गैरसैण में 38वें राष्ट्रीय खेलों की मेजबानी की।" }
     ]
@@ -286,7 +326,7 @@ export default function OctoberCurrentAffairsPage() {
                 <div className="max-w-5xl mx-auto text-center relative z-10">
                     <div className="inline-flex items-center gap-2 mb-6 px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium backdrop-blur-sm">
                         <Sparkles className="w-4 h-4" />
-                        Chronos Intelligence Hub • Premium Report
+                        Chronos Intelligence Hub • Legacy source
                     </div>
 
                     <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-4">
@@ -352,11 +392,11 @@ export default function OctoberCurrentAffairsPage() {
                 <div className="max-w-6xl mx-auto">
                     <div className="flex flex-wrap justify-center gap-8 md:gap-12">
                         <div className="text-center">
-                            <div className="text-2xl font-bold text-primary">6.25%</div>
+                            <div className="text-2xl font-bold text-primary">5.50%</div>
                             <div className="text-xs text-muted-foreground">{language === "en" ? "Repo Rate" : "रेपो रेट"}</div>
                         </div>
                         <div className="text-center">
-                            <div className="text-2xl font-bold text-primary">7.2%</div>
+                            <div className="text-2xl font-bold text-primary">6.8%</div>
                             <div className="text-xs text-muted-foreground">{language === "en" ? "GDP Forecast" : "GDP पूर्वानुमान"}</div>
                         </div>
                         <div className="text-center">
@@ -514,8 +554,8 @@ export default function OctoberCurrentAffairsPage() {
                                     {language === "en" ? "October 2025: Key Numbers" : "अक्टूबर 2025: प्रमुख आंकड़े"}
                                 </h3>
                                 <div className="space-y-2 text-sm">
-                                    <div className="flex justify-between"><span>{language === "en" ? "Repo Rate:" : "रेपो रेट:"}</span><span className="font-bold">6.25%</span></div>
-                                    <div className="flex justify-between"><span>{language === "en" ? "GDP Forecast FY26:" : "GDP पूर्वानुमान वित्त वर्ष 26:"}</span><span className="font-bold">7.2%</span></div>
+                                    <div className="flex justify-between"><span>{language === "en" ? "Repo Rate:" : "रेपो रेट:"}</span><span className="font-bold">5.50%</span></div>
+                                    <div className="flex justify-between"><span>{language === "en" ? "GDP Forecast FY26:" : "GDP पूर्वानुमान वित्त वर्ष 26:"}</span><span className="font-bold">6.8%</span></div>
                                     <div className="flex justify-between"><span>{language === "en" ? "CPI Inflation (Sep 2025):" : "CPI मुद्रास्फीति (सितंबर 2025):"}</span><span className="font-bold">4.2%</span></div>
                                     <div className="flex justify-between"><span>{language === "en" ? "NDB Authorized Capital:" : "NDB अधिकृत पूंजी:"}</span><span className="font-bold">$100 Billion</span></div>
                                     <div className="flex justify-between"><span>{language === "en" ? "NDB Climate Loans:" : "NDB जलवायु ऋण:"}</span><span className="font-bold">40% of portfolio</span></div>
@@ -608,11 +648,11 @@ export default function OctoberCurrentAffairsPage() {
                     </h2>
                     <p className="text-xs text-muted-foreground leading-relaxed">
                         {language === "en"
-                            ? "This comprehensive current affairs digest covers all important events of October 2025 including DPDP Act Implementation Rules (Consent Manager, 36-hour breach reporting, Regulatory Sandbox for startups), 17th BRICS Summit (BRICS Pay, NDB capital $100B, 40% climate loans, Partner Country category), RBI MPC Review (Repo rate 6.25%, Neutral stance, GDP forecast 7.2%, ULI launch, UPI Lite limit ₹1,000), Nobel Prizes 2025 (Epigenetic Rejuvenation Therapy, Topological Quantum Fluids, AI-driven Protein Synthesis, AI Autonomy Peace Prize), Air Quality Crisis (AQI 450+, GRAP-IV, Pusa Bio-decomposer 2.0, 12% PM2.5 reduction since 2020), 38th National Games in Uttarakhand (Services topped, Yoga & Mallakamb included, Green Games initiative), and 7 important days including Gandhi Jayanti, IAF Day, and Rashtriya Ekta Diwas. Perfect for UPSC, SSC, Banking, Railways, HSSC, UKSSSC, and all state-level competitive exams."
-                            : "यह व्यापक करेंट अफेयर्स डाइजेस्ट अक्टूबर 2025 की सभी महत्वपूर्ण घटनाओं को कवर करता है, जिसमें DPDP अधिनियम कार्यान्वयन नियम (सहमति प्रबंधक, 36 घंटे की उल्लंघन रिपोर्टिंग, स्टार्टअप्स के लिए रेगुलेटरी सैंडबॉक्स), 17वां ब्रिक्स शिखर सम्मेलन (ब्रिक्स पे, NDB पूंजी $100 बिलियन, 40% जलवायु ऋण, भागीदार देश श्रेणी), RBI MPC समीक्षा (रेपो रेट 6.25%, तटस्थ रुख, GDP पूर्वानुमान 7.2%, ULI लॉन्च, UPI लाइट सीमा ₹1,000), नोबेल पुरस्कार 2025 (एपिजेनेटिक कायाकल्प थेरेपी, टोपोलॉजिकल क्वांटम फ्लुइड्स, AI-संचालित प्रोटीन संश्लेषण, AI स्वायत्तता शांति पुरस्कार), वायु गुणवत्ता संकट (AQI 450+, GRAP-IV, पूसा बायो-डीकंपोजर 2.0, 2020 से PM2.5 में 12% कमी), उत्तराखंड में 38वें राष्ट्रीय खेल (सर्विसेज शीर्ष पर, योग और मलखंब शामिल, ग्रीन गेम्स पहल), और गांधी जयंती, IAF दिवस और राष्ट्रीय एकता दिवस सहित 7 महत्वपूर्ण दिवस शामिल हैं। UPSC, SSC, बैंकिंग, रेलवे, HSSC, UKSSSC और सभी राज्य-स्तरीय प्रतियोगी परीक्षाओं के लिए उपयुक्त।"}
+                            ? "This comprehensive current affairs digest covers all important events of October 2025 including DPDP Act Implementation Rules (Consent Manager, 36-hour breach reporting, Regulatory Sandbox for startups), 17th BRICS Summit (BRICS Pay, NDB capital $100B, 40% climate loans, Partner Country category), RBI MPC Review (Repo rate 5.50%, neutral stance, GDP projection 6.8%), Nobel Prizes 2025 (immune tolerance, quantum circuits, MOFs and democratic rights), Air Quality Crisis (AQI 450+, GRAP-IV, Pusa Bio-decomposer 2.0, 12% PM2.5 reduction since 2020), 38th National Games in Uttarakhand (Services topped, Yoga & Mallakamb included, Green Games initiative), and 7 important days including Gandhi Jayanti, IAF Day, and Rashtriya Ekta Diwas. Perfect for UPSC, SSC, Banking, Railways, HSSC, UKSSSC, and all state-level competitive exams."
+                            : "यह व्यापक करेंट अफेयर्स डाइजेस्ट अक्टूबर 2025 की सभी महत्वपूर्ण घटनाओं को कवर करता है, जिसमें DPDP अधिनियम कार्यान्वयन नियम (सहमति प्रबंधक, 36 घंटे की उल्लंघन रिपोर्टिंग, स्टार्टअप्स के लिए रेगुलेटरी सैंडबॉक्स), 17वां ब्रिक्स शिखर सम्मेलन (ब्रिक्स पे, NDB पूंजी $100 बिलियन, 40% जलवायु ऋण, भागीदार देश श्रेणी), RBI MPC समीक्षा (रेपो दर 5.50%, तटस्थ रुख, GDP पूर्वानुमान 6.8%), नोबेल पुरस्कार 2025 (प्रतिरक्षा सहिष्णुता, क्वांटम परिपथ, MOF और लोकतांत्रिक अधिकार), वायु गुणवत्ता संकट (AQI 450+, GRAP-IV, पूसा बायो-डीकंपोजर 2.0, 2020 से PM2.5 में 12% कमी), उत्तराखंड में 38वें राष्ट्रीय खेल (सर्विसेज शीर्ष पर, योग और मलखंब शामिल, ग्रीन गेम्स पहल), और गांधी जयंती, IAF दिवस और राष्ट्रीय एकता दिवस सहित 7 महत्वपूर्ण दिवस शामिल हैं। UPSC, SSC, बैंकिंग, रेलवे, HSSC, UKSSSC और सभी राज्य-स्तरीय प्रतियोगी परीक्षाओं के लिए उपयुक्त।"}
                     </p>
                     <p className="text-xs text-muted-foreground mt-3">
-                        {language === "en" ? "Source: Chronos Intelligence Hub • Research Grade Analysis • For Educational Purposes" : "स्रोत: Chronos Intelligence Hub • अनुसंधान-ग्रेड विश्लेषण • शैक्षिक उद्देश्यों के लिए"}
+                        {language === "en" ? "Legacy source attribution: Chronos Intelligence Hub. RBI and Nobel entries independently corrected; other entries await verification." : "पुराना स्रोत: Chronos Intelligence Hub। RBI और नोबेल प्रविष्टियाँ स्वतंत्र रूप से सुधारी गई हैं; अन्य प्रविष्टियों का सत्यापन शेष है।"} <a className="underline" href="https://www.rbi.org.in/scripts/FS_PressRelease.aspx?prid=61332">RBI</a> · <a className="underline" href="https://www.nobelprize.org/prizes/lists/all-nobel-prizes/all/">Nobel Prize</a>
                     </p>
                 </div>
             </section>

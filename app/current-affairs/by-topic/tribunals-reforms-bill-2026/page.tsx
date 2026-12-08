@@ -88,7 +88,7 @@ export default function TribunalsReformsPage() {
                         <div className="bg-purple-50/60 rounded-xl p-5 border border-purple-100">
                             <h3 className="text-xs font-semibold uppercase text-purple-700 mb-3">English</h3>
                             <ul className="space-y-2 text-sm">
-                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-purple-500 mt-0.5 shrink-0" />Proposes to repeal the Tribunals Reforms Act, 2021.</li>
+                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-purple-500 mt-0.5 shrink-0" />The Tribunals Reforms Act, 2026 (No. 17 of 2026) received presidential assent on 13 August 2026 and provides for repeal of the 2021 Act. Commencement depends on Gazette notifications under section 1(2).</li>
                                 <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-purple-500 mt-0.5 shrink-0" />Creates a National Tribunals Commission (NTC) for appointments and oversight.</li>
                                 <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-purple-500 mt-0.5 shrink-0" />Aims to strengthen tribunal independence, transparency, and uniformity.</li>
                             </ul>
@@ -96,7 +96,7 @@ export default function TribunalsReformsPage() {
                         <div className="bg-fuchsia-50/60 rounded-xl p-5 border border-fuchsia-100">
                             <h3 className="text-xs font-semibold uppercase text-fuchsia-700 mb-3">हिन्दी</h3>
                             <ul className="space-y-2 text-sm">
-                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-fuchsia-500 mt-0.5 shrink-0" />न्यायाधिकरण सुधार अधिनियम, 2021 को निरस्त करने का प्रस्ताव।</li>
+                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-fuchsia-500 mt-0.5 shrink-0" />न्यायाधिकरण सुधार अधिनियम, 2026 (संख्या 17) को 13 अगस्त 2026 को राष्ट्रपति की स्वीकृति मिली। इसमें 2021 के अधिनियम को निरस्त करने का प्रावधान है। लागू होने की तारीख धारा 1(2) के तहत राजपत्र अधिसूचना पर निर्भर है।</li>
                                 <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-fuchsia-500 mt-0.5 shrink-0" />नियुक्तियों और निगरानी के लिए राष्ट्रीय न्यायाधिकरण आयोग (NTC) का गठन।</li>
                                 <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-fuchsia-500 mt-0.5 shrink-0" />न्यायाधिकरणों की स्वतंत्रता, पारदर्शिता और एकरूपता को मजबूत करना।</li>
                             </ul>

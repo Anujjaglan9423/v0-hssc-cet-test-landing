@@ -184,7 +184,7 @@ export default async function PreviousPapersPage() {
             </article>
           </div>
           <p className="mt-4 text-xs leading-5 text-muted-foreground">
-            Study note: Check each paper's exam, year and format before practising. For the current syllabus, exam pattern and official notices, consult the relevant recruiting authority.
+            Study note: Topic-wise PDFs can combine questions from several exams and years. Read the attribution beside each question for the original exam and year where available. Use the recruiting authority’s notice to confirm the current syllabus and exam pattern.
           </p>
         </section>
       </main>

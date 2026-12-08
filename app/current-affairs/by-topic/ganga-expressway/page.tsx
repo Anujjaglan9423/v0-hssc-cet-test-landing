@@ -112,8 +112,8 @@ export default function GangaExpresswayPage() {
                             <ul className="space-y-2 text-sm">
                                 <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-cyan-500 mt-0.5 shrink-0" />The PM officially inaugurated the 594-km Ganga Expressway on 29 April 2026 in Hardoi, UP.</li>
                                 <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-cyan-500 mt-0.5 shrink-0" />Greenfield, access-controlled mega infrastructure — bridges the economic and logistical gap between Western (Meerut) and Eastern UP (Prayagraj).</li>
-                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-cyan-500 mt-0.5 shrink-0" />Constructed as a six-lane greenfield corridor.</li>
-                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-cyan-500 mt-0.5 shrink-0" />PPP model on DBFOT basis, estimated ₹36,230 crore+.</li>
+                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-cyan-500 mt-0.5 shrink-0" />Built with six lanes, with provision for expansion to eight.</li>
+                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-cyan-500 mt-0.5 shrink-0" />PPP model on DBFOT basis, total cost approximately ₹36,230 crore.</li>
                                 <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-cyan-500 mt-0.5 shrink-0" />Developed by UPEIDA.</li>
                             </ul>
                         </div>
@@ -122,8 +122,8 @@ export default function GangaExpresswayPage() {
                             <ul className="space-y-2 text-sm">
                                 <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />29 अप्रैल 2026 को हरदोई, UP में 594-किमी गंगा एक्सप्रेसवे का उद्घाटन।</li>
                                 <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />ग्रीनफील्ड, नियंत्रित-प्रवेश मेगा अवसंरचना — पश्चिमी (मेरठ) और पूर्वी UP (प्रयागराज) के बीच अंतर।</li>
-                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />सिक्स-लेन ग्रीनफील्ड कॉरिडोर।</li>
-                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />DBFOT पर PPP मॉडल, ₹36,230 करोड़+।</li>
+                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />छह लेन का ग्रीनफील्ड कॉरिडोर, जिसे आठ लेन तक विस्तारित किया जा सकता है।</li>
+                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />DBFOT पर PPP मॉडल, कुल लागत लगभग ₹36,230 करोड़।</li>
                                 <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />UPEIDA द्वारा विकसित।</li>
                             </ul>
                         </div>

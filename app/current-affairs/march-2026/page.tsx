@@ -164,28 +164,28 @@ export default function MarchCurrentAffairsPage() {
         },
         {
             id: "nisar-satellite",
-            title: "ISRO successfully launches NISAR Satellite",
-            titleHi: "ISRO ने NISAR उपग्रह का सफल प्रक्षेपण किया",
+            title: "NISAR satellite: July 2025 mission recap",
+            titleHi: "NISAR उपग्रह: जुलाई 2025 मिशन का पुनरावलोकन",
             category: "science",
-            summary: "ISRO in collaboration with NASA successfully launched NISAR (NASA-ISRO Synthetic Aperture Radar) satellite from Sriharikota to map Earth's surface changes.",
-            summaryHi: "ISRO ने NASA के सहयोग से श्रीहरिकोटा से NISAR (NASA-ISRO सिंथेटिक एपर्चर रडार) उपग्रह का सफल प्रक्षेपण किया, जो पृथ्वी की सतह के बदलावों का मानचित्रण करेगा।",
-            detailedAnalysis: "NISAR is a joint Earth-observing mission between NASA and ISRO, costing approximately $1.5 billion. It utilizes a dual-frequency (L-band and S-band) Synthetic Aperture Radar. ISRO provided the S-band radar, GSLV Mk-II launch vehicle, and spacecraft bus, while NASA provided L-band radar and high-rate data downlink system. The satellite will map the entire globe every 12 days. Its primary mission is to observe changes in Earth's ecosystems, ice mass, vegetation biomass, sea level rise, and natural hazards including earthquakes, tsunamis, volcanoes, and landslides. It can detect surface movements of less than a centimeter, critical for India's 'Deep Ocean Mission' and 'Himalayan Monitoring' to predict glacial lake outburst floods (GLOFs).",
-            detailedAnalysisHi: "NISAR NASA और ISRO के बीच एक संयुक्त पृथ्वी-अवलोकन मिशन है, जिसकी लागत लगभग 1.5 बिलियन डॉलर है। यह दोहरी-आवृत्ति (L-band और S-band) सिंथेटिक एपर्चर रडार का उपयोग करता है। ISRO ने S-band रडार, GSLV Mk-II लॉन्च वाहन और अंतरिक्ष यान बस प्रदान की, जबकि NASA ने L-band रडार और उच्च-दर डेटा डाउनलिंक प्रणाली प्रदान की। उपग्रह हर 12 दिनों में पूरे विश्व का मानचित्रण करेगा। इसका प्राथमिक मिशन पृथ्वी के पारिस्थितिक तंत्र, बर्फ द्रव्यमान, वनस्पति बायोमास, समुद्र स्तर में वृद्धि और भूकंप, सुनामी, ज्वालामुखी और भूस्खलन सहित प्राकृतिक खतरों में बदलाव का निरीक्षण करना है। यह एक सेंटीमीटर से भी कम की सतह की हलचल का पता लगा सकता है, जो भारत के 'डीप ओशन मिशन' और हिमनद झील विस्फोट बाढ़ (GLOFs) की भविष्यवाणी के लिए 'हिमालयी निगरानी' के लिए महत्वपूर्ण है।",
+            summary: "NISAR was launched on 30 July 2025 aboard GSLV-F16. This is background revision for March 2026, not a new launch in March.",
+            summaryHi: "NISAR का प्रक्षेपण 30 जुलाई 2025 को GSLV-F16 से हुआ था। यह मार्च 2026 के लिए पुनरावृत्ति सामग्री है, मार्च की नई प्रक्षेपण घटना नहीं।",
+            detailedAnalysis: "NISAR is a joint NASA–ISRO Earth observation mission. Its L-band radar is supplied by NASA and its S-band radar by ISRO. ISRO reported the deployment of the 12-metre reflector in August 2025 and the start of the science phase in November 2025. For exams, distinguish radar frequency, launch date and science-phase milestones. Radar observations help study land use, glaciers and surface changes; they do not guarantee prediction of individual disasters.",
+            detailedAnalysisHi: "NISAR NASA और ISRO का संयुक्त पृथ्वी अवलोकन मिशन है। NASA ने L-बैंड और ISRO ने S-बैंड रडार प्रदान किया है। ISRO के अनुसार 12 मीटर का रिफ्लेक्टर अगस्त 2025 में तैनात हुआ और विज्ञान चरण नवंबर 2025 में शुरू हुआ। परीक्षा के लिए रडार आवृत्ति, प्रक्षेपण तिथि और विज्ञान चरण को अलग-अलग याद करें। रडार अवलोकन भूमि उपयोग, हिमनद और सतह में बदलाव का अध्ययन करने में सहायक हैं; ये किसी विशेष आपदा की भविष्यवाणी की गारंटी नहीं देते।",
             impact: [
-                "Improved disaster warning systems will save thousands of lives and billions in infrastructure damage",
-                "Strengthens Indo-US space cooperation under ICET framework",
-                "Sets stage for future joint planetary missions (Mars or Venus)"
+                "Repeated radar observations support comparison of changes in land and ice over time.",
+                "The two radar bands provide complementary Earth-observation measurements.",
+                "For revision, distinguish observation of hazards from prediction of individual events."
             ],
             impactHi: [
-                "बेहतर आपदा चेतावनी प्रणाली हजारों लोगों की जान बचाएगी और अरबों के बुनियादी ढांचे के नुकसान को रोकेगी",
-                "ICET ढांचे के तहत भारत-अमेरिका अंतरिक्ष सहयोग को मजबूत करता है",
-                "भविष्य के संयुक्त ग्रहों के मिशन (मंगल या शुक्र) के लिए मंच तैयार करता है"
+                "बार-बार किए गए रडार अवलोकन समय के साथ भूमि और बर्फ में बदलाव की तुलना में सहायक हैं।",
+                "दोनों रडार बैंड पृथ्वी अवलोकन के पूरक मापन प्रदान करते हैं।",
+                "पुनरावृत्ति में प्राकृतिक खतरों के अवलोकन और अलग-अलग घटनाओं की भविष्यवाणी में अंतर समझें।"
             ],
             staticGk: [
-                { fact: "ISRO Establishment", description: "August 15, 1969", factHi: "ISRO स्थापना", descriptionHi: "15 अगस्त, 1969" },
-                { fact: "NISAR Uniqueness", description: "First satellite to use two different radar frequencies", factHi: "NISAR की विशिष्टता", descriptionHi: "दो अलग-अलग रडार आवृत्तियों का उपयोग करने वाला पहला उपग्रह" },
-                { fact: "GSLV Mk-II", description: "Uses indigenous cryogenic upper stage", factHi: "GSLV Mk-II", descriptionHi: "स्वदेशी क्रायोजेनिक ऊपरी चरण का उपयोग करता है" },
-                { fact: "NISAR Agreement", description: "Signed in 2014", factHi: "NISAR समझौता", descriptionHi: "2014 में हस्ताक्षरित" }
+                { fact: "Launch date", description: "30 July 2025", factHi: "प्रक्षेपण तिथि", descriptionHi: "30 जुलाई 2025" },
+                { fact: "Radar bands", description: "NASA: L-band; ISRO: S-band", factHi: "रडार बैंड", descriptionHi: "NASA: L-बैंड; ISRO: S-बैंड" },
+                { fact: "Launch vehicle", description: "GSLV-F16", factHi: "प्रक्षेपण यान", descriptionHi: "GSLV-F16" },
+                { fact: "Science phase", description: "Announced in November 2025", factHi: "विज्ञान चरण", descriptionHi: "नवंबर 2025 में घोषणा" }
             ],
             examSignificance: {
                 prelims: "Technical specs of NISAR (L-band vs S-band), launch vehicle details",
@@ -240,7 +240,7 @@ export default function MarchCurrentAffairsPage() {
         { date: "March 15", day: "World Consumer Rights Day", dayHi: "विश्व उपभोक्ता अधिकार दिवस", theme: "Fair and Responsible AI for Consumers", themeHi: "उपभोक्ताओं के लिए निष्पक्ष और जिम्मेदार AI", significance: "Inspired by President John F. Kennedy's message (1962)", significanceHi: "राष्ट्रपति जॉन एफ. केनेडी के संदेश (1962) से प्रेरित" },
         { date: "March 20", day: "International Day of Happiness", dayHi: "अंतर्राष्ट्रीय खुशी दिवस", theme: "Mindful, Grateful, Kind", themeHi: "जागरूक, आभारी, दयालु", significance: "Established by UN in 2012", significanceHi: "2012 में संयुक्त राष्ट्र द्वारा स्थापित" },
         { date: "March 21", day: "International Day of Forests", dayHi: "अंतर्राष्ट्रीय वन दिवस", theme: "Forests and Innovation", themeHi: "वन और नवाचार", significance: "Established by UN General Assembly in 2012", significanceHi: "2012 में संयुक्त राष्ट्र महासभा द्वारा स्थापित" },
-        { date: "March 22", day: "World Water Day", dayHi: "विश्व जल दिवस", theme: "Water for Peace", themeHi: "शांति के लिए जल", significance: "Focuses on importance of freshwater", significanceHi: "मीठे पानी के महत्व पर केंद्रित" },
+        { date: "March 22", day: "World Water Day", dayHi: "विश्व जल दिवस", theme: "Water and Gender", themeHi: "जल और लैंगिक समानता", significance: "2026 campaign: Where water flows, equality grows; focuses on equitable access to safe water and sanitation.", significanceHi: "2026 अभियान जल और स्वच्छता तक समान पहुँच पर केंद्रित है।" },
         { date: "March 23", day: "World Meteorological Day", dayHi: "विश्व मौसम विज्ञान दिवस", theme: "At the Frontline of Climate Action", themeHi: "जलवायु कार्रवाई में सबसे आगे", significance: "Marks establishment of WMO in 1950", significanceHi: "1950 में WMO की स्थापना का स्मरण" },
         { date: "March 24", day: "World TB Day", dayHi: "विश्व टीबी दिवस", theme: "Yes! We can end TB", themeHi: "हाँ! हम टीबी समाप्त कर सकते हैं", significance: "Commemorates Dr. Robert Koch's discovery of TB bacterium in 1882", significanceHi: "1882 में डॉ. रॉबर्ट कोच द्वारा टीबी जीवाणु की खोज का स्मरण" }
     ]
@@ -272,7 +272,7 @@ export default function MarchCurrentAffairsPage() {
                 <div className="max-w-5xl mx-auto text-center relative z-10">
                     <div className="inline-flex items-center gap-2 mb-6 px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium backdrop-blur-sm">
                         <Sparkles className="w-4 h-4" />
-                        Chronos Intelligence Hub • Premium Report
+                        Chronos Intelligence Hub • Legacy study material
                     </div>
 
                     <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-4">
@@ -503,7 +503,7 @@ export default function MarchCurrentAffairsPage() {
                                     <div className="flex justify-between"><span>{language === "en" ? "New Ramsar Sites:" : "नए रामसर स्थल:"}</span><span className="font-bold">5</span></div>
                                     <div className="flex justify-between"><span>{language === "en" ? "Total Ramsar Sites (India):" : "कुल रामसर स्थल (भारत):"}</span><span className="font-bold">90</span></div>
                                     <div className="flex justify-between"><span>{language === "en" ? "QUAD Fellowship Amount:" : "क्वाड फेलोशिप राशि:"}</span><span className="font-bold">$50 Billion</span></div>
-                                    <div className="flex justify-between"><span>{language === "en" ? "NISAR Mission Cost:" : "NISAR मिशन लागत:"}</span><span className="font-bold">$1.5 Billion</span></div>
+                                    <div className="flex justify-between"><span>{language === "en" ? "NISAR launch date:" : "NISAR प्रक्षेपण तिथि:"}</span><span className="font-bold">30 Jul 2025</span></div>
                                     <div className="flex justify-between"><span>{language === "en" ? "CBDC Daily Transactions:" : "CBDC दैनिक लेनदेन:"}</span><span className="font-bold">5 Million+</span></div>
                                     <div className="flex justify-between"><span>{language === "en" ? "States' Tax Share (15th FC):" : "राज्यों का कर हिस्सा (15वां वित्त आयोग):"}</span><span className="font-bold">41%</span></div>
                                 </div>
@@ -592,11 +592,16 @@ export default function MarchCurrentAffairsPage() {
                     </h2>
                     <p className="text-xs text-muted-foreground leading-relaxed">
                         {language === "en"
-                            ? "This comprehensive current affairs digest covers all important events of March 2026 including 16th Finance Commission recommendations, QUAD Summit 2026, RBI's Offline Digital Rupee, ISRO's NISAR satellite launch, India's 5 new Ramsar sites, and key sports events. Perfect for UPSC, SSC, Banking, Railways, HSSC, UKSSSC, and all state-level competitive exams."
-                            : "यह व्यापक करेंट अफेयर्स डाइजेस्ट मार्च 2026 की सभी महत्वपूर्ण घटनाओं को कवर करता है, जिसमें 16वें वित्त आयोग की सिफारिशें, क्वाड शिखर सम्मेलन 2026, RBI का ऑफलाइन डिजिटल रुपया, ISRO का NISAR उपग्रह प्रक्षेपण, भारत के 5 नए रामसर स्थल और प्रमुख खेल आयोजन शामिल हैं। UPSC, SSC, बैंकिंग, रेलवे, HSSC, UKSSSC और सभी राज्य-स्तरीय प्रतियोगी परीक्षाओं के लिए उपयुक्त।"}
+                            ? "This comprehensive current affairs digest covers all important events of March 2026 including 16th Finance Commission recommendations, QUAD Summit 2026, RBI's Offline Digital Rupee, a revision note on the July 2025 NISAR launch, India's 5 new Ramsar sites, and key sports events. Perfect for UPSC, SSC, Banking, Railways, HSSC, UKSSSC, and all state-level competitive exams."
+                            : "यह व्यापक करेंट अफेयर्स डाइजेस्ट मार्च 2026 की सभी महत्वपूर्ण घटनाओं को कवर करता है, जिसमें 16वें वित्त आयोग की सिफारिशें, क्वाड शिखर सम्मेलन 2026, RBI का ऑफलाइन डिजिटल रुपया, जुलाई 2025 के NISAR प्रक्षेपण का पुनरावलोकन, भारत के 5 नए रामसर स्थल और प्रमुख खेल आयोजन शामिल हैं। UPSC, SSC, बैंकिंग, रेलवे, HSSC, UKSSSC और सभी राज्य-स्तरीय प्रतियोगी परीक्षाओं के लिए उपयुक्त।"}
                     </p>
                     <p className="text-xs text-muted-foreground mt-3">
-                        {language === "en" ? "Source: Chronos Intelligence Hub • Research Grade Analysis • For Educational Purposes" : "स्रोत: Chronos Intelligence Hub • अनुसंधान-ग्रेड विश्लेषण • शैक्षिक उद्देश्यों के लिए"}
+                        {language === "en" ? "Legacy material attributed to Chronos Intelligence Hub. Only the NISAR and World Water Day corrections below have been checked against the linked primary sources; other entries still require verification." : "पुरानी सामग्री का स्रोत Chronos Intelligence Hub बताया गया है। केवल NISAR और विश्व जल दिवस के संशोधनों को नीचे दिए गए प्राथमिक स्रोतों से जाँचा गया है; अन्य प्रविष्टियों का सत्यापन शेष है।"}
+                    </p>
+                    <p className="text-xs text-muted-foreground mt-2">
+                        {language === "en" ? "Primary references for the corrected entries: " : "संशोधित प्रविष्टियों के प्राथमिक स्रोत: "}
+                        <a className="underline" href="https://www.isro.gov.in/ISRO_EN/NISAR_Mission_Science_Phase.html" target="_blank" rel="noopener noreferrer">ISRO — NISAR</a>{" · "}
+                        <a className="underline" href="https://www.unwater.org/our-work/world-water-day" target="_blank" rel="noopener noreferrer">UN-Water — World Water Day</a>
                     </p>
                 </div>
             </section>

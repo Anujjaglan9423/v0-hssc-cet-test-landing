@@ -45,8 +45,8 @@ const mcqs: MCQ[] = [
             { key: "d", en: "1, 2 and 3", hi: "1, 2 और 3" },
         ],
         correctKey: "d",
-        explanationEn: "All three are correct per the NFHS-6 dashboard.",
-        explanationHi: "NFHS-6 डैशबोर्ड के अनुसार तीनों सही हैं।",
+        explanationEn: "All three figures appear in the India fact sheet. The internet indicator counts women who have ever used the internet.",
+        explanationHi: "तीनों आँकड़े भारत की तथ्य-पत्रिका में हैं। इंटरनेट संकेतक में वे महिलाएँ गिनी जाती हैं जिन्होंने कभी इंटरनेट का उपयोग किया है।",
     },
 ]
 
@@ -111,17 +111,17 @@ export default function NFHS6Page() {
                         <div className="bg-rose-50/60 rounded-xl p-5 border border-rose-100">
                             <h3 className="text-xs font-semibold uppercase text-rose-700 mb-3">English</h3>
                             <ul className="space-y-2 text-sm">
-                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-rose-500 mt-0.5 shrink-0" />The Ministry of Health and Family Welfare (MoHFW) released the final report of NFHS-6 covering the 2023–24 reference timeline.</li>
-                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-rose-500 mt-0.5 shrink-0" />NFHS-6 serves as India's premier data repository to evaluate SDGs and track the ground footprint of core central welfare schemes.</li>
-                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-rose-500 mt-0.5 shrink-0" />NFHS-6 reflects India's accelerated progress in maternal and child health, nutrition and financial protection.</li>
+                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-rose-500 mt-0.5 shrink-0" />MoHFW released the NFHS-6 national and state/UT fact sheets on 29 May 2026. The fieldwork ran from May 2023 to December 2024 across 715 districts and excluded Manipur.</li>
+                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-rose-500 mt-0.5 shrink-0" />The insurance indicator counts households with at least one usual member covered by a health insurance or financing scheme. It is a household percentage.</li>
+                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-rose-500 mt-0.5 shrink-0" />Institutional births, stunting among children under five and women’s internet use are measured for different groups. Check the denominator before comparing any two indicators.</li>
                             </ul>
                         </div>
                         <div className="bg-amber-50/60 rounded-xl p-5 border border-amber-100">
                             <h3 className="text-xs font-semibold uppercase text-amber-700 mb-3">हिन्दी</h3>
                             <ul className="space-y-2 text-sm">
-                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />स्वास्थ्य और परिवार कल्याण मंत्रालय (MoHFW) ने 2023–24 टाइमलाइन पर आधारित NFHS-6 की अंतिम रिपोर्ट जारी की।</li>
-                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />NFHS-6 भारत का प्रमुख डेटा स्रोत है, जो SDGs की प्रगति और प्रमुख केंद्रीय कल्याण योजनाओं के जमीनी प्रभाव को समझने में मदद करता है।</li>
-                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />NFHS-6 मातृ एवं शिशु स्वास्थ्य, पोषण और वित्तीय संरक्षण में भारत की त्वरित प्रगति को दर्शाता है।</li>
+                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />स्वास्थ्य और परिवार कल्याण मंत्रालय ने 29 मई 2026 को NFHS-6 की राष्ट्रीय और राज्य/केंद्रशासित प्रदेशों की तथ्य-पत्रिकाएँ जारी कीं। मई 2023 से दिसंबर 2024 तक 715 जिलों में सर्वेक्षण हुआ। मणिपुर शामिल नहीं था।</li>
+                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />बीमा संकेतक में ऐसे परिवार गिने जाते हैं जिनका कम से कम एक सामान्य सदस्य स्वास्थ्य बीमा या वित्तपोषण योजना में शामिल है। प्रतिशत परिवारों का है।</li>
+                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />संस्थागत प्रसव, पाँच वर्ष से कम उम्र के बच्चों में ठिगनापन और महिलाओं द्वारा इंटरनेट उपयोग अलग-अलग समूहों पर मापे जाते हैं। तुलना से पहले प्रतिशत का आधार देखें।</li>
                             </ul>
                         </div>
                     </div>
@@ -141,13 +141,13 @@ export default function NFHS6Page() {
                             <tbody>
                                 <tr className="border-t"><td className="p-3">Institutional Deliveries / संस्थागत प्रसव</td><td className="p-3">88.6%</td><td className="p-3 font-semibold text-green-700">90.6%</td></tr>
                                 <tr className="border-t"><td className="p-3">Total Fertility Rate (TFR) / कुल प्रजनन दर</td><td className="p-3">2.0</td><td className="p-3">2.0</td></tr>
-                                <tr className="border-t"><td className="p-3">Household Health Insurance / घरेलू स्वास्थ्य बीमा</td><td className="p-3">41.0%</td><td className="p-3 font-semibold text-green-700">60.2%</td></tr>
-                                <tr className="border-t"><td className="p-3">Female Internet Use / महिलाओं द्वारा इंटरनेट उपयोग</td><td className="p-3">33.3%</td><td className="p-3 font-semibold text-green-700">64.3%</td></tr>
+                                <tr className="border-t"><td className="p-3">Households with a member covered by health insurance or financing / स्वास्थ्य बीमा या वित्तपोषण योजना में शामिल सदस्य वाले परिवार</td><td className="p-3">41.0%</td><td className="p-3 font-semibold text-green-700">60.2%</td></tr>
+                                <tr className="border-t"><td className="p-3">Women who have ever used the internet / कभी इंटरनेट का उपयोग करने वाली महिलाएँ</td><td className="p-3">33.3%</td><td className="p-3 font-semibold text-green-700">64.3%</td></tr>
                                 <tr className="border-t"><td className="p-3">Child Stunting (Under 5) / बच्चों में ठिगनापन</td><td className="p-3">35.5%</td><td className="p-3 font-semibold text-green-700">29.3%</td></tr>
                             </tbody>
                         </table>
                     </div>
-                    <p className="text-xs text-muted-foreground mt-2">Source: MoHFW, NFHS-6 (2023–24)</p>
+                    <p className="text-xs text-muted-foreground mt-2">Source / स्रोत: MoHFW and IIPS, NFHS-6 (2023–24), India Key Indicators</p>
                 </section>
 
                 <section className="mb-10">

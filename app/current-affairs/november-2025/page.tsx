@@ -81,35 +81,47 @@ export default function NovemberCurrentAffairsPage() {
 
     const newsItems: NewsItem[] = [
         {
-            id: "finance-commission-nov",
-            title: "16th Finance Commission Recommendations Implementation",
-            titleHi: "16वें वित्त आयोग की सिफारिशों का कार्यान्वयन",
-            category: "national",
-            summary: "Ministry of Finance began final internal processing of 16th Finance Commission's interim report, which will govern tax devolution between Centre and States for FY 2026-31, with divisible pool estimated at ₹22.4 lakh crore.",
-            summaryHi: "वित्त मंत्रालय ने 16वें वित्त आयोग की अंतरिम रिपोर्ट का अंतिम आंतरिक प्रसंस्करण शुरू किया, जो वित्त वर्ष 2026-31 के लिए केंद्र और राज्यों के बीच कर हस्तांतरण को नियंत्रित करेगी, जिसमें विभाज्य पूल ₹22.4 लाख करोड़ अनुमानित है।",
-            detailedAnalysis: "The 16th Finance Commission (16th FC), constituted under Article 280 of the Constitution, faced a pivotal moment in November 2025 as it balanced the demands of Southern states regarding 'performance-based incentives' versus the 'needs-based' requirements of the EAG (Empowered Action Group) states. The Commission is tasked with defining the Vertical Devolution (share of states in the divisible pool of central taxes) and Horizontal Devolution (distribution among states). Statistical data suggests that the divisible pool has grown by 12.5% CAGR over the last three years, reaching an estimated ₹22.4 lakh crore. A key focus in November was the 'Disaster Management Initiatives' funded through the National Disaster Response Fund (NDRF) and State Disaster Response Fund (SDRF). The Commission is also evaluating the 'Fiscal Consolidation Roadmap' for states, aiming to bring the aggregate debt-to-GDP ratio down to 55% by 2030. The Ministry of Finance, led by the Finance Secretary, is coordinating with the NITI Aayog to ensure that the 'Grant-in-aid' components align with the Sustainable Development Goals (SDGs) 2030.",
-            detailedAnalysisHi: "नवंबर 2025 में, वित्त मंत्रालय ने डॉ. अरविंद पनगढ़िया की अध्यक्षता वाले 16वें वित्त आयोग की अंतरिम रिपोर्ट के अंतिम आंतरिक प्रसंस्करण की शुरुआत की। यह अत्यंत महत्वपूर्ण है क्योंकि ये सिफारिशें 1 अप्रैल, 2026 से शुरू होने वाली पांच साल की अवधि के लिए केंद्र और राज्यों के बीच कर हस्तांतरण को नियंत्रित करेंगी। संविधान के अनुच्छेद 280 के तहत गठित 16वां वित्त आयोग, 'प्रदर्शन-आधारित प्रोत्साहन' के संबंध में दक्षिणी राज्यों की मांगों और ईएजी (अधिकार प्राप्त कार्य समूह) राज्यों की 'आवश्यकता-आधारित' जरूरतों के बीच संतुलन बनाने के निर्णायक मोड़ पर है। आयोग को ऊर्ध्वाधर हस्तांतरण (केंद्रीय करों के विभाज्य पूल में राज्यों की हिस्सेदारी) और क्षैतिज हस्तांतरण (राज्यों के बीच वितरण) को परिभाषित करने का कार्य सौंपा गया है। सांख्यिकीय आंकड़े बताते हैं कि विभाज्य पूल पिछले तीन वर्षों में 12.5% सीएजीआर से बढ़कर अनुमानित ₹22.4 लाख करोड़ तक पहुंच गया है। नवंबर में एक मुख्य फोकस राष्ट्रीय आपदा प्रतिक्रिया कोष (NDRF) और राज्य आपदा प्रतिक्रिया कोष (SDRF) के माध्यम से वित्त पोषित 'आपदा प्रबंधन पहल' पर था। आयोग राज्यों के लिए 'राजकोषीय सुदृढ़ीकरण रोडमैप' का भी मूल्यांकन कर रहा है, जिसका लक्ष्य 2030 तक कुल ऋण-जीडीपी अनुपात को 55% तक नीचे लाना है।",
-            impact: [
-                "Increased devolution to states could enhance spending on primary healthcare and education",
-                "Shift towards 'performance-based grants' may force states to improve demographic management and GST collection efficiency",
-                "Final report will set fiscal tone for India's journey toward a $7 trillion economy"
+            "id": "finance-commission-nov",
+            "title": "16th Finance Commission submits report",
+            "titleHi": "16वें वित्त आयोग ने रिपोर्ट सौंपी",
+            "category": "national",
+            "summary": "The Commission chaired by Arvind Panagariya submitted its report to the President on 17 November 2025.",
+            "summaryHi": "अरविंद पनगढ़िया की अध्यक्षता वाले आयोग ने 17 नवंबर 2025 को राष्ट्रपति को रिपोर्ट सौंपी।",
+            "detailedAnalysis": "The award period covers financial years 2026–27 through 2030–31. Article 280 provides for the Finance Commission; Article 281 requires its recommendations and the explanatory memorandum on action taken to be laid before Parliament. Submission is different from implementation.",
+            "detailedAnalysisHi": "रिपोर्ट की अवधि वित्त वर्ष 2026–27 से 2030–31 है। अनुच्छेद 280 वित्त आयोग का प्रावधान करता है। अनुच्छेद 281 के अनुसार सिफारिशें और की गई कार्रवाई का स्पष्टीकरण संसद के समक्ष रखा जाता है। रिपोर्ट सौंपना और लागू करना अलग चरण हैं।",
+            "impact": [
+                "17 November 2025",
+                "2026–27 to 2030–31"
             ],
-            impactHi: [
-                "राज्यों को बढ़ा हुआ हस्तांतरण प्राथमिक स्वास्थ्य देखभाल और शिक्षा पर खर्च बढ़ा सकता है",
-                "'प्रदर्शन-आधारित अनुदान' की ओर बदलाव राज्यों को अपने जनसांख्यिकीय प्रबंधन और जीएसटी संग्रह दक्षता में सुधार करने के लिए मजबूर कर सकता है",
-                "अंतिम रिपोर्ट $7 ट्रिलियन अर्थव्यवस्था की ओर भारत की यात्रा के लिए राजकोषीय स्वर निर्धारित करेगी"
+            "impactHi": [
+                "17 नवंबर 2025",
+                "2026–27 से 2030–31"
             ],
-            staticGk: [
-                { fact: "First Finance Commission", description: "Established in 1951 under K.C. Neogy", factHi: "प्रथम वित्त आयोग", descriptionHi: "1951 में के.सी. नियोगी के तहत स्थापित" },
-                { fact: "Article 280", description: "Requires Finance Commission every 5 years", factHi: "अनुच्छेद 280", descriptionHi: "प्रत्येक 5 वर्ष में वित्त आयोग की आवश्यकता" },
-                { fact: "15th FC Recommendation", description: "41% vertical devolution", factHi: "15वें वित्त आयोग की सिफारिश", descriptionHi: "41% ऊर्ध्वाधर विकेंद्रीकरण" },
-                { fact: "FC Headquarters", description: "New Delhi; Chairman: Dr. Arvind Panagariya", factHi: "वित्त आयोग मुख्यालय", descriptionHi: "नई दिल्ली; अध्यक्ष: डॉ. अरविंद पनगढ़िया" }
+            "staticGk": [
+                {
+                    "fact": "Submission",
+                    "description": "17 November 2025",
+                    "factHi": "रिपोर्ट सौंपी",
+                    "descriptionHi": "17 नवंबर 2025"
+                },
+                {
+                    "fact": "Award period",
+                    "description": "2026–27 to 2030–31",
+                    "factHi": "अवधि",
+                    "descriptionHi": "2026–27 से 2030–31"
+                },
+                {
+                    "fact": "Chair",
+                    "description": "Arvind Panagariya",
+                    "factHi": "अध्यक्ष",
+                    "descriptionHi": "अरविंद पनगढ़िया"
+                }
             ],
-            examSignificance: {
-                prelims: "Article 280, members of 16th FC, concept of 'Divisible Pool'",
-                mains: "GS Paper III - Fiscal federalism, challenges in tax distribution, role of Finance Commission in balancing regional disparities",
-                prelimsHi: "अनुच्छेद 280, 16वें वित्त आयोग के सदस्य, 'विभाज्य पूल' की अवधारणा",
-                mainsHi: "जीएस पेपर III - राजकोषीय संघवाद, कर वितरण में चुनौतियाँ, क्षेत्रीय असमानताओं को संतुलित करने में वित्त आयोग की भूमिका"
+            "examSignificance": {
+                "prelims": "Remember the dated facts and the responsible institution.",
+                "mains": "Explain the event in its institutional context.",
+                "prelimsHi": "तिथि सहित तथ्य और संबंधित संस्था याद रखें।",
+                "mainsHi": "घटना का संस्थागत संदर्भ समझें।"
             }
         },
         {
@@ -145,67 +157,91 @@ export default function NovemberCurrentAffairsPage() {
             }
         },
         {
-            id: "gdp-green-deposits",
-            title: "Q2 GDP Growth at 6.7% & RBI's Green Deposits Framework",
-            titleHi: "दूसरी तिमाही में जीडीपी वृद्धि 6.7% और आरबीआई का ग्रीन डिपॉजिट ढांचा",
-            category: "economy",
-            summary: "NSO released Q2 GDP estimates at 6.7% (down from 7.1% in Q1) due to erratic monsoon impacting agriculture. RBI issued mandatory disclosure framework for Green Deposits to prevent 'greenwashing'.",
-            summaryHi: "एनएसओ ने दूसरी तिमाही के जीडीपी अनुमान 6.7% जारी किए (पहली तिमाही में 7.1% से कम), जो कृषि को प्रभावित करने वाले अनियमित मानसून के कारण था। आरबीआई ने 'ग्रीनवाशिंग' को रोकने के लिए ग्रीन डिपॉजिट के लिए अनिवार्य प्रकटीकरण ढांचा जारी किया।",
-            detailedAnalysis: "The NSO data revealed that India's GDP grew at 6.7% in Q2, slightly lower than the 7.1% in Q1, primarily due to erratic monsoon impacts on the agricultural sector (GVA growth in Agri was 2.8%). However, the Manufacturing sector showed robust growth at 8.4%, driven by the PLI (Production Linked Incentive) schemes. In the banking sector, the RBI Governor introduced a mandatory disclosure framework for Green Deposits. Banks must now provide an independent third-party assessment of how funds raised via green deposits are allocated to renewable energy, green hydrogen, and sustainable water management projects. This aligns with the Business Responsibility and Sustainability Reporting (BRSR) framework mandated by SEBI. Furthermore, the Gross Non-Performing Assets (GNPA) ratio of Scheduled Commercial Banks hit a 12-year low of 2.2% in November 2025, indicating a healthy credit cycle.",
-            detailedAnalysisHi: "30 नवंबर, 2025 को, राष्ट्रीय सांख्यिकी कार्यालय (NSO) ने वित्त वर्ष 2025-26 की दूसरी तिमाही (जुलाई-सितंबर) के लिए जीडीपी अनुमान जारी किए। साथ ही, आरबीआई ने बैंकिंग क्षेत्र में 'ग्रीनवाशिंग' को रोकने के लिए 'ग्रीन डिपॉजिट' के लिए अद्यतन दिशानिर्देश जारी किए। एनएसओ डेटा से पता चला कि भारत की जीडीपी दूसरी तिमाही में 6.7% बढ़ी, जो पहली तिमाही में 7.1% से थोड़ी कम है, मुख्य रूप से कृषि क्षेत्र पर अनियमित मानसून के प्रभाव के कारण (कृषि में जीवीए वृद्धि 2.8% थी)। हालांकि, विनिर्माण क्षेत्र ने पीएलआई योजनाओं द्वारा संचालित 8.4% की मजबूत वृद्धि दिखाई। बैंकिंग क्षेत्र में, आरबीआई गवर्नर ने ग्रीन डिपॉजिट के लिए एक अनिवार्य प्रकटीकरण ढांचा पेश किया। बैंकों को अब यह सुनिश्चित करना होगा कि ग्रीन डिपॉजिट के माध्यम से जुटाए गए धन का उपयोग नवीकरणीय ऊर्जा, ग्रीन हाइड्रोजन और सतत जल प्रबंधन परियोजनाओं में किया जाए। अनुसूचित वाणिज्यिक बैंकों का सकल गैर-निष्पादित परिसंपत्ति (GNPA) अनुपात नवंबर 2025 में 2.2% के 12 वर्षों के निचले स्तर पर पहुंच गया।",
-            impact: [
-                "Lower agricultural growth due to climate-induced supply shocks highlights need for climate-resilient crops",
-                "Green deposit framework enhances transparency and prevents 'greenwashing' in banking sector",
-                "Low GNPA ratio indicates healthy credit cycle and improved asset quality"
+            "id": "gdp-green-deposits",
+            "title": "Q2 FY2025–26 GDP estimate: 8.2%",
+            "titleHi": "वित्त वर्ष 2025–26 दूसरी तिमाही GDP अनुमान: 8.2%",
+            "category": "economy",
+            "summary": "The NSO release of 28 November 2025 estimated year-on-year real GDP growth at 8.2% for July–September 2025.",
+            "summaryHi": "28 नवंबर 2025 की NSO विज्ञप्ति में जुलाई–सितंबर 2025 की वास्तविक GDP की सालाना वृद्धि 8.2% आंकी गई।",
+            "detailedAnalysis": "The estimate used constant 2011–12 prices. The comparable second quarter of FY2024–25 had growth of 5.6%. Real GDP adjusts for price changes; nominal GDP uses current prices. This is the historical release estimate, which can be revised in later national accounts.",
+            "detailedAnalysisHi": "इस अनुमान में 2011–12 के स्थिर मूल्य उपयोग हुए। वित्त वर्ष 2024–25 की समान तिमाही में वृद्धि 5.6% थी। वास्तविक GDP कीमतों के बदलाव का समायोजन करती है, जबकि नाममात्र GDP वर्तमान कीमतों पर होती है। यह उस समय जारी अनुमान है, जिसमें बाद में संशोधन हो सकता है।",
+            "impact": [
+                "8.2% in Q2, as released 28 November 2025",
+                "5.6% in Q2 FY2024–25"
             ],
-            impactHi: [
-                "जलवायु-प्रेरित आपूर्ति झटकों के कारण कृषि वृद्धि में कमी जलवायु-लचीली फसलों की आवश्यकता को उजागर करती है",
-                "ग्रीन डिपॉजिट ढांचा पारदर्शिता बढ़ाता है और बैंकिंग क्षेत्र में 'ग्रीनवाशिंग' को रोकता है",
-                "कम GNPA अनुपात स्वस्थ क्रेडिट चक्र और बेहतर परिसंपत्ति गुणवत्ता को इंगित करता है"
+            "impactHi": [
+                "28 नवंबर 2025 के अनुसार 8.2%",
+                "वित्त वर्ष 2024–25 की दूसरी तिमाही में 5.6%"
             ],
-            staticGk: [
-                { fact: "GDP Definition", description: "Gross Domestic Product - total value of goods and services produced", factHi: "जीडीपी परिभाषा", descriptionHi: "सकल घरेलू उत्पाद - उत्पादित वस्तुओं और सेवाओं का कुल मूल्य" },
-                { fact: "PLI Scheme", description: "Production Linked Incentive to boost manufacturing", factHi: "पीएलआई योजना", descriptionHi: "विनिर्माण को बढ़ावा देने के लिए उत्पादन लिंक्ड प्रोत्साहन" },
-                { fact: "BRSR Framework", description: "Business Responsibility and Sustainability Reporting by SEBI", factHi: "BRSR ढांचा", descriptionHi: "SEBI द्वारा व्यावसायिक जिम्मेदारी और स्थिरता रिपोर्टिंग" },
-                { fact: "GNPA Ratio", description: "Gross Non-Performing Assets as percentage of total loans", factHi: "GNPA अनुपात", descriptionHi: "कुल ऋणों के प्रतिशत के रूप में सकल गैर-निष्पादित परिसंपत्तियाँ" }
+            "staticGk": [
+                {
+                    "fact": "Real GDP growth",
+                    "description": "8.2% in Q2, as released 28 November 2025",
+                    "factHi": "वास्तविक GDP वृद्धि",
+                    "descriptionHi": "28 नवंबर 2025 के अनुसार 8.2%"
+                },
+                {
+                    "fact": "Comparison",
+                    "description": "5.6% in Q2 FY2024–25",
+                    "factHi": "तुलना",
+                    "descriptionHi": "वित्त वर्ष 2024–25 की दूसरी तिमाही में 5.6%"
+                },
+                {
+                    "fact": "Publisher",
+                    "description": "NSO, MoSPI",
+                    "factHi": "प्रकाशक",
+                    "descriptionHi": "NSO, MoSPI"
+                }
             ],
-            examSignificance: {
-                prelims: "GDP growth figures, PLI schemes, GNPA ratio, Green Deposits framework",
-                mains: "GS Paper III - Economic growth drivers, manufacturing sector performance, banking sector reforms",
-                prelimsHi: "जीडीपी वृद्धि के आंकड़े, पीएलआई योजनाएं, जीएनपीए अनुपात, ग्रीन डिपॉजिट ढांचा",
-                mainsHi: "जीएस पेपर III - आर्थिक विकास के चालक, विनिर्माण क्षेत्र का प्रदर्शन, बैंकिंग क्षेत्र सुधार"
+            "examSignificance": {
+                "prelims": "Remember the dated facts and the responsible institution.",
+                "mains": "Explain the event in its institutional context.",
+                "prelimsHi": "तिथि सहित तथ्य और संबंधित संस्था याद रखें।",
+                "mainsHi": "घटना का संस्थागत संदर्भ समझें।"
             }
         },
         {
-            id: "shukrayaan-agni",
-            title: "ISRO's Shukrayaan-1 Milestone & Agni-VI Development",
-            titleHi: "ISRO का शुक्रयान-1 मील का पत्थर और अग्नि-VI का विकास",
-            category: "science",
-            summary: "ISRO successfully completed Thermal Vacuum Test of Shukrayaan-1 (Venus Orbiter Mission) payloads. DRDO conducted canister-based trials for Agni-VI, India's first ICBM with MIRV technology, range exceeding 7,000 km.",
-            summaryHi: "ISRO ने शुक्रयान-1 (शुक्र ऑर्बिटर मिशन) पेलोड का थर्मल वैक्यूम परीक्षण सफलतापूर्वक पूरा किया। DRDO ने अग्नि-VI के लिए कैनिस्टर-आधारित परीक्षण किए, जो MIRV तकनीक वाली भारत की पहली ICBM है, जिसकी सीमा 7,000 किमी से अधिक है।",
-            detailedAnalysis: "Shukrayaan-1 is scheduled for a late 2025 or early 2026 launch window when Venus is closest to Earth. The mission aims to study the Venusian atmosphere, which is 96% Carbon Dioxide, and investigate the presence of Phosphine (a potential biomarker). The spacecraft will carry a Synthetic Aperture Radar (SAR) to map the surface of Venus through its thick clouds. This mission is a collaboration involving several international partners, including the French Space Agency (CNES). On the defense front, the DRDO conducted a series of canister-based trials for the Agni-VI. Unlike its predecessors, Agni-VI is expected to have a range exceeding 7,000 km and features Multiple Independently Targetable Re-entry Vehicle (MIRV) technology, allowing a single missile to strike multiple targets simultaneously. This significantly enhances India's nuclear deterrence capability under the 'No First Use' policy.",
-            detailedAnalysisHi: "शुक्रयान-1 को 2025 के अंत या 2026 की शुरुआत में लॉन्च करने का लक्ष्य है जब शुक्र पृथ्वी के सबसे निकट होता है। मिशन का उद्देश्य शुक्र के वायुमंडल का अध्ययन करना है, जो 96% कार्बन डाइऑक्साइड है, और फॉस्फीन (एक संभावित बायोमार्कर) की उपस्थिति की जांच करना है। अंतरिक्ष यान शुक्र की सतह का मानचित्रण करने के लिए सिंथेटिक एपर्चर रडार (SAR) ले जाएगा। यह मिशन फ्रांसीसी अंतरिक्ष एजेंसी (CNES) सहित कई अंतर्राष्ट्रीय भागीदारों का सहयोग है। रक्षा मोर्चे पर, DRDO ने अग्नि-VI के लिए कैनिस्टर-आधारित परीक्षणों की एक श्रृंखला आयोजित की। अपने पूर्ववर्तियों के विपरीत, अग्नि-VI की सीमा 7,000 किमी से अधिक होने की उम्मीद है और इसमें MIRV तकनीक है, जो एक ही मिसाइल को एक साथ कई लक्ष्यों पर हमला करने की अनुमति देती है। यह 'नो फर्स्ट यूज' नीति के तहत भारत की परमाणु प्रतिरोधक क्षमता को महत्वपूर्ण रूप से बढ़ाता है।",
-            impact: [
-                "Space missions boost India's 'space economy' and inspire STEM education",
-                "Agni-VI strengthens India's strategic autonomy and credible minimum deterrence",
-                "India emerging as a leader in cost-effective deep-space exploration and advanced missile technology"
+            "id": "shukrayaan-agni",
+            "title": "ISRO launches CMS-03",
+            "titleHi": "ISRO ने CMS-03 का प्रक्षेपण किया",
+            "category": "science",
+            "summary": "On 2 November 2025, LVM3-M5 launched the CMS-03 communication satellite.",
+            "summaryHi": "2 नवंबर 2025 को LVM3-M5 ने CMS-03 संचार उपग्रह प्रक्षेपित किया।",
+            "detailedAnalysis": "The launch was the fifth operational flight of LVM3. CMS-03 is also identified as GSAT-7R in ISRO's spacecraft list. Distinguish the launch vehicle from its satellite payload. This mission is documented in ISRO's launch record; it is not evidence of an Agni-VI trial or Venus mission test.",
+            "detailedAnalysisHi": "यह LVM3 की पाँचवीं परिचालन उड़ान थी। ISRO की अंतरिक्षयान सूची में CMS-03 को GSAT-7R भी कहा गया है। प्रक्षेपण यान और उसके उपग्रह पेलोड में अंतर समझें। यह मिशन ISRO के अभिलेख में है; इससे अग्नि-VI या शुक्र मिशन परीक्षण की पुष्टि नहीं होती।",
+            "impact": [
+                "2 November 2025",
+                "LVM3-M5"
             ],
-            impactHi: [
-                "अंतरिक्ष मिशन भारत की 'अंतरिक्ष अर्थव्यवस्था' को बढ़ावा देते हैं और STEM शिक्षा को प्रेरित करते हैं",
-                "अग्नि-VI भारत की रणनीतिक स्वायत्तता और विश्वसनीय न्यूनतम प्रतिरोध को मजबूत करता है",
-                "भारत लागत प्रभावी गहरे अंतरिक्ष अन्वेषण और उन्नत मिसाइल प्रौद्योगिकी में एक नेता के रूप में उभर रहा है"
+            "impactHi": [
+                "2 नवंबर 2025",
+                "LVM3-M5"
             ],
-            staticGk: [
-                { fact: "ISRO Founded", description: "August 15, 1969", factHi: "ISRO स्थापना", descriptionHi: "15 अगस्त, 1969" },
-                { fact: "Venus as Earth's Twin", description: "Similar size and mass to Earth", factHi: "पृथ्वी के जुड़वां के रूप में शुक्र", descriptionHi: "पृथ्वी के समान आकार और द्रव्यमान" },
-                { fact: "IGMDP", description: "Integrated Guided Missile Development Programme started in 1983", factHi: "IGMDP", descriptionHi: "एकीकृत मार्गदर्शित मिसाइल विकास कार्यक्रम 1983 में शुरू हुआ" },
-                { fact: "MIRV Technology", description: "First successfully tested by India in Agni-V 'Mission Divyastra' (March 2024)", factHi: "MIRV तकनीक", descriptionHi: "अग्नि-V 'मिशन दिव्यास्त्र' (मार्च 2024) में भारत द्वारा पहली बार सफलतापूर्वक परीक्षण किया गया" }
+            "staticGk": [
+                {
+                    "fact": "Launch date",
+                    "description": "2 November 2025",
+                    "factHi": "प्रक्षेपण तिथि",
+                    "descriptionHi": "2 नवंबर 2025"
+                },
+                {
+                    "fact": "Vehicle",
+                    "description": "LVM3-M5",
+                    "factHi": "यान",
+                    "descriptionHi": "LVM3-M5"
+                },
+                {
+                    "fact": "Payload",
+                    "description": "CMS-03 communication satellite",
+                    "factHi": "पेलोड",
+                    "descriptionHi": "CMS-03 संचार उपग्रह"
+                }
             ],
-            examSignificance: {
-                prelims: "Payloads of Shukrayaan, MIRV technology, range of Agni missiles",
-                mains: "GS Paper III - India's space exploration, missile technology, strategic autonomy",
-                prelimsHi: "शुक्रयान के पेलोड, MIRV तकनीक, अग्नि मिसाइलों की सीमा",
-                mainsHi: "जीएस पेपर III - भारत का अंतरिक्ष अन्वेषण, मिसाइल प्रौद्योगिकी, रणनीतिक स्वायत्तता"
+            "examSignificance": {
+                "prelims": "Remember the dated facts and the responsible institution.",
+                "mains": "Explain the event in its institutional context.",
+                "prelimsHi": "तिथि सहित तथ्य और संबंधित संस्था याद रखें।",
+                "mainsHi": "घटना का संस्थागत संदर्भ समझें।"
             }
         },
         {
@@ -264,11 +300,11 @@ export default function NovemberCurrentAffairsPage() {
     const selectedNewsItem = newsItems.find(item => item.id === selectedNews)
 
     const faqs = [
-        { q: "What is the divisible pool in Finance Commission context?", qHi: "वित्त आयोग के संदर्भ में विभाज्य पूल क्या है?", a: "The divisible pool is the portion of central taxes (excluding cess and surcharge) that is shared between the Centre and States as per Finance Commission recommendations. It has grown to ₹22.4 lakh crore.", aHi: "विभाज्य पूल केंद्रीय करों (उपकर और अधिभार को छोड़कर) का वह हिस्सा है जो वित्त आयोग की सिफारिशों के अनुसार केंद्र और राज्यों के बीच साझा किया जाता है। यह बढ़कर ₹22.4 लाख करोड़ हो गया है।" },
+        {"q":"What is the divisible pool in Finance Commission context?","qHi":"वित्त आयोग के संदर्भ में विभाज्य पूल क्या है?","a":"The shareable proceeds of Union taxes under Article 270, subject to constitutional exclusions.","aHi":"अनुच्छेद 270 के अंतर्गत संवैधानिक अपवादों को छोड़कर साझा किए जाने योग्य केंद्रीय कर प्राप्तियाँ।"},
         { q: "What is the India-Myanmar-Thailand Trilateral Highway?", qHi: "भारत-म्यांमार-थाईलैंड त्रिपक्षीय राजमार्ग क्या है?", a: "A highway project connecting India to Southeast Asia, currently 92% complete, expected to be fully functional by mid-2026.", aHi: "एक राजमार्ग परियोजना जो भारत को दक्षिण पूर्व एशिया से जोड़ती है, वर्तमान में 92% पूर्ण, मध्य-2026 तक पूरी तरह से कार्यात्मक होने की उम्मीद है।" },
-        { q: "What was India's GDP growth in Q2 of FY 2025-26?", qHi: "वित्त वर्ष 2025-26 की दूसरी तिमाही में भारत की जीडीपी वृद्धि क्या थी?", a: "India's GDP grew at 6.7% in Q2, down from 7.1% in Q1, due to erratic monsoon impacting agriculture.", aHi: "दूसरी तिमाही में भारत की जीडीपी 6.7% बढ़ी, जो पहली तिमाही में 7.1% से कम है, जो कृषि को प्रभावित करने वाले अनियमित मानसून के कारण था।" },
-        { q: "What is Shukrayaan-1 mission?", qHi: "शुक्रयान-1 मिशन क्या है?", a: "ISRO's Venus Orbiter Mission to study Venusian atmosphere (96% CO2) and investigate presence of Phosphine. Thermal vacuum tests completed in November 2025.", aHi: "शुक्र के वायुमंडल (96% CO2) का अध्ययन करने और फॉस्फीन की उपस्थिति की जांच करने के लिए ISRO का शुक्र ऑर्बिटर मिशन। थर्मल वैक्यूम परीक्षण नवंबर 2025 में पूरे हुए।" },
-        { q: "What is Agni-VI?", qHi: "अग्नि-VI क्या है?", a: "India's first ICBM with MIRV technology, range exceeding 7,000 km, allowing single missile to strike multiple targets simultaneously.", aHi: "MIRV तकनीक वाली भारत की पहली ICBM, सीमा 7,000 किमी से अधिक, जो एक ही मिसाइल को एक साथ कई लक्ष्यों पर हमला करने की अनुमति देती है।" },
+        {"q":"What was India's GDP growth in Q2 of FY 2025-26?","qHi":"वित्त वर्ष 2025-26 की दूसरी तिमाही में GDP वृद्धि क्या थी?","a":"8.2% in the NSO estimate published on 28 November 2025.","aHi":"28 नवंबर 2025 को प्रकाशित NSO अनुमान में 8.2%।"},
+        {"q":"Which satellite launched on 2 November 2025?","qHi":"2 नवंबर 2025 को कौन सा उपग्रह प्रक्षेपित हुआ?","a":"CMS-03 was launched aboard LVM3-M5 on 2 November 2025.","aHi":"2 नवंबर 2025 को LVM3-M5 से CMS-03 प्रक्षेपित हुआ।"},
+        {"q":"What kind of satellite is CMS-03?","qHi":"CMS-03 किस प्रकार का उपग्रह है?","a":"A communication satellite.","aHi":"संचार उपग्रह।"},
         { q: "What was the theme of IFFI 2025?", qHi: "IFFI 2025 की थीम क्या थी?", a: "The 56th IFFI focused on 'Cinema in the Age of AI' and was held in Goa from November 20-28, 2025.", aHi: "56वें IFFI का ध्यान 'एआई के युग में सिनेमा' पर था और यह 20-28 नवंबर, 2025 तक गोवा में आयोजित किया गया था।" }
     ]
 
@@ -284,7 +320,7 @@ export default function NovemberCurrentAffairsPage() {
                 <div className="max-w-5xl mx-auto text-center relative z-10">
                     <div className="inline-flex items-center gap-2 mb-6 px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium backdrop-blur-sm">
                         <Sparkles className="w-4 h-4" />
-                        Chronos Intelligence Hub • Premium Report
+                        Chronos Intelligence Hub • Legacy source
                     </div>
 
                     <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-4">
@@ -329,7 +365,7 @@ export default function NovemberCurrentAffairsPage() {
                         </div>
                         <div className="flex items-center gap-2 text-sm bg-card/50 px-3 py-1.5 rounded-full border">
                             <Rocket className="w-4 h-4 text-primary" />
-                            <span>{language === "en" ? "Shukrayaan-1" : "शुक्रयान-1"}</span>
+                            <span>{language === "en" ? "CMS-03" : "CMS-03"}</span>
                         </div>
                     </div>
 
@@ -350,11 +386,11 @@ export default function NovemberCurrentAffairsPage() {
                 <div className="max-w-6xl mx-auto">
                     <div className="flex flex-wrap justify-center gap-8 md:gap-12">
                         <div className="text-center">
-                            <div className="text-2xl font-bold text-primary">₹22.4L Cr</div>
-                            <div className="text-xs text-muted-foreground">{language === "en" ? "Divisible Pool" : "विभाज्य पूल"}</div>
+                            <div className="text-2xl font-bold text-primary">17 Nov</div>
+                            <div className="text-xs text-muted-foreground">{language === "en" ? "FC report date" : "वित्त आयोग रिपोर्ट तिथि"}</div>
                         </div>
                         <div className="text-center">
-                            <div className="text-2xl font-bold text-primary">6.7%</div>
+                            <div className="text-2xl font-bold text-primary">8.2%</div>
                             <div className="text-xs text-muted-foreground">{language === "en" ? "GDP Growth (Q2)" : "जीडीपी वृद्धि (Q2)"}</div>
                         </div>
                         <div className="text-center">
@@ -362,8 +398,8 @@ export default function NovemberCurrentAffairsPage() {
                             <div className="text-xs text-muted-foreground">{language === "en" ? "Non-Fossil Capacity" : "गैर-जीवाश्म क्षमता"}</div>
                         </div>
                         <div className="text-center">
-                            <div className="text-2xl font-bold text-primary">7,000km</div>
-                            <div className="text-xs text-muted-foreground">{language === "en" ? "Agni-VI Range" : "अग्नि-VI सीमा"}</div>
+                            <div className="text-2xl font-bold text-primary">CMS-03</div>
+                            <div className="text-xs text-muted-foreground">{language === "en" ? "Satellite" : "उपग्रह"}</div>
                         </div>
                     </div>
                 </div>
@@ -512,12 +548,12 @@ export default function NovemberCurrentAffairsPage() {
                                     {language === "en" ? "November 2025: Key Numbers" : "नवंबर 2025: प्रमुख आंकड़े"}
                                 </h3>
                                 <div className="space-y-2 text-sm">
-                                    <div className="flex justify-between"><span>{language === "en" ? "Divisible Pool:" : "विभाज्य पूल:"}</span><span className="font-bold">₹22.4 Lakh Cr</span></div>
-                                    <div className="flex justify-between"><span>{language === "en" ? "GDP Growth (Q2):" : "जीडीपी वृद्धि (Q2):"}</span><span className="font-bold">6.7%</span></div>
+                                    <div className="flex justify-between"><span>{language === "en" ? "FC report date:" : "वित्त आयोग रिपोर्ट तिथि:"}</span><span className="font-bold">17 Nov 2025</span></div>
+                                    <div className="flex justify-between"><span>{language === "en" ? "GDP Growth (Q2):" : "जीडीपी वृद्धि (Q2):"}</span><span className="font-bold">8.2%</span></div>
                                     <div className="flex justify-between"><span>{language === "en" ? "Manufacturing Growth:" : "विनिर्माण वृद्धि:"}</span><span className="font-bold">8.4%</span></div>
                                     <div className="flex justify-between"><span>{language === "en" ? "GNPA Ratio:" : "GNPA अनुपात:"}</span><span className="font-bold">2.2% (12-yr low)</span></div>
                                     <div className="flex justify-between"><span>{language === "en" ? "Non-Fossil Capacity:" : "गैर-जीवाश्म क्षमता:"}</span><span className="font-bold">48% of total</span></div>
-                                    <div className="flex justify-between"><span>{language === "en" ? "Agni-VI Range:" : "अग्नि-VI सीमा:"}</span><span className="font-bold">7,000+ km</span></div>
+                                    <div className="flex justify-between"><span>{language === "en" ? "Satellite:" : "उपग्रह:"}</span><span className="font-bold">CMS-03</span></div>
                                     <div className="flex justify-between"><span>{language === "en" ? "Stubble Burning Reduction:" : "पराली जलाने में कमी:"}</span><span className="font-bold">15% (YoY)</span></div>
                                     <div className="flex justify-between"><span>{language === "en" ? "Trilateral Highway Completion:" : "त्रिपक्षीय राजमार्ग पूर्णता:"}</span><span className="font-bold">92%</span></div>
                                 </div>
@@ -606,11 +642,11 @@ export default function NovemberCurrentAffairsPage() {
                     </h2>
                     <p className="text-xs text-muted-foreground leading-relaxed">
                         {language === "en"
-                            ? "This comprehensive current affairs digest covers all important events of November 2025 including 16th Finance Commission interim report processing (₹22.4 lakh crore divisible pool), 22nd India-ASEAN Summit (UPI-linkage proposal, AITIGA review, Trilateral Highway 92% complete), Q2 GDP growth at 6.7% (manufacturing at 8.4%, GNPA at 2.2% 12-year low), RBI's Green Deposits framework to prevent greenwashing, ISRO's Shukrayaan-1 thermal vacuum tests completed, DRDO's Agni-VI MIRV technology trials (7,000+ km range), Delhi-NCR air quality crisis (AQI 500+, GRAP-IV, stubble burning down 15%), 56th IFFI Goa (Cinema in Age of AI theme), 39th National Games in Uttarakhand (Services topped), and Constitution Day 76th anniversary with Digital Constitution portal. Perfect for UPSC, SSC, Banking, Railways, HSSC, UKSSSC, and all state-level competitive exams."
-                            : "यह व्यापक करेंट अफेयर्स डाइजेस्ट नवंबर 2025 की सभी महत्वपूर्ण घटनाओं को कवर करता है, जिसमें 16वें वित्त आयोग की अंतरिम रिपोर्ट प्रसंस्करण (₹22.4 लाख करोड़ विभाज्य पूल), 22वां भारत-आसियान शिखर सम्मेलन (यूपीआई-लिंकेज प्रस्ताव, AITIGA समीक्षा, त्रिपक्षीय राजमार्ग 92% पूर्ण), दूसरी तिमाही में जीडीपी वृद्धि 6.7% (विनिर्माण 8.4%, जीएनपीए 2.2% 12 साल का निचला स्तर), ग्रीनवाशिंग को रोकने के लिए आरबीआई का ग्रीन डिपॉजिट ढांचा, ISRO का शुक्रयान-1 थर्मल वैक्यूम परीक्षण पूरा, DRDO का अग्नि-VI MIRV तकनीक परीक्षण (7,000+ किमी सीमा), दिल्ली-एनसीआर वायु गुणवत्ता संकट (AQI 500+, GRAP-IV, पराली जलाने में 15% कमी), 56वां IFFI गोवा (एआई के युग में सिनेमा थीम), उत्तराखंड में 39वें राष्ट्रीय खेल (सर्विसेज शीर्ष पर), और संविधान दिवस 76वीं वर्षगांठ डिजिटल संविधान पोर्टल के साथ शामिल हैं। UPSC, SSC, बैंकिंग, रेलवे, HSSC, UKSSSC और सभी राज्य-स्तरीय प्रतियोगी परीक्षाओं के लिए उपयुक्त।"}
+                            ? "This archive includes corrected notes on the Finance Commission report submission, November GDP release and CMS-03 mission. Other legacy entries require verification before examination use."
+                            : "इस संग्रह में वित्त आयोग की रिपोर्ट, नवंबर GDP विज्ञप्ति और CMS-03 मिशन पर सुधारे गए नोट्स हैं। परीक्षा के लिए अन्य पुरानी प्रविष्टियों का सत्यापन आवश्यक है।"}
                     </p>
                     <p className="text-xs text-muted-foreground mt-3">
-                        {language === "en" ? "Source: Chronos Intelligence Hub • Research Grade Analysis • For Educational Purposes" : "स्रोत: Chronos Intelligence Hub • अनुसंधान-ग्रेड विश्लेषण • शैक्षिक उद्देश्यों के लिए"}
+                        {language === "en" ? "Legacy source attribution: Chronos Intelligence Hub. Selected entries independently corrected; remaining entries await review." : "पुराना स्रोत: Chronos Intelligence Hub। चयनित प्रविष्टियाँ स्वतंत्र रूप से सुधारी गई हैं; शेष की समीक्षा आवश्यक है।"} <a className="underline" href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2190975&lang=2&reg=3">PIB finance</a> · <a className="underline" href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2195851&lang=2&reg=3">NSO GDP</a> · <a className="underline" href="https://www.isro.gov.in/LVM3_M5_CMS_03_MISSION.html">ISRO</a>
                     </p>
                 </div>
             </section>

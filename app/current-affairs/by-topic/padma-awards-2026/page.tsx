@@ -9,12 +9,12 @@ const topic: TopicData = {
     date: "2026",
     ministry: "National Civilian Awards",
     overviewEn: [
-        "131 Padma Awards were announced: five Padma Vibhushan, thirteen Padma Bhushan and 113 Padma Shri.",
+        "On 25 January 2026, 131 Padma Awards were announced, including two joint awards counted once each: 5 Padma Vibhushan, 13 Padma Bhushan and 113 Padma Shri.",
         "The PDF lists 19 women awardees, 16 posthumous awardees and six recipients in the Foreigner/NRI/PIO/OCI category.",
         "Uttar Pradesh had one Padma Vibhushan awardee, no Padma Bhushan awardee and ten Padma Shri awardees.",
     ],
     overviewHi: [
-        "कुल 131 पद्म पुरस्कार घोषित हुए: 5 पद्म विभूषण, 13 पद्म भूषण और 113 पद्म श्री।",
+        "25 जनवरी 2026 को 131 पद्म पुरस्कार घोषित हुए, जिनमें दो संयुक्त पुरस्कार एक-एक गिने गए: 5 पद्म विभूषण, 13 पद्म भूषण और 113 पद्म श्री।",
         "सूची में 19 महिलाएँ, 16 मरणोपरांत सम्मान और विदेशी/NRI/PIO/OCI श्रेणी के 6 सम्मानित व्यक्ति शामिल हैं।",
         "उत्तर प्रदेश से 1 पद्म विभूषण, कोई पद्म भूषण नहीं और 10 पद्म श्री प्राप्तकर्ता हैं।",
     ],
@@ -42,15 +42,15 @@ const topic: TopicData = {
             "Padma Vibhushan: 5.",
             "Padma Bhushan: 13.",
             "Padma Shri: 113.",
-            "Total: 131 recipients/awards as stated in the source.",
+            "Total: 131 awards, not a count of individual recipients. / कुल 131 पुरस्कार, व्यक्तिगत प्राप्तकर्ताओं की संख्या नहीं।",
             "उत्तर प्रदेश से पद्म विभूषण: एन. राजम।",
         ] },
     ],
     backgroundTitle: "Exam Facts / परीक्षा उपयोगी तथ्य",
     background: [
         "Padma Awards are grouped into three categories: Padma Vibhushan, Padma Bhushan, and Padma Shri.",
-        "This source highlights awardees with a connection to Uttar Pradesh. Its counts and individual names should be checked against the government's official awardee list before publication.",
-        "इस सामग्री में उत्तर प्रदेश से जुड़े सम्मानित व्यक्तियों और पुरस्कारों की संख्या पर विशेष ज़ोर है।",
+        "Official reference for the award totals and Padma Vibhushan list: Ministry of Home Affairs, PIB announcement of 25 January 2026 (Release ID 2218547). Other individual entries still require review.",
+        "पुरस्कारों की कुल संख्या और पद्म विभूषण सूची का आधिकारिक संदर्भ: गृह मंत्रालय, PIB, 25 जनवरी 2026 (विज्ञप्ति 2218547)। अन्य व्यक्तिगत प्रविष्टियों की समीक्षा शेष है।",
     ],
     pyq: ["The source includes a PYQ heading, but no legible past-year question is provided. / स्रोत में PYQ शीर्षक है, स्पष्ट प्रश्न नहीं है।"],
     mcqs: [

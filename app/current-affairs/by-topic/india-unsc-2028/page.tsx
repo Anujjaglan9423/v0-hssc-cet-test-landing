@@ -99,7 +99,7 @@ export default function UNSCPage() {
                         <div className="bg-sky-50/60 rounded-xl p-5 border border-sky-100">
                             <h3 className="text-xs font-semibold uppercase text-sky-700 mb-3">English</h3>
                             <ul className="space-y-2 text-sm">
-                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-sky-500 mt-0.5 shrink-0" />EAM Dr. S. Jaishankar launched India's campaign for a 2028–29 non-permanent seat in the UNSC.</li>
+                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-sky-500 mt-0.5 shrink-0" />India announced its candidature for the 2028–29 non-permanent UNSC seat on 15 June 2022. The election is scheduled for 2027.</li>
                                 <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-sky-500 mt-0.5 shrink-0" />Unveiled the SHANTI vision — Securing Holistic Advancement through Norms, Trust and Integrity.</li>
                                 <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-sky-500 mt-0.5 shrink-0" />Core philosophy: rules-based international order, mutual trust, stronger representation of the Global South.</li>
                             </ul>
@@ -107,7 +107,7 @@ export default function UNSCPage() {
                         <div className="bg-amber-50/60 rounded-xl p-5 border border-amber-100">
                             <h3 className="text-xs font-semibold uppercase text-amber-700 mb-3">हिन्दी</h3>
                             <ul className="space-y-2 text-sm">
-                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />विदेश मंत्री डॉ. एस. जयशंकर ने UNSC की 2028-29 अस्थायी सदस्यता के लिए भारत का अभियान लॉन्च किया।</li>
+                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />भारत ने 15 जून 2022 को UNSC की 2028–29 अस्थायी सदस्यता के लिए अपनी उम्मीदवारी घोषित की। चुनाव 2027 में निर्धारित है।</li>
                                 <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />SHANTI विजन प्रस्तुत।</li>
                                 <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />नियम-आधारित व्यवस्था, आपसी विश्वास, ग्लोबल साउथ का बेहतर प्रतिनिधित्व।</li>
                             </ul>

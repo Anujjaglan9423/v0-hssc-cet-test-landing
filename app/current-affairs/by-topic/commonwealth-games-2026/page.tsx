@@ -53,8 +53,8 @@ const topic: TopicData = {
     ],
     backgroundTitle: "Medal Highlights / पदक संबंधी तथ्य",
     background: [
-        "Gold: 13 | Silver: 17 | Bronze: 9 | Total: 39. The Indian Olympic Association publishes the medal table and athlete results.",
-        "स्वर्ण: 13 | रजत: 17 | कांस्य: 9 | कुल: 39। भारतीय ओलंपिक संघ की पदक तालिका में ये आँकड़े दिए गए हैं।",
+        "The Indian Olympic Association records 13 gold, 17 silver and 9 bronze medals for India. Use gold medals first when reading the standings. Use all three medal colours when calculating India’s total of 39.",
+        "भारतीय ओलंपिक संघ के अनुसार भारत को 13 स्वर्ण, 17 रजत और 9 कांस्य मिले। तालिका में स्थान पढ़ने के लिए पहले स्वर्ण पदक देखें। भारत के कुल 39 पदक निकालने के लिए तीनों श्रेणियाँ जोड़ें।",
     ],
     pyq: ["Practise matching the athlete, weight class or event, and medal colour. / खिलाड़ी, भार वर्ग या स्पर्धा और पदक का मिलान करें।"],
     mcqs: [

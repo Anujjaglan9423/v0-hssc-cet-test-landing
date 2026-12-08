@@ -125,8 +125,8 @@ export default function EbolaPage() {
                             <ul className="space-y-2 text-sm">
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Ebola Virus Disease (EVD) is a serious viral illness caused by orthoebolaviruses, with an average case fatality rate of nearly 50%.</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />First identified in 1976 in Nzara (South Sudan) and Yambuku (DRC); named after the Ebola River near Yambuku.</li>
-                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Transmission: NOT airborne. Human infection occurs via direct contact with blood, organs or bodily fluids of infected wild animals (especially those found sick or dead in rainforests).</li>
-                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Zoonotic disease: jumps from animals to humans; fruit bats are the natural reservoir.</li>
+                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Transmission: Ebola may enter humans through contact with infected wildlife. It then spreads between people through exposure to infectious body fluids via damaged skin or mucous membranes, including contact with contaminated objects. It is not ordinarily airborne (WHO).</li>
+                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Zoonotic disease: jumps from animals to humans; fruit bats are suspected natural hosts.</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Neurological impact: may attack the central nervous system.</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Unlike older Ebola strains, there are no approved vaccines and no specific treatments for the Bundibugyo strain.</li>
                             </ul>
@@ -136,8 +136,8 @@ export default function EbolaPage() {
                             <ul className="space-y-2 text-sm">
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />EVD orthoebolaviruses के कारण होता है, औसत मृत्यु दर ~50%।</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />पहली बार 1976 में नजारा (द. सूडान) और याम्बुकु (DRC) में पहचान; इबोला नदी के नाम पर।</li>
-                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />प्रसार: हवा से नहीं। संक्रमित जंगली जानवरों के रक्त/तरल पदार्थों के सीधे संपर्क से।</li>
-                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />जूनोटिक: जानवरों से मनुष्यों में; फ्रूट बैट्स प्राकृतिक रिज़र्वायर।</li>
+                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />प्रसार: संक्रमित वन्यजीवों से मनुष्यों में संक्रमण हो सकता है। संक्रमित व्यक्ति के शारीरिक तरल या उनसे दूषित वस्तुओं के संपर्क में आने पर कटी त्वचा या श्लेष्म झिल्ली के माध्यम से संक्रमण फैलता है। यह सामान्यतः वायुजनित नहीं है (WHO)।</li>
+                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />जूनोटिक: जानवरों से मनुष्यों में; फलाहारी चमगादड़ संभावित प्राकृतिक मेजबान हैं।</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />न्यूरोलॉजिकल प्रभाव: केंद्रीय तंत्रिका तंत्र पर हमला।</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />बुंडीबुग्यो स्ट्रेन के लिए कोई स्वीकृत टीका/उपचार नहीं।</li>
                             </ul>

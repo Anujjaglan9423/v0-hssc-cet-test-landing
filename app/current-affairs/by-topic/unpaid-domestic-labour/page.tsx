@@ -27,17 +27,17 @@ const mcqs: MCQ[] = [
     },
     {
         id: "labour-q2",
-        questionEn: "According to the NSO 2019 Time Use Survey, women's unpaid caregiving and domestic work contribute approximately what share to India's GDP?",
-        questionHi: "NSO 2019 टाइम यूज सर्वे के अनुसार, महिलाओं का अवैतनिक देखभाल/घरेलू कार्य भारत की GDP में लगभग कितना योगदान देता है?",
+        questionEn: "According to the 2019 Time Use Survey, how many minutes per day did female participants aged 6 years and above spend on unpaid domestic services for household members?",
+        questionHi: "2019 समय उपयोग सर्वेक्षण के अनुसार, 6 वर्ष और अधिक आयु की महिला प्रतिभागियों ने घरेलू सदस्यों के लिए अवैतनिक घरेलू सेवाओं में प्रतिदिन कितने मिनट बिताए?",
         options: [
-            { key: "a", en: "5–7%", hi: "5-7%" },
-            { key: "b", en: "15–17%", hi: "15-17%" },
-            { key: "c", en: "25–27%", hi: "25-27%" },
-            { key: "d", en: "35–40%", hi: "35-40%" },
+            { key: "a", en: "97 minutes", hi: "97 मिनट" },
+            { key: "b", en: "299 minutes", hi: "299 मिनट" },
+            { key: "c", en: "134 minutes", hi: "134 मिनट" },
+            { key: "d", en: "248 minutes", hi: "248 मिनट" },
         ],
         correctKey: "b",
-        explanationEn: "NSO's 2019 Time Use Survey estimates women's unpaid work may contribute ~15–17% to India's GDP.",
-        explanationHi: "NSO 2019 टाइम यूज सर्वे के अनुसार ~15-17% योगदान।",
+        explanationEn: "Statement 18 of MoSPI's Time Use in India 2019 reports 299 minutes for female participants and 97 for male participants. These are time-use measures, not GDP shares.",
+        explanationHi: "MoSPI की 2019 समय उपयोग रिपोर्ट के विवरण 18 में महिला प्रतिभागियों के लिए 299 मिनट और पुरुष प्रतिभागियों के लिए 97 मिनट हैं। ये समय के आँकड़े हैं, GDP की हिस्सेदारी नहीं।",
     },
 ]
 
@@ -124,7 +124,7 @@ export default function UnpaidLabourPage() {
                             <h3 className="text-xs font-semibold uppercase text-muted-foreground mb-3">English</h3>
                             <ul className="space-y-2 text-sm">
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />"Loss of Domestic Care" is a new separate compensatory category — distinguishes economic value of household management from emotional loss of companionship/consortium.</li>
-                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />NSO 2019 Time Use Survey: women's unpaid caregiving/domestic work contributes ~15–17% to India's GDP.</li>
+                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />MoSPI Time Use Survey 2019, Statement 18: female participants aged 6+ averaged 299 minutes per day on unpaid domestic services; male participants averaged 97 minutes. Source: Time Use in India 2019.</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Lata Wadhwa v. State of Bihar (2001): SC had earlier fixed homemaker's notional income at ₹3,000/month.</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Bench: Justice Sanjay Karol and Justice N.K. Singh.</li>
                             </ul>
@@ -133,7 +133,7 @@ export default function UnpaidLabourPage() {
                             <h3 className="text-xs font-semibold uppercase text-muted-foreground mb-3">हिन्दी</h3>
                             <ul className="space-y-2 text-sm">
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />"घरेलू देखभाल की हानि" नई श्रेणी — घरेलू प्रबंधन का आर्थिक मूल्य और भावनात्मक हानि अलग।</li>
-                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />NSO 2019: महिलाओं का अवैतनिक कार्य ~15-17% GDP योगदान।</li>
+                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />MoSPI समय उपयोग सर्वेक्षण 2019, विवरण 18: 6 वर्ष और अधिक आयु की महिला प्रतिभागियों ने अवैतनिक घरेलू सेवाओं में प्रतिदिन औसतन 299 मिनट और पुरुष प्रतिभागियों ने 97 मिनट बिताए।</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />लता वाधवा बनाम बिहार (2001): SC ने पहले ₹3,000/माह अनुमानित आय तय की थी।</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />पीठ: जस्टिस संजय करोल और N.K. सिंह।</li>
                             </ul>

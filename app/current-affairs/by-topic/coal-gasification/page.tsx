@@ -38,8 +38,8 @@ const mcqs: MCQ[] = [
             { key: "d", en: "150 million tonnes", hi: "150 मिलियन टन" },
         ],
         correctKey: "c",
-        explanationEn: "NCGM (2021) targets 100 million tonnes (MT) of coal gasification by 2030. The new scheme specifically targets 75 MT.",
-        explanationHi: "NCGM (2021) का लक्ष्य 2030 तक 100 मिलियन टन (MT)। नई योजना विशेष रूप से 75 MT का लक्ष्य रखती है।",
+        explanationEn: "NCGM (2021) targets 100 million tonnes (MT) of coal gasification by 2030. The May 2026 scheme envisages approximately 75 MT separately.",
+        explanationHi: "NCGM (2021) का लक्ष्य 2030 तक 100 मिलियन टन (MT)। मई 2026 की योजना में अलग से लगभग 75 MT का लक्ष्य है।",
     },
 ]
 
@@ -102,17 +102,17 @@ export default function CoalGasificationPage() {
                         <div className="bg-stone-100/60 rounded-xl p-5 border border-stone-200">
                             <h3 className="text-xs font-semibold uppercase text-stone-700 mb-3">English</h3>
                             <ul className="space-y-2 text-sm">
-                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-stone-500 mt-0.5 shrink-0" />Union Cabinet approved ₹37,500 crore financial outlay to launch the Scheme for Promotion of Surface Coal/Lignite Gasification Projects.</li>
+                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-stone-500 mt-0.5 shrink-0" />On 13 May 2026, the Union Cabinet approved ₹37,500 crore financial outlay to launch the Scheme for Promotion of Surface Coal/Lignite Gasification Projects.</li>
                                 <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-stone-500 mt-0.5 shrink-0" />Offers financial support to convert coal and lignite into Synthesis Gas (Syngas) for value-added chemicals and fuels.</li>
-                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-stone-500 mt-0.5 shrink-0" />Target: gasification of 75 MT coal/lignite by 2030 (contributing to national target of 100 MT by 2030).</li>
+                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-stone-500 mt-0.5 shrink-0" />The scheme envisages gasifying about 75 MT of coal/lignite; the separate national target is 100 MT by 2030.</li>
                             </ul>
                         </div>
                         <div className="bg-amber-50/60 rounded-xl p-5 border border-amber-100">
                             <h3 className="text-xs font-semibold uppercase text-amber-700 mb-3">हिन्दी</h3>
                             <ul className="space-y-2 text-sm">
-                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />केंद्रीय मंत्रिमंडल ने ₹37,500 करोड़ के वित्तीय आवंटन को मंजूरी दी।</li>
+                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />13 मई 2026 को केंद्रीय मंत्रिमंडल ने ₹37,500 करोड़ के वित्तीय आवंटन को मंजूरी दी।</li>
                                 <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />कोयला/लिग्नाइट को सिनगैस में परिवर्तित करने हेतु वित्तीय सहायता।</li>
-                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />लक्ष्य: 2030 तक 75 MT (राष्ट्रीय लक्ष्य 100 MT)।</li>
+                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />योजना का लक्ष्य लगभग 75 MT कोयला/लिग्नाइट का गैसीकरण है; अलग राष्ट्रीय लक्ष्य 2030 तक 100 MT है।</li>
                             </ul>
                         </div>
                     </div>
@@ -130,8 +130,8 @@ export default function CoalGasificationPage() {
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Import Substitution: aims to cut import dependence on LNG (50%), Methanol (80-90%), Urea (~20%).</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Coal gasification is a thermo-chemical process (1,000°C) reacting coal/lignite with O2 and steam to make Syngas — not direct burning.</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Syngas: highly combustible mixture of CO and H2; feedstock for synthetic natural gas, electricity, urea, ammonia.</li>
-                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Surface coal: extracted by open-cast (not deep tunnels) — highly efficient.</li>
-                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Coal accounts for 55% of India's total energy mix.</li>
+                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Surface gasification takes place in above-ground facilities; it is not a coal mining method.</li>
+                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />According to the Ministry of Coal on 13 May 2026, coal accounted for over 55% of India's energy mix.</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Projected to create ~50,000 direct + indirect jobs across 25 projects in coal-bearing regions.</li>
                             </ul>
                         </div>
@@ -144,8 +144,8 @@ export default function CoalGasificationPage() {
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />आयात प्रतिस्थापन: LNG (50%), मेथनॉल (80-90%), यूरिया (~20%)।</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />गैसीकरण (1,000°C) में कोयला + O2 + भाप → सिनगैस, सीधा जलाना नहीं।</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />सिनगैस: CO + H2 का ज्वलनशील मिश्रण; सिंथेटिक गैस, बिजली, यूरिया, अमोनिया के लिए।</li>
-                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />सतही कोयला: ओपन-कास्ट (गहरी सुरंग नहीं)।</li>
-                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />कोयला भारत के कुल ऊर्जा मिश्रण का 55%।</li>
+                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />सतही गैसीकरण जमीन के ऊपर स्थित संयंत्रों में होता है; यह कोयला खनन की विधि नहीं है।</li>
+                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />कोयला मंत्रालय के 13 मई 2026 के अनुसार भारत के ऊर्जा मिश्रण में कोयले की हिस्सेदारी 55% से अधिक थी।</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />25 परियोजनाओं में ~50,000 प्रत्यक्ष + अप्रत्यक्ष रोजगार।</li>
                             </ul>
                         </div>

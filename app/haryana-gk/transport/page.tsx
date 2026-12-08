@@ -280,7 +280,7 @@ export default function TransportAndCommunicationPage() {
             name: "Dwarka Expressway",
             nameHindi: "द्वारका एक्सप्रेसवे",
             details:
-                "Northern Peripheral Road or NH-248-BB (8-lane) under construction. 28 km long (18 km in Haryana-Gurugram, 10 km in Delhi-Dwarka). India's largest and Asia's second largest toll gate with 32 lanes. Part of Golden Quadrilateral Project under NHDP.",
+                "The approximately 29 km Delhi–Gurugram expressway opened in phases. The Haryana section was inaugurated in March 2024 and the Delhi section in August 2025. / लगभग 29 किमी का दिल्ली–गुरुग्राम एक्सप्रेसवे चरणों में खुला। हरियाणा खंड का उद्घाटन मार्च 2024 और दिल्ली खंड का अगस्त 2025 में हुआ।",
         },
     ];
 

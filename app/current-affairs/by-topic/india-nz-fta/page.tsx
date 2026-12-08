@@ -100,14 +100,14 @@ export default function IndiaNZFTAPage() {
                             <h3 className="text-xs font-semibold uppercase text-cyan-700 mb-3">English</h3>
                             <ul className="space-y-2 text-sm">
                                 <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-cyan-500 mt-0.5 shrink-0" />Union Ministry of Commerce and Industry announced formal signing of the historic India–New Zealand FTA on 27 April 2026 in New Delhi.</li>
-                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-cyan-500 mt-0.5 shrink-0" />Signed by India's Commerce Minister Piyush Goyal and New Zealand's Trade and Investment Minister Todd McClay.</li>
+                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-cyan-500 mt-0.5 shrink-0" />Signed by India's Commerce Minister Piyush Goyal and New Zealand's Trade and Investment Minister Todd McClay. New Zealand's government announced on 21 September 2026 that the agreement would take effect on 20 October 2026.</li>
                             </ul>
                         </div>
                         <div className="bg-amber-50/60 rounded-xl p-5 border border-amber-100">
                             <h3 className="text-xs font-semibold uppercase text-amber-700 mb-3">हिन्दी</h3>
                             <ul className="space-y-2 text-sm">
                                 <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />वाणिज्य और उद्योग मंत्रालय ने 27 अप्रैल 2026 को नई दिल्ली में IN-NZ FTA पर हस्ताक्षर की घोषणा की।</li>
-                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />पीयूष गोयल और टॉड मैक्ले द्वारा हस्ताक्षर।</li>
+                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />पीयूष गोयल और टॉड मैक्ले द्वारा हस्ताक्षर। न्यूज़ीलैंड सरकार ने 21 सितंबर 2026 को समझौते के 20 अक्टूबर 2026 से प्रभावी होने की घोषणा की।</li>
                             </ul>
                         </div>
                     </div>
@@ -120,7 +120,7 @@ export default function IndiaNZFTAPage() {
                             <h3 className="text-xs font-semibold uppercase text-muted-foreground mb-3">English</h3>
                             <ul className="space-y-2 text-sm">
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Tariff Elimination: 100% of Indian exports enter New Zealand without tariffs — big push for MSMEs, textiles, leather, footwear, gems & jewellery.</li>
-                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />India liberalised 70.03% of tariff lines (~95% of bilateral trade value).</li>
+                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />India liberalised 70.03% of tariff lines. According to New Zealand's government (25 June 2026), the agreement reduces or removes duties on 95% of New Zealand exports to India when fully implemented; 57% are duty-free from day one.</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Exclusion List (~30% of tariff lines): dairy (milk, cheese, butter), onions, sugar, artificial honey, copper, aluminum.</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Investment: New Zealand to facilitate USD 20 billion in investments over 15 years.</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Services & Talent Mobility: easier pathways for skilled professionals and students.</li>
@@ -132,7 +132,7 @@ export default function IndiaNZFTAPage() {
                             <h3 className="text-xs font-semibold uppercase text-muted-foreground mb-3">हिन्दी</h3>
                             <ul className="space-y-2 text-sm">
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />टैरिफ उन्मूलन: भारत के 100% निर्यात बिना टैरिफ NZ में — MSME, वस्त्र, चमड़ा, फुटवियर, रत्न-आभूषण को बढ़ावा।</li>
-                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />भारत ने 70.03% टैरिफ लाइनें उदार (~95% द्विपक्षीय व्यापार मूल्य)।</li>
+                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />भारत ने 70.03% टैरिफ लाइनों में रियायत दी। न्यूज़ीलैंड सरकार (25 जून 2026) के अनुसार पूर्ण क्रियान्वयन पर भारत को उसके 95% निर्यात पर शुल्क घटेगा या हटेगा; पहले दिन से 57% निर्यात शुल्क-मुक्त होंगे।</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />बहिष्करण सूची (~30%): डेयरी, प्याज, चीनी, कृत्रिम शहद, तांबा, एल्युमिनियम।</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />निवेश: 15 वर्षों में USD 20 बिलियन।</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />सेवाएं और टैलेंट मोबिलिटी: कुशल पेशेवरों/छात्रों के लिए आसान मार्ग।</li>
