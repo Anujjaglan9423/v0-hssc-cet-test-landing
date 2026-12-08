@@ -17,20 +17,20 @@ const mcqs: MCQ[] = [
     {
         id: "ncrb-q1",
         questionEn:
-            "In the latest NCRB 2024 reports, despite an overall decline in crimes, which categories recorded a 'sharp rise'? 1. Cybercrimes 2. Drug overdose deaths 3. Crimes against Scheduled Tribes 4. Crimes against Women.",
+            "NCRB recorded 86,420 cybercrime cases in 2023 and 1,01,928 in 2024. Approximately how much did registered cybercrime cases rise?",
         questionHi:
-            "नवीनतम NCRB 2024 रिपोर्टों में, अपराधों में समग्र गिरावट के बावजूद किन श्रेणियों में 'तीव्र वृद्धि' दर्ज हुई? 1. साइबर अपराध 2. ड्रग ओवरडोज से मौतें 3. अनुसूचित जनजातियों के विरुद्ध अपराध 4. महिलाओं के विरुद्ध अपराध।",
+            "NCRB के अनुसार 2023 में साइबर अपराध के 86,420 मामले और 2024 में 1,01,928 मामले दर्ज हुए। दर्ज मामलों में लगभग कितनी वृद्धि हुई?",
         options: [
-            { key: "a", en: "1 and 2 only", hi: "केवल 1 और 2" },
-            { key: "b", en: "2 and 3 only", hi: "केवल 2 और 3" },
-            { key: "c", en: "1, 2 and 4 only", hi: "केवल 1, 2 और 4" },
-            { key: "d", en: "All of the above", hi: "उपर्युक्त सभी" },
+            { key: "a", en: "18%", hi: "18%" },
+            { key: "b", en: "6%", hi: "6%" },
+            { key: "c", en: "12%", hi: "12%" },
+            { key: "d", en: "30%", hi: "30%" },
         ],
         correctKey: "a",
         explanationEn:
-            "Cybercrimes grew 17%+ and drug overdose deaths rose ~50%. Crimes against women fell marginally (-1.5%) and crimes against STs dropped sharply (-23.1%).",
+            "The increase was 15,508 cases. Dividing 15,508 by the 2023 count of 86,420 and multiplying by 100 gives approximately 17.9%.",
         explanationHi:
-            "साइबर अपराध 17%+ बढ़े और ड्रग ओवरडोज से मौतें ~50% बढ़ीं। महिलाओं के विरुद्ध अपराध मामूली रूप से घटे (-1.5%) और ST के विरुद्ध अपराध तेजी से गिरे (-23.1%)।",
+            "दर्ज मामलों में 15,508 की वृद्धि हुई। इसे 2023 के 86,420 मामलों से भाग देकर 100 से गुणा करने पर लगभग 17.9% मिलता है।",
     },
     {
         id: "ncrb-q2",
@@ -40,7 +40,7 @@ const mcqs: MCQ[] = [
             "NCRB के नवीनतम आंकड़ों के अनुसार, 'महिलाओं के विरुद्ध अपराध' के संबंध में कौन सा रुझान सही है?",
         options: [
             { key: "a", en: "Overall crimes against women saw a massive drop of 23%", hi: "महिलाओं के विरुद्ध समग्र अपराधों में 23% की भारी गिरावट" },
-            { key: "b", en: "The majority of cases were registered under 'Cruelty by Husband or Relatives'", hi: "अधिकांश मामले 'पति या रिश्तेदारों द्वारा क्रूरता' के तहत दर्ज" },
+            { key: "b", en: "'Cruelty by Husband or Relatives' was the largest single category", hi: "'पति या रिश्तेदारों द्वारा क्रूरता' सबसे बड़ी एकल श्रेणी थी" },
             { key: "c", en: "Cybercrimes against women became negligible", hi: "महिलाओं के खिलाफ साइबर अपराध नगण्य हो गए" },
             { key: "d", en: "Fewer crimes were reported in urban areas", hi: "शहरी क्षेत्रों में कम अपराध दर्ज" },
         ],
@@ -131,22 +131,22 @@ export default function NCRB2024Page() {
                             <h3 className="text-xs font-semibold uppercase text-muted-foreground mb-3">English</h3>
                             <ul className="space-y-2 text-sm">
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Overall Crime: 58.86 lakh cognisable crimes in 2024 — 6% decline from 2023. Crime rate fell from 448.3 to 418.9 per lakh.</li>
-                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Cybercrime: up 17%+ (86,420 → 1,01,928) — reflects a shift toward online financial fraud and digital scams.</li>
+                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Cybercrime: registered cases rose by about 17.9%, from 86,420 in 2023 to 1,01,928 in 2024. These figures count registered cases.</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Crimes against Women: marginal 1.5% decline to 4.41 lakh; rate fell to 64.6. Domestic violence ('Cruelty by Husband or Relatives') remains the largest single share.</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />SC crimes: -3.6% (UP, MP, Bihar highest); ST crimes: -23.1%.</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Suicides (ADSI): 1,70,746 nationally — daily wage workers largest group.</li>
-                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Agriculture suicides: 10,546 total; agricultural labourers (5,913) -- land-owning cultivators (4,633).</li>
+                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Deaths by suicide among people engaged in farming: 10,546. The report groups 5,913 as agricultural labourers and 4,633 as farmers or cultivators.</li>
                             </ul>
                         </div>
                         <div className="bg-card rounded-xl border p-5">
                             <h3 className="text-xs font-semibold uppercase text-muted-foreground mb-3">हिन्दी</h3>
                             <ul className="space-y-2 text-sm">
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />समग्र अपराध: 2024 में 58.86 लाख संज्ञेय अपराध — 2023 से 6% कम। अपराध दर 448.3 से 418.9 प्रति लाख।</li>
-                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />साइबर अपराध: 17%+ वृद्धि (86,420 → 1,01,928) — ऑनलाइन वित्तीय धोखाधड़ी और डिजिटल स्कैम।</li>
+                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />साइबर अपराध: दर्ज मामले 2023 के 86,420 से बढ़कर 2024 में 1,01,928 हो गए, लगभग 17.9% की वृद्धि।</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />महिलाओं के विरुद्ध: 1.5% मामूली गिरावट, 4.41 लाख; दर 64.6। घरेलू हिंसा ('पति या रिश्तेदारों द्वारा क्रूरता') सबसे बड़ी श्रेणी।</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />SC अपराध: -3.6% (UP, MP, बिहार सर्वाधिक); ST अपराध: -23.1%।</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />आत्महत्या (ADSI): राष्ट्रीय स्तर पर 1,70,746 — दैनिक वेतन भोगी सबसे बड़ा वर्ग।</li>
-                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />कृषि आत्महत्या: 10,546 कुल; कृषि मजदूर (5,913) -- भूमि-स्वामी (4,633)।</li>
+                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />खेती से जुड़े 10,546 लोगों की आत्महत्या से मृत्यु दर्ज हुई। रिपोर्ट में 5,913 कृषि मजदूर और 4,633 किसान या काश्तकार हैं।</li>
                             </ul>
                         </div>
                     </div>

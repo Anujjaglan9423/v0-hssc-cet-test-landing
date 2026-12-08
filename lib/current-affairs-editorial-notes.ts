@@ -64,12 +64,12 @@ export const currentAffairsEditorialNotes: Record<string, EditorialNote> = {
   },
   "brics-summit-2026": {
     "source": {
-      "url": "https://ssifs.mea.gov.in/public/uploads/section/wn/1780028805.pdf",
-      "label": "Ministry of External Affairs — BRICS India 2026 chairship briefing",
+      "url": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2309505&lang=1&reg=3",
+      "label": "Press Information Bureau — BRICS New Delhi Declaration, September 2026",
       "kind": "direct"
     },
-    "explanationEn": "BRICS chairship rotates among members, while summit host, meeting venue and membership are separate facts. The MEA briefing documents India's 2026 chairship and summit preparations.",
-    "explanationHi": "BRICS में अध्यक्षता, सम्मेलन का आयोजन स्थल और सदस्यता अलग तथ्य हैं। विदेश मंत्रालय का विवरण भारत की 2026 अध्यक्षता से संबंधित है।",
+    "explanationEn": "The declaration records the New Delhi summit dates, its three areas of cooperation and support for China’s 2027 chairship. India’s separate summit briefing provides the dated membership list.",
+    "explanationHi": "घोषणा में नई दिल्ली शिखर सम्मेलन की तारीखें, सहयोग के तीन क्षेत्र और चीन की 2027 की अध्यक्षता का समर्थन दर्ज है। भारत के अलग शिखर सम्मेलन विवरण में उस समय की सदस्यता सूची है।",
     "examTip": "Distinguish full members from partner countries; cross-check summit outcomes separately."
   },
   "capf-act-2026": {
@@ -214,12 +214,12 @@ export const currentAffairsEditorialNotes: Record<string, EditorialNote> = {
   },
   "india-uae-agreements": {
     "source": {
-      "url": "https://www.mea.gov.in/",
-      "label": "Ministry of External Affairs — India–UAE relations",
-      "kind": "portal"
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2261385&lang=1&reg=3",
+      "label": "Press Information Bureau — India–UAE visit outcomes, 15 May 2026",
+      "kind": "direct"
     },
-    "explanationEn": "When multiple India–UAE agreements are announced together, list each ministry and sector instead of combining them into one unspecified pact. Separate MoUs from binding agreements.",
-    "explanationHi": "भारत-UAE समझौतों के लिए हर समझौते का मंत्रालय और क्षेत्र अलग लिखें। MoU और बाध्यकारी समझौते को एक न मानें।",
+    "explanationEn": "Match the document to the parties and the project: ISPRL–ADNOC for potential crude storage, C-DAC–G42 for the computing term sheet, and Cochin Shipyard–Drydocks World for the proposed Vadinar cluster.",
+    "explanationHi": "दस्तावेज़, पक्ष और परियोजना का मिलान करें। संभावित कच्चा तेल भंडारण ISPRL–ADNOC से, कंप्यूटिंग की शर्त-पत्रिका C-DAC–G42 से और प्रस्तावित वाडिनार केंद्र कोचीन शिपयार्ड–ड्राइडॉक्स वर्ल्ड से जुड़ा है।",
     "examTip": "Revise signatories, topic and agreement type."
   },
   "india-unsc-2028": {
@@ -294,32 +294,32 @@ export const currentAffairsEditorialNotes: Record<string, EditorialNote> = {
   },
   "ncrb-2024": {
     "source": {
-      "url": "https://ncrb.gov.in/",
-      "label": "National Crime Records Bureau",
-      "kind": "portal"
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2287039&lang=1&reg=48",
+      "label": "Ministry of Home Affairs — NCRB registered cybercrime data for 2020–2024",
+      "kind": "direct"
     },
-    "explanationEn": "NCRB reports compile reported crime and accidental-death statistics. The data year and publication year can differ; compare rates only when the same definitions and denominators are used.",
-    "explanationHi": "NCRB रिपोर्टों में आँकड़ों का वर्ष और प्रकाशन वर्ष अलग हो सकता है। अपराध दर की तुलना समान परिभाषा और आधार पर करें।",
+    "explanationEn": "Annexure II gives the registered cases by crime head. For a year-on-year comparison, divide the change in case count by the earlier year’s count. The accidental-death figures come from a separate NCRB series.",
+    "explanationHi": "अनुलग्नक II में अपराध की श्रेणी के अनुसार दर्ज मामले दिए हैं। सालाना प्रतिशत बदलाव के लिए मामलों की संख्या में बदलाव को पिछले वर्ष की संख्या से भाग दें। दुर्घटनाजनित मृत्यु के आँकड़े NCRB की अलग रिपोर्ट शृंखला से आते हैं।",
     "examTip": "Differentiate total incidents, rates per population and trend percentages."
   },
   "nepal-flash-flood-2026": {
     "source": {
-      "url": "https://www.dhm.gov.np/",
-      "label": "Nepal Department of Hydrology and Meteorology",
-      "kind": "portal"
+      "url": "https://icimod.org/press-releases/second-major-himalayan-flood-in-seven-weeks-raises-new-questions-about-mountain-risk",
+      "label": "ICIMOD — Scientific reconstruction of the 26 August 2026 disaster",
+      "kind": "direct"
     },
-    "explanationEn": "For flash floods, differentiate the trigger (intense rain or upstream flow), the affected river basin and the verified impact. Early casualty reports may be revised.",
-    "explanationHi": "अचानक बाढ़ में कारण, प्रभावित नदी-घाटी और सत्यापित नुकसान अलग देखें। शुरुआती हताहत आँकड़े बदल सकते हैं।",
+    "explanationEn": "Treat the slope collapse, the debris flood and the impact as separate steps. ICIMOD’s October synthesis traces how falling rock and ice generated a fast-moving debris flood in the border corridor.",
+    "explanationHi": "ढलान ढहने, मलबे वाली बाढ़ और उसके प्रभाव को अलग-अलग समझें। ICIMOD का अक्टूबर का अध्ययन बताता है कि गिरती चट्टान और बर्फ से सीमा क्षेत्र में तेजी से मलबे वाली बाढ़ कैसे आई।",
     "examTip": "Check event date, location and official situation report date."
   },
   "nfhs-6": {
     "source": {
-      "url": "https://mohfw.gov.in/",
-      "label": "Ministry of Health and Family Welfare",
-      "kind": "portal"
+      "url": "https://nhm.gov.in/New-Update-2025-26/NFHS-6-factsheet.pdf#page=26",
+      "label": "MoHFW and IIPS — NFHS-6 India fact sheet",
+      "kind": "direct"
     },
-    "explanationEn": "NFHS measures population, health and nutrition indicators using household surveys. Compare NFHS-6 figures with NFHS-5 only for indicators that share definitions and reference populations.",
-    "explanationHi": "NFHS घरेलू सर्वेक्षण से स्वास्थ्य और पोषण संकेतक मापता है। NFHS-5 और NFHS-6 की तुलना समान परिभाषा वाले संकेतकों पर करें।",
+    "explanationEn": "The 60.2% figure measures households where at least one usual member had health insurance or financing coverage. Comparing it with 41.0% in NFHS-5 gives a rise of 19.2 percentage points.",
+    "explanationHi": "60.2% उन परिवारों का हिस्सा है जिनका कम से कम एक सामान्य सदस्य स्वास्थ्य बीमा या वित्तपोषण योजना में शामिल था। NFHS-5 के 41.0% से तुलना करने पर 19.2 प्रतिशत अंक की वृद्धि मिलती है।",
     "examTip": "Identify survey round, fieldwork period, sample and indicator definition."
   },
   "one-liner-current-affairs-2026": {
@@ -434,12 +434,12 @@ export const currentAffairsEditorialNotes: Record<string, EditorialNote> = {
   },
   "sco-summit-2026": {
     "source": {
-      "url": "https://eng.sectsco.org/",
-      "label": "Shanghai Cooperation Organisation — Official portal",
-      "kind": "portal"
+      "url": "https://eng.sectsco.org/20260911/2511689.html",
+      "label": "SCO Secretariat — 2026 Bishkek summit outcomes",
+      "kind": "direct"
     },
-    "explanationEn": "The SCO is a Eurasian multilateral organization. Distinguish heads-of-state summits, ministerial meetings and permanent bodies; confirm the exact host and declaration.",
-    "explanationHi": "SCO यूरेशियाई बहुपक्षीय संगठन है। राष्ट्राध्यक्ष सम्मेलन, मंत्रिस्तरीय बैठक और स्थायी निकाय अलग हैं; मेजबान और घोषणा देखें।",
+    "explanationEn": "The SCO Secretariat records the Bishkek Declaration and the August–September 2026 SCO Plus meeting. Its July 2024 Astana summit account documents an earlier meeting in the same format.",
+    "explanationHi": "SCO सचिवालय के विवरण में बिश्केक घोषणा और अगस्त–सितंबर 2026 की SCO Plus बैठक दर्ज हैं। जुलाई 2024 के अस्ताना शिखर सम्मेलन का विवरण इसी प्रारूप की एक पिछली बैठक दर्ज करता है।",
     "examTip": "Check member and observer status instead of relying on old membership lists."
   },
   "sd-report-2026": {
@@ -464,12 +464,12 @@ export const currentAffairsEditorialNotes: Record<string, EditorialNote> = {
   },
   "semiconductor-roadmap": {
     "source": {
-      "url": "https://ism.gov.in/",
-      "label": "India Semiconductor Mission — Official portal",
-      "kind": "portal"
+      "url": "https://www.niti.gov.in/sites/default/files/2026-05/Future-of-India-Semiconductor-Industry.pdf",
+      "label": "NITI Aayog Frontier Tech Hub — Future of India’s Semiconductor Industry",
+      "kind": "direct"
     },
-    "explanationEn": "Semiconductor policy combines fabrication, assembly, testing, design and supply-chain skills. A proposed fabrication facility is not equivalent to a functioning commercial plant.",
-    "explanationHi": "सेमीकंडक्टर नीति में फैब्रिकेशन, असेंबली, टेस्टिंग, डिजाइन और कौशल शामिल हैं। प्रस्तावित संयंत्र और चालू संयंत्र अलग हैं।",
+    "explanationEn": "The roadmap recommends a 2035 goal covering the value chain from design and materials through fabrication, assembly and testing. ISM 2.0 is a separate policy announcement from the Union Budget.",
+    "explanationHi": "रोडमैप का 2035 लक्ष्य डिजाइन और सामग्री से लेकर फैब्रिकेशन, असेंबली और परीक्षण तक पूरी मूल्य शृंखला को कवर करता है। ISM 2.0 की अलग घोषणा केंद्रीय बजट में हुई थी।",
     "examTip": "Distinguish approved projects, investment pledges and production milestones."
   },
   "somnath-amrut-parv": {
@@ -494,12 +494,12 @@ export const currentAffairsEditorialNotes: Record<string, EditorialNote> = {
   },
   "srs-2024": {
     "source": {
-      "url": "https://censusindia.gov.in/",
-      "label": "Office of Registrar General & Census Commissioner",
-      "kind": "portal"
+      "url": "https://nhm.tn.gov.in/wp-content/uploads/2026/Key_Statistics/SRS/SRS_STAT_2024.pdf",
+      "label": "Office of the Registrar General, India — SRS Statistical Report 2024",
+      "kind": "direct"
     },
-    "explanationEn": "The Sample Registration System estimates births, deaths and related demographic rates. Differentiate the statistical reference year from the report release date.",
-    "explanationHi": "नमूना पंजीकरण प्रणाली से जन्म, मृत्यु और अन्य जनसांख्यिकीय दरों का अनुमान मिलता है। आँकड़ों का वर्ष और रिपोर्ट जारी होने की तारीख अलग रखें।",
+    "explanationEn": "The fertility and infant mortality estimates are for 2024. The published sex ratio at birth of 918 girls per 1,000 boys combines three years, 2022–24. NFHS-6 uses a separate survey design and reference periods.",
+    "explanationHi": "प्रजनन और शिशु मृत्यु दर के अनुमान 2024 के हैं। प्रति 1,000 लड़कों पर 918 लड़कियों का जन्म लिंगानुपात 2022–24 के तीन वर्षों को मिलाकर निकाला गया है। NFHS-6 की सर्वेक्षण पद्धति और संदर्भ अवधियाँ अलग हैं।",
     "examTip": "Distinguish birth rate, death rate, infant mortality and total fertility rate."
   },
   "super-el-nino": {

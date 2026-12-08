@@ -75,9 +75,9 @@ const mcqs: MCQ[] = [
     {
         id: "brics-q3",
         questionEn:
-            "Consider the countries: 1. Saudi Arabia 2. Indonesia 3. Malaysia 4. Belarus. Which of the above are currently FULL members of BRICS?",
+            "According to India’s September 2026 BRICS summit briefing, which of these countries were full members? 1. Saudi Arabia 2. Indonesia 3. Malaysia 4. Belarus.",
         questionHi:
-            "देशों पर विचार कीजिए: 1. सऊदी अरब 2. इंडोनेशिया 3. मलेशिया 4. बेलारूस। इनमें से कौन-से वर्तमान में BRICS के पूर्ण सदस्य हैं?",
+            "भारत के सितंबर 2026 के BRICS शिखर सम्मेलन संबंधी आधिकारिक विवरण के अनुसार, इनमें से कौन-से देश पूर्ण सदस्य थे? 1. सऊदी अरब 2. इंडोनेशिया 3. मलेशिया 4. बेलारूस।",
         options: [
             { key: "a", en: "1 and 2 only", hi: "केवल 1 और 2" },
             { key: "b", en: "2 and 3 only", hi: "केवल 2 और 3" },
@@ -233,13 +233,13 @@ export default function BricsSummit2026Page() {
                             <ul className="space-y-2 text-sm text-foreground">
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />The term BRIC was coined in 2001 by Goldman Sachs; the first BRIC ministerial meeting was held in 2006 in New York on the sidelines of the UNGA.</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />The first BRIC Summit was held in Russia in 2009.</li>
-                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />South Africa joined in 2011, adding the letter “S” to create “BRICS”.</li>
+                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />South Africa joined BRIC in 2010 and took part in its first leaders’ summit as a member in 2011. Its inclusion added the “S” to BRICS.</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />BRICS currently has 11 full members: Brazil, Russia, India, China, South Africa, Egypt, Ethiopia, Iran, Saudi Arabia, UAE and Indonesia.</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Partner countries: Belarus, Bolivia, Cuba, Kazakhstan, Malaysia, Nigeria, Thailand, Uganda, Uzbekistan and Vietnam.</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />BRICS has no constitutive treaty, no own budget and no permanent secretariat — it is an informal coordination mechanism.</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />New Development Bank (NDB – BRICS Bank) was founded in July 2014 at the 6th BRICS Summit in Fortaleza, Brazil, and began operations in July 2015.</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Major 2026 meetings: Agriculture WG & Ministerial (Indore), Disaster Risk Reduction WG (Puri), 1st MSME Forum & 3rd SME WG (Agra), 2nd Culture WG (Varanasi), Statistical Offices Heads (Lucknow), Space Agencies Heads (Bengaluru – ISRO), 16th NSA Meeting (New Delhi), Women's Ministerial (Kochi).</li>
-                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Scale & Diversity: BRICS accounts for 49.5% of world population, 40% of global GDP and 26% of world trade.</li>
+                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />In its September 2026 summit briefing, PIB put the group’s shares at 49.5% of world population, 40% of global GDP and 26% of world trade. For comparisons, check the reference year and how GDP is measured.</li>
                             </ul>
                         </div>
                         <div className="bg-card rounded-xl border p-5">
@@ -247,13 +247,13 @@ export default function BricsSummit2026Page() {
                             <ul className="space-y-2 text-sm text-foreground">
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />BRIC शब्द 2001 में Goldman Sachs द्वारा गढ़ा गया था; पहली BRIC मंत्रिस्तरीय बैठक 2006 में न्यूयॉर्क में UNGA के दौरान हुई थी।</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />पहला BRIC शिखर सम्मेलन 2009 में रूस में आयोजित किया गया था।</li>
-                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />दक्षिण अफ्रीका 2011 में शामिल हुआ, जिससे BRIC में “S” जुड़ा और BRICS नाम अस्तित्व में आया।</li>
+                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />दक्षिण अफ्रीका 2010 में BRIC में शामिल हुआ और 2011 में पहली बार सदस्य के रूप में शिखर सम्मेलन में भाग लिया। उसके जुड़ने से BRIC का नाम BRICS हो गया।</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />BRICS में वर्तमान में 11 पूर्ण सदस्य हैं: ब्राज़ील, रूस, भारत, चीन, दक्षिण अफ्रीका, मिस्र, इथियोपिया, ईरान, सऊदी अरब, UAE और इंडोनेशिया।</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />साझेदार देश: बेलारूस, बोलीविया, क्यूबा, कजाकिस्तान, मलेशिया, नाइजीरिया, थाईलैंड, युगांडा, उज्बेकिस्तान और वियतनाम।</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />BRICS का कोई संस्थापक संधि, अलग बजट या स्थायी सचिवालय नहीं है — यह एक अनौपचारिक समन्वय मंच है।</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />न्यू डेवलपमेंट बैंक (NDB – BRICS Bank) की स्थापना जुलाई 2014 में ब्राजील के फोर्टालेजा में छठे BRICS शिखर सम्मेलन में हुई और इसने जुलाई 2015 में काम शुरू किया।</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />2026 की प्रमुख बैठकें: कृषि WG एवं मंत्रिस्तरीय (इंदौर), आपदा जोखिम न्यूनीकरण WG (पुरी), पहला MSME फोरम एवं तीसरी SME WG (आगरा), दूसरी संस्कृति WG (वाराणसी), सांख्यिकी प्रमुखों की बैठक (लखनऊ), अंतरिक्ष एजेंसियों के प्रमुख (बेंगलुरु – ISRO), 16वीं NSA बैठक (नई दिल्ली), महिला मंत्रिस्तरीय बैठक (कोच्चि)।</li>
-                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />पैमाना एवं विविधता: BRICS विश्व की 49.5% जनसंख्या, 40% वैश्विक GDP और 26% विश्व व्यापार का प्रतिनिधित्व करता है।</li>
+                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />सितंबर 2026 के शिखर सम्मेलन से पहले PIB ने BRICS की हिस्सेदारी विश्व जनसंख्या में 49.5%, वैश्विक GDP में 40% और विश्व व्यापार में 26% बताई। तुलना करते समय आँकड़ों का वर्ष और GDP मापने की पद्धति देखें।</li>
                             </ul>
                         </div>
                     </div>
@@ -269,7 +269,7 @@ export default function BricsSummit2026Page() {
                             <strong>Q.</strong> With reference to a grouping of countries known as BRICS, consider the following statements: 1. The First Summit of BRICS was held in Rio de Janeiro in 2009. 2. South Africa was the last to join the BRICS grouping. Which of the statements given above is/are correct? <em>(UPSC Prelims)</em>
                         </p>
                         <p className="text-sm text-slate-600 dark:text-slate-400 mt-2">
-                            <strong>उत्तर:</strong> केवल 2 सही है — पहला BRICS शिखर सम्मेलन 2009 में रियो डी जनेरियो में नहीं, बल्कि येकातेरिनबर्ग, रूस में हुआ था।
+                            <strong>उत्तर:</strong> मूल प्रश्न के समय केवल कथन 2 सही था। पहला BRIC शिखर सम्मेलन 2009 में रूस के येकातेरिनबर्ग में हुआ। बाद में BRICS की सदस्यता का विस्तार हुआ। / At the time of the original question, only statement 2 was correct. The first BRIC summit took place in Yekaterinburg, Russia, in 2009. BRICS later expanded its membership.
                         </p>
                         <p className="text-sm text-slate-700 dark:text-slate-300 mt-2">
                             <strong>Q.</strong> The 10th BRICS Summit 2018 was held in which of the following countries? <em>(UPSC 2018)</em> — <strong>Answer:</strong> South Africa (Johannesburg).

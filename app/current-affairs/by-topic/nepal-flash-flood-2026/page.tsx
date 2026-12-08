@@ -27,7 +27,7 @@ const mcqs: MCQ[] = [
         questionEn:
             "With reference to Flash Floods and Glacial Lake Outburst Floods (GLOFs), consider the following statements: 1. A flash flood develops rapidly when a large volume of water suddenly reaches a river valley or low-lying area within a short period. 2. A GLOF occurs when water stored in or around a glacial lake is suddenly released, causing destructive downstream flooding. Which of the statements given above is/are correct?",
         questionHi:
-            "प्लैश फ्लड और ग्लेशियल लेक आउटबर्स्ट फ्लड (GLOF) के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए: 1. प्लैश फ्लड कम समय में तेजी से विकसित होने वाली बाढ़ है, जब बड़ी मात्रा में पानी अचानक किसी नदी घाटी या निचले क्षेत्र में पहुँचता है। 2. GLOF तब उत्पन्न होती है जब किसी ग्लेशियल झील में या उसके आसपास संचित जल अचानक मुक्त होकर निचले क्षेत्रों में विनाशकारी बाढ़ उत्पन्न करता है। उपर्युक्त में से कौन-सा/से कथन सही है/हैं?",
+            "फ्लैश फ्लड और ग्लेशियल लेक आउटबर्स्ट फ्लड (GLOF) के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए: 1. फ्लैश फ्लड कम समय में तेजी से विकसित होने वाली बाढ़ है, जब बड़ी मात्रा में पानी अचानक किसी नदी घाटी या निचले क्षेत्र में पहुँचता है। 2. GLOF तब उत्पन्न होती है जब किसी ग्लेशियल झील में या उसके आसपास संचित जल अचानक मुक्त होकर निचले क्षेत्रों में विनाशकारी बाढ़ उत्पन्न करता है। उपर्युक्त में से कौन-सा/से कथन सही है/हैं?",
         options: [
             { key: "a", en: "1 only", hi: "केवल 1" },
             { key: "b", en: "2 only", hi: "केवल 2" },
@@ -35,15 +35,15 @@ const mcqs: MCQ[] = [
             { key: "d", en: "Neither 1 nor 2", hi: "न तो 1, न ही 2" },
         ],
         correctKey: "c",
-        explanationEn: "Both statements are correct as per the standard definitions of flash floods and GLOFs.",
-        explanationHi: "प्लैश फ्लड और GLOF की मानक परिभाषाओं के अनुसार दोनों कथन सही हैं।",
+        explanationEn: "Flash flood describes how quickly the water rises. Glacial lake outburst identifies the source of the sudden discharge. A glacial lake outburst can cause a flash flood downstream.",
+        explanationHi: "फ्लैश फ्लड बताती है कि जलस्तर कितनी तेजी से बढ़ता है। हिमनदीय झील का फटना अचानक निकले पानी का स्रोत बताता है। इससे नीचे की ओर फ्लैश फ्लड आ सकती है।",
     },
     {
         id: "flood-q2",
         questionEn:
             "The catastrophic flash flood of August 2026 in Nepal was primarily triggered by: 1. A glacial lake outburst flood (GLOF). 2. A glacier collapse and rock-ice avalanche on Mount Langtang Lirung. 3. A magnitude 5.2 earthquake. Which is/are correct?",
         questionHi:
-            "अगस्त 2026 में नेपाल में आई विनाशकारी फ्लैश फ्लड मुख्य रूप से किसके कारण हुई? 1. ग्लेशियल लेक आउटबर्स्ट फ्लड (GLOF)। 2. माउंट लैंगटांग लिंग पर ग्लेशियर ढहना और रॉक-आइस हिमस्खलन। 3. 5.2 तीव्रता का भूकंप। कौन-से सही हैं?",
+            "अगस्त 2026 में नेपाल में आई विनाशकारी फ्लैश फ्लड मुख्य रूप से किसके कारण हुई? 1. ग्लेशियल लेक आउटबर्स्ट फ्लड (GLOF)। 2. माउंट लैंगटांग लिरुंग पर ग्लेशियर ढहना और रॉक-आइस हिमस्खलन। 3. 5.2 तीव्रता का भूकंप। कौन-से सही हैं?",
         options: [
             { key: "a", en: "1 only", hi: "केवल 1" },
             { key: "b", en: "2 only", hi: "केवल 2" },
@@ -52,9 +52,9 @@ const mcqs: MCQ[] = [
         ],
         correctKey: "b",
         explanationEn:
-            "USGS identified rapid slope failure involving a glacier (rock-ice avalanche) on Mount Langtang Lirung — not a conventional GLOF. It generated energy equivalent to a M5.2 earthquake, but it was NOT an earthquake.",
+            "ICIMOD traced the flood to bedrock failure on Langtang Lirung that tore away part of the glacier. The resulting rock, ice, water and sediment moved rapidly downstream.",
         explanationHi:
-            "USGS ने माउंट लैंगटांग लिंग पर ग्लेशियर से जुड़ी तीव्र ढलान विफलता (रॉक-आइस हिमस्खलन) की पहचान की — पारंपरिक GLOF नहीं। इससे M5.2 भूकंप के बराबर ऊर्जा निकली, लेकिन यह भूकंप नहीं था।",
+            "ICIMOD के अनुसार लैंगटांग लिरुंग की चट्टानी ढलान ढहने से हिमनद का एक हिस्सा टूट गया। चट्टान, बर्फ, पानी और तलछट तेजी से नीचे की ओर बहे।",
     },
 ]
 
@@ -130,7 +130,7 @@ export default function NepalFlashFlood2026Page() {
                             <ul className="space-y-2 text-sm">
                                 <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-sky-500 mt-0.5 shrink-0" />A catastrophic flash flood struck Nepal on 26 August 2026, causing severe flooding and widespread destruction.</li>
                                 <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-sky-500 mt-0.5 shrink-0" />The disaster originated near the Nepal–China border in the Himalayan region and rapidly affected downstream areas.</li>
-                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-sky-500 mt-0.5 shrink-0" />Hard-hit districts: Rasuwa, Nuwakot and Dhading witnessed severe casualties and destruction.</li>
+                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-sky-500 mt-0.5 shrink-0" />ICIMOD’s reconstruction documented a debris flood through the Gyirong–Rasuwa border corridor within minutes of the slope collapse.</li>
                             </ul>
                         </div>
                         <div className="bg-amber-50/60 rounded-xl p-5 border border-amber-100">
@@ -138,7 +138,7 @@ export default function NepalFlashFlood2026Page() {
                             <ul className="space-y-2 text-sm">
                                 <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />26 अगस्त 2026 को नेपाल में एक विनाशकारी फ्लैश फ्लड से भीषण बाढ़ और व्यापक तबाही हुई।</li>
                                 <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />इस आपदा की शुरुआत हिमालयी क्षेत्र में नेपाल-चीन सीमा के निकट हुई और इसका प्रभाव तेजी से निचले प्रवाह वाले क्षेत्रों तक पहुंच गया।</li>
-                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />सबसे अधिक प्रभावित जिले: रसुवा, नुवाकोट और धादिंग में भारी जनहानि और व्यापक तबाही हुई।</li>
+                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />ICIMOD के अध्ययन के अनुसार ढलान ढहने के कुछ ही मिनटों में मलबे वाली बाढ़ ग्यिरोंग–रसुवा सीमा क्षेत्र से होकर गुजरी।</li>
                             </ul>
                         </div>
                     </div>
@@ -152,21 +152,21 @@ export default function NepalFlashFlood2026Page() {
                             <ul className="space-y-2 text-sm">
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />A catastrophic glacier collapse and rock-ice avalanche occurred on Mount Langtang Lirung within Langtang National Park, near the China (Tibet) border.</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />The failure involved ice and rock, creating a high-energy debris flow.</li>
-                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />The debris flow temporarily dammed the Lhende Khola River, contributing to the sudden downstream flood.</li>
+                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Rock and glacier ice fell into the Lhende Khola valley, starting a chain of events that produced the debris flood.</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />The flood surged through the Bhote Koshi and Trishuli river systems, affecting populated areas downstream.</li>
-                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Initially thought to be seismic; USGS linked signals to slope failure and debris movement.</li>
-                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Initial slope failure generated energy equivalent to a magnitude 5.2 earthquake.</li>
+                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />ICIMOD combined satellite imagery, seismic records, drone surveys and field observations to reconstruct the collapse.</li>
+                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Satellite radar detected slope movement before the collapse. Researchers could not use that movement to predict the exact time of failure.</li>
                             </ul>
                         </div>
                         <div className="bg-card rounded-xl border p-5">
                             <h3 className="text-xs font-semibold uppercase text-muted-foreground mb-3">हिन्दी</h3>
                             <ul className="space-y-2 text-sm">
-                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />चीन सीमा के पास नेपाल के लांगटांग नेशनल पार्क में स्थित माउंट लैंगटांग लिंग पर एक विनाशकारी ग्लेशियर ढहने और रॉक-आइस हिमस्खलन की घटना हुई।</li>
+                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />चीन सीमा के पास नेपाल के लांगटांग नेशनल पार्क में स्थित माउंट लैंगटांग लिरुंग पर एक विनाशकारी ग्लेशियर ढहने और रॉक-आइस हिमस्खलन की घटना हुई।</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />इस घटना में बर्फ और चट्टान दोनों शामिल थे, जिससे अत्यधिक ऊर्जा वाला मलबा प्रवाह (Debris Flow) उत्पन्न हुआ।</li>
-                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />मलबे के प्रवाह के कारण ल्हेंडे खोला नदी अस्थायी रूप से अवरुद्ध हो गई, जिससे निचले क्षेत्रों में अचानक बाढ़ आई।</li>
+                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />चट्टान और हिमनद की बर्फ ल्हेंडे खोला घाटी में गिरी। इसके बाद घटनाओं की एक शृंखला से मलबे वाली बाढ़ आई।</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />इसके बाद बाढ़ भोटे कोशी और त्रिशूली नदी तंत्रों के माध्यम से आगे बढ़ी और आबादी वाले इलाकों को प्रभावित किया।</li>
-                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />शुरुआत में इसे भूकंपीय गतिविधि माना गया, लेकिन USGS ने इसे ढलान विफलता और मलबे की गति से जोड़ा।</li>
-                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />प्रारंभिक ढलान विफलता से 5.2 तीव्रता के भूकंप के बराबर ऊर्जा उत्पन्न हुई।</li>
+                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />ICIMOD ने ढलान ढहने का क्रम समझने के लिए उपग्रह चित्रों, भूकंपीय रिकॉर्ड, ड्रोन सर्वेक्षण और मैदानी अवलोकनों का उपयोग किया।</li>
+                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />उपग्रह रडार ने ढलान ढहने से पहले उसकी गति दर्ज की। इस गति से ढलान ढहने का सटीक समय बताना संभव नहीं था।</li>
                             </ul>
                         </div>
                     </div>
@@ -176,7 +176,7 @@ export default function NepalFlashFlood2026Page() {
                     <div className="flex items-center gap-2 mb-4"><Droplets className="w-5 h-5 text-sky-600" /><h2 className="text-2xl font-bold">Definitions / परिभाषाएं</h2></div>
                     <div className="grid md:grid-cols-2 gap-4">
                         <div className="bg-sky-50/60 rounded-xl p-5 border border-sky-100">
-                            <h3 className="text-sm font-semibold text-sky-800 mb-2">What is a Flash Flood? / प्लैश फ्लड क्या है?</h3>
+                            <h3 className="text-sm font-semibold text-sky-800 mb-2">What is a Flash Flood? / फ्लैश फ्लड क्या है?</h3>
                             <p className="text-sm">A flash flood develops rapidly when a large volume of water reaches a river valley or low-lying area within a short period.</p>
                             <p className="text-sm text-muted-foreground mt-1">फ्लैश फ्लड कम समय में तेजी से विकसित होने वाली बाढ़ है, जो तब आती है जब बड़ी मात्रा में पानी अचानक किसी नदी घाटी या निचले क्षेत्र में पहुँच जाता है।</p>
                         </div>
@@ -187,7 +187,7 @@ export default function NepalFlashFlood2026Page() {
                         </div>
                     </div>
                     <div className="mt-3 bg-amber-50/60 rounded-xl p-4 border border-amber-100 text-sm">
-                        <strong>Note / नोट:</strong> The Nepal event was identified by USGS as rapid slope failure involving a glacier and debris flow, rather than clearly a conventional GLOF. / USGS ने नेपाल की घटना को ग्लेशियर और मलबा प्रवाह से जुड़ी तीव्र ढाल विफलता के रूप में पहचाना, न कि स्पष्ट रूप से पारंपरिक GLOF के रूप में।
+                        <strong>Note / नोट:</strong> The July 2025 flood in the same corridor began when a lake on top of a glacier drained rapidly. In August 2026, the sequence began with a rock-and-ice collapse. / इसी क्षेत्र में जुलाई 2025 की बाढ़ हिमनद के ऊपर बनी झील का पानी तेजी से निकलने से शुरू हुई। अगस्त 2026 में चट्टान और बर्फ ढहने से बाढ़ की शुरुआत हुई।
                     </div>
                 </section>
 

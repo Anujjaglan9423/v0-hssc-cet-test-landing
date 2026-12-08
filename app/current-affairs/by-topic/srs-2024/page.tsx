@@ -22,13 +22,13 @@ const mcqs: MCQ[] = [
             { key: "d", en: "1, 2 and 3", hi: "1, 2 और 3" },
         ],
         correctKey: "c",
-        explanationEn: "Statement 2 is incorrect — urban CBR is generally LOWER than rural CBR. Statements 1 and 3 are correct.",
-        explanationHi: "कथन 2 गलत — शहरी CBR सामान्यतः ग्रामीण से कम होता है। कथन 1 और 3 सही हैं।",
+        explanationEn: "In SRS 2024, the rural crude birth rate exceeded the urban rate. The report estimates a national TFR of 1.9 and places 66.4% of the population in the 15–59 age group.",
+        explanationHi: "SRS 2024 में ग्रामीण सकल जन्म दर शहरी दर से अधिक थी। राष्ट्रीय कुल प्रजनन दर 1.9 और 15–59 आयु वर्ग का हिस्सा 66.4% था।",
     },
     {
         id: "srs-q2",
-        questionEn: "According to SRS 2024, how many states still have fertility above the replacement rate?",
-        questionHi: "SRS 2024 के अनुसार, कितने राज्यों में प्रजनन दर अभी भी प्रतिस्थापन दर से ऊपर है?",
+        questionEn: "Among the larger states and UTs shown in the SRS 2024 comparison, how many states had a total fertility rate strictly above 2.1?",
+        questionHi: "SRS 2024 की बड़े राज्यों और केंद्रशासित प्रदेशों की तुलना में, कितने राज्यों की कुल प्रजनन दर 2.1 से अधिक थी?",
         options: [
             { key: "a", en: "Four states", hi: "चार राज्य" },
             { key: "b", en: "Six states", hi: "छह राज्य" },
@@ -100,14 +100,14 @@ export default function SRSPage() {
                             <h3 className="text-xs font-semibold uppercase text-purple-700 mb-3">English</h3>
                             <ul className="space-y-2 text-sm">
                                 <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-purple-500 mt-0.5 shrink-0" />Office of the Registrar General & Census Commissioner (under MHA) released the SRS Statistical Report 2024.</li>
-                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-purple-500 mt-0.5 shrink-0" />India is transitioning from high-growth demographics to a low-growth, population-stabilizing phase.</li>
+                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-purple-500 mt-0.5 shrink-0" />SRS gives annual sample-based estimates. The report measures national TFR at 1.9 in 2024, with 2.1 in rural areas and 1.5 in urban areas.</li>
                             </ul>
                         </div>
                         <div className="bg-amber-50/60 rounded-xl p-5 border border-amber-100">
                             <h3 className="text-xs font-semibold uppercase text-amber-700 mb-3">हिन्दी</h3>
                             <ul className="space-y-2 text-sm">
                                 <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />MHA के अंतर्गत RGI कार्यालय ने SRS सांख्यिकीय रिपोर्ट 2024 जारी की।</li>
-                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />भारत उच्च जनसंख्या-वृद्धि से निम्न-वृद्धि और जनसंख्या-स्थिरीकरण की ओर।</li>
+                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />SRS नमूना-आधारित वार्षिक अनुमान देता है। 2024 में राष्ट्रीय कुल प्रजनन दर 1.9, ग्रामीण दर 2.1 और शहरी दर 1.5 थी।</li>
                             </ul>
                         </div>
                     </div>
@@ -124,14 +124,14 @@ export default function SRSPage() {
                                 <tr className="border-t"><td className="p-3">Total Fertility Rate (TFR) / कुल प्रजनन दर</td><td className="p-3 font-semibold text-green-700">1.9</td></tr>
                                 <tr className="border-t"><td className="p-3">Crude Birth Rate (CBR) / अशोधित जन्म दर</td><td className="p-3">18.3</td></tr>
                                 <tr className="border-t"><td className="p-3">Infant Mortality Rate (IMR) / शिशु मृत्यु दर</td><td className="p-3">24 per 1,000 live births</td></tr>
-                                <tr className="border-t"><td className="p-3">Sex Ratio at Birth (SRB) / जन्म के समय लिंगानुपात</td><td className="p-3">918 females per 1,000 males</td></tr>
+                                <tr className="border-t"><td className="p-3">Sex Ratio at Birth (SRB) / जन्म के समय लिंगानुपात</td><td className="p-3">918 girls per 1,000 boys (2022–24) / प्रति 1,000 लड़कों पर 918 लड़कियाँ (2022–24)</td></tr>
                                 <tr className="border-t"><td className="p-3">Institutional Deliveries / संस्थागत प्रसव</td><td className="p-3 font-semibold text-green-700">95.4%</td></tr>
                                 <tr className="border-t"><td className="p-3">Working-Age (15–59) / कार्यशील आयु</td><td className="p-3 font-semibold text-green-700">66.4%</td></tr>
                                 <tr className="border-t"><td className="p-3">Elderly (60+) / वृद्ध जनसंख्या</td><td className="p-3">9.7%</td></tr>
                             </tbody>
                         </table>
                     </div>
-                    <p className="text-xs text-muted-foreground mt-2">Source: RGI, SRS Statistical Report 2024</p>
+                    <p className="text-xs text-muted-foreground mt-2">Source / स्रोत: Office of the Registrar General, India, SRS Statistical Report 2024</p>
                 </section>
 
                 <section className="mb-10">
@@ -150,9 +150,9 @@ export default function SRSPage() {
                         <div className="bg-card rounded-xl border p-5">
                             <h3 className="text-sm font-semibold text-purple-700 mb-2">Definitions / परिभाषाएं</h3>
                             <ul className="space-y-1.5 text-sm">
-                                <li>• TFR: average number of children a woman has in her lifetime. Replacement level = 2.1.</li>
+                                <li>• TFR estimates how many children a woman would have if the current age-specific fertility rates continued through her reproductive years. The usual replacement benchmark is 2.1.</li>
                                 <li>• CBR: total live births per 1,000 people per year.</li>
-                                <li>• TFR: एक महिला द्वारा जीवनकाल में जन्म दिए बच्चों की औसत संख्या। प्रतिस्थापन स्तर = 2.1।</li>
+                                <li>• कुल प्रजनन दर का अनुमान बताता है कि वर्तमान आयु-विशिष्ट प्रजनन दरें बनी रहें तो एक महिला अपनी प्रजनन आयु में औसतन कितने बच्चों को जन्म देगी। प्रतिस्थापन का सामान्य मानक 2.1 है।</li>
                                 <li>• CBR: प्रति 1,000 व्यक्तियों पर एक वर्ष में जीवित जन्मों की संख्या।</li>
                             </ul>
                         </div>

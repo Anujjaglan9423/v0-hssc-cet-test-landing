@@ -22,22 +22,22 @@ const mcqs: MCQ[] = [
             { key: "d", en: "Visakhapatnam, Andhra Pradesh", hi: "विशाखापत्तनम, आंध्र प्रदेश" },
         ],
         correctKey: "c",
-        explanationEn: "CSL and Drydocks World will establish the hub at Vadinar, Gujarat.",
-        explanationHi: "CSL और Drydocks World वाडिनार, गुजरात में केंद्र स्थापित करेंगे।",
+        explanationEn: "The 15 May outcomes list records a memorandum of understanding between Cochin Shipyard and Drydocks World for a proposed repair and offshore fabrication cluster at Vadinar, Gujarat.",
+        explanationHi: "15 मई की आधिकारिक सूची में कोचीन शिपयार्ड और ड्राइडॉक्स वर्ल्ड के बीच वाडिनार, गुजरात में प्रस्तावित पोत मरम्मत और अपतटीय निर्माण केंद्र के लिए समझौता ज्ञापन दर्ज है।",
     },
     {
         id: "uae-q2",
         questionEn: "Which statement about the 2026 India–UAE outcomes is correct?",
         questionHi: "2026 भारत-UAE निष्कर्षों के बारे में कौन सा कथन सही है?",
         options: [
-            { key: "a", en: "UAE will store up to 30 million barrels in India's SPRs", hi: "UAE भारत के SPR में 30 मिलियन बैरल तक भंडारण करेगा" },
+            { key: "a", en: "The memorandum lists up to 30 million barrels as potential ADNOC storage in India’s SPRs", hi: "ज्ञापन में भारत के रणनीतिक भंडारों में ADNOC के लिए 3 करोड़ बैरल तक का संभावित भंडारण दर्ज है" },
             { key: "b", en: "They agreed to build a 4 Exaflop supercomputer", hi: "4 Exaflop सुपरकंप्यूटर बनाने पर सहमति" },
             { key: "c", en: "UAE will exit India's Strategic Petroleum Reserves", hi: "UAE भारत के SPR से बाहर" },
             { key: "d", en: "No AI infrastructure agreement was signed", hi: "कोई AI समझौता नहीं" },
         ],
         correctKey: "a",
-        explanationEn: "The pact deepens UAE's role in India's SPRs, allowing storage of up to 30 million barrels. They agreed on an 8 Exaflop (not 4) AI supercomputer.",
-        explanationHi: "यह समझौता SPR में UAE की भूमिका बढ़ाता है — 30 मिलियन बैरल तक। 8 Exaflop AI सुपरकंप्यूटर (4 नहीं)।",
+        explanationEn: "The ISPRL–ADNOC memorandum identifies potential storage of up to 30 million barrels. A separate C-DAC–G42 term sheet concerns a proposed 8-exaflop computing cluster.",
+        explanationHi: "ISPRL–ADNOC के ज्ञापन में 3 करोड़ बैरल तक के संभावित भंडारण का उल्लेख है। C-DAC और G42 की अलग शर्त-पत्रिका 8 एक्साफ्लॉप क्षमता वाले प्रस्तावित कंप्यूटिंग क्लस्टर से जुड़ी है।",
     },
 ]
 
@@ -99,14 +99,14 @@ export default function IndiaUAEPage() {
                         <div className="bg-teal-50/60 rounded-xl p-5 border border-teal-100">
                             <h3 className="text-xs font-semibold uppercase text-teal-700 mb-3">English</h3>
                             <ul className="space-y-2 text-sm">
-                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-teal-500 mt-0.5 shrink-0" />Indian PM met UAE President Sheikh Mohamed bin Zayed Al Nahyan in Abu Dhabi; both sides signed key strategic agreements.</li>
+                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-teal-500 mt-0.5 shrink-0" />India published the outcomes of the Prime Minister’s UAE visit on 15 May 2026. The list includes memoranda of understanding and a computing term sheet.</li>
                                 <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-teal-500 mt-0.5 shrink-0" />2026 outcomes build on the operational framework of CEPA-2022 (Comprehensive Economic Partnership Agreement).</li>
                             </ul>
                         </div>
                         <div className="bg-amber-50/60 rounded-xl p-5 border border-amber-100">
                             <h3 className="text-xs font-semibold uppercase text-amber-700 mb-3">हिन्दी</h3>
                             <ul className="space-y-2 text-sm">
-                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />भारतीय PM ने अबू धाबी में UAE राष्ट्रपति शेख मोहम्मद बिन जायद अल नाहयान से मुलाकात; प्रमुख समझौतों पर हस्ताक्षर।</li>
+                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />भारत ने 15 मई 2026 को प्रधानमंत्री की UAE यात्रा के परिणाम प्रकाशित किए। सूची में समझौता ज्ञापन और कंप्यूटिंग परियोजना की शर्त-पत्रिका शामिल हैं।</li>
                                 <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />2026 के समझौते CEPA-2022 की नींव पर बने हैं।</li>
                             </ul>
                         </div>
@@ -119,19 +119,19 @@ export default function IndiaUAEPage() {
                         <div className="bg-card rounded-xl border p-5">
                             <h3 className="text-xs font-semibold uppercase text-muted-foreground mb-3">English</h3>
                             <ul className="space-y-2 text-sm">
-                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Strategic Crude Storage: deepen UAE's role in India's SPRs — storage of up to 30 million barrels.</li>
-                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Sovereign AI Infrastructure: jointly build an 8 Exaflop supercomputing cluster in India.</li>
-                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Maritime Logistics: Cochin Shipyard Ltd (CSL) + Drydocks World (Dubai) to set up an offshore fabrication and vessel repair hub at Vadinar, Gujarat.</li>
-                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Do You Know: UAE is India's largest LPG supplier, ~40% of India's LPG imports.</li>
+                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Strategic crude storage: ISPRL and ADNOC identified up to 30 million barrels as potential storage in India’s Strategic Petroleum Reserves.</li>
+                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Computing infrastructure: C-DAC and G42 signed a term sheet for a proposed 8-exaflop cluster under the IndiaAI Mission.</li>
+                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Maritime logistics: Cochin Shipyard and Drydocks World signed a memorandum of understanding on a proposed ship repair and offshore fabrication cluster at Vadinar, Gujarat.</li>
+                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />The petroleum memorandum also identifies possible collaboration on LNG and LPG storage in India. These are separate from the proposed crude oil storage.</li>
                             </ul>
                         </div>
                         <div className="bg-card rounded-xl border p-5">
                             <h3 className="text-xs font-semibold uppercase text-muted-foreground mb-3">हिन्दी</h3>
                             <ul className="space-y-2 text-sm">
-                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />रणनीतिक कच्चा तेल भंडारण: SPR में UAE की भागीदारी — 30 मिलियन बैरल तक।</li>
-                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />संप्रभु AI इंफ्रास्ट्रक्चर: भारत में संयुक्त 8 Exaflop सुपरकंप्यूटिंग क्लस्टर।</li>
-                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />समुद्री लॉजिस्टिक्स: CSL + Drydocks World — वाडिनार, गुजरात में अपतटीय निर्माण और पोत मरम्मत केंद्र।</li>
-                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />क्या आप जानते हैं: UAE भारत का सबसे बड़ा LPG आपूर्तिकर्ता, ~40% आयात।</li>
+                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />रणनीतिक कच्चा तेल भंडारण: ISPRL और ADNOC ने भारत के रणनीतिक पेट्रोलियम भंडारों में 3 करोड़ बैरल तक की संभावना दर्ज की।</li>
+                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />कंप्यूटिंग अवसंरचना: C-DAC और G42 ने IndiaAI मिशन के तहत 8 एक्साफ्लॉप क्षमता वाले प्रस्तावित क्लस्टर की शर्त-पत्रिका पर हस्ताक्षर किए।</li>
+                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />समुद्री लॉजिस्टिक्स: कोचीन शिपयार्ड और ड्राइडॉक्स वर्ल्ड ने वाडिनार, गुजरात में प्रस्तावित पोत मरम्मत और अपतटीय निर्माण केंद्र पर समझौता ज्ञापन किया।</li>
+                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />पेट्रोलियम ज्ञापन में भारत में LNG और LPG भंडारण पर संभावित सहयोग भी है। ये प्रस्तावित कच्चे तेल के भंडारण से अलग हैं।</li>
                             </ul>
                         </div>
                     </div>

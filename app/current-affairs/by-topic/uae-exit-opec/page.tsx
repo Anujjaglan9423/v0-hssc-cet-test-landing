@@ -110,21 +110,21 @@ export default function UAEExitOPECPage() {
                         <div className="bg-yellow-50/60 rounded-xl p-5 border border-yellow-100">
                             <h3 className="text-xs font-semibold uppercase text-yellow-700 mb-3">English</h3>
                             <ul className="space-y-2 text-sm">
-                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-yellow-500 mt-0.5 shrink-0" />The UAE officially announced its withdrawal from OPEC and OPEC+ effective May 1, 2026.</li>
-                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-yellow-500 mt-0.5 shrink-0" />Driven by the UAE's strategic imperative to maximize sovereign oil production and fund its transition to a post-oil, diversified economy.</li>
-                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-yellow-500 mt-0.5 shrink-0" />Production Quota Friction: strict, consensus-based OPEC quotas forced the UAE to underutilize its expanded infrastructure.</li>
-                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-yellow-500 mt-0.5 shrink-0" />Strategic Shift: amid the 2026 US–Iran conflict and rising tensions in the Strait of Hormuz, the exit gives the UAE greater flexibility.</li>
-                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-yellow-500 mt-0.5 shrink-0" />Implications for India: as the world's third-largest oil importer, this may bring lower oil prices, reduced inflation and better availability.</li>
+                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-yellow-500 mt-0.5 shrink-0" />The UAE announced on 28 April 2026 that it would withdraw from OPEC and OPEC+, effective 1 May 2026.</li>
+                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-yellow-500 mt-0.5 shrink-0" />The UAE’s announcement cited its long-term energy strategy and its plans to adjust production in response to demand.</li>
+                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-yellow-500 mt-0.5 shrink-0" />OPEC coordinates petroleum policies among its members. OPEC+ brings OPEC and participating non-OPEC producers into a wider production arrangement.</li>
+                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-yellow-500 mt-0.5 shrink-0" />Qatar’s OPEC withdrawal took effect on 1 January 2019. The UAE announcement covered both OPEC membership and participation in OPEC+.</li>
+                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-yellow-500 mt-0.5 shrink-0" />For India, the effect on import costs depends on actual oil output, global demand, shipping costs and exchange rates.</li>
                             </ul>
                         </div>
                         <div className="bg-amber-50/60 rounded-xl p-5 border border-amber-100">
                             <h3 className="text-xs font-semibold uppercase text-amber-700 mb-3">हिन्दी</h3>
                             <ul className="space-y-2 text-sm">
-                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />UAE ने 1 मई 2026 से OPEC और OPEC+ से अलग होने की घोषणा की।</li>
-                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />स्वतंत्र रूप से तेल उत्पादन को अधिकतम करना तथा तेल-आधारित अर्थव्यवस्था से आगे बढ़ना।</li>
-                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />उत्पादन कोटा विवाद: सख्त OPEC कोटों ने UAE को विस्तारित तेल अवसंरचना का पूर्ण उपयोग नहीं करने दिया।</li>
-                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />रणनीतिक बदलाव: 2026 अमेरिका-ईरान संघर्ष और होर्मुज जलडमरूमध्य में तनाव के बीच अधिक लचीलापन।</li>
-                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />भारत के लिए: तीसरा सबसे बड़ा तेल आयातक — कम कीमतें, कम मुद्रास्फीति, बेहतर उपलब्धता।</li>
+                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />UAE ने 28 अप्रैल 2026 को OPEC और OPEC+ से अलग होने की घोषणा की। यह फैसला 1 मई 2026 से प्रभावी हुआ।</li>
+                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />UAE की घोषणा में दीर्घकालीन ऊर्जा रणनीति और माँग के अनुसार उत्पादन तय करने की योजना का हवाला दिया गया।</li>
+                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />OPEC अपने सदस्यों की पेट्रोलियम नीतियों का समन्वय करता है। OPEC+ में OPEC देशों के साथ भाग लेने वाले गैर-OPEC तेल उत्पादक भी शामिल हैं।</li>
+                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />कतर का OPEC से हटना 1 जनवरी 2019 को प्रभावी हुआ। UAE की घोषणा OPEC की सदस्यता और OPEC+ में भागीदारी, दोनों पर लागू थी।</li>
+                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />भारत के आयात खर्च पर असर वास्तविक तेल उत्पादन, वैश्विक माँग, परिवहन लागत और विनिमय दर पर निर्भर करता है।</li>
                             </ul>
                         </div>
                     </div>
@@ -139,7 +139,7 @@ export default function UAEExitOPECPage() {
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />OPEC Foundation: intergovernmental organization founded during the Baghdad Conference in September 1960 by Iran, Iraq, Kuwait, Saudi Arabia and Venezuela.</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Current Membership (post-UAE exit): 11 active members — Algeria, Congo, Equatorial Guinea, Gabon, Iran, Iraq, Kuwait, Libya, Nigeria, Saudi Arabia, Venezuela.</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Headquarters: Vienna, Austria (but Austria is NOT a member).</li>
-                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />OPEC+ Framework: established in 2016, integrates core OPEC members with 10 major non-OPEC oil exporters (e.g., Russia, Kazakhstan).</li>
+                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />The OPEC+ Declaration of Cooperation was signed on 10 December 2016. Non-OPEC participants include Russia and Kazakhstan.</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />UAE is the second Persian Gulf state to leave the bloc, after Qatar (2019).</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Aims of OPEC: coordinate petroleum policies, ensure fair & stable prices for producers, maintain steady & affordable supply for consumers.</li>
                             </ul>
@@ -150,7 +150,7 @@ export default function UAEExitOPECPage() {
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />OPEC की स्थापना: सितंबर 1960 में बगदाद सम्मेलन में ईरान, इराक, कुवैत, सऊदी अरब और वेनेजुएला द्वारा।</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />वर्तमान सदस्य (UAE के बाद): 11 सक्रिय — अल्जीरिया, कांगो, इक्वेटोरियल गिनी, गैबॉन, ईरान, इराक, कुवैत, लीबिया, नाइजीरिया, सऊदी अरब, वेनेजुएला।</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />मुख्यालय: विएना, ऑस्ट्रिया (लेकिन ऑस्ट्रिया सदस्य नहीं)।</li>
-                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />OPEC+ फ्रेमवर्क: 2016 में स्थापित, मुख्य OPEC + 10 प्रमुख गैर-OPEC तेल निर्यातक (रूस, कजाकिस्तान)।</li>
+                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />OPEC+ के सहयोग की घोषणा पर 10 दिसंबर 2016 को हस्ताक्षर हुए। रूस और कजाकिस्तान इसके गैर-OPEC प्रतिभागियों में शामिल हैं।</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />UAE कतर (2019) के बाद ब्लॉक छोड़ने वाला दूसरा फारस की खाड़ी का देश।</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />OPEC के उद्देश्य: पेट्रोलियम नीतियों का समन्वय, उत्पादकों के लिए उचित मूल्य, उपभोक्ताओं के लिए स्थिर आपूर्ति।</li>
                             </ul>
