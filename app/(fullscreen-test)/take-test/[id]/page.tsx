@@ -294,7 +294,8 @@ export default function FullscreenTestPage() {
         await clearPausedTestState(testId)
       }
 
-      const result = await submitTest(testId, answers, isMockTest)
+      const activeSeconds = test.duration * 60 - timeLeft
+      const result = await submitTest(testId, answers, isMockTest, activeSeconds)
       if (result.success) {
         setLastAttemptId(result.attemptId)
         setShowSubmitDialog(false)

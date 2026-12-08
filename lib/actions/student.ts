@@ -1840,6 +1840,25 @@
 import { createClient, createAdminClient } from "@/lib/supabase/server"
 import { revalidatePath } from "next/cache"
 import { getCurrentUser } from "@/lib/auth"
+import { cohortEntriesFromRows, computeCohortStandings } from "@/lib/student-ranking"
+
+async function refreshCohortRanks(testId: string) {
+  const admin = createAdminClient()
+  const { data: rows } = await admin
+    .from("test_results")
+    .select("id, test_id, user_id, score, created_at, rank")
+    .eq("test_id", testId)
+
+  const standings = computeCohortStandings(cohortEntriesFromRows((rows || []) as any[]))
+  await Promise.all(
+    (rows || [])
+      .filter((row: any) => (standings.get(row.id)?.rank ?? 0) !== (row.rank ?? 0))
+      .map((row: any) =>
+        admin.from("test_results").update({ rank: standings.get(row.id)?.rank ?? 0 }).eq("id", row.id),
+      ),
+  )
+  return standings
+}
 
 // Get student dashboard data
 export async function getStudentDashboard() {
@@ -2249,17 +2268,8 @@ export async function completeTest(attemptId: string, timeTaken: number) {
     return { success: false, error: error.message }
   }
 
-  // Calculate rank
-  const { data: allResults } = await supabase
-    .from("test_results")
-    .select("score")
-    .eq("test_id", attempt.test_id)
-    .order("score", { ascending: false })
-
-  const rank = (allResults?.findIndex((r) => r.score <= score) || 0) + 1
-
-  // Update with rank
-  await supabase.from("test_results").update({ rank }).eq("id", result.id)
+  const standings = await refreshCohortRanks(attempt.test_id)
+  const rank = standings.get(result.id)?.rank ?? 0
 
   revalidatePath("/student/results")
   return { success: true, result: { ...result, rank } }
@@ -2312,9 +2322,20 @@ export async function getPaginatedStudentResults(page: number = 1, pageSize: num
   const totalCount = count || 0
   const totalPages = Math.ceil(totalCount / pageSize)
 
+  const pageTestIds = [...new Set((results || []).map((result) => result.test_id).filter(Boolean))]
+  const { data: cohortRows } = pageTestIds.length
+    ? await createAdminClient()
+        .from("test_results")
+        .select("id, test_id, user_id, score, created_at")
+        .in("test_id", pageTestIds)
+    : { data: [] }
+  const standings = computeCohortStandings(cohortEntriesFromRows((cohortRows || []) as any[]))
+
   return {
     results: (results || []).map((result) => ({
       ...result,
+      rank: standings.get(result.id)?.rank ?? result.rank,
+      percentile: standings.get(result.id)?.percentile ?? null,
       test: Array.isArray(result.test) ? result.test[0] : result.test,
     })),
     totalCount,
@@ -2331,7 +2352,7 @@ export async function getPaginatedStudentResults(page: number = 1, pageSize: num
 
   const { data, error } = await supabase
     .from("test_results")
-    .select("user_id, score, total_questions, percentage, created_at, user:users(full_name)")
+    .select("id, test_id, user_id, score, total_questions, percentage, created_at, user:users(full_name)")
     .eq("test_id", testId)
     .order("score", { ascending: false })
     .order("created_at", { ascending: true })
@@ -2341,8 +2362,11 @@ export async function getPaginatedStudentResults(page: number = 1, pageSize: num
     return { topResults: [], currentStudent: null }
   }
 
-  const rankedResults = (data || []).map((result, index) => ({
-    rank: index + 1,
+  const standings = computeCohortStandings(cohortEntriesFromRows((data || []) as any[]))
+  const rankedResults = (data || [])
+    .filter((result: any) => standings.get(result.id)?.countsForLeaderboard)
+    .map((result: any) => ({
+    rank: standings.get(result.id)?.rank ?? 0,
     userId: result.user_id,
     name: Array.isArray(result.user) ? result.user[0]?.full_name : (result.user as any)?.full_name,
     score: result.score,
@@ -2586,7 +2610,7 @@ export async function getTestResult(attemptId: string) {
   // Fetch the actual stored score with negative marking from test_results
   const { data: resultData } = await supabase
     .from("test_results")
-    .select("rank, score, percentage")
+    .select("id, rank, score, percentage")
     .eq("attempt_id", attemptId)
     .single()
 
@@ -2594,11 +2618,11 @@ export async function getTestResult(attemptId: string) {
   const storedScore = resultData?.score ?? correct
   const storedPercentage = resultData?.percentage ?? (totalMarks > 0 ? Math.round((correct / totalMarks) * 100) : 0)
 
-  // Get total participants
-  const { count: totalParticipants } = await supabase
+  const { data: cohortRows } = await createAdminClient()
     .from("test_results")
-    .select("id", { count: "exact" })
+    .select("id, test_id, user_id, score, created_at")
     .eq("test_id", attempt.test_id)
+  const standing = computeCohortStandings(cohortEntriesFromRows((cohortRows || []) as any[])).get(resultData?.id ?? "")
 
   return {
     test: attempt.test,
@@ -2611,13 +2635,19 @@ export async function getTestResult(attemptId: string) {
     percentage: storedPercentage,
     time_taken: attempt.time_taken || 0,
     questions: questionsWithAnswers,
-    rank: resultData?.rank || 1,
-    total_participants: totalParticipants || 1,
+    rank: standing?.rank ?? 0,
+    total_participants: standing?.total ?? 0,
+    percentile: standing?.percentile ?? null,
   }
 }
 
 // Submit test
-export async function submitTest(testId: string, answers: Record<string, string>, isMockTest: boolean = false) {
+export async function submitTest(
+  testId: string,
+  answers: Record<string, string>,
+  isMockTest: boolean = false,
+  timeTakenSeconds?: number,
+) {
   try {
     const supabase = await createClient()
 
@@ -2685,6 +2715,9 @@ export async function submitTest(testId: string, answers: Record<string, string>
     const totalMarks = totalQuestions
     const percentage = totalMarks > 0 ? Math.round((score / totalMarks) * 100) : 0
 
+    const testDurationSeconds = test.duration * 60
+    const timeTaken = Math.min(testDurationSeconds, Math.max(0, Math.round(timeTakenSeconds ?? testDurationSeconds)))
+
     // Create test attempt
     const { data: attempt, error: attemptError } = await supabase
       .from("test_attempts")
@@ -2693,7 +2726,7 @@ export async function submitTest(testId: string, answers: Record<string, string>
         user_id: user?.id || null,
         status: "completed",
         completed_at: new Date().toISOString(),
-        time_taken: test.duration * 60,
+        time_taken: timeTaken,
       })
       .select()
       .single()
@@ -2720,15 +2753,7 @@ export async function submitTest(testId: string, answers: Record<string, string>
       await supabase.from("user_answers").insert(userAnswersArray)
     }
 
-    // Get all existing results for this test to calculate rank
-    const { data: allResults } = await supabase
-      .from("test_results")
-      .select("id, score")
-      .eq("test_id", testId)
-      .order("score", { ascending: false })
-
-    // Create test result first
-    const { data: result, error: resultError } = await supabase
+    const { error: resultError } = await supabase
       .from("test_results")
       .insert({
         attempt_id: attempt?.id,
@@ -2740,8 +2765,7 @@ export async function submitTest(testId: string, answers: Record<string, string>
         unanswered: unattempted,
         score: score,
         percentage: percentage,
-        time_taken: test.duration * 60,
-        rank: 1,
+        time_taken: timeTaken,
       })
       .select()
       .single()
@@ -2751,19 +2775,7 @@ export async function submitTest(testId: string, answers: Record<string, string>
       return { success: false, error: resultError.message }
     }
 
-    // Now recalculate ranks for ALL results including the new one
-    const allResultsWithNew = [...(allResults || []), { id: result.id, score: score }]
-
-    // Sort by score descending
-    const sortedResults = allResultsWithNew.sort((a, b) => b.score - a.score)
-
-    // Update ranks for all results
-    for (let i = 0; i < sortedResults.length; i++) {
-      await supabase
-        .from("test_results")
-        .update({ rank: i + 1 })
-        .eq("id", sortedResults[i].id)
-    }
+    await refreshCohortRanks(testId)
 
     revalidatePath("/student/results")
     // console.log("[v0] Test submitted successfully with attemptId:", attempt.id)
@@ -2808,7 +2820,7 @@ export async function getStudentAnalytics() {
       ? supabase.from("user_answers").select("attempt_id, question_id, selected_answer, is_correct, time_spent, question:questions(id, question_text, correct_answer, explanation, topic:topics(name), subject:subjects(name))").in("attempt_id", attemptIds)
       : Promise.resolve({ data: [] }),
     testIds.length
-      ? createAdminClient().from("test_results").select("test_id, score, percentage, user_id").in("test_id", testIds)
+      ? createAdminClient().from("test_results").select("id, test_id, score, percentage, user_id, created_at").in("test_id", testIds)
       : Promise.resolve({ data: [] }),
   ])
   const answerStats = { attempted: 0, correct: 0, wrong: 0, skipped: 0 }
@@ -2825,15 +2837,15 @@ export async function getStudentAnalytics() {
       else answerStats.wrong++
     } else answerStats.skipped++
   })
+  const standingByResultId = computeCohortStandings(cohortEntriesFromRows((peerResults || []) as any[]))
   const rankByAttempt = new Map<string, { rank: number; total: number; percentile: number }>()
   allResults.forEach((result: any) => {
-    const peerScores = (peerResults || [])
-      .filter((peer: any) => peer.test_id === result.test_id)
-      .map((peer: any) => Number(peer.percentage ?? peer.score ?? 0))
-      .sort((a: number, b: number) => b - a)
-    const mine = Number(result.percentage ?? result.score ?? 0)
-    const rank = peerScores.findIndex((score: number) => score <= mine) + 1 || peerScores.length + 1
-    rankByAttempt.set(result.attempt_id, { rank, total: peerScores.length, percentile: peerScores.length ? Math.round(((peerScores.length - rank) / peerScores.length) * 1000) / 10 : 0 })
+    const standing = standingByResultId.get(result.id)
+    rankByAttempt.set(result.attempt_id, {
+      rank: standing?.rank ?? 0,
+      total: standing?.total ?? 0,
+      percentile: standing?.percentile ?? 0,
+    })
   })
   const testRankings = allResults.map((result) => ({
     test: (result.test as any)?.title || "Test",
