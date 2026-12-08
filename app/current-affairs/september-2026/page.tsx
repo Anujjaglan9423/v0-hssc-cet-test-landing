@@ -63,8 +63,7 @@ export default function September2026CurrentAffairsPage() {
         <section id="practice" aria-labelledby="practice-title" className="mt-14 rounded-2xl border bg-card p-6 sm:p-8">
           <h2 id="practice-title" className="text-2xl font-bold">Revision practice</h2>
           <p className="mt-3 text-sm text-muted-foreground">
-            Each study topic includes a review question to help check your understanding.
-            Open a topic and find its “Check your understanding” section.
+            After reading a topic, answer its review question from memory. For a figure, write the reference date and unit. For a government decision, identify the ministry and decide whether the source reports a proposal, approval or completion. / विषय पढ़कर याद से उत्तर दें। आँकड़े के साथ तारीख और इकाई लिखें। सरकारी निर्णय में मंत्रालय और प्रस्ताव, मंजूरी या पूरा होने का चरण पहचानें।
           </p>
           <Link href="#topics" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline">
             Explore study topics <ArrowRight className="size-4" aria-hidden="true" />
