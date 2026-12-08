@@ -31,9 +31,9 @@ const mcqs: MCQ[] = [
     {
         id: "nato-q2",
         questionEn:
-            "Consider the following statements about NATO: 1. Article 5 (collective defence) has been invoked only once in history — by the US after the 9/11 attacks in 2001. 2. Under Article 13, a member can leave after a formal notice, effective exactly one year later. 3. Finland (2023) and Sweden (2024) are the newest members.",
+            "Consider the following statements about NATO: 1. Article 5 (collective defence) has been invoked only once in history — by NATO following the 9/11 attacks in 2001. 2. Under Article 13, a member can leave after a formal notice, effective exactly one year later. 3. Finland (2023) and Sweden (2024) are the newest members.",
         questionHi:
-            "NATO के बारे में कथनों पर विचार करें: 1. अनुच्छेद 5 (सामूहिक रक्षा) इतिहास में केवल एक बार लागू हुआ है — 2001 में 9/11 हमलों के बाद अमेरिका द्वारा। 2. अनुच्छेद 13 के तहत, सदस्य औपचारिक नोटिस के बाद बाहर निकल सकता है, जो ठीक एक वर्ष बाद प्रभावी होता है। 3. फिनलैंड (2023) और स्वीडन (2024) नवीनतम सदस्य हैं।",
+            "NATO के बारे में कथनों पर विचार करें: 1. अनुच्छेद 5 (सामूहिक रक्षा) इतिहास में केवल एक बार लागू हुआ है — 2001 में 9/11 हमलों के बाद NATO द्वारा। 2. अनुच्छेद 13 के तहत, सदस्य औपचारिक नोटिस के बाद बाहर निकल सकता है, जो ठीक एक वर्ष बाद प्रभावी होता है। 3. फिनलैंड (2023) और स्वीडन (2024) नवीनतम सदस्य हैं।",
         options: [
             { key: "a", en: "1 and 2 only", hi: "केवल 1 और 2" },
             { key: "b", en: "2 and 3 only", hi: "केवल 2 और 3" },
@@ -111,7 +111,7 @@ export default function NATOWithdrawalPage() {
                                 <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-blue-500 mt-0.5 shrink-0" />The stated goal is to force European allies to meet defence spending obligations and reassess the utility of the alliance for US strategic interests.</li>
                                 <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-blue-500 mt-0.5 shrink-0" />The US currently accounts for roughly 68–70% of total defence spending by all NATO member states combined.</li>
                                 <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-blue-500 mt-0.5 shrink-0" />Most NATO allies refused US requests for military and airspace support in connection with the war against Iran.</li>
-                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-blue-500 mt-0.5 shrink-0" />US officials feel this refusal violates Article 5 of the North Atlantic Treaty.</li>
+                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-blue-500 mt-0.5 shrink-0" />Refusal to support an overseas military operation does not by itself establish a breach of Article 5. Collective defence applies to qualifying armed attacks under Articles 5 and 6.</li>
                             </ul>
                         </div>
                         <div className="bg-amber-50/60 rounded-xl p-5 border border-amber-100">
@@ -121,7 +121,7 @@ export default function NATOWithdrawalPage() {
                                 <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />घोषित उद्देश्य यूरोपीय सहयोगियों को उनके रक्षा व्यय दायित्वों को पूरा करने के लिए बाध्य करना तथा अमेरिकी रणनीतिक हितों के लिए गठबंधन की उपयोगिता का पुनर्मूल्यांकन करना है।</li>
                                 <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />अमेरिका वर्तमान में सभी NATO सदस्य देशों के कुल रक्षा व्यय का लगभग 68–70% वहन करता है।</li>
                                 <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />अधिकांश NATO सहयोगियों ने ईरान के खिलाफ युद्ध के संबंध में सैन्य और हवाई समर्थन के अमेरिकी अनुरोधों को अस्वीकार कर दिया।</li>
-                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />अमेरिकी अधिकारियों का मानना है कि यह इनकार उत्तरी अटलांटिक संधि के अनुच्छेद 5 का उल्लंघन है।</li>
+                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />विदेश में सैन्य अभियान को समर्थन देने से इनकार अपने आप में अनुच्छेद 5 का उल्लंघन सिद्ध नहीं करता। सामूहिक रक्षा अनुच्छेद 5 और 6 के अंतर्गत आने वाले सशस्त्र हमलों पर लागू होती है।</li>
                             </ul>
                         </div>
                     </div>
@@ -136,7 +136,7 @@ export default function NATOWithdrawalPage() {
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Article 13 Mechanism: any member can leave after sending a formal notice of denunciation; withdrawal becomes official exactly one year after the notice is deposited.</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />NATO Formation: 4 April 1949 via the Washington Treaty to counter Soviet expansion.</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Headquarters: Brussels, Belgium.</li>
-                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Article 5 (Collective Defence): armed attack against one member is an attack against all. Invoked only once — by the US after 9/11 (2001).</li>
+                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Article 5 (Collective Defence): armed attack against one member is an attack against all. Invoked only once — by NATO after 9/11 (2001).</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Recent Expansion: 32 members; Finland (2023) and Sweden (2024) are the newest.</li>
                             </ul>
                         </div>
@@ -146,7 +146,7 @@ export default function NATOWithdrawalPage() {
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />अनुच्छेद 13 प्रावधान: कोई भी सदस्य औपचारिक नोटिस देकर गठबंधन छोड़ सकता है; नोटिस देने के ठीक एक साल बाद वापसी आधिकारिक हो जाती है।</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />नाटो का गठन: सोवियत संघ के विस्तार का मुकाबला करने के लिए वाशिंगटन संधि के माध्यम से 4 अप्रैल 1949 को।</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />मुख्यालय: ब्रुसेल्स, बेल्जियम।</li>
-                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />अनुच्छेद 5 (सामूहिक रक्षा): एक सदस्य के खिलाफ सशस्त्र हमला सभी के खिलाफ हमला माना जाता है। केवल एक बार लागू — 9/11 (2001) के बाद अमेरिका द्वारा।</li>
+                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />अनुच्छेद 5 (सामूहिक रक्षा): एक सदस्य के खिलाफ सशस्त्र हमला सभी के खिलाफ हमला माना जाता है। केवल एक बार लागू — 9/11 (2001) के बाद NATO द्वारा।</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />हालिया विस्तार: 32 सदस्य; फिनलैंड (2023) और स्वीडन (2024) नवीनतम।</li>
                             </ul>
                         </div>
