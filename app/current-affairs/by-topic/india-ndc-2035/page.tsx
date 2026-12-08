@@ -108,14 +108,14 @@ export default function IndiaNDC2035Page() {
                         <div className="bg-emerald-50/60 rounded-xl p-5 border border-emerald-100">
                             <h3 className="text-xs font-semibold uppercase text-emerald-700 mb-3">English</h3>
                             <ul className="space-y-2 text-sm">
-                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-emerald-500 mt-0.5 shrink-0" />India released its updated Nationally Determined Contributions (NDCs) under the UNFCCC, covering 2031–2035 and aligned with the Paris Agreement.</li>
+                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-emerald-500 mt-0.5 shrink-0" />India submitted its updated Nationally Determined Contributions (NDCs) to the UNFCCC on 24 April 2026, covering 2031–2035 under the Paris Agreement.</li>
                                 <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-emerald-500 mt-0.5 shrink-0" />Aligned with Viksit Bharat @2047 and Net-Zero by 2070.</li>
                             </ul>
                         </div>
                         <div className="bg-amber-50/60 rounded-xl p-5 border border-amber-100">
                             <h3 className="text-xs font-semibold uppercase text-amber-700 mb-3">हिन्दी</h3>
                             <ul className="space-y-2 text-sm">
-                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />भारत ने UNFCCC के तहत संशोधित NDC जारी किए, 2031–2035 अवधि, पेरिस समझौते के अनुरूप।</li>
+                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />भारत ने 24 अप्रैल 2026 को UNFCCC में पेरिस समझौते के तहत 2031–2035 अवधि के संशोधित NDC प्रस्तुत किए।</li>
                                 <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />विकसित भारत @2047 और 2070 तक Net-Zero के अनुरूप।</li>
                             </ul>
                         </div>
