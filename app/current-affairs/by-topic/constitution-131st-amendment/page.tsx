@@ -156,7 +156,7 @@ export default function Constitution131Page() {
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Shift in Parliamentary Balance: With Rajya Sabha at 250, the LS:RS ratio shifts from 2.2:1 to 3.4:1 — giving the Lower House dominance in Joint Sittings (Art 108).</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />"Demographic Penalty": Southern states (TN, Kerala) argued any delimitation using old data would dilute their political weight.</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Critics called it a "penalty" for states that successfully implemented population control — their seat share would stagnate vs. high-growth northern states.</li>
-                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Stringent procedure (Art 368): Special Majority (majority of total membership + 2/3 of present and voting) + ratification by at least 50% of State Legislatures.</li>
+                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Article 368 requires a majority of the total membership and at least two-thirds of members present and voting in each House. Amendments affecting specified federal provisions, including state representation in Parliament, also require ratification by at least half of the state legislatures.</li>
                             </ul>
                         </div>
                         <div className="bg-card rounded-xl border p-5">
@@ -167,7 +167,7 @@ export default function Constitution131Page() {
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />संसदीय संतुलन: राज्यसभा 250 पर स्थिर रहने से LS:RS अनुपात 2.2:1 से 3.4:1 हो जाता है — संयुक्त बैठकों (अनु. 108) में निचले सदन का प्रभुत्व।</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />"डेमोग्राफिक पेनाल्टी": दक्षिणी राज्यों (तमिलनाडु, केरल) ने तर्क दिया कि पुराने डेटा पर परिसीमन उनका राजनीतिक महत्व कम करेगा।</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />आलोचकों ने इसे उन राज्यों के लिए "दंड" कहा जिन्होंने जनसंख्या नियंत्रण सफलतापूर्वक लागू किया।</li>
-                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />कठोर प्रक्रिया (अनु. 368): विशेष बहुमत + कम से कम 50% राज्य विधानसभाओं का अनुसमर्थन।</li>
+                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />अनुच्छेद 368 के तहत प्रत्येक सदन की कुल सदस्य संख्या का बहुमत और उपस्थित एवं मतदान करने वाले सदस्यों का कम से कम दो-तिहाई बहुमत आवश्यक है। संसद में राज्यों के प्रतिनिधित्व सहित निर्दिष्ट संघीय प्रावधानों में संशोधन के लिए कम से कम आधे राज्यों के विधानमंडलों का अनुसमर्थन भी आवश्यक है।</li>
                             </ul>
                         </div>
                     </div>
