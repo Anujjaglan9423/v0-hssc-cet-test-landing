@@ -508,12 +508,12 @@ export default function HaryanaSocialWelfarePage() {
     // Other Major Schemes
     const otherSchemes = [
         {
-            name: "Mukhyamantri Parivar Samman Nidhi Yojana",
-            nameHindi: "मुख्यमंत्री परिवार सम्मान निधि योजना",
-            year: "26th February, 2019",
-            yearHindi: "26 फरवरी, 2019",
-            objective: "For farmers. ₹6,000 per year deposited in three installments of ₹2,000 in bank account of family head.",
-            objectiveHindi: "किसानों के लिए। ₹6,000 प्रति वर्ष, परिवार मुखिया के बैंक खाते में ₹2,000 की तीन किस्तों में जमा।"
+            name: "Mukhya Mantri Parivar Samridhi Yojana",
+            nameHindi: "मुख्यमंत्री परिवार समृद्धि योजना",
+            year: "2020 Gazette notification",
+            yearHindi: "2020 की राजपत्र अधिसूचना",
+            objective: "The 2020 Haryana notification provides annual support of ₹6,000 per eligible family. This can include insurance premiums and pension contributions, with any balance in cash or the Family Provident Fund as the beneficiary opts.",
+            objectiveHindi: "हरियाणा की 2020 की अधिसूचना में पात्र परिवार के लिए सालाना ₹6,000 की सहायता है। इसमें बीमा प्रीमियम और पेंशन अंशदान शामिल हो सकते हैं। शेष राशि लाभार्थी के विकल्प के अनुसार नकद या परिवार भविष्य निधि में जा सकती है।"
         },
         {
             name: "Haryana Parivartan Yojana",

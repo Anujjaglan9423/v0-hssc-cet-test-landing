@@ -75,10 +75,10 @@ export default function HaryanaEducationHealthPage() {
             answerEnglish: "Historical scheme launch references for primary and secondary education include: Beti Bachao Beti Padhao (launched 22nd January 2015 at Panipat), Aarohi Model School (2011-12), Rashtriya Madhyamik Shiksha Abhiyan (2009), Sarva Shiksha Abhiyan (2001), and Mid-day Meal Scheme (15th August 1995). SSA, RMSA and Teacher Education were integrated into Samagra Shiksha from 2018–19."
         },
         {
-            questionHindi: "हरियाणा में कितने सैनिक स्कूल हैं?",
-            questionEnglish: "How many Sainik Schools are there in Haryana?",
-            answerHindi: "हरियाणा में वर्तमान में दो सैनिक स्कूल हैं - एक करनाल जिले के कुंजीपुरा गाँव में (1961 में स्थापित, हरियाणा का पहला सैनिक स्कूल) और दूसरा रेवाड़ी जिले में (20 अगस्त 2008 को स्थापित)। झज्जर जिले के मातनहेल गाँव में एक और सैनिक स्कूल स्थापित किया जा रहा है।",
-            answerEnglish: "There are currently two Sainik Schools in Haryana - one in Kunjipura village, Karnal district (established 1961, first Sainik School in Haryana) and second in Rewari district (established 20th August 2008). Another Sainik School is being set up in Matanhail village of Jhajjar district."
+            questionHindi: "रक्षा मंत्रालय की 33 स्थापित सैनिक स्कूलों की सूची में हरियाणा के कौन-से स्कूल हैं?",
+            questionEnglish: "Which Sainik Schools in Haryana appear in the Ministry of Defence’s list of 33 established schools?",
+            answerHindi: "रक्षा मंत्रालय की फरवरी 2023 की 33 स्थापित सैनिक स्कूलों की सूची में करनाल का कुंजपुरा और रेवाड़ी हैं। साझेदारी में चलने वाले नए सैनिक स्कूलों की स्वीकृति सूची अलग है।",
+            answerEnglish: "The Ministry of Defence’s February 2023 list of 33 established Sainik Schools includes Kunjpura in Karnal and Rewari. The separate partnership programme for new Sainik Schools uses its own approval list."
         },
         {
             questionHindi: "आर्थिक सर्वेक्षण 2020–21 में स्वास्थ्य सेवाओं के क्या आँकड़े थे?",

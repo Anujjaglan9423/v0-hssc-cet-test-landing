@@ -108,7 +108,7 @@ export default function HaryanaSportsPage() {
         { name: "Deepa Malik", sport: "Para Athletics", achievements: "First Indian woman Paralympic medalist (Silver 2016), Padma Shri, Khel Ratna 2019" },
         { name: "Seema Punia Antil", sport: "Discus Throw", achievements: "Gold in 2014 Asian Games, Silver in 2006/2014/2018 CWG, Arjuna 2018" },
         { name: "Manjit Singh", sport: "Middle-distance", achievements: "Gold in 800m at 2018 Asian Games (Jakarta)" },
-        { name: "Neeraj Chopra", sport: "Javelin Throw", achievements: "Gold in 2018 CWG & Asian Games, Khel Ratna 2018" },
+        { name: "Neeraj Chopra", sport: "Javelin Throw", achievements: "Javelin gold at Tokyo 2020 and silver at Paris 2024. Also won gold at the 2018 Commonwealth and Asian Games." },
         { name: "Krishna Poonia", sport: "Discus Throw", achievements: "Gold in 2010 Commonwealth Games" },
         { name: "Geeta Zutshi", sport: "Middle-distance", achievements: "First Bhim Award recipient, famous athlete" }
     ];
@@ -157,7 +157,7 @@ export default function HaryanaSportsPage() {
     const shooters = [
         { name: "Gagan Narang", achievements: "4 Gold at 2010 CWG, Bronze at 2012 Olympics, Khel Ratna 2011" },
         { name: "Manu Bhaker", achievements: "Gold at 2018 CWG & Youth Olympics, Gold at 2018 ISSF World Championship, youngest woman to win ISSF World Cup Gold" },
-        { name: "Ankur Mittal", achievements: "Gold at World Championship, Silver at 2017 ISSF World Cup, Bronze at 2019 CWG, Arjuna Award" },
+        { name: "Ankur Mittal", achievements: "Won the men’s double trap world title at the 2018 ISSF World Championship in Changwon, Republic of Korea." },
         { name: "Anish Bhanwala", achievements: "Youngest medalist in Commonwealth Games (Gold in 25m rapid fire pistol 2018), President's Child Award" }
     ];
 
