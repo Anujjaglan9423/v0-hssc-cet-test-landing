@@ -39,8 +39,8 @@ const mcqs: MCQ[] = [
             { key: "d", en: "Life imprisonment", hi: "आजीवन कारावास" },
         ],
         correctKey: "b",
-        explanationEn: "First-time offence: up to 3 years imprisonment, fine, or both. Repeat offenders face minimum imprisonment of one year.",
-        explanationHi: "पहला अपराध: अधिकतम 3 वर्ष, जुर्माना, या दोनों। दोबारा अपराध करने पर न्यूनतम 1 वर्ष कारावास।",
+        explanationEn: "First-time offence: up to 3 years imprisonment, fine, or both. A second or subsequent conviction carries minimum imprisonment of one year.",
+        explanationHi: "पहला अपराध: अधिकतम 3 वर्ष, जुर्माना, या दोनों। दूसरी या बाद की दोषसिद्धि पर न्यूनतम एक वर्ष कारावास।",
     },
 ]
 
@@ -102,7 +102,7 @@ export default function NationalHonourPage() {
                         <div className="bg-orange-50/60 rounded-xl p-5 border border-orange-100">
                             <h3 className="text-xs font-semibold uppercase text-orange-700 mb-3">English</h3>
                             <ul className="space-y-2 text-sm">
-                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-orange-500 mt-0.5 shrink-0" />Parliament passed the Bill, amending Section 3 of the Prevention of Insults to National Honour Act, 1971.</li>
+                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-orange-500 mt-0.5 shrink-0" />The Bill passed Rajya Sabha on 29 July and Lok Sabha on 30 July 2026. Presidential assent on 6 August 2026 made it Act No. 11 of 2026, substituting section 3 of the 1971 Act.</li>
                                 <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-orange-500 mt-0.5 shrink-0" />Extends the same statutory protection available to the National Anthem (Jana Gana Mana) to the National Song (Vande Mataram).</li>
                                 <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-orange-500 mt-0.5 shrink-0" />Makes intentional obstruction or disturbance during singing of either a punishable offence.</li>
                             </ul>
@@ -110,7 +110,7 @@ export default function NationalHonourPage() {
                         <div className="bg-amber-50/60 rounded-xl p-5 border border-amber-100">
                             <h3 className="text-xs font-semibold uppercase text-amber-700 mb-3">हिन्दी</h3>
                             <ul className="space-y-2 text-sm">
-                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />संसद ने विधेयक पारित कर 1971 अधिनियम की धारा 3 में संशोधन किया।</li>
+                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />विधेयक 29 जुलाई को राज्यसभा और 30 जुलाई 2026 को लोकसभा में पारित हुआ। 6 अगस्त 2026 को राष्ट्रपति की स्वीकृति से यह अधिनियम संख्या 11 बना और 1971 के अधिनियम की धारा 3 प्रतिस्थापित हुई।</li>
                                 <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />राष्ट्रीय गीत (वन्दे मातरम्) को राष्ट्रीय गान (जन गण मन) के समान संरक्षण।</li>
                                 <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />दोनों के गायन में जानबूझकर रुकावट/व्यवधान दंडनीय।</li>
                             </ul>
