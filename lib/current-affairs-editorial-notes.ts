@@ -45,11 +45,11 @@ export const currentAffairsEditorialNotes: Record<string, EditorialNote> = {
   "awards-honours-2026": {
     "source": {
       "url": "https://www.padmaawards.gov.in/Document/pdf/notifications/PadmaAwards/PadmaAwards2026.pdf",
-      "label": "Government of India Gazette — Padma Awards 2026 conferral notification",
+      "label": "Government of India — 2026 Padma Awards list",
       "kind": "direct"
     },
-    "explanationEn": "Official Padma Awards are organized as Vibhushan, Bhushan and Shri. Verify award counts, awardees, fields and home states against the published MHA list, not circulating summaries.",
-    "explanationHi": "पद्म विभूषण, पद्म भूषण और पद्म श्री की अलग-अलग श्रेणियाँ हैं। विजेताओं के नाम, राज्य और संख्या गृह मंत्रालय की सूची से मिलाएँ।",
+    "explanationEn": "The 2026 list counts 131 awards: 5 Padma Vibhushan, 13 Padma Bhushan and 113 Padma Shri. Each of its two duo cases counts as one award, so the number of people and the number of awards differ.",
+    "explanationHi": "2026 की सूची में 131 पुरस्कार हैं: 5 पद्म विभूषण, 13 पद्म भूषण और 113 पद्म श्री। दोनों संयुक्त मामलों में प्रत्येक को एक पुरस्कार गिना गया है, इसलिए व्यक्तियों और पुरस्कारों की संख्या अलग है।",
     "examTip": "Use a name–award–field–state table for revision."
   },
   "biodiversity-project": {
@@ -114,12 +114,12 @@ export const currentAffairsEditorialNotes: Record<string, EditorialNote> = {
   },
   "defence": {
     "source": {
-      "url": "https://www.pib.gov.in/",
-      "label": "Press Information Bureau — Defence announcements",
-      "kind": "portal"
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2307452&lang=1&reg=2",
+      "label": "Ministry of Defence — Defence Acquisition Council, 7 September 2026",
+      "kind": "direct"
     },
-    "explanationEn": "Separate military exercises, weapons systems, procurement contracts and operational deployments. These have different participating agencies and should not be memorized as interchangeable events.",
-    "explanationHi": "सैन्य अभ्यास, रक्षा उपकरण, खरीद समझौते और तैनाती अलग-अलग विषय हैं। इनके विभाग, साझेदार और उद्देश्य अलग याद करें।",
+    "explanationEn": "In defence procurement, Acceptance of Necessity records in-principle approval of a proposal. The September 2026 DAC release describes approvals at that stage. A signed procurement contract and delivered equipment are later milestones.",
+    "explanationHi": "रक्षा खरीद में आवश्यकता की स्वीकृति प्रस्ताव की सैद्धांतिक प्रशासनिक मंजूरी है। सितंबर 2026 की DAC विज्ञप्ति इसी चरण की मंजूरियाँ बताती है। अनुबंध पर हस्ताक्षर और उपकरण मिलना बाद के चरण हैं।",
     "examTip": "Build a table of exercise–countries, weapon–developer and deal–date."
   },
   "ebola-outbreak-2026": {
@@ -144,12 +144,12 @@ export const currentAffairsEditorialNotes: Record<string, EditorialNote> = {
   },
   "g7-summit-2026": {
     "source": {
-      "url": "https://www.elysee.fr/en/",
-      "label": "French Presidency — G7 host statements",
-      "kind": "portal"
+      "url": "https://www.elysee.fr/en/G7evian/2026/06/14/g7-program",
+      "label": "French G7 Presidency — Évian summit programme",
+      "kind": "direct"
     },
-    "explanationEn": "The G7 is an informal forum, distinct from the G20 and BRICS. For a summit question, verify the host country, leaders' communiqué and whether the quoted outcome was agreed or only proposed.",
-    "explanationHi": "G7, G20 और BRICS अलग मंच हैं। सम्मेलन का मेजबान, साझा घोषणा और प्रस्ताव अलग-अलग याद करें।",
+    "explanationEn": "France’s presidency scheduled the Évian summit for 15–17 June 2026. The visiting delegations listed in a summit programme can include guests. The seven member countries are a separate list.",
+    "explanationHi": "फ्रांस की अध्यक्षता में एवियाँ शिखर सम्मेलन 15–17 जून 2026 के लिए निर्धारित था। कार्यक्रम में अतिथि प्रतिनिधिमंडल भी हो सकते हैं। सात सदस्य देशों की सूची अलग होती है।",
     "examTip": "Check communiqué date and host instead of relying on preliminary agendas."
   },
   "ganga-expressway": {
@@ -164,32 +164,32 @@ export const currentAffairsEditorialNotes: Record<string, EditorialNote> = {
   },
   "important-days-themes-2026": {
     "source": {
-      "url": "https://www.un.org/en/observances",
-      "label": "United Nations — International observances",
-      "kind": "portal"
+      "url": "https://www.un.org/en/observances/international-days-and-weeks",
+      "label": "United Nations — International Days and Weeks",
+      "kind": "direct"
     },
-    "explanationEn": "International days often have a fixed calendar date but a changing annual theme. Match each 2026 theme with the specific organization that issued it.",
-    "explanationHi": "अंतरराष्ट्रीय दिवसों की तारीख स्थिर हो सकती है, लेकिन वार्षिक थीम बदलती है। 2026 की थीम संबंधित संस्था से मिलाएँ।",
+    "explanationEn": "The UN observances calendar lists dates and, where applicable, the resolution that established each observance. An annual campaign theme can come from the lead agency and may change while the date stays fixed.",
+    "explanationHi": "संयुक्त राष्ट्र की सूची में दिवसों की तारीखें और जहाँ लागू हो, उन्हें स्थापित करने वाला प्रस्ताव दिया है। वार्षिक विषय संबंधित एजेंसी जारी कर सकती है और तारीख वही रहने पर भी विषय बदल सकता है।",
     "examTip": "Revise date–theme–organizer together; do not reuse last year's theme."
   },
   "indexes-rankings-reports-2026": {
     "source": {
-      "url": "https://mospi.gov.in/",
-      "label": "Ministry of Statistics and Programme Implementation",
-      "kind": "portal"
+      "url": "https://dashboards.sdgindex.org/profiles/india/fact-sheet/",
+      "label": "Sustainable Development Solutions Network — India 2026 fact sheet",
+      "kind": "direct"
     },
-    "explanationEn": "An index, ranking and report are different products. Record who publishes each, the measurement period and what a higher or lower score means before memorizing India's rank.",
-    "explanationHi": "सूचकांक, रैंकिंग और रिपोर्ट अलग हैं। प्रकाशक, आँकड़ों की अवधि और स्कोर का अर्थ समझकर भारत की स्थिति याद करें।",
+    "explanationEn": "Rank, score and trend answer different exam questions. A rank compares India with other countries in the same edition. The score is measured on the publisher’s scale, and a trend describes change over time.",
+    "explanationHi": "रैंक, स्कोर और रुझान अलग-अलग प्रश्नों के उत्तर देते हैं। रैंक उसी संस्करण में अन्य देशों से तुलना करती है। स्कोर प्रकाशक के पैमाने पर मापा जाता है और रुझान समय के साथ बदलाव दिखाता है।",
     "examTip": "Avoid mixing different editions or index methodologies."
   },
   "india-japan-summit": {
     "source": {
-      "url": "https://www.mea.gov.in/",
-      "label": "Ministry of External Affairs — India–Japan relations",
-      "kind": "portal"
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2280587&lang=1&reg=3",
+      "label": "Government of India — Sixteenth India–Japan Annual Summit",
+      "kind": "direct"
     },
-    "explanationEn": "Bilateral summit questions require the meeting year, leaders, partnership framework and signed outcomes. Announced cooperation does not necessarily mean a finalized treaty or disbursed investment.",
-    "explanationHi": "भारत-जापान शिखर बैठक में वर्ष, नेता, सहयोग का क्षेत्र और हस्ताक्षरित दस्तावेज़ अलग रखें। घोषणा को पूर्ण समझौता न मानें।",
+    "explanationEn": "The official statement covers the 1–3 July 2026 visit and the bilateral summit. JIMEX is bilateral between India and Japan. Malabar is multilateral and includes both countries, so the two exercises belong in different categories.",
+    "explanationHi": "आधिकारिक वक्तव्य 1–3 जुलाई 2026 की यात्रा और द्विपक्षीय शिखर सम्मेलन के बारे में है। JIMEX भारत-जापान का द्विपक्षीय अभ्यास है। मालाबार बहुपक्षीय है, जिसमें दोनों देश भाग लेते हैं।",
     "examTip": "Distinguish MoUs, joint statements and implemented projects."
   },
   "india-ndc-2035": {
@@ -244,22 +244,22 @@ export const currentAffairsEditorialNotes: Record<string, EditorialNote> = {
   },
   "isp-index": {
     "source": {
-      "url": "https://mospi.gov.in/faq",
-      "label": "MoSPI — FAQ overview (not an ISP report)",
-      "kind": "portal"
+      "url": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1796030407183_47ecf5aa-b09a-4e2b-ae00-dbfbd558355f_PR_-_ISP_-_Sept-2026_30.11.26.pdf",
+      "label": "MoSPI — September 2026 trial Index of Services Production",
+      "kind": "direct"
     },
-    "explanationEn": "ISP measures short-term changes in real service-sector output. It complements the Index of Industrial Production (IIP), rather than measuring industrial output itself.",
-    "explanationHi": "ISP सेवा क्षेत्र के वास्तविक उत्पादन में अल्पकालिक बदलाव मापता है। यह औद्योगिक उत्पादन सूचकांक (IIP) का पूरक है, उसका पर्याय नहीं।",
+    "explanationEn": "MoSPI began the trial index in July 2026 with a 2024–25 base year and 19 formal services sub-sectors. The September 2026 release, published on 30 November, added health and care, education, and public administration and defence. Keep the initial and expanded coverage separate.",
+    "explanationHi": "MoSPI ने जुलाई 2026 में 2024–25 के आधार वर्ष और औपचारिक सेवाओं के 19 उपक्षेत्रों के साथ परीक्षण सूचकांक शुरू किया। 30 नवंबर को जारी सितंबर 2026 की विज्ञप्ति में स्वास्थ्य व देखभाल, शिक्षा और लोक प्रशासन व रक्षा जुड़े। शुरुआती और विस्तारित कवरेज अलग रखें।",
     "examTip": "Remember full form, releasing agency, sector coverage and base year."
   },
   "kishau-dam": {
     "source": {
-      "url": "https://cwc.gov.in/",
-      "label": "Central Water Commission",
-      "kind": "portal"
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2273738&lang=1&reg=3",
+      "label": "Ministry of Jal Shakti — Kishau project funding and participating states",
+      "kind": "direct"
     },
-    "explanationEn": "Kishau is a multipurpose dam project. Exam questions should distinguish water-sharing arrangements, river basin, state partners, and proposed irrigation and power benefits.",
-    "explanationHi": "किशाऊ बहुउद्देशीय बाँध परियोजना में नदी, सहभागी राज्य, जल बँटवारा, सिंचाई और बिजली लाभ अलग-अलग समझें।",
+    "explanationEn": "The government’s 90:10 cost-sharing statement applies to the project’s water component. The Centre bears 90% of that component and the six participating states share the remaining 10%.",
+    "explanationHi": "सरकार का 90:10 लागत-वितरण परियोजना के जल घटक पर लागू होता है। केंद्र उसका 90% वहन करता है और छह भागीदार राज्य शेष 10% साझा करते हैं।",
     "examTip": "Avoid treating proposed capacity as already commissioned generation."
   },
   "national-honour-amendment-2026": {
@@ -274,12 +274,12 @@ export const currentAffairsEditorialNotes: Record<string, EditorialNote> = {
   },
   "national-international-current-affairs-2026": {
     "source": {
-      "url": "https://www.pib.gov.in/",
-      "label": "Press Information Bureau — Official releases",
-      "kind": "portal"
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2279256&lang=1&reg=48",
+      "label": "Ministry of Power — REC/PFC merger announcement",
+      "kind": "direct"
     },
-    "explanationEn": "For a mixed news digest, group questions by government policy, international relations, science and reports. Date each claim and favour original announcements over recycled summaries.",
-    "explanationHi": "मिश्रित समाचारों को नीति, विदेश संबंध, विज्ञान और रिपोर्ट में बाँटें। हर तथ्य के साथ तारीख और प्राथमिक घोषणा देखें।",
+    "explanationEn": "An approval or announcement about a merger concerns a step in the process. For a current-status question, distinguish the authority that approved that step, the surviving company and the effective date.",
+    "explanationHi": "विलय की मंजूरी या घोषणा प्रक्रिया का एक चरण है। वर्तमान स्थिति के प्रश्न में मंजूरी देने वाला प्राधिकरण, बनी रहने वाली कंपनी और प्रभावी तारीख अलग रखें।",
     "examTip": "Use spaced revision and independently verify high-impact facts."
   },
   "nato-withdrawal": {
@@ -325,11 +325,11 @@ export const currentAffairsEditorialNotes: Record<string, EditorialNote> = {
   "one-liner-current-affairs-2026": {
     "source": {
       "url": "https://www.pib.gov.in/",
-      "label": "Press Information Bureau — Daily releases",
+      "label": "Press Information Bureau — Dated government releases",
       "kind": "portal"
     },
-    "explanationEn": "One-liner facts are revision aids, not source documents. Turn each answer into a mini-note with the issuing body, date and one sentence on its significance.",
-    "explanationHi": "वन-लाइनर प्रश्न पुनरावृत्ति के लिए हैं, मूल स्रोत नहीं। उत्तर के साथ संबंधित संस्था, तारीख और महत्व का एक वाक्य जोड़ें।",
+    "explanationEn": "For a one-line answer, record the date and authority behind the claim. A ministry can announce a target in one release and publish its achieved value later. Reports can also use a data year before their publication year.",
+    "explanationHi": "एक-पंक्ति उत्तर के साथ तथ्य की तारीख और प्राधिकरण लिखें। मंत्रालय एक विज्ञप्ति में लक्ष्य और बाद में उपलब्धि बता सकता है। रिपोर्ट का आँकड़ा-वर्ष उसके प्रकाशन वर्ष से पहले भी हो सकता है।",
     "examTip": "Recheck names, appointments and rankings as they can change."
   },
   "padma-awards-2026": {
@@ -344,12 +344,12 @@ export const currentAffairsEditorialNotes: Record<string, EditorialNote> = {
   },
   "persons-in-news-2026": {
     "source": {
-      "url": "https://www.pib.gov.in/",
-      "label": "Press Information Bureau — Appointments and awards",
-      "kind": "portal"
+      "url": "https://www.presidentofindia.gov.in/press_releases/press-communique-38",
+      "label": "President of India — Appointments communiqué, 12 October 2026",
+      "kind": "direct"
     },
-    "explanationEn": "People-in-news questions may concern appointments, honours, resignations or achievements. Always pair a person's name with the role, organization and announcement date.",
-    "explanationHi": "समाचार में व्यक्ति से जुड़े प्रश्न नियुक्ति, सम्मान, त्यागपत्र या उपलब्धि पर होते हैं। नाम के साथ पद, संस्था और तारीख जोड़ें।",
+    "explanationEn": "A gubernatorial appointment communiqué gives the appointee and the office. A separate Raj Bhavan or Lok Bhavan release may give the oath date and who administered it. Use the document that answers the specific question.",
+    "explanationHi": "राज्यपाल की नियुक्ति संबंधी विज्ञप्ति व्यक्ति और पद बताती है। राजभवन या लोक भवन की अलग विज्ञप्ति शपथ की तारीख और शपथ दिलाने वाले अधिकारी का नाम बता सकती है। प्रश्न के अनुसार स्रोत चुनें।",
     "examTip": "Do not confuse nomination with appointment or award announcement with ceremony."
   },
   "posh-act": {
@@ -364,22 +364,22 @@ export const currentAffairsEditorialNotes: Record<string, EditorialNote> = {
   },
   "project-ganga": {
     "source": {
-      "url": "https://up.gov.in/",
-      "label": "Government of Uttar Pradesh",
-      "kind": "portal"
+      "url": "https://www.transform.up.gov.in/assets/reports/mou/oneott.pdf",
+      "label": "Government of Uttar Pradesh — Project GANGA memorandum",
+      "kind": "direct"
     },
-    "explanationEn": "For Project GANGA, identify whether the described programme concerns digital connectivity, implementing agency and intended beneficiary groups; separate announcements from completed installations.",
-    "explanationHi": "प्रोजेक्ट GANGA के लिए डिजिटल कनेक्टिविटी, कार्यान्वयन संस्था और लाभार्थी समूहों को अलग पहचानें। घोषणा और पूरा कार्य अलग हैं।",
+    "explanationEn": "The project memorandum uses GANGA for Government Assisted Network for Growth and Advancement and describes a digital connectivity initiative in Uttar Pradesh. Group broadband and digital-service targets separately from river or irrigation schemes with similar names.",
+    "explanationHi": "परियोजना ज्ञापन में GANGA का अर्थ Government Assisted Network for Growth and Advancement है और इसे उत्तर प्रदेश की डिजिटल कनेक्टिविटी पहल बताया गया है। ब्रॉडबैंड और डिजिटल सेवाओं के लक्ष्यों को मिलते-जुलते नाम वाली नदी या सिंचाई योजनाओं से अलग रखें।",
     "examTip": "Check original state notification for full form, cost and scope."
   },
   "public-exams-amendment-2026": {
     "source": {
-      "url": "https://www.rashtrapatibhavan.gov.in/index.php/central-bills?page=1",
-      "label": "President of India — Assented central Bills",
-      "kind": "portal"
+      "url": "https://cdnbbsr.s3waas.gov.in/s371e09b16e21f7b6919bbfc43f6a5b2f0/uploads/2026/09/20260925295600469.pdf#page=2",
+      "label": "Gazette of India — Public Examinations Amendment Act, 2026",
+      "kind": "direct"
     },
-    "explanationEn": "The Public Examinations (Prevention of Unfair Means) framework concerns unfair practices in specified public examinations. Compare the 2024 parent Act with any 2026 amendments and their commencement.",
-    "explanationHi": "सार्वजनिक परीक्षा अनुचित साधन निवारण कानून में 2024 के मूल अधिनियम और 2026 के संशोधन की तुलना करें।",
+    "explanationEn": "Act 10 of 2026 received assent on 31 July. Section 12A sets a two-month investigation period with a start date that depends on the investigating authority. Separate deadlines apply to trials and appeals.",
+    "explanationHi": "2026 के अधिनियम संख्या 10 को 31 जुलाई को स्वीकृति मिली। धारा 12A में जाँच के लिए दो माह की अवधि है और उसकी शुरुआत जाँच करने वाले प्राधिकरण पर निर्भर करती है। मुकदमे और अपील की अलग समयसीमाएँ हैं।",
     "examTip": "Identify covered examinations, prohibited conduct and legal status."
   },
   "ramsar-sites-2026": {
@@ -404,32 +404,32 @@ export const currentAffairsEditorialNotes: Record<string, EditorialNote> = {
   },
   "sarnath-unesco": {
     "source": {
-      "url": "https://www.unesco.org/en/articles/ancient-buddhist-site-sarnath-inscribed-unesco-world-heritage-list?hub=80094",
-      "label": "UNESCO — Sarnath inscription announcement, July 2026",
+      "url": "https://whc.unesco.org/en/list/927/",
+      "label": "UNESCO World Heritage Centre — Ancient Buddhist Site of Sarnath",
       "kind": "direct"
     },
-    "explanationEn": "UNESCO announced Sarnath as India's 45th World Heritage Site in July 2026. Distinguish World Heritage inscription from tentative-list status and recall its Buddhist historical importance.",
-    "explanationHi": "UNESCO ने जुलाई 2026 में सारनाथ को भारत का 45वाँ विश्व धरोहर स्थल घोषित किया। अस्थायी सूची और अंतिम नामांकन अलग हैं।",
+    "explanationEn": "UNESCO lists the Archaeological Remains of Sarnath and Chaukhandi Stupa as two components of a single inscribed property. For a site count, count the whole property once.",
+    "explanationHi": "UNESCO की सूची में सारनाथ के पुरातात्विक अवशेष और चौखंडी स्तूप एक ही सूचीबद्ध धरोहर के दो घटक हैं। धरोहरों की संख्या गिनते समय पूरे स्थल को एक मानें।",
     "examTip": "Remember state, year, site number and significance of the first sermon."
   },
   "scheme-2026": {
     "source": {
-      "url": "https://www.pib.gov.in/",
-      "label": "Press Information Bureau — Scheme announcements",
-      "kind": "portal"
+      "url": "https://www.myscheme.gov.in/about",
+      "label": "Government of India — myScheme eligibility portal",
+      "kind": "direct"
     },
-    "explanationEn": "A government scheme should be described using its ministry, objective, beneficiary eligibility, funding and launch date. Avoid mixing a renamed scheme with a newly created programme.",
-    "explanationHi": "योजना के लिए मंत्रालय, उद्देश्य, पात्रता, वित्तपोषण और शुरुआत की तारीख अलग रखें। नाम बदलने को नई योजना न मानें।",
+    "explanationEn": "Use the scheme’s ministry or department to verify eligibility, benefits and the applicable date. Similar programme names can cover different groups. A budget announcement, detailed guidelines and an open application window are separate milestones.",
+    "explanationHi": "पात्रता, लाभ और लागू तारीख संबंधित मंत्रालय या विभाग से सत्यापित करें। मिलते-जुलते नामों वाली योजनाएँ अलग समूहों के लिए हो सकती हैं। बजट घोषणा, विस्तृत दिशानिर्देश और आवेदन खुलना अलग चरण हैं।",
     "examTip": "Connect each scheme to the target group and implementation agency."
   },
   "science-technology": {
     "source": {
-      "url": "https://dst.gov.in/",
-      "label": "Department of Science and Technology",
+      "url": "https://www.icmr.gov.in/",
+      "label": "Indian Council of Medical Research — Research and notices",
       "kind": "portal"
     },
-    "explanationEn": "Science news may include discoveries, trials, missions or applications. A prototype, clinical trial and launched service are different stages of readiness.",
-    "explanationHi": "विज्ञान समाचार में खोज, परीक्षण, मिशन और उपयोग अलग प्रकार के विकास हैं। प्रोटोटाइप, क्लिनिकल ट्रायल और शुरू की गई सेवा समान नहीं हैं।",
+    "explanationEn": "For a public-health technology, identify what the cited notice documents: research, validation, regulatory clearance or deployment. Each milestone answers a different question about readiness.",
+    "explanationHi": "जनस्वास्थ्य तकनीक के लिए देखें कि स्रोत अनुसंधान, सत्यापन, नियामकीय मंजूरी या उपयोग में लाने में से किस चरण को दर्ज करता है। हर चरण तैयारी से जुड़े अलग प्रश्न का उत्तर देता है।",
     "examTip": "Revise technology, developer, purpose and development stage."
   },
   "sco-summit-2026": {
@@ -444,22 +444,22 @@ export const currentAffairsEditorialNotes: Record<string, EditorialNote> = {
   },
   "sd-report-2026": {
     "source": {
-      "url": "https://dashboards.sdgindex.org/",
-      "label": "SDSN — Sustainable Development Report 2026",
+      "url": "https://dashboards.sdgindex.org/profiles/india/fact-sheet/",
+      "label": "Sustainable Development Report 2026 — India fact sheet",
       "kind": "direct"
     },
-    "explanationEn": "The Sustainable Development Report's SDG Index is published by SDSN, while the UN also publishes a separate official SDG progress report. Do not combine their rankings or conclusions.",
-    "explanationHi": "SDSN की Sustainable Development Report और संयुक्त राष्ट्र की आधिकारिक SDG रिपोर्ट अलग हैं। उनकी रैंकिंग और निष्कर्षों को न मिलाएँ।",
+    "explanationEn": "The SDSN fact sheet combines an overall SDG Index result with separate ratings for individual goals. Several goals can face major challenges. Use the dashboard category and indicators instead of assuming that the report singles out one worst goal.",
+    "explanationHi": "SDSN की तथ्य-पत्रिका में समग्र SDG सूचकांक के साथ हर लक्ष्य की अलग स्थिति है। एक से अधिक लक्ष्यों में बड़ी चुनौतियाँ हो सकती हैं। एक लक्ष्य को सबसे खराब मानने के बजाय डैशबोर्ड की श्रेणी और संकेतक देखें।",
     "examTip": "Record the publisher, methodology, edition and country score together."
   },
   "seat-mission": {
     "source": {
-      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2259959&lang=2&reg=3",
-      "label": "PIB — ICMR–ICAR SEHAT launch, 11 May 2026",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2259959&lang=1&reg=6",
+      "label": "Press Information Bureau — ICMR–ICAR SEHAT launch",
       "kind": "direct"
     },
-    "explanationEn": "SEHAT means Science Excellence for Health through Agricultural Transformation. ICMR and ICAR jointly lead this agriculture–nutrition–health initiative; the Prime Minister's policy leadership is not the same as the launch-event speakers.",
-    "explanationHi": "SEHAT का अर्थ Science Excellence for Health through Agricultural Transformation है। ICMR और ICAR की संयुक्त पहल में नीति नेतृत्व और लॉन्च कार्यक्रम के मुख्य वक्ताओं को अलग समझें।",
+    "explanationEn": "The May 2026 SEHAT announcement describes collaboration between the Indian Council of Medical Research and the Indian Council of Agricultural Research. In exam notes, connect agricultural research to nutrition and health outcomes.",
+    "explanationHi": "मई 2026 की SEHAT घोषणा भारतीय आयुर्विज्ञान अनुसंधान परिषद और भारतीय कृषि अनुसंधान परिषद के सहयोग के बारे में है। परीक्षा के लिए कृषि अनुसंधान को पोषण और स्वास्थ्य परिणामों से जोड़कर समझें।",
     "examTip": "Remember full form, implementing councils and public-health goal."
   },
   "semiconductor-roadmap": {
@@ -474,22 +474,22 @@ export const currentAffairsEditorialNotes: Record<string, EditorialNote> = {
   },
   "somnath-amrut-parv": {
     "source": {
-      "url": "https://somnath.org/",
-      "label": "Shree Somnath Trust — Temple information",
-      "kind": "portal"
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2259131&lang=2&reg=3",
+      "label": "Prime Minister’s Office — Somnath commemoration, May 2026",
+      "kind": "direct"
     },
-    "explanationEn": "Somnath-related commemorations connect the temple's reconstruction history with cultural heritage. Check the event's stated anniversary against the reconstruction date.",
-    "explanationHi": "सोमनाथ से जुड़े स्मरण कार्यक्रम मंदिर के पुनर्निर्माण और सांस्कृतिक इतिहास से जुड़े हैं। वर्षगाँठ के आँकड़े पुनर्निर्माण तिथि से मिलाएँ।",
+    "explanationEn": "The May 2026 programme marked 75 years since the temple reopened in May 1951. This is a different anniversary from 1,000 years since the 1026 attack discussed in the same official release.",
+    "explanationHi": "मई 2026 के कार्यक्रम में मई 1951 में मंदिर के पुनः खुलने के 75 वर्ष पूरे हुए। उसी विज्ञप्ति में वर्णित 1026 के आक्रमण के 1,000 वर्ष पूरे होना अलग वर्षगाँठ है।",
     "examTip": "Keep ancient historical references separate from post-independence reconstruction."
   },
   "sports": {
     "source": {
-      "url": "https://yas.nic.in/",
-      "label": "Ministry of Youth Affairs and Sports",
-      "kind": "portal"
+      "url": "https://olympic.ind.in/cwg-2026/",
+      "label": "Indian Olympic Association — India’s Glasgow 2026 results",
+      "kind": "direct"
     },
-    "explanationEn": "Sports Current Affairs should be organized by tournament, host, winner, record and governing body. Rankings and medals are time-specific and should cite the official event table.",
-    "explanationHi": "खेल समसामयिकी में प्रतियोगिता, मेजबान, विजेता, रिकॉर्ड और खेल संस्था अलग याद करें। रैंकिंग और पदक तालिका समय-विशिष्ट हैं।",
+    "explanationEn": "An athlete result can show one medal in a team or individual event. A country’s medal table counts an event medal once. For a Glasgow 2026 match-up, use the event and result recorded by the Indian Olympic Association.",
+    "explanationHi": "खिलाड़ी का परिणाम किसी टीम या व्यक्तिगत स्पर्धा का पदक दिखा सकता है। देश की पदक तालिका हर स्पर्धा का पदक एक बार गिनती है। ग्लासगो 2026 के लिए भारतीय ओलंपिक संघ की दर्ज स्पर्धा और परिणाम देखें।",
     "examTip": "Distinguish individual records, team titles and medal totals."
   },
   "srs-2024": {

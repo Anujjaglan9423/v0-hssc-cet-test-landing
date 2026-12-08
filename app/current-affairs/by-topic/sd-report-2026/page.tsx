@@ -27,8 +27,8 @@ const mcqs: MCQ[] = [
     },
     {
         id: "sd-q2",
-        questionEn: "Which of the following is India's most critical SDG challenge according to the 2026 report?",
-        questionHi: "2026 रिपोर्ट के अनुसार भारत की सबसे गंभीर SDG चुनौती कौन सी है?",
+        questionEn: "Which SDG covers indicators such as undernourishment and child wasting in the 2026 India fact sheet?",
+        questionHi: "2026 की भारत तथ्य-पत्रिका में अल्पपोषण और बच्चों में दुबलेपन जैसे संकेतक किस SDG में हैं?",
         options: [
             { key: "a", en: "SDG 2 — Zero Hunger", hi: "SDG 2 — शून्य भूख" },
             { key: "b", en: "SDG 7 — Clean Energy", hi: "SDG 7 — स्वच्छ ऊर्जा" },
@@ -36,8 +36,8 @@ const mcqs: MCQ[] = [
             { key: "d", en: "SDG 17 — Partnerships", hi: "SDG 17 — साझेदारियां" },
         ],
         correctKey: "a",
-        explanationEn: "SDG 2 (Zero Hunger) is India's most critical challenge — high child wasting and undernourishment metrics. India has notably progressed in SDG 7 (solar grids) and SDG 9 (mobile broadband).",
-        explanationHi: "SDG 2 (जीरो हंगर) सबसे गंभीर — बच्चों में कमजोरी/कुपोषण। SDG 7 (सौर ग्रिड) और SDG 9 (मोबाइल ब्रॉडबैंड) में प्रगति।",
+        explanationEn: "SDG 2 is Zero Hunger. Its indicators cover nutrition outcomes such as undernourishment and child wasting. Other goals have different indicators and ratings.",
+        explanationHi: "SDG 2 शून्य भूख का लक्ष्य है। इसमें अल्पपोषण और बच्चों में दुबलेपन जैसे पोषण संकेतक हैं। अन्य लक्ष्यों के संकेतक और श्रेणियाँ अलग हैं।",
     },
 ]
 
@@ -129,7 +129,7 @@ export default function SDReportPage() {
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />India: Rank 94th out of 167 (+5 improvement from 99th in 2025) — highest-ever since 2015; score 68.3/100.</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Only 33.3% of India's individual targets on track; 24% deteriorated.</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />India still lags behind Bhutan, Maldives, Nepal and Sri Lanka.</li>
-                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />SDG 2 remains India's most critical challenge; progress in SDG 7 (solar grids) and SDG 9 (mobile broadband).</li>
+                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />SDG 2 tracks hunger and nutrition. Compare the separate dashboard ratings for SDG 2, SDG 7 and SDG 9 using their own indicators.</li>
                             </ul>
                         </div>
                         <div className="bg-card rounded-xl border p-5">
@@ -143,7 +143,7 @@ export default function SDReportPage() {
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />भारत: 167 में 94वां स्थान (2025 से +5) — 2015 के बाद सर्वश्रेष्ठ; स्कोर 68.3/100।</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />केवल 33.3% लक्ष्य ट्रैक पर; 24% में गिरावट।</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />भूटान, मालदीव, नेपाल, श्रीलंका से पीछे।</li>
-                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />SDG 2 सबसे बड़ी चुनौती; SDG 7 (सौर ग्रिड) और SDG 9 (मोबाइल ब्रॉडबैंड) में प्रगति।</li>
+                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />SDG 2 भूख और पोषण को मापता है। SDG 2, SDG 7 और SDG 9 की अलग-अलग श्रेणियों की तुलना उनके अपने संकेतकों से करें।</li>
                             </ul>
                         </div>
                     </div>

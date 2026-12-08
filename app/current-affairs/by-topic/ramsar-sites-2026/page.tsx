@@ -27,7 +27,7 @@ const topic: TopicData = {
         { title: "Ramsar Sites in India / भारत के रामसर स्थल", points: [
             "Sundarban Wetland, West Bengal, is India's largest Ramsar Site by area.",
             "Renuka Lake (Himachal Pradesh) and Vembannur Wetland Complex (Tamil Nadu) are among the smallest.",
-            "Tamil Nadu has the highest number: 20, according to this PDF.",
+            "State totals change when wetlands are added. Use the Ramsar Sites Information Service for a comparison and record the date of the count.",
             "Chilika Lake and Keoladeo National Park were India's first designated sites in 1981.",
         ] },
         { title: "100th Ramsar Site / 100वाँ रामसर स्थल", points: [
@@ -59,11 +59,11 @@ const topic: TopicData = {
         "The source lists 13 Ramsar Sites in Uttar Pradesh and identifies Upper Ganga River as the state's oldest and largest site.",
         "उत्तर प्रदेश में स्रोत के अनुसार 13 रामसर स्थल हैं। अपर गंगा नदी राज्य का सबसे पुराना और सबसे बड़ा स्थल बताया गया है।",
     ],
-    pyq: ["The PDF shows a PYQ heading but no readable question for this topic. / PDF में PYQ शीर्षक है, लेकिन प्रश्न नहीं दिया गया है।"],
+    pyq: ["Practice question: How does a Ramsar designation differ from listing in the Montreux Record? The latter identifies a Ramsar wetland whose ecological character has changed or is at risk. / अभ्यास प्रश्न: रामसर नामांकन और मॉन्ट्रो रिकॉर्ड में दर्ज होने में क्या अंतर है? मॉन्ट्रो रिकॉर्ड में वे रामसर स्थल आते हैं जिनका पारिस्थितिक स्वरूप बदला है या खतरे में है।"],
     mcqs: [{
         id: "ramsar-q1",
-        questionEn: "With reference to Ramsar Sites in India, consider these statements: 1. Uttar Pradesh ranks first among states in number of Ramsar Sites. 2. Jai Prakash Narayan Bird Sanctuary, Ballia, was designated India's 100th Ramsar Site on 5 June 2026. 3. The Montreux Record covers Ramsar Sites whose ecological character has changed, is changing, or is likely to change. Which statements are correct?",
-        questionHi: "भारत में रामसर स्थलों के संदर्भ में: 1. उत्तर प्रदेश रामसर स्थलों की संख्या में पहले स्थान पर है। 2. बलिया के जय प्रकाश नारायण पक्षी अभयारण्य को 5 जून 2026 को भारत का 100वाँ रामसर स्थल नामित किया गया। 3. मॉन्ट्रो रिकॉर्ड में पारिस्थितिक स्वरूप में परिवर्तन वाले या जोखिम वाले स्थल शामिल हैं। कौन से कथन सही हैं?",
+        questionEn: "With reference to Ramsar Sites in India, consider these statements: 1. The Ramsar Convention was adopted in Uttar Pradesh. 2. Jai Prakash Narayan Bird Sanctuary, Ballia, was designated India's 100th Ramsar Site on 5 June 2026. 3. The Montreux Record covers Ramsar Sites whose ecological character has changed, is changing, or is likely to change. Which statements are correct?",
+        questionHi: "भारत में रामसर स्थलों के संदर्भ में: 1. रामसर कन्वेंशन उत्तर प्रदेश में अपनाया गया था। 2. बलिया के जय प्रकाश नारायण पक्षी अभयारण्य को 5 जून 2026 को भारत का 100वाँ रामसर स्थल नामित किया गया। 3. मॉन्ट्रो रिकॉर्ड में पारिस्थितिक स्वरूप में परिवर्तन वाले या जोखिम वाले स्थल शामिल हैं। कौन से कथन सही हैं?",
         options: [
             { key: "a", en: "1 and 2 only", hi: "केवल 1 और 2" },
             { key: "b", en: "2 and 3 only", hi: "केवल 2 और 3" },
@@ -71,8 +71,8 @@ const topic: TopicData = {
             { key: "d", en: "1, 2 and 3", hi: "1, 2 और 3" },
         ],
         correctKey: "b",
-        explanationEn: "Statement 1 is incorrect: the PDF names Tamil Nadu, not Uttar Pradesh, as the state with most Ramsar sites. Statements 2 and 3 are correct.",
-        explanationHi: "कथन 1 गलत है: PDF के अनुसार सर्वाधिक रामसर स्थल तमिलनाडु में हैं। कथन 2 और 3 सही हैं।",
+        explanationEn: "The convention was adopted in Ramsar, Iran, in 1971. India’s 100th designation was the Jai Prakash Narayan Bird Sanctuary. The Montreux Record concerns changes or risks to the ecological character of listed wetlands.",
+        explanationHi: "कन्वेंशन 1971 में रामसर, ईरान में अपनाया गया। जय प्रकाश नारायण पक्षी अभयारण्य भारत का 100वाँ नामित स्थल था। मॉन्ट्रो रिकॉर्ड सूचीबद्ध आर्द्रभूमियों के पारिस्थितिक स्वरूप में बदलाव या उसके जोखिम से जुड़ा है।",
     }],
     next: { title: "Commonwealth Games", href: "/current-affairs/by-topic/commonwealth-games-2026" },
 }

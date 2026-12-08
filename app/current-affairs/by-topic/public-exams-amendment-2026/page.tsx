@@ -16,8 +16,8 @@ interface MCQ { id: string; questionEn: string; questionHi: string; options: { k
 const mcqs: MCQ[] = [
     {
         id: "exam-bill-q1",
-        questionEn: "With reference to the Public Examinations (Prevention of Unfair Means) Amendment Bill, 2026, consider the following statements: 1. The minimum imprisonment for offences such as question paper leaks and OMR sheet tampering has been increased from three years to five years. 2. Under the Act, it will be mandatory to complete all investigations within six months. Which of the statements given above is/are correct?",
-        questionHi: "सार्वजनिक परीक्षा (अनुचित साधनों की रोकथाम) संशोधन विधेयक, 2026 के संदर्भ में: 1. प्रश्नपत्र लीक और OMR शीट से छेड़छाड़ के लिए न्यूनतम कारावास 3 वर्ष से बढ़ाकर 5 वर्ष किया गया। 2. सभी जाँचें छह माह के भीतर पूरी करना अनिवार्य होगा। कौन सा/से सही हैं?",
+        questionEn: "With reference to the Public Examinations (Prevention of Unfair Means) Amendment Act, 2026, consider the following statements: 1. The minimum imprisonment for offences such as question paper leaks and OMR sheet tampering has been increased from three years to five years. 2. Under the Act, it will be mandatory to complete all investigations within six months. Which of the statements given above is/are correct?",
+        questionHi: "सार्वजनिक परीक्षा (अनुचित साधनों की रोकथाम) संशोधन अधिनियम, 2026 के संदर्भ में: 1. प्रश्नपत्र लीक और OMR शीट से छेड़छाड़ के लिए न्यूनतम कारावास 3 वर्ष से बढ़ाकर 5 वर्ष किया गया। 2. सभी जाँचें छह माह के भीतर पूरी करना अनिवार्य होगा। कौन सा/से सही हैं?",
         options: [
             { key: "a", en: "1 only", hi: "केवल 1" },
             { key: "b", en: "2 only", hi: "केवल 2" },
@@ -25,8 +25,8 @@ const mcqs: MCQ[] = [
             { key: "d", en: "Neither 1 nor 2", hi: "न तो 1 और न ही 2" },
         ],
         correctKey: "a",
-        explanationEn: "Statement 2 is incorrect: Investigations under the Act are required to be completed within 60 days, not within six months. Statement 1 is correct.",
-        explanationHi: "कथन 2 गलत है: जांच 60 दिनों के भीतर पूरी की जानी आवश्यक है, न कि छह माह के भीतर। कथन 1 सही है।",
+        explanationEn: "Section 10 raises the minimum term for general offences from three to five years. Section 12A gives two months for investigation, counted from the applicable recording, government reference or notification date.",
+        explanationHi: "धारा 10 में सामान्य अपराधों के लिए न्यूनतम सजा तीन से पाँच वर्ष की गई है। धारा 12A जाँच के लिए दो माह देती है। गणना संबंधित सूचना दर्ज होने, सरकारी संदर्भ या अधिसूचना की तारीख से होती है।",
     },
     {
         id: "exam-bill-q2",
@@ -104,7 +104,7 @@ export default function PublicExamsBillPage() {
                             <ul className="space-y-2 text-sm">
                                 <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-blue-500 mt-0.5 shrink-0" />Passed in the aftermath of the NEET-UG 2026 paper leak.</li>
                                 <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-blue-500 mt-0.5 shrink-0" />Amends the Public Examinations (Prevention of Unfair Means) Act, 2024 to introduce stricter penalties and fast-track courts.</li>
-                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-blue-500 mt-0.5 shrink-0" />Constitution of a high-powered task force chaired by Nandan Nilekani for exam reforms.</li>
+                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-blue-500 mt-0.5 shrink-0" />The amended law permits the Central Government to constitute a Special Task Force by notification. When it does, that task force conducts the investigation.</li>
                             </ul>
                         </div>
                         <div className="bg-sky-50/60 rounded-xl p-5 border border-sky-100">
@@ -112,7 +112,7 @@ export default function PublicExamsBillPage() {
                             <ul className="space-y-2 text-sm">
                                 <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-sky-500 mt-0.5 shrink-0" />NEET-UG 2026 पेपर लीक की पृष्ठभूमि में पारित।</li>
                                 <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-sky-500 mt-0.5 shrink-0" />सार्वजनिक परीक्षा (अनुचित साधनों की रोकथाम) अधिनियम, 2024 में संशोधन कर कठोर दंड और फास्ट-ट्रैक न्यायालयों का प्रावधान।</li>
-                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-sky-500 mt-0.5 shrink-0" />नंदन नीलकणी की अध्यक्षता में उच्च-स्तरीय टास्क फोर्स का गठन।</li>
+                                <li className="flex items-start gap-2"><ChevronRight className="w-4 h-4 text-sky-500 mt-0.5 shrink-0" />संशोधित कानून केंद्र सरकार को अधिसूचना द्वारा विशेष कार्यबल बनाने की अनुमति देता है। कार्यबल बनने पर जाँच वही करता है।</li>
                             </ul>
                         </div>
                     </div>
@@ -131,9 +131,9 @@ export default function PublicExamsBillPage() {
                         <div className="bg-card rounded-xl border p-5">
                             <h3 className="text-xs font-semibold uppercase text-muted-foreground mb-3">Time-Bound Processes</h3>
                             <ul className="space-y-1.5 text-sm">
-                                <li>• <strong>Investigation:</strong> Must be completed within 60 days.</li>
-                                <li>• <strong>Trial:</strong> Special fast-track courts must complete trials within 3 months of chargesheet filing.</li>
-                                <li>• <strong>Appeals:</strong> Must be filed within 30 days; heard by a 2-judge HC bench, disposed within 3 months.</li>
+                                <li>• <strong>Investigation:</strong> Two months from the applicable recording, reference or notification date. / संबंधित सूचना दर्ज होने, संदर्भ या अधिसूचना की तारीख से दो माह।</li>
+                                <li>• <strong>Trial:</strong> Three months from filing the chargesheet. For transferred cases, three months from receipt. / आरोपपत्र दाखिल होने से तीन माह। स्थानांतरित मामले में प्राप्ति से तीन माह।</li>
+                                <li>• <strong>Appeals:</strong> The ordinary filing period is 30 days. The High Court can allow late filing for sufficient cause within the 90-day outer limit. / सामान्य समयसीमा 30 दिन है। पर्याप्त कारण होने पर उच्च न्यायालय 90 दिन की अधिकतम सीमा के भीतर देर से दायर अपील स्वीकार कर सकता है।</li>
                             </ul>
                         </div>
                     </div>

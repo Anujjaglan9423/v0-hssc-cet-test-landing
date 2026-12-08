@@ -27,8 +27,8 @@ const mcqs: MCQ[] = [
     },
     {
         id: "japan-q2",
-        questionEn: "Which of the following is NOT one of the four major India–Japan joint military exercises?",
-        questionHi: "निम्नलिखित में से कौन भारत-जापान के चार प्रमुख संयुक्त सैन्य अभ्यासों में से नहीं है?",
+        questionEn: "Which of these is a bilateral India–US exercise?",
+        questionHi: "इनमें से कौन-सा भारत और अमेरिका का द्विपक्षीय सैन्य अभ्यास है?",
         options: [
             { key: "a", en: "JIMEX", hi: "JIMEX" },
             { key: "b", en: "Dharma Guardian", hi: "धर्म गार्जियन" },
@@ -36,8 +36,8 @@ const mcqs: MCQ[] = [
             { key: "d", en: "Yudh Abhyas", hi: "युद्ध अभ्यास" },
         ],
         correctKey: "d",
-        explanationEn: "The four India–Japan exercises are JIMEX, Dharma Guardian, Veer Guardian, and Malabar. Yudh Abhyas is an India–US exercise.",
-        explanationHi: "भारत-जापान के चार अभ्यास: JIMEX, धर्म गार्जियन, वीर गार्जियन, मालाबार। युद्ध अभ्यास भारत-अमेरिका का है।",
+        explanationEn: "Yudh Abhyas is a bilateral India–US exercise. JIMEX, Dharma Guardian and Veer Guardian involve India and Japan. Malabar is multilateral.",
+        explanationHi: "युद्ध अभ्यास भारत और अमेरिका का द्विपक्षीय अभ्यास है। JIMEX, धर्म गार्जियन और वीर गार्जियन में भारत और जापान भाग लेते हैं। मालाबार बहुपक्षीय है।",
     },
 ]
 
@@ -125,7 +125,7 @@ export default function IndiaJapanPage() {
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Indo-Pacific Integration: reaffirmed commitment to Free and Open Indo-Pacific (FOIP), aligning with India's IPOI and MAHASAGAR naval doctrine.</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Next Generation Mobility Partnership (NGMP): railways, automobiles, aviation, shipbuilding, ports, logistics, urban planning.</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Green Biogas: India–Japan Cooperative Biogas for Growth (CBG) Initiative — target 1,000 biogas and organic fertilizer plants.</li>
-                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Joint exercises: JIMEX, Dharma Guardian, Veer Guardian, Malabar.</li>
+                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />Bilateral exercises include JIMEX, Dharma Guardian and Veer Guardian. India and Japan also participate in the multilateral Malabar exercise.</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />MAHASAGAR Doctrine (March 2025): Mutual and Holistic Advancement for Security and Growth Across Regions — global elevation of 2015 SAGAR policy.</li>
                             </ul>
                         </div>
@@ -136,7 +136,7 @@ export default function IndiaJapanPage() {
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />हिंद-प्रशांत एकीकरण: FOIP, भारत की IPOI और MAHASAGAR के साथ।</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />NGMP: रेलवे, ऑटोमोबाइल, विमानन, जहाज निर्माण, बंदरगाह, लॉजिस्टिक्स।</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />CBG पहल: 1,000 बायोगैस और जैविक उर्वरक संयंत्र।</li>
-                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />संयुक्त अभ्यास: JIMEX, धर्म गार्जियन, वीर गार्जियन, मालाबार।</li>
+                                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />द्विपक्षीय अभ्यासों में JIMEX, धर्म गार्जियन और वीर गार्जियन शामिल हैं। भारत और जापान बहुपक्षीय मालाबार अभ्यास में भी भाग लेते हैं।</li>
                                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />MAHASAGAR सिद्धांत (मार्च 2025): SAGAR (2015) का वैश्विक उन्नयन।</li>
                             </ul>
                         </div>
