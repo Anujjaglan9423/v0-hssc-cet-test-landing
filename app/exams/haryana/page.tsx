@@ -286,16 +286,16 @@ export default function HaryanaExamsPage() {
               <span>Haryana Govt Exams Preparation</span>
             </div>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4">
-              Haryana Government Exam Preparation
+              Haryana Police Mock Tests and HSSC Exam Guides
             </h1>
             <p className="text-xl text-muted-foreground mb-6 max-w-2xl mx-auto">
-              Browse HSSC CET and Haryana recruitment guides, Haryana GK resources, available practice tests, and listed previous-year papers. CET TEST is an independent study platform; verify current rules with HSSC.
+              Explore Haryana Police Constable mock tests and HSSC recruitment guides for Group C, Group D and other listed posts. Check available free practice in the Haryana catalog, then use the relevant official notice for syllabus, selection and physical standards.
             </p>
 
             <div className="flex gap-4 justify-center flex-wrap">
-              <Button asChild size="lg" className="gap-2 cursor-pointer"><Link href="/exams/hssc-cet">
+              <Button asChild size="lg" className="gap-2 cursor-pointer"><Link href="/mock-test/haryana">
                   <Sparkles className="w-5 h-5" />
-                  Exam Overview
+                  Browse Haryana Mock Tests
                 </Link></Button>
               <Button asChild variant="outline" size="lg" className="cursor-pointer"><Link href="#categories">
                   Explore All Exams

@@ -264,16 +264,16 @@ export default function UKSSCSPage() {
               <span>Uttarakhand State Exams</span>
             </div>
               <h1 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-primary to-primary/60 bg-clip-text text-transparent">
-              UKSSSC Mock Tests and Uttarakhand GK Resources
+              UKSSSC Free Mock Tests and Uttarakhand GK
             </h1>
             <p className="text-xl text-muted-foreground mb-6">
-              Browse available practice resources, Uttarakhand GK materials and syllabus guides for UKSSSC and UKPSC exams. Use the current official notice for post-specific rules.
+              Find UKSSSC mock tests by post, including Kanisth Sahayak (Junior Assistant), VDO and Group C where listed. Open a test marked free, review your answers and revise Uttarakhand GK. Check the official syllabus for your post.
             </p>
 
             <div className="flex gap-4 justify-center flex-wrap">
-              <Button asChild size="lg" className="gap-2 cursor-pointer"><Link href="/signup">
+              <Button asChild size="lg" className="gap-2 cursor-pointer"><Link href="/mock-test/uttarakhand">
                   <CheckCircle2 className="w-5 h-5" />
-                  Start Free Test Now
+                  Browse Free UKSSSC Mock Tests
                 </Link></Button>
               <Button asChild variant="outline" size="lg" className="cursor-pointer"><Link href="#exams">
                   View All Exams

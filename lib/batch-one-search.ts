@@ -38,13 +38,13 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
     ]
   },
   "/exams/uksssc": {
-    "title": "UKSSSC Free Mock Test Guide: Practice by Post",
-    "description": "UKSSSC mock test free practice guide: choose Kanisth Sahayak, VDO or another listed post, revise Uttarakhand GK and find official syllabus references.",
+    "title": "UKSSSC Free Mock Tests: Post-wise Practice",
+    "description": "Find free UKSSSC mock tests for listed posts, including Kanisth Sahayak and VDO where available. Revise Uttarakhand GK and check the official syllabus.",
     "primaryQuery": "uksssc mock test free",
     "question": "How can I take a UKSSSC mock test for free?",
     "questionHi": "UKSSSC का मुफ्त मॉक टेस्ट कैसे दें?",
-    "answer": "Open the Uttarakhand mock-test catalog, select the listed post and check the test's access rules. Available free practice is not a promise of unrestricted access to every test. Match the selected test to the post's official syllabus before attempting it.",
-    "answerHi": "उत्तराखंड मॉक टेस्ट सूची खोलें, उपलब्ध पद चुनें और टेस्ट की प्रवेश शर्तें देखें। मुफ्त अभ्यास उपलब्ध होने का अर्थ सभी टेस्ट की असीमित पहुँच नहीं है। टेस्ट देने से पहले उसे पद के आधिकारिक पाठ्यक्रम से मिलाएँ।",
+    "answer": "Open the Uttarakhand mock-test catalog and select your listed post, such as Kanisth Sahayak or VDO where available. Start a test marked Free test; additional tests may require a free account. Review your answers and match your preparation to the official syllabus.",
+    "answerHi": "उत्तराखंड मॉक टेस्ट सूची खोलें और उपलब्ध होने पर कनिष्ठ सहायक या VDO जैसे अपने पद को चुनें। Free test चिह्नित टेस्ट शुरू करें; अन्य टेस्ट के लिए मुफ्त खाता आवश्यक हो सकता है। उत्तरों की समीक्षा करें और आधिकारिक पाठ्यक्रम के अनुसार तैयारी करें।",
     "source": "https://sssc.uk.gov.in/document-category/syllabus/",
     "links": [
       {
@@ -166,13 +166,13 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
     ]
   },
   "/exams/haryana": {
-    "title": "Haryana Government Exams: HSSC Recruitment Guides",
-    "description": "Compare HSSC Haryana recruitment guides by post: CET Group C, Group D and Police. Find official eligibility, selection and syllabus references before practising.",
-    "primaryQuery": "haryana government exam preparation",
-    "question": "Which HSSC recruitment syllabus should I use for Haryana government exams?",
-    "questionHi": "हरियाणा सरकारी परीक्षाओं के लिए कौन-सा HSSC पाठ्यक्रम पढ़ें?",
-    "answer": "Choose the syllabus for your advertised post and stage: Group C CET, Group D CET or a specific recruitment such as police constable. Compare qualification, physical or skill requirements and the notice's exam scheme. A common study plan does not make these examinations interchangeable.",
-    "answerHi": "विज्ञापित पद और चरण का पाठ्यक्रम चुनें: ग्रुप C CET, ग्रुप D CET या पुलिस कांस्टेबल जैसी पद-विशिष्ट भर्ती। योग्यता, शारीरिक या कौशल शर्तें और परीक्षा योजना मिलाएँ। समान अध्ययन योजना से परीक्षाएँ एक जैसी नहीं हो जातीं।",
+    "title": "Haryana Police Mock Tests & HSSC Exam Guides",
+    "description": "Find available Haryana Police mock tests and HSSC exam guides for CET Group C and D. Check free practice access and official selection and syllabus rules.",
+    "primaryQuery": "haryana police mock test free",
+    "question": "Where can I find free Haryana Police mock tests and HSSC exam guides?",
+    "questionHi": "हरियाणा पुलिस के मुफ्त मॉक टेस्ट और HSSC परीक्षा गाइड कहाँ मिलेंगे?",
+    "answer": "Open the Haryana mock-test catalog and select Police where listed. Start a test marked free; additional practice may require a free account. Use the relevant HSSC notice for Police, Group C or Group D syllabus, selection stages and physical or skill requirements.",
+    "answerHi": "हरियाणा मॉक टेस्ट सूची में उपलब्ध होने पर पुलिस परीक्षा चुनें। मुफ्त चिह्नित टेस्ट शुरू करें; अन्य अभ्यास के लिए मुफ्त खाता आवश्यक हो सकता है। पुलिस, ग्रुप C या ग्रुप D के पाठ्यक्रम, चयन चरण और शारीरिक या कौशल शर्तों के लिए संबंधित HSSC विज्ञापन देखें।",
     "source": "https://www.hssc.gov.in/Syllabus/CET-012025.pdf",
     "links": [
       {
@@ -238,13 +238,13 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
     ]
   },
   "/exams/hssc-cet": {
-    "title": "HSSC CET Preparation: Group C vs Group D Exam Guide",
-    "description": "Compare Haryana CET Group C and Group D exam preparation, subject levels, marking rules and official HSSC notices. Follow the separate mock-test catalog for practice.",
-    "primaryQuery": "haryana cet preparation",
+    "title": "HSSC CET Mock Tests & Group C/D Exam Guide",
+    "description": "Find HSSC CET mock tests, Group C and D syllabus differences, Haryana GK and official exam references. Browse available free timed practice by exam.",
+    "primaryQuery": "hssc cet mock test",
     "question": "What is the difference between Group C and Group D Haryana CET?",
     "questionHi": "हरियाणा CET ग्रुप C और ग्रुप D में क्या अंतर है?",
-    "answer": "The cited HSSC policy provides separate CETs: Group C at senior-secondary level and Group D at matriculation level. Hindi and English are matriculation level in both; computer knowledge is included in Group C. Later post-specific recruitment tests may have different rules.",
-    "answerHi": "उद्धृत HSSC नीति में अलग CET हैं: ग्रुप C वरिष्ठ माध्यमिक स्तर और ग्रुप D मैट्रिक स्तर का है। दोनों में हिंदी और अंग्रेज़ी मैट्रिक स्तर की हैं; ग्रुप C में कंप्यूटर ज्ञान शामिल है। बाद की पद-विशिष्ट परीक्षाओं के नियम अलग हो सकते हैं।",
+    "answer": "The cited HSSC policy provides separate CETs: Group C at senior-secondary level and Group D at matriculation level. Hindi and English are matriculation level in both; computer knowledge is included in Group C. Later post-specific recruitment tests may have different rules. For practice, open the Haryana mock-test catalog and choose the matching exam.",
+    "answerHi": "उद्धृत HSSC नीति में अलग CET हैं: ग्रुप C वरिष्ठ माध्यमिक स्तर और ग्रुप D मैट्रिक स्तर का है। दोनों में हिंदी और अंग्रेज़ी मैट्रिक स्तर की हैं; ग्रुप C में कंप्यूटर ज्ञान शामिल है। बाद की पद-विशिष्ट परीक्षाओं के नियम अलग हो सकते हैं। अभ्यास के लिए हरियाणा मॉक टेस्ट सूची में संबंधित परीक्षा चुनें।",
     "source": "https://www.hssc.gov.in/Syllabus/CET-012025.pdf",
     "links": [
       {
@@ -354,13 +354,13 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
     ]
   },
   "/mock-test/haryana": {
-    "title": "Haryana CET Group C & Group D Mock Tests | HSSC Practice",
-    "description": "Browse available HSSC Haryana CET Group C, Group D and Police mock tests. Choose your listed exam and check free practice access, question count and time.",
+    "title": "Free Haryana CET Group C & D Mock Tests",
+    "description": "Choose available Haryana CET Group C, Group D or Police mock tests. Check question count and duration, start a free test or sign up for additional practice.",
     "primaryQuery": "hssc group d mock test free",
     "question": "Where can I practise Haryana CET Group D and Group C mock tests?",
     "questionHi": "हरियाणा CET ग्रुप D और ग्रुप C मॉक टेस्ट कहाँ दें?",
-    "answer": "Choose the listed Group D or Group C exam in the Haryana catalog. Check the selected test's access, timing and question count, then compare it with the relevant syllabus. For police recruitment use the matching post filter if available.",
-    "answerHi": "हरियाणा सूची में उपलब्ध ग्रुप D या ग्रुप C परीक्षा चुनें। चयनित टेस्ट की उपलब्धता, समय और प्रश्न संख्या जाँचें और संबंधित पाठ्यक्रम से मिलाएँ। पुलिस भर्ती के लिए उपलब्ध होने पर संबंधित पद फ़िल्टर चुनें।",
+    "answer": "Choose the listed Group D or Group C exam in the Haryana catalog. Check the question count and duration, then start a test marked free. Additional tests may require a free account. For police recruitment use the matching post filter if available.",
+    "answerHi": "हरियाणा सूची में उपलब्ध ग्रुप D या ग्रुप C परीक्षा चुनें। प्रश्न संख्या और समय देखें, फिर मुफ्त चिह्नित टेस्ट शुरू करें। अन्य टेस्ट के लिए मुफ्त खाता आवश्यक हो सकता है। पुलिस भर्ती के लिए उपलब्ध होने पर संबंधित पद फ़िल्टर चुनें।",
     "source": "https://www.hssc.gov.in/Syllabus/CET-012025.pdf",
     "links": [
       {
