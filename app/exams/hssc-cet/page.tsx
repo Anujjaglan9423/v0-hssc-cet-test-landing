@@ -220,16 +220,16 @@ export default function HSCSCETPage() {
               <span>Updated for 2026 preparation | Free practice</span>
             </div>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
-              <span className="bg-gradient-to-r from-primary to-primary/60 bg-clip-text text-transparent">HSSC CET Preparation</span> · Group C &amp; D
+              <span className="bg-gradient-to-r from-primary to-primary/60 bg-clip-text text-transparent">HSSC CET Mock Tests</span> · Group C &amp; D Guide
             </h1>
             <p className="text-xl text-muted-foreground mb-6 max-w-2xl mx-auto">
-              Compare Group C and Group D exam patterns, syllabus levels and Haryana GK preparation. Browse the dedicated Haryana mock-test catalog for available timed practice.
+              Prepare for Haryana CET Group C and Group D with the correct syllabus, Haryana GK and available mock tests. Compare the exam patterns below, then choose an available free test in the Haryana practice catalog.
             </p>
 
             <div className="flex gap-4 justify-center flex-wrap">
               <Button asChild size="lg" className="gap-2 cursor-pointer"><Link href="/mock-test/haryana">
                   <CheckCircle2 className="w-5 h-5" />
-                  Browse Haryana Mock Tests
+                  Browse Free Haryana CET Mock Tests
                 </Link></Button>
               <Button asChild variant="outline" size="lg" className="cursor-pointer"><Link href="#exam-details">
                   View Exam Pattern

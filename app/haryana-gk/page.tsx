@@ -357,11 +357,11 @@ export default function HaryanaGKStudyMaterialPage() {
 
                     <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-6">
                         Haryana GK
-                        <span className="text-primary"> Study Guide</span>
+                        <span className="text-primary"> Syllabus &amp; Study Notes</span>
                     </h1>
 
                     <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-3xl mx-auto mb-8">
-                        Explore <strong className="text-foreground">33 curated chapters</strong> on Haryana history, geography, culture, governance and current affairs. This is an independent study outline, not an official HSSC chapter list.
+                        Explore <strong className="text-foreground">33 curated chapters</strong> of Haryana GK notes on history, geography, districts, culture, governance and current affairs, with Hindi and English revision guidance. Use the syllabus reference below for HSSC CET; this independent outline is not an official chapter list.
                     </p>
 
                     <div className="flex flex-wrap justify-center gap-6 mb-10">
