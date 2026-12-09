@@ -20,13 +20,13 @@
   },
   "/exams/uksssc": {
     "question": [
-      "Which UKSSSC practice set matches my post?",
-      "मेरे पद के लिए कौन-सा सेट उपयुक्त है?"
+      "Which UKSSSC mock test matches my recruitment post?",
+      "मेरे UKSSSC भर्ती पद के लिए कौन-सा मॉक टेस्ट उपयुक्त है?"
     ],
     "points": [
       [
-        "Match the Hindi post name, paper level and subjects. For a graduate-level vacancy, use common questions for revision and check the post table for additional skill tests. A constable mock cannot measure physical qualification.",
-        "पद का हिन्दी नाम, परीक्षा स्तर और विषय मिलाएँ। स्नातक स्तर के पद की तालिका में कौशल परीक्षा अलग जाँचें। आरक्षी मॉक से शारीरिक पात्रता तय नहीं होती।"
+        "For Junior Assistant (Kanisth Sahayak), Police Constable or Forest Guard, use the matching filter in the Uttarakhand catalog. For VDO, VPDO and Patwari/Lekhpal, check whether the listed combined graduate-level practice covers your syllabus; it is not necessarily a full post-specific mock. Match the Hindi post name and paper level, and check separate typing or physical requirements.",
+        "कनिष्ठ सहायक (Junior Assistant), पुलिस कांस्टेबल या वन आरक्षी के लिए उत्तराखंड सूची में संबंधित फ़िल्टर चुनें। VDO, VPDO और पटवारी/लेखपाल के लिए देखें कि संयुक्त स्नातक स्तरीय अभ्यास आपके पाठ्यक्रम से मेल खाता है या नहीं; वह जरूरी नहीं कि पद का पूर्ण मॉक हो। पद का हिन्दी नाम और परीक्षा स्तर मिलाएँ तथा टाइपिंग या शारीरिक पात्रता अलग जाँचें।"
       ],
       [
         "For example, take a short Hindi set and an Uttarakhand GK set. If you miss 2 of 10 Hindi questions and 5 of 10 GK questions, prioritise the GK chapter and test it again with fresh questions.",
@@ -77,8 +77,8 @@
         ],
         "points": [
           [
-            "Open the Uttarakhand test catalog, choose the actual post and inspect the test title, subjects and access conditions. Junior Assistant and VDO syllabuses may differ; use the matching notification instead of assuming every UKSSSC Group C test follows one pattern.",
-            "उत्तराखंड टेस्ट सूची में संबंधित पद चुनें और टेस्ट का नाम, विषय व उपलब्धता देखें। कनिष्ठ सहायक और VDO का पाठ्यक्रम अलग हो सकता है; सभी UKSSSC ग्रुप C परीक्षाओं का एक पैटर्न न मानें।"
+            "To take a free UKSSSC mock test online in Hindi or English, check the language and access label of the actual set. Junior Assistant and VDO syllabuses may differ. If you need an Assistant Accountant, Account Clerk, Van Daroga, Lab Assistant or other post-specific test, verify the current catalog before treating shared Group C practice as a full mock for that post. Use the official syllabus and review your answers.",
+            "UKSSSC का मुफ्त ऑनलाइन मॉक टेस्ट हिन्दी या अंग्रेज़ी में देने के लिए संबंधित सेट की भाषा और उपलब्धता देखें। कनिष्ठ सहायक और VDO का पाठ्यक्रम अलग हो सकता है। सहायक लेखाकार, लेखा लिपिक, वन दरोगा, प्रयोगशाला सहायक या अन्य पद के लिए वर्तमान सूची जाँचें; साझा ग्रुप C अभ्यास को उस पद का पूर्ण मॉक न मानें। आधिकारिक पाठ्यक्रम से मिलान करें और उत्तरों की समीक्षा करें।"
           ]
         ]
       }
@@ -86,13 +86,13 @@
   },
   "/haryana-gk": {
     "question": [
-      "How should I revise district facts?",
-      "जिला संबंधी तथ्य कैसे दोहराएँ?"
+      "How should I revise Haryana GK notes in Hindi and English?",
+      "हरियाणा GK के हिन्दी और अंग्रेज़ी नोट्स कैसे दोहराएँ?"
     ],
     "points": [
       [
-        "Make three columns for place, feature and reference year. Start with Sultanpur–Gurugram and Kalesar–Yamunanagar. Keep a separate sheet for population questions tied to Census 2011.",
-        "स्थान, विशेषता और संदर्भ वर्ष के तीन कॉलम बनाएँ। सुल्तानपुर–गुरुग्राम और कलेसर–यमुनानगर से शुरू करें। जनगणना 2011 के लिए अलग सूची रखें।"
+        "Use the 33 curated chapter links as a Haryana GK study guide in Hindi and English. For district facts, make three columns for place, feature and reference year: start with Sultanpur–Gurugram and Kalesar–Yamunanagar. Keep Census 2011 population questions separate from present-day district boundaries. For Haryana GK questions with answers, revise each chapter and then use the linked Haryana mock-test catalog to search available topic-wise practice. Keep Haryana current GK and current affairs notes dated, and check the reference year of each statistic. The syllabus guide is an online study resource; use only PDFs or question collections that are actually listed with their source, rather than assuming a fixed question count or a downloadable book.",
+        "हरियाणा सामान्य ज्ञान के हिन्दी और अंग्रेज़ी अध्ययन के लिए 33 संपादकीय अध्याय लिंक इस्तेमाल करें। जिला संबंधी तथ्यों में स्थान, विशेषता और संदर्भ वर्ष के तीन कॉलम बनाएँ: सुल्तानपुर–गुरुग्राम और कलेसर–यमुनानगर से शुरू करें। जनगणना 2011 के प्रश्न वर्तमान जिला सीमाओं से अलग रखें। हरियाणा GK के प्रश्न और उत्तर के अभ्यास में अध्याय दोहराकर लिंक की गई हरियाणा मॉक टेस्ट सूची में उपलब्ध विषयवार सेट खोजें। हरियाणा समसामयिकी और नवीन सामान्य ज्ञान के नोट्स में तारीख लिखें तथा आँकड़े का संदर्भ वर्ष जाँचें। यह ऑनलाइन अध्ययन गाइड है; निश्चित प्रश्न संख्या या डाउनलोड योग्य पुस्तक मानने के बजाय केवल स्रोत सहित सूचीबद्ध PDF या प्रश्न संग्रह का उपयोग करें।"
       ],
       [
         "Organise the HSSC CET Haryana knowledge block around history, current affairs, literature, geography, environment and culture. Use district, agriculture, industry and administration chapters as supporting revision. Match the topic list to the applicable notice rather than treating chapter count as prescribed marks.",
@@ -384,13 +384,13 @@
   },
   "/exams/haryana": {
     "question": [
-      "Which Haryana syllabus should I open?",
-      "हरियाणा का कौन-सा पाठ्यक्रम चुनें?"
+      "How should I prepare for Haryana Police Constable mock tests?",
+      "हरियाणा पुलिस कांस्टेबल मॉक टेस्ट की तैयारी कैसे करें?"
     ],
     "points": [
       [
-        "For common eligibility, select Group C or Group D from the advertisement. For constable recruitment, add the police notice and prepare separately for measurements, screening and the knowledge test.",
-        "सामान्य पात्रता के लिए विज्ञापन के अनुसार ग्रुप C या D चुनें। कांस्टेबल भर्ती में पुलिस विज्ञापन भी पढ़ें और माप, शारीरिक दक्षता व ज्ञान परीक्षा की अलग तैयारी करें।"
+        "For a free Haryana Police mock test, select Haryana Police in the practice catalog and check the test title, language, duration and access label. Match Constable or SI preparation to the applicable recruitment notice; do not assume that a constable test is an SI test. For common eligibility, use the Group C or D guide. Prepare physical measurements and screening separately from the written knowledge test.",
+        "हरियाणा पुलिस का मुफ्त मॉक टेस्ट देने के लिए अभ्यास सूची में Haryana Police चुनें और टेस्ट का नाम, भाषा, अवधि और उपलब्धता देखें। कांस्टेबल या SI की तैयारी संबंधित भर्ती विज्ञापन से मिलाएँ; कांस्टेबल टेस्ट को SI का टेस्ट न मानें। सामान्य पात्रता के लिए ग्रुप C या D की गाइड देखें। लिखित ज्ञान परीक्षा से अलग शारीरिक माप और दक्षता की तैयारी करें।"
       ]
     ],
     "references": [
@@ -441,8 +441,8 @@
         ],
         "points": [
           [
-            "Choose the guide for common eligibility or the particular police or other recruitment stage. Compare education, age, selection stages and notice amendments. For actual Group C, Group D or police practice, use the linked Haryana mock-test catalog rather than assuming the guide itself is a test.",
-            "कॉमन एलिजिबिलिटी या संबंधित पुलिस अथवा अन्य भर्ती चरण की गाइड चुनें। योग्यता, आयु, चयन चरण और संशोधन मिलाएँ। ग्रुप C, ग्रुप D या पुलिस अभ्यास के लिए लिंक की गई हरियाणा मॉक टेस्ट सूची देखें; गाइड स्वयं टेस्ट नहीं है।"
+            "For a Haryana Police Constable test series, review wrong answers after each available practice set. If you prefer Hindi, check the language of the test before starting. The linked Constable syllabus guide explains physical and written stages; the Haryana mock-test catalog is where you choose and attempt a listed test. Use the latest notice for the specific recruitment rather than relying on a year in a search phrase.",
+            "हरियाणा पुलिस कांस्टेबल टेस्ट सीरीज़ की तैयारी में हर उपलब्ध सेट के गलत उत्तर दोहराएँ। हिन्दी में अभ्यास करना हो तो शुरू करने से पहले टेस्ट की भाषा देखें। लिंक की गई कांस्टेबल पाठ्यक्रम गाइड में शारीरिक और लिखित चरण समझें; टेस्ट चुनकर देने के लिए हरियाणा मॉक टेस्ट सूची खोलें। केवल खोज में लिखे वर्ष के बजाय संबंधित भर्ती का नवीनतम विज्ञापन देखें।"
           ]
         ]
       }
@@ -603,8 +603,8 @@
     ],
     "points": [
       [
-        "The CET policy assigns 25% to Haryana and 75% to the other subject block. Group C adds computer knowledge. Prepare shared language, arithmetic and reasoning notes, then switch the difficulty to the relevant school level.",
-        "CET नीति में हरियाणा को 25% और शेष विषय समूह को 75% अंकभार है। ग्रुप C में कंप्यूटर ज्ञान भी है। भाषा, गणित और तर्क के साझा नोट्स बनाएँ और स्तर के अनुसार अभ्यास चुनें।"
+        "For free HSSC mock test practice online, first choose the correct Haryana CET Group C or Group D syllabus. The policy assigns 25% to Haryana and 75% to the other subject block; Group C includes computer knowledge. Prepare shared language, arithmetic and reasoning notes, then select the matching exam in the practice catalog.",
+        "मुफ्त ऑनलाइन HSSC मॉक टेस्ट अभ्यास से पहले हरियाणा CET ग्रुप C या ग्रुप D का सही पाठ्यक्रम चुनें। नीति में हरियाणा को 25% और शेष विषय समूह को 75% अंकभार है; ग्रुप C में कंप्यूटर ज्ञान भी है। भाषा, गणित और तर्क के साझा नोट्स बनाएँ और फिर अभ्यास सूची में संबंधित परीक्षा चुनें।"
       ],
       [
         "Compare a ratio problem at two levels. A 3:2 split of 450 gives 270 and 180. If the first share rises by 10%, the new ratio is 297:180, or 33:20. Use the extra step to practise calculation under time pressure.",
@@ -663,8 +663,8 @@
         ],
         "points": [
           [
-            "The CET policy distinguishes Group C senior-secondary level from Group D matriculation level, with Hindi and English at matriculation level in both. Computer knowledge belongs to the Group C subject block. Use the respective syllabus guide for marks and OMR rules, and the Haryana test catalog for timed practice.",
-            "CET नीति में ग्रुप C का स्तर वरिष्ठ माध्यमिक और ग्रुप D का मैट्रिक है; दोनों में हिंदी और अंग्रेज़ी मैट्रिक स्तर की हैं। कंप्यूटर ज्ञान ग्रुप C के विषय भाग में है। अंक और OMR नियम संबंधित पाठ्यक्रम गाइड से तथा समयबद्ध अभ्यास हरियाणा टेस्ट सूची से लें।"
+            "The CET policy distinguishes Group C senior-secondary level from Group D matriculation level, with Hindi and English at matriculation level in both. Computer knowledge belongs to the Group C subject block. Use the respective syllabus guide for marks and OMR rules; for a Haryana CET mock test online, select PRE, MAINS or Group D as applicable in the linked practice catalog and check the free-access label.",
+            "CET नीति में ग्रुप C का स्तर वरिष्ठ माध्यमिक और ग्रुप D का मैट्रिक है; दोनों में हिन्दी और अंग्रेज़ी मैट्रिक स्तर की हैं। कंप्यूटर ज्ञान ग्रुप C के विषय भाग में है। अंक और OMR नियम संबंधित पाठ्यक्रम गाइड से लें; हरियाणा CET का ऑनलाइन मॉक टेस्ट देने के लिए लिंक की गई अभ्यास सूची में उपयुक्त PRE, MAINS या ग्रुप D चुनें और मुफ्त उपलब्धता का चिह्न देखें।"
           ]
         ]
       }
@@ -933,17 +933,17 @@
   },
   "/mock-test/haryana": {
     "question": [
-      "Can I use Group C practice for Group D?",
-      "क्या ग्रुप C से ग्रुप D का अभ्यास हो सकता है?"
+      "How do I choose a free HSSC Group D or Haryana CET mock test?",
+      "मुफ्त HSSC ग्रुप D या हरियाणा CET मॉक टेस्ट कैसे चुनें?"
     ],
     "points": [
       [
-        "Use overlapping topics for revision. For timed practice, match the Group D level, duration and response instructions. A browser skip may behave differently from an unmarked OMR row.",
-        "साझा विषयों को दोहराएँ। समयबद्ध अभ्यास में ग्रुप D का स्तर, अवधि और उत्तर नियम मिलाएँ। ब्राउज़र में छोड़ा प्रश्न खाली OMR पंक्ति से अलग हो सकता है।"
+        "For HSSC Group D mock test practice, select the Group D exam and check the paper level, duration and response rules. Group C and Group D share revision topics, but a browser skip may behave differently from an unmarked OMR row. Start a listed free test; additional practice may require a free account.",
+        "HSSC ग्रुप D मॉक टेस्ट अभ्यास में ग्रुप D परीक्षा चुनें और पेपर का स्तर, समय और उत्तर नियम जाँचें। ग्रुप C और D में कुछ साझा विषय हैं, लेकिन ऑनलाइन प्रश्न छोड़ना खाली OMR पंक्ति से अलग हो सकता है। उपलब्ध मुफ्त टेस्ट शुरू करें; अन्य अभ्यास के लिए मुफ्त खाता आवश्यक हो सकता है।"
       ],
       [
-        "Choose Group D, Group C or Haryana Police from the Haryana test catalog where listed. Check whether the selected test is free, its timer and number of questions. Compare the result against the matching syllabus and note that online skipping and the official fifth OMR option may not behave identically.",
-        "हरियाणा टेस्ट सूची में उपलब्ध ग्रुप D, ग्रुप C या हरियाणा पुलिस चुनें। टेस्ट मुफ्त है या नहीं, समय और प्रश्न संख्या देखें। परिणाम संबंधित पाठ्यक्रम से मिलाएँ; ऑनलाइन प्रश्न छोड़ने और आधिकारिक पाँचवें OMR विकल्प का व्यवहार समान होना जरूरी नहीं।"
+        "For a Haryana GK mock test, search the available CET practice sets by topic, such as Haryana History, Geography, Polity or Art and Culture. These are topic-based revision sets; do not treat them as a complete Group D or Group C paper. For a Hindi or English Haryana Group D mock test, check the language and question count of the selected test; use the Police filter for police recruitment practice.",
+        "हरियाणा GK मॉक टेस्ट के लिए उपलब्ध CET अभ्यास सेट में हरियाणा इतिहास, भूगोल, राजव्यवस्था या कला एवं संस्कृति जैसे विषय खोजें। ये विषयवार पुनरावृत्ति सेट हैं; इन्हें ग्रुप D या C का पूर्ण पेपर न मानें। हरियाणा ग्रुप D का हिन्दी या अंग्रेज़ी मॉक टेस्ट चुनते समय भाषा और प्रश्न संख्या देखें; पुलिस भर्ती के लिए Police फ़िल्टर चुनें।"
       ]
     ],
     "references": [

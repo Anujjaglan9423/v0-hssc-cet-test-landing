@@ -39,7 +39,7 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
   },
   "/exams/uksssc": {
     "title": "UKSSSC Free Mock Tests: Post-wise Practice",
-    "description": "Find free UKSSSC mock tests for listed posts, including Kanisth Sahayak and VDO where available. Revise Uttarakhand GK and check the official syllabus.",
+    "description": "Find free UKSSSC mock tests by post, including Kanisth Sahayak (Junior Assistant), VDO and Group C where listed. Revise Uttarakhand GK and check the syllabus.",
     "primaryQuery": "uksssc mock test free",
     "question": "How can I take a UKSSSC mock test for free?",
     "questionHi": "UKSSSC का मुफ्त मॉक टेस्ट कैसे दें?",
@@ -167,7 +167,7 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
   },
   "/exams/haryana": {
     "title": "Haryana Police Mock Tests & HSSC Exam Guides",
-    "description": "Find available Haryana Police mock tests and HSSC exam guides for CET Group C and D. Check free practice access and official selection and syllabus rules.",
+    "description": "Find available free Haryana Police mock tests, Constable syllabus guidance and HSSC exam guides for CET Group C and D. Check test access and selection rules.",
     "primaryQuery": "haryana police mock test free",
     "question": "Where can I find free Haryana Police mock tests and HSSC exam guides?",
     "questionHi": "हरियाणा पुलिस के मुफ्त मॉक टेस्ट और HSSC परीक्षा गाइड कहाँ मिलेंगे?",
@@ -239,7 +239,7 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
   },
   "/exams/hssc-cet": {
     "title": "HSSC CET Mock Tests & Group C/D Exam Guide",
-    "description": "Find HSSC CET mock tests, Group C and D syllabus differences, Haryana GK and official exam references. Browse available free timed practice by exam.",
+    "description": "Prepare for HSSC CET Group C and D with Haryana GK, syllabus comparisons and available free online mock tests. Choose the matching exam for timed practice.",
     "primaryQuery": "hssc cet mock test",
     "question": "What is the difference between Group C and Group D Haryana CET?",
     "questionHi": "हरियाणा CET ग्रुप C और ग्रुप D में क्या अंतर है?",
@@ -355,12 +355,12 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
   },
   "/mock-test/haryana": {
     "title": "Free Haryana CET Group C & D Mock Tests",
-    "description": "Choose available Haryana CET Group C, Group D or Police mock tests. Check question count and duration, start a free test or sign up for additional practice.",
+    "description": "Choose free Haryana CET Group C, HSSC Group D or Police practice tests. Find available Haryana GK topic sets, check timing and sign-in requirements.",
     "primaryQuery": "hssc group d mock test free",
     "question": "Where can I practise Haryana CET Group D and Group C mock tests?",
     "questionHi": "हरियाणा CET ग्रुप D और ग्रुप C मॉक टेस्ट कहाँ दें?",
-    "answer": "Choose the listed Group D or Group C exam in the Haryana catalog. Check the question count and duration, then start a test marked free. Additional tests may require a free account. For police recruitment use the matching post filter if available.",
-    "answerHi": "हरियाणा सूची में उपलब्ध ग्रुप D या ग्रुप C परीक्षा चुनें। प्रश्न संख्या और समय देखें, फिर मुफ्त चिह्नित टेस्ट शुरू करें। अन्य टेस्ट के लिए मुफ्त खाता आवश्यक हो सकता है। पुलिस भर्ती के लिए उपलब्ध होने पर संबंधित पद फ़िल्टर चुनें।",
+    "answer": "Choose the listed HSSC Group D or Haryana CET Group C exam in the Haryana catalog. For Haryana GK mock test practice, search available topic-wise sets. Check question count, language and duration, then start a test marked free; additional tests may require a free account. Use the Police filter for police recruitment.",
+    "answerHi": "हरियाणा सूची में उपलब्ध HSSC ग्रुप D या हरियाणा CET ग्रुप C परीक्षा चुनें। हरियाणा GK मॉक टेस्ट के लिए उपलब्ध विषयवार सेट खोजें। प्रश्न संख्या, भाषा और समय देखकर मुफ्त चिह्नित टेस्ट शुरू करें; अन्य टेस्ट के लिए मुफ्त खाता आवश्यक हो सकता है। पुलिस भर्ती के लिए Police फ़िल्टर चुनें।",
     "source": "https://www.hssc.gov.in/Syllabus/CET-012025.pdf",
     "links": [
       {
