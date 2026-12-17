@@ -1,8 +1,8 @@
 export const categorySeo = {
   haryana: {
-    title: "Free Haryana CET Group C & Group D Mock Tests",
+    title: "Free Haryana CET Mock Tests – Group C & Group D",
     description:
-      "Select Haryana CET Group C, Group D or Police where listed. Check question count and time, start a test marked free, or create a free account for additional practice.",
+      "Practice Haryana CET Group C, HSSC Group D and Haryana Police mock tests online where available. Start a free test or create a free account for additional practice.",
     topics:
       "Haryana general knowledge, reasoning, mathematics, Hindi and English",
     focus:
