@@ -238,9 +238,9 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
     ]
   },
   "/exams/hssc-cet": {
-    "title": "HSSC CET Mock Tests & Group C/D Exam Guide",
-    "description": "Prepare for HSSC CET Group C and D with Haryana GK, syllabus comparisons and available free online mock tests. Choose the matching exam for timed practice.",
-    "primaryQuery": "hssc cet mock test",
+    "title": "HSSC CET Exam Guide – Group C vs Group D",
+    "description": "Compare Haryana CET Group C and Group D syllabus, exam stages and preparation requirements. Find the official references and relevant practice catalog.",
+    "primaryQuery": "hssc cet exam guide",
     "question": "What is the difference between Group C and Group D Haryana CET?",
     "questionHi": "हरियाणा CET ग्रुप C और ग्रुप D में क्या अंतर है?",
     "answer": "The cited HSSC policy provides separate CETs: Group C at senior-secondary level and Group D at matriculation level. Hindi and English are matriculation level in both; computer knowledge is included in Group C. Later post-specific recruitment tests may have different rules. For practice, open the Haryana mock-test catalog and choose the matching exam.",
@@ -354,13 +354,13 @@ export const batchOneSearch: Record<string, BatchOneEntry> = {
     ]
   },
   "/mock-test/haryana": {
-    "title": "Free Haryana CET Group C & D Mock Tests",
-    "description": "Choose free Haryana CET Group C, HSSC Group D or Police practice tests. Find available Haryana GK topic sets, check timing and sign-in requirements.",
-    "primaryQuery": "hssc group d mock test free",
-    "question": "Where can I practise Haryana CET Group D and Group C mock tests?",
-    "questionHi": "हरियाणा CET ग्रुप D और ग्रुप C मॉक टेस्ट कहाँ दें?",
-    "answer": "Choose the listed HSSC Group D or Haryana CET Group C exam in the Haryana catalog. For Haryana GK mock test practice, search available topic-wise sets. Check question count, language and duration, then start a test marked free; additional tests may require a free account. Use the Police filter for police recruitment.",
-    "answerHi": "हरियाणा सूची में उपलब्ध HSSC ग्रुप D या हरियाणा CET ग्रुप C परीक्षा चुनें। हरियाणा GK मॉक टेस्ट के लिए उपलब्ध विषयवार सेट खोजें। प्रश्न संख्या, भाषा और समय देखकर मुफ्त चिह्नित टेस्ट शुरू करें; अन्य टेस्ट के लिए मुफ्त खाता आवश्यक हो सकता है। पुलिस भर्ती के लिए Police फ़िल्टर चुनें।",
+    "title": "Haryana CET Mock Test Free – Group C & D",
+    "description": "Practice Haryana CET Group C, HSSC Group D and Police mock tests online. Choose available full or topic-wise tests and start free practice.",
+    "primaryQuery": "haryana cet mock test",
+    "question": "Where can I take a free Haryana CET mock test online?",
+    "questionHi": "हरियाणा CET का मुफ्त ऑनलाइन मॉक टेस्ट कहाँ दें?",
+    "answer": "CET TEST is an independent Haryana exam practice platform. Choose Group C, Group D or Police in this catalog where available. Check the test duration, question count and language. Start a free test; additional tests require a free account. Use the linked HSSC syllabus guides to choose relevant topics.",
+    "answerHi": "CET TEST हरियाणा परीक्षा अभ्यास का स्वतंत्र प्लेटफॉर्म है। उपलब्ध ग्रुप C, ग्रुप D या पुलिस परीक्षा चुनें। प्रश्न संख्या, समय और भाषा देखकर मुफ्त टेस्ट शुरू करें। अन्य टेस्ट के लिए मुफ्त खाता आवश्यक है। संबंधित विषयों के लिए HSSC पाठ्यक्रम गाइड देखें।",
     "source": "https://www.hssc.gov.in/Syllabus/CET-012025.pdf",
     "links": [
       {
