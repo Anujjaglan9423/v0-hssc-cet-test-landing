@@ -4,6 +4,8 @@ import { notFound } from "next/navigation"
 import { ArrowLeft, ArrowUpRight, FileText, ShieldCheck, BookOpen } from "lucide-react"
 import FooterLinkNavbar from "@/components/footer-link-navbar"
 import Footer from "@/components/footer"
+import { Sidebar } from "@/components/dashboard/sidebar"
+import { getCurrentUser } from "@/lib/auth"
 import { getExamAlert } from "@/lib/exam-alerts"
 import { noticeRows, examAlertPath } from "@/lib/exam-alert-details"
 import { officialNoticeUrl } from "@/lib/exam-alert-editorial"
@@ -53,7 +55,8 @@ function NoticeSection({ id, title, value }: { id: string; title: string; value:
 }
 
 export default async function ExamAlertDetail({ params }: Props) {
-  const alert = await getExamAlert((await params).slug)
+  const { slug } = await params
+  const [alert, user] = await Promise.all([getExamAlert(slug), getCurrentUser()])
   if (!alert) notFound()
   const { details } = alert
   const links: { label: string; url: string }[] = []
@@ -68,9 +71,9 @@ export default async function ExamAlertDetail({ params }: Props) {
   if (website && !links.some(link => link.url === website)) links.push({ label: alert.authority + " official website", url: website })
   return (
     <>
-      <FooterLinkNavbar />
-      <main className="min-h-screen bg-slate-50 px-4 pb-16 pt-24 text-slate-900 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-4xl">
+      {user ? <Sidebar type="student" user={user} /> : <FooterLinkNavbar />}
+      <main className={user ? "min-h-screen bg-slate-50 text-slate-900 lg:pl-64" : "min-h-screen bg-slate-50 px-4 pb-16 pt-24 text-slate-900 sm:px-6 lg:px-8"}>
+        <div className={user ? "mx-auto max-w-4xl px-4 pb-16 pt-20 sm:px-6 lg:px-8 lg:pt-8" : "mx-auto max-w-4xl"}>
           <nav aria-label="Breadcrumb" className="mb-5 flex flex-wrap items-center gap-2 text-sm text-slate-600">
             <Link href="/exam-alerts" className="inline-flex items-center gap-2 font-medium hover:text-primary"><ArrowLeft className="size-4" aria-hidden="true"/> Exam alerts</Link>
             <span aria-hidden="true">/</span><span aria-current="page">Notification details</span>
@@ -136,7 +139,7 @@ export default async function ExamAlertDetail({ params }: Props) {
           </article>
         </div>
       </main>
-      <Footer />
+      {!user && <Footer />}
     </>
   )
 }
