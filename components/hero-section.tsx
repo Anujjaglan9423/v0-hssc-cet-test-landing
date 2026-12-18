@@ -8,7 +8,7 @@ import type { DailyTopStudent } from "@/components/daily-top-students-popup"
 type HeroStats = PublicSiteStats
 
 export default function HeroSection({ stats, topStudents }: { stats: HeroStats; topStudents: DailyTopStudent[] }) {
-  const features = [stats.questions !== null ? `${stats.questions.toLocaleString("en-IN")} Practice Questions` : "Practice Questions", stats.tests !== null ? `${stats.tests.toLocaleString("en-IN")} Practice Tests` : "Free Practice Tests", "Answer Reviews & Performance Analysis"]
+  const features = [stats.questions !== null ? `${stats.questions.toLocaleString("en-IN")} Active Test Questions` : "Active Test Questions", stats.tests !== null ? `${stats.tests.toLocaleString("en-IN")} Practice Tests` : "Free Practice Tests", "Answer Reviews & Performance Analysis"]
 
   return (
     <section className="pt-24 pb-16 md:pt-32 md:pb-24 overflow-hidden relative">
@@ -143,7 +143,7 @@ export default function HeroSection({ stats, topStudents }: { stats: HeroStats; 
                     </div>
                     <div>
                       <p className="text-2xl font-bold text-foreground">{stats.questions === null ? "Free" : stats.questions.toLocaleString("en-IN")}</p>
-                      <p className="text-sm text-muted-foreground">Questions</p>
+                      <p className="text-sm text-muted-foreground">Active test questions</p>
                     </div>
                   </div>
                 </div>

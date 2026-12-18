@@ -1,3 +1,4 @@
+import { officialNoticeUrl } from "./exam-alert-editorial"
 import { createHash } from "node:crypto"
 import { createAdminClient } from "@/lib/supabase/server"
 
@@ -13,7 +14,7 @@ const LINK_PATTERN = /<a\b[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi
 const TAG_PATTERN = /<[^>]+>/g
 
 function absoluteUrl(source: string, href: string) {
-  try { return new URL(href, source).toString() } catch { return null }
+  try { return officialNoticeUrl(new URL(href, source).toString()) } catch { return null }
 }
 
 function clean(value: string) {
@@ -28,7 +29,7 @@ function collectOfficialLinks(value: unknown, links = new Map<string, string>(),
   if (typeof value === "string") {
     for (const match of value.matchAll(/https?:\/\/[^\s"'<>]+/gi)) {
       const url = match[0].replace(/[),.;]+$/, "").replaceAll("\\", "/")
-      if (allowedHosts.some((host) => url.includes(host)) && /pdf|notice|notification|result|admit|exam/i.test(url)) links.set(url, context)
+      if (officialNoticeUrl(url) && allowedHosts.some((host) => new URL(url).hostname === host || new URL(url).hostname.endsWith("." + host)) && /pdf|notice|notification|result|admit|exam/i.test(url)) links.set(url, context)
     }
   } else if (Array.isArray(value)) {
     value.forEach((item) => collectOfficialLinks(item, links, context, allowedHosts, attachmentBase))
@@ -36,7 +37,7 @@ function collectOfficialLinks(value: unknown, links = new Map<string, string>(),
     const record = value as Record<string, unknown>
     const title = String(record.headline ?? record.title ?? record.name ?? context)
     const path = typeof record.path === "string" ? record.path.replaceAll("\\", "/") : ""
-    if (path) links.set(`${attachmentBase}${path.replace(/^\//, "")}`, title)
+    if (path) { const href = officialNoticeUrl(`${attachmentBase}${path.replace(/^\//, "")}`); if (href) links.set(href, title) }
     Object.values(record).forEach((item) => collectOfficialLinks(item, links, title, allowedHosts, attachmentBase))
   }
   return links
@@ -79,12 +80,8 @@ export async function scrapeGovernmentNotices() {
             for (const match of html.matchAll(LINK_PATTERN)) {
               const href = absoluteUrl(sourceUrl, match[1])
               const title = clean(match[2])
-              const matchIndex = match.index ?? 0
-              const context = clean(html.slice(Math.max(0, matchIndex - 700), Math.min(html.length, matchIndex + match[0].length + 700)))
-              const details = context.match(/(?:opening date|start date|application start|last date|closing date|end date|application fee|exam fee|fee|notice date|published|important dates?)\s*[:\-]?\s*([^|;]{1,80})/gi)?.join("; ")
-              const noticeDate = context.match(/\b(?:0?[1-9]|[12]\d|3[01])[/-](?:0?[1-9]|1[0-2])[/-](?:20\d{2})\b|\b20\d{2}[/-](?:0?[1-9]|1[0-2])[/-](?:0?[1-9]|[12]\d|3[01])\b/gi)?.[0]
               const isNotice = /pdf|notice|notification|recruit|admit|answer|result|exam|vacan|advert|candidate|cgl|chsl|constable|group-d|ntpc/i.test(`${href} ${title}`)
-              if (href && title.length >= 8 && isNotice) notices.set(href, [title, noticeDate ? `Notice date: ${noticeDate}` : "", details ?? ""].filter(Boolean).join("\n"))
+              if (href && title.length >= 8 && isNotice) notices.set(href, title)
             }
           } catch (error) {
             failures.push(`${sourceUrl}: ${error instanceof Error ? error.message : "fetch failed"}`)
@@ -98,30 +95,22 @@ export async function scrapeGovernmentNotices() {
 
       let inserted = 0
       for (const [url, noticeText] of [...notices].slice(0, 100)) {
-        const [noticeTitle, ...detailLines] = noticeText.split("\n").map((line) => line.trim()).filter(Boolean)
-        const details = detailLines.filter((line) => !/^Notice date:\s*$/i.test(line))
-        const detailHtml = details.length
-          ? `<h2>Important information</h2><ul>${details.map((detail) => `<li>${detail.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;")}</li>`).join("")}</ul>`
-          : ""
-        const description = `${detailHtml}<p>This update was discovered from the official ${source.name} notice. Verify the complete notification, eligibility, dates, vacancies, fees and application instructions in the official source.</p>`
-        const { data: exists, error: lookupError } = await supabase.from("blogs").select("id,description,title").eq("featured_image_url", url).maybeSingle()
+        const [noticeTitle] = noticeText.split("\n").map((line) => line.trim()).filter(Boolean)
+        if (!officialNoticeUrl(url)) continue
+        const description = "<p>Draft imported from a source link. Editorial review required: open the exact notice, record its publication date and advertisement number if stated, verify candidate actions and deadlines, and write a distinct explanatory summary before publishing.</p>"
+        const { data: exists, error: lookupError } = await supabase.from("blogs").select("id").eq("featured_image_url", url).maybeSingle()
         if (lookupError) throw new Error(`Database lookup failed: ${lookupError.message}`)
-        if (exists) {
-          if (!exists.description || /Official update discovered on/i.test(exists.description)) {
-            const { error: updateError } = await supabase.from("blogs").update({ description, title: `${source.name}: ${noticeTitle}` }).eq("id", exists.id)
-            if (updateError) throw new Error(`Database update failed: ${updateError.message}`)
-          }
-          continue
-        }
+        // Do not overwrite human-edited notices, dates, summaries or publication state.
+        if (exists) continue
         const { error: insertError } = await supabase.from("blogs").insert({
           title: `${source.name}: ${noticeTitle}`,
           slug: slugify(`${source.name}-${url}`),
           description,
           category: "Exam Alert",
           featured_image_url: url,
-          status: "publish",
+          status: "draft",
           meta_title: `${source.name}: ${noticeTitle}`,
-          meta_description: `Official exam notification discovered on ${source.name}.`,
+          meta_description: "",
           tags: [source.name, "Exam Alert", source.name.startsWith("Haryana") ? "Haryana" : source.name.startsWith("Uttarakhand") ? "Uttarakhand" : source.name],
         })
         if (insertError) throw new Error(`Database insert failed: ${insertError.message}`)

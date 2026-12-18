@@ -1,3 +1,4 @@
+import { officialNoticeUrl, reviewedSummary } from "@/lib/exam-alert-editorial"
 import { NextRequest, NextResponse } from "next/server"
 import { createClient } from "@/lib/supabase/server"
 import { getCurrentUser } from "@/lib/auth"
@@ -12,7 +13,7 @@ export async function GET(request: NextRequest) {
     const category = searchParams.get("category")
     const requestedLimit = Number.parseInt(searchParams.get("limit") ?? "20", 10)
     const limit = Number.isFinite(requestedLimit) ? Math.min(Math.max(requestedLimit, 1), 100) : 20
-    const publicOnly = searchParams.get("public") === "true"
+    const publicOnly = searchParams.get("public") === "true" || (await getCurrentUser())?.role !== "admin"
     
     // Select only necessary fields instead of * (reduces payload by ~60%)
     const selectFields = "id,title,slug,description,status,meta_title,meta_description,category,created_at,featured_image_url"
@@ -96,6 +97,11 @@ export async function POST(request: NextRequest) {
       )
     }
     
+    if (category === "Exam Alert" && status === "publish" &&
+        (!officialNoticeUrl(featured_image_url) || !reviewedSummary(description, tags))) {
+      return NextResponse.json({ error: "Exam alerts require a government source URL, a reviewed summary and the Editorially reviewed tag before publishing." }, { status: 400 })
+    }
+
     // Check if slug already exists
     const { data: existingBlog } = await supabase
       .from("blogs")

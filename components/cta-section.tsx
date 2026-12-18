@@ -35,7 +35,7 @@ export default function CTASection({ stats }: { stats: PublicSiteStats }) {
         <div className="flex justify-center gap-10 text-left mb-12">
           <div>
             <p className="text-2xl font-semibold text-white">{stats.students === null ? "—" : stats.students.toLocaleString("en-IN")}</p>
-            <p className="text-xs text-white">Students</p>
+            <p className="text-xs text-white">Student accounts</p>
           </div>
           <div>
             <p className="text-2xl font-semibold text-white">{stats.tests === null ? "—" : stats.tests.toLocaleString("en-IN")}</p>
@@ -43,7 +43,7 @@ export default function CTASection({ stats }: { stats: PublicSiteStats }) {
           </div>
           <div>
             <p className="text-2xl font-semibold text-white">{stats.questions === null ? "—" : stats.questions.toLocaleString("en-IN")}</p>
-            <p className="text-xs text-white">Questions</p>
+            <p className="text-xs text-white">Active test questions</p>
           </div>
         </div>
 

@@ -30,6 +30,7 @@ import { BlogEditor } from "@/components/admin/blog-editor"
 import { Badge } from "@/components/ui/badge"
 
 const CATEGORIES = [
+  "Exam Alert",
   "CET",
   "Current Affairs",
   "Study Tips",
@@ -171,6 +172,8 @@ export default function CreateBlogPage() {
         const data = await response.json()
         if (data.error === "Slug already exists") {
           setErrors({ slug: "This slug is already in use" })
+        } else {
+          setErrors({ description: data.error || "Unable to save post" })
         }
       }
     } catch (error) {
@@ -331,7 +334,7 @@ export default function CreateBlogPage() {
                       onChange={(e) => setTags(e.target.value)}
                       placeholder="tag1, tag2, tag3"
                     />
-                    <p className="text-xs text-muted-foreground">Separate tags with commas</p>
+                    <p className="text-xs text-muted-foreground">Separate tags with commas. For exam alerts, add Editorially reviewed only after checking the original notice and writing an original summary.</p>
                   </div>
                 </div>
               </CardContent>

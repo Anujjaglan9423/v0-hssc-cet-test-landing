@@ -130,13 +130,7 @@ function cleanTitle(alert: ExamAlert) {
   return alert.title.replace(/^(HSSC|HPSC|UKSSSC|UKPSC|Railway|SSC)\s*[:|–-]\s*/i, "").trim() || alert.title
 }
 
-function officialLink(url: string | null | undefined): string | null {
-  if (!url) return null
-  try {
-    const parsed = new URL(url)
-    return parsed.protocol === "https:" || parsed.protocol === "http:" ? parsed.href : null
-  } catch { return null }
-}
+
 
 function CategoryColumn({ name, alerts }: { name: string; alerts: ExamAlert[] }) {
   const [expanded, setExpanded] = useState(false)
@@ -150,7 +144,7 @@ function CategoryColumn({ name, alerts }: { name: string; alerts: ExamAlert[] })
       </div>
       <ul id={`${id}-list`} className="flex-1 divide-y divide-slate-100 px-5">
         {shown.map((alert) => {
-          const href = officialLink(alert.sourceUrl)
+          const href = alert.sourceUrl
           return (
             <li key={alert.id} className="py-3.5">
               {href ? (
@@ -158,7 +152,8 @@ function CategoryColumn({ name, alerts }: { name: string; alerts: ExamAlert[] })
                   <span>{cleanTitle(alert)}</span><ArrowUpRight aria-hidden="true" className="mt-1 size-3.5 shrink-0 text-slate-400 group-hover:text-primary" />
                 </a>
               ) : <span className="text-sm font-medium leading-6 text-slate-700">{cleanTitle(alert)}</span>}
-              <p className="mt-1 text-xs text-slate-500">{alert.authority || "Recruitment update"} · {href ? "Source link available" : "Source link unavailable"}</p>
+              <p className="mt-1 text-xs text-slate-500">{alert.authority || "Recruitment update"} · {alert.editorialSummary ? "Editorial summary" : "Source listing · not independently reviewed"}</p>
+              {alert.editorialSummary && <p className="mt-2 text-sm leading-6 text-slate-700">{alert.editorialSummary}</p>}
             </li>
           )
         })}

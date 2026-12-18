@@ -1,3 +1,4 @@
+import { officialNoticeUrl, reviewedSummary } from "./exam-alert-editorial"
 import { createAdminClient } from "@/lib/supabase/server"
 
 export type ExamAlert = {
@@ -8,6 +9,7 @@ export type ExamAlert = {
   category: string | null
   createdAt: string
   sourceUrl: string | null
+  editorialSummary: string | null
   region: "Haryana" | "Uttarakhand" | "Railway" | "SSC"
   authority: string
   categoryKey: "haryana" | "uttarakhand" | "railway" | "ssc"
@@ -37,7 +39,7 @@ export async function getExamAlerts(limit = 20): Promise<ExamAlert[]> {
     return []
   }
 
-  return (data ?? []).map((item) => {
+  return (data ?? []).filter(item => officialNoticeUrl(item.featured_image_url)).map((item) => {
     const source = `${item.title} ${item.featured_image_url ?? ""} ${Array.isArray(item.tags) ? item.tags.join(" ") : ""}`.toLowerCase()
     const categoryKey = source.includes("hssc") ? "haryana" : source.includes("uksssc") || source.includes("ukpsc") || source.includes("uk.gov.in") ? "uttarakhand" : source.includes("rrb") || source.includes("railway") || source.includes("indianrailways") ? "railway" : source.includes("//ssc.gov.in") || source.includes("staff selection") || /\bssc[:\s]/.test(source) ? "ssc" : "haryana"
     const region = categoryKey === "uttarakhand" ? "Uttarakhand" : categoryKey === "railway" ? "Railway" : categoryKey === "ssc" ? "SSC" : "Haryana"
@@ -46,10 +48,11 @@ export async function getExamAlerts(limit = 20): Promise<ExamAlert[]> {
       id: item.id,
       title: item.title,
       slug: item.slug,
-      description: item.description,
+      description: null,
       category: item.category,
       createdAt: item.created_at,
-      sourceUrl: item.featured_image_url,
+      sourceUrl: officialNoticeUrl(item.featured_image_url),
+      editorialSummary: officialNoticeUrl(item.featured_image_url) ? reviewedSummary(item.description, item.tags) : null,
       region,
       authority,
       categoryKey,
