@@ -1,0 +1,16 @@
+BEGIN;
+SET LOCAL lock_timeout = '3s';
+GRANT TRUNCATE, REFERENCES, TRIGGER, MAINTAIN ON TABLE public.blogs, public.exam_categories, public.exams, public.questions, public.study_materials, public.subjects, public.test_attempts, public.test_results, public.tests, public.topics, public.user_answers TO anon, authenticated;
+GRANT INSERT, UPDATE, DELETE, TRUNCATE, REFERENCES, TRIGGER, MAINTAIN ON TABLE public.hssc_results, public.previous_year_papers TO anon, authenticated;
+ALTER POLICY "Allow service role full access" ON public.hssc_results TO PUBLIC;
+GRANT ALL PRIVILEGES ON TABLE public.contacts, public.payment_notifications, public.payments, public.question_reports, public.subscriptions, public.test_feedback TO anon, authenticated;
+ALTER TABLE public.community_comments DISABLE ROW LEVEL SECURITY;
+ALTER TABLE public.community_doubts DISABLE ROW LEVEL SECURITY;
+ALTER TABLE public.community_likes DISABLE ROW LEVEL SECURITY;
+ALTER TABLE public.contacts DISABLE ROW LEVEL SECURITY;
+ALTER TABLE public.payment_notifications DISABLE ROW LEVEL SECURITY;
+ALTER TABLE public.payments DISABLE ROW LEVEL SECURITY;
+ALTER TABLE public.question_reports DISABLE ROW LEVEL SECURITY;
+ALTER TABLE public.subscriptions DISABLE ROW LEVEL SECURITY;
+ALTER TABLE public.test_feedback DISABLE ROW LEVEL SECURITY;
+COMMIT;

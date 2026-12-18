@@ -1,0 +1,16 @@
+BEGIN;
+SET LOCAL lock_timeout = '3s';
+ALTER TABLE public.community_comments ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.community_doubts ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.community_likes ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.contacts ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.payment_notifications ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.payments ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.question_reports ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.subscriptions ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.test_feedback ENABLE ROW LEVEL SECURITY;
+REVOKE ALL PRIVILEGES ON TABLE public.contacts, public.payment_notifications, public.payments, public.question_reports, public.subscriptions, public.test_feedback FROM anon, authenticated;
+ALTER POLICY "Allow service role full access" ON public.hssc_results TO service_role;
+REVOKE INSERT, UPDATE, DELETE, TRUNCATE, REFERENCES, TRIGGER, MAINTAIN ON TABLE public.hssc_results, public.previous_year_papers FROM anon, authenticated;
+REVOKE TRUNCATE, REFERENCES, TRIGGER, MAINTAIN ON TABLE public.blogs, public.exam_categories, public.exams, public.questions, public.study_materials, public.subjects, public.test_attempts, public.test_results, public.tests, public.topics, public.user_answers FROM anon, authenticated;
+COMMIT;
