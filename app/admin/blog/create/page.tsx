@@ -395,7 +395,7 @@ export default function CreateBlogPage() {
               <CardContent>
                 {category === "Exam Alert" && (
                   <div className="mb-4 rounded-lg border p-3 text-sm">
-                    <p>Check the exact official notice. Fill each of the eight headings, using “Not applicable” with a reason when a field does not apply. Avoid guessing dates or eligibility. Add the Editorially reviewed tag only after checking.</p>
+                    <p>Check the exact official notice. Fill the eight required headings, using “Not applicable” with a reason when a field does not apply. The extra fee, age, vacancy, selection and official links headings are optional: leave their placeholders or remove them if not applicable. For tables, enter one “Label | Value” per line; for additional official links, use “Link name | https://official-url” per line. Avoid guessing dates or eligibility. Add the Editorially reviewed tag only after checking.</p>
                     <Button type="button" variant="outline" className="mt-3" onClick={() => {
                       if (!description.trim() || window.confirm("Replace the current text with the notification template?")) {
                         setDescription(noticeTemplate)

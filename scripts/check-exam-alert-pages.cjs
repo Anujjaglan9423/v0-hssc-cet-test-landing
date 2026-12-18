@@ -8,7 +8,22 @@ const source = "https://hssc.gov.in/file/ac1f23cd-a1e2-1e66-81a2-7997e56a002c/pu
 const baseRow = { id: "test", title: "HSSC: Forest Guard PMT", slug: "fixture-forest-guard", description: "Generic source listing", category: "Exam Alert", created_at: "2026-12-15T10:00:00Z", featured_image_url: source, tags: [], status: "publish" }
 const ukPdf = "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/202612161817547785.pdf"
 const ukRow = { ...baseRow, title: "UKSSSC: सचिवालय रक्षक", slug: "fixture-uksssc", id: "uk", featured_image_url: ukPdf, tags: ["UKSSSC"] }
+const richDescription = [
+  ["Summary", "An independently reviewed test fixture"],
+  ["Official notification date", "15 December 2026"],
+  ["Advertisement number", "Fixture/2026"],
+  ["Important dates", "Application opens | 20 December 2026"],
+  ["Eligibility", "See the official educational requirements"],
+  ["Application process", "Submit on the official portal"],
+  ["Examination details", "Check the original advertisement"],
+  ["What candidates should do next", "Check your eligibility"],
+  ["Application fee", "UR | ₹25"],
+  ["Age limit", "Minimum | 18 years"],
+  ["Selection process", "Written examination"],
+  ["Additional official links", "Official application | https://hssc.gov.in/application</p><p>Untrusted portal | https://example.com/unsafe"],
+].map(([heading, value]) => '<h2>' + heading + '</h2><p>' + value + '</p>').join("")
 const rows = [
+  { ...baseRow, id: "rich", slug: "fixture-rich", title: "HSSC: Reviewed fixture", featured_image_url: "https://hssc.gov.in/fixture-recruitment", tags: ["Editorially reviewed"], description: richDescription },
   baseRow,
   { ...baseRow, slug: "fixture-pending", id: "pending", title: "HSSC: Pending notice", featured_image_url: "https://hssc.gov.in/notice-test" },
   { ...baseRow, slug: "fixture-draft", id: "draft", title: "HSSC: Draft", status: "draft" },
@@ -63,6 +78,16 @@ async function main() {
     assert.equal(full.status, 200)
     const html = await full.text()
     for (const phrase of ["Official notification date", "Advertisement number", "Important dates", "Eligibility", "Application process", "Examination details", "What candidates should do next", "17 December 2026", `href="${source}"`]) assert(html.includes(phrase), phrase)
+    const ukDetail = await fetch(base + "/exam-alerts/fixture-uksssc", { headers: { "User-Agent": "Googlebot" } })
+    assert.equal(ukDetail.status, 200)
+    const ukDetailHtml = await ukDetail.text()
+    for (const phrase of ["Short information", "Vacancy details", "Category-wise vacancies", "Revised vacancies", "Unreserved (UR)", "Important links", "Frequently asked questions", 'href="' + ukPdf + '"']) assert(ukDetailHtml.includes(phrase), phrase)
+    assert(!ukDetailHtml.includes("Enter verified information"))
+    const richDetail = await fetch(base + "/exam-alerts/fixture-rich", { headers: { "User-Agent": "Googlebot" } })
+    assert.equal(richDetail.status, 200)
+    const richHtml = await richDetail.text()
+    for (const phrase of ["Application fee", "₹25", "Age limit", "18 years", "Selection process", 'href="https://hssc.gov.in/application"']) assert(richHtml.includes(phrase), phrase)
+    assert(!richHtml.includes('href="https://example.com/unsafe"'))
     const pending = await fetch(base + "/exam-alerts/fixture-pending", { headers: { "User-Agent": "Googlebot" } })
     assert.equal(pending.status, 200)
     const pendingHtml = await pending.text()
