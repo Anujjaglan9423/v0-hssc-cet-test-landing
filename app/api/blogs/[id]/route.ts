@@ -2,7 +2,7 @@ import { EXTRACTION_PENDING, EXTRACTION_READY, EXTRACTION_MANUAL, removeExtracti
 import { parseNoticeDetails } from "@/lib/exam-alert-details"
 import { officialNoticeUrl, reviewedSummary } from "@/lib/exam-alert-editorial"
 import { NextRequest, NextResponse } from "next/server"
-import { createClient } from "@/lib/supabase/server"
+import { createProtectedDataClient } from "@/lib/supabase/protected-data"
 import { getCurrentUser } from "@/lib/auth"
 
 export async function GET(
@@ -11,7 +11,7 @@ export async function GET(
 ) {
   try {
     const { id } = await params
-    const supabase = await createClient()
+    const supabase = createProtectedDataClient()
     
     const { data: blog, error } = await supabase
       .from("blogs")
@@ -42,7 +42,7 @@ export async function PUT(
     }
     
     const { id } = await params
-    const supabase = await createClient()
+    const supabase = createProtectedDataClient()
     const body = await request.json()
     
     const {
@@ -127,7 +127,7 @@ export async function DELETE(
     }
     
     const { id } = await params
-    const supabase = await createClient()
+    const supabase = createProtectedDataClient()
     
     const { error } = await supabase
       .from("blogs")

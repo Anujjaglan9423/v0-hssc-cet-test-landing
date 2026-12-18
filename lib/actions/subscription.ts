@@ -1,26 +1,12 @@
 "use server"
 
-import { createServerClient } from "@supabase/ssr"
-import { cookies } from "next/headers"
+import { createProtectedDataClient } from "@/lib/supabase/protected-data"
+import { getCurrentUser } from "@/lib/auth"
 
 export async function getUserSubscription(userId: string) {
-  const cookieStore = await cookies()
-  const supabase = createServerClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.SUPABASE_SERVICE_ROLE_KEY!,
-    {
-      cookies: {
-        getAll() {
-          return cookieStore.getAll()
-        },
-        setAll(cookiesToSet) {
-          cookiesToSet.forEach(({ name, value, options }) => {
-            cookieStore.set(name, value, options)
-          })
-        },
-      },
-    }
-  )
+  const user = await getCurrentUser()
+  if (!user || user.id !== userId) return null
+  const supabase = createProtectedDataClient()
 
   const { data, error } = await supabase
     .from("subscriptions")
@@ -37,23 +23,9 @@ export async function getUserSubscription(userId: string) {
 }
 
 export async function createSubscriptionForNewUser(userId: string) {
-  const cookieStore = await cookies()
-  const supabase = createServerClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.SUPABASE_SERVICE_ROLE_KEY!,
-    {
-      cookies: {
-        getAll() {
-          return cookieStore.getAll()
-        },
-        setAll(cookiesToSet) {
-          cookiesToSet.forEach(({ name, value, options }) => {
-            cookieStore.set(name, value, options)
-          })
-        },
-      },
-    }
-  )
+  const user = await getCurrentUser()
+  if (!user || user.id !== userId) return null
+  const supabase = createProtectedDataClient()
 
   const trialEndsAt = new Date()
   trialEndsAt.setDate(trialEndsAt.getDate() + 30)
@@ -91,28 +63,16 @@ export async function uploadPaymentScreenshot(
   paymentId: string,
   screenshotUrl: string
 ) {
-  const cookieStore = await cookies()
-  const supabase = createServerClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.SUPABASE_SERVICE_ROLE_KEY!,
-    {
-      cookies: {
-        getAll() {
-          return cookieStore.getAll()
-        },
-        setAll(cookiesToSet) {
-          cookiesToSet.forEach(({ name, value, options }) => {
-            cookieStore.set(name, value, options)
-          })
-        },
-      },
-    }
-  )
+  const user = await getCurrentUser()
+  if (!user) return null
+  const supabase = createProtectedDataClient()
 
   const { data, error } = await supabase
     .from("payments")
     .update({ screenshot_url: screenshotUrl, status: "pending_verification" })
     .eq("id", paymentId)
+    .eq("user_id", user.id)
+    .in("status", ["initiated", "pending_verification"])
     .select()
     .single()
 
@@ -139,23 +99,8 @@ export async function uploadPaymentScreenshot(
 }
 
 export async function getAdminPayments() {
-  const cookieStore = await cookies()
-  const supabase = createServerClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.SUPABASE_SERVICE_ROLE_KEY!,
-    {
-      cookies: {
-        getAll() {
-          return cookieStore.getAll()
-        },
-        setAll(cookiesToSet) {
-          cookiesToSet.forEach(({ name, value, options }) => {
-            cookieStore.set(name, value, options)
-          })
-        },
-      },
-    }
-  )
+  if ((await getCurrentUser())?.role !== "admin") return []
+  const supabase = createProtectedDataClient()
 
   const { data, error } = await supabase
     .from("payments")
@@ -179,31 +124,18 @@ export async function getAdminPayments() {
 
 export async function approvePayment(
   paymentId: string,
-  adminId: string
+  _adminId: string
 ): Promise<boolean> {
-  const cookieStore = await cookies()
-  const supabase = createServerClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.SUPABASE_SERVICE_ROLE_KEY!,
-    {
-      cookies: {
-        getAll() {
-          return cookieStore.getAll()
-        },
-        setAll(cookiesToSet) {
-          cookiesToSet.forEach(({ name, value, options }) => {
-            cookieStore.set(name, value, options)
-          })
-        },
-      },
-    }
-  )
+  const admin = await getCurrentUser()
+  if (admin?.role !== "admin") return false
+  const supabase = createProtectedDataClient()
 
   // Get payment details
   const { data: payment, error: paymentError } = await supabase
     .from("payments")
     .select("subscription_id, user_id")
     .eq("id", paymentId)
+    .eq("status", "pending_verification")
     .single()
 
   if (paymentError) {
@@ -216,7 +148,7 @@ export async function approvePayment(
     .from("payments")
     .update({
       status: "approved",
-      verified_by: adminId,
+      verified_by: admin.id,
       verified_at: new Date().toISOString(),
     })
     .eq("id", paymentId)
@@ -250,32 +182,18 @@ export async function approvePayment(
 
 export async function rejectPayment(
   paymentId: string,
-  adminId: string,
+  _adminId: string,
   rejectionReason: string
 ): Promise<boolean> {
-  const cookieStore = await cookies()
-  const supabase = createServerClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.SUPABASE_SERVICE_ROLE_KEY!,
-    {
-      cookies: {
-        getAll() {
-          return cookieStore.getAll()
-        },
-        setAll(cookiesToSet) {
-          cookiesToSet.forEach(({ name, value, options }) => {
-            cookieStore.set(name, value, options)
-          })
-        },
-      },
-    }
-  )
+  const admin = await getCurrentUser()
+  if (admin?.role !== "admin") return false
+  const supabase = createProtectedDataClient()
 
   const { error } = await supabase
     .from("payments")
     .update({
       status: "rejected",
-      verified_by: adminId,
+      verified_by: admin.id,
       verified_at: new Date().toISOString(),
       rejection_reason: rejectionReason,
     })
@@ -293,23 +211,11 @@ export async function initiatePayment(
   userId: string,
   subscriptionId: string
 ) {
-  const cookieStore = await cookies()
-  const supabase = createServerClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.SUPABASE_SERVICE_ROLE_KEY!,
-    {
-      cookies: {
-        getAll() {
-          return cookieStore.getAll()
-        },
-        setAll(cookiesToSet) {
-          cookiesToSet.forEach(({ name, value, options }) => {
-            cookieStore.set(name, value, options)
-          })
-        },
-      },
-    }
-  )
+  const user = await getCurrentUser()
+  if (!user || user.id !== userId) return null
+  const supabase = createProtectedDataClient()
+  const { data: subscription } = await supabase.from("subscriptions").select("id").eq("id", subscriptionId).eq("user_id", user.id).maybeSingle()
+  if (!subscription) return null
 
   const { data, error } = await supabase
     .from("payments")

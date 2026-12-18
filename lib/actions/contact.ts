@@ -1,7 +1,7 @@
 "use server"
 
-import { createServerClient } from "@supabase/ssr"
-import { cookies } from "next/headers"
+import { createProtectedDataClient } from "@/lib/supabase/protected-data"
+import { getCurrentUser } from "@/lib/auth"
 
 export async function submitContact(data: {
   firstName: string
@@ -11,14 +11,7 @@ export async function submitContact(data: {
   subject: string
   message: string
 }) {
-  const cookieStore = await cookies()
-  const supabase = createServerClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!, {
-    cookies: {
-      getAll() {
-        return cookieStore.getAll()
-      },
-    },
-  })
+  const supabase = createProtectedDataClient()
 
   try {
     const { error } = await supabase.from("contacts").insert([
@@ -52,19 +45,21 @@ export async function submitTestFeedback(data: {
   questionQuality: string
   wouldRecommend: boolean
 }) {
-  const cookieStore = await cookies()
-  const supabase = createServerClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!, {
-    cookies: {
-      getAll() {
-        return cookieStore.getAll()
-      },
-    },
-  })
+  const supabase = createProtectedDataClient()
+
+  const user = await getCurrentUser()
+  if (!user || user.id !== data.userId || !Number.isInteger(data.rating) || data.rating < 1 || data.rating > 5) {
+    return { success: false, message: "Invalid feedback" }
+  }
+  const { data: attempt } = await supabase.from("test_attempts").select("id")
+    .eq("id", data.attemptId).eq("user_id", user.id).eq("test_id", data.testId)
+    .eq("status", "completed").maybeSingle()
+  if (!attempt) return { success: false, message: "Attempt not found" }
 
   try {
     const { error } = await supabase.from("test_feedback").insert([
       {
-        user_id: data.userId,
+        user_id: user.id,
         test_id: data.testId,
         attempt_id: data.attemptId,
         rating: data.rating,
@@ -85,14 +80,8 @@ export async function submitTestFeedback(data: {
 }
 
 export async function getContacts() {
-  const cookieStore = await cookies()
-  const supabase = createServerClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!, {
-    cookies: {
-      getAll() {
-        return cookieStore.getAll()
-      },
-    },
-  })
+  if ((await getCurrentUser())?.role !== "admin") return []
+  const supabase = createProtectedDataClient()
 
   try {
     const { data, error } = await supabase.from("contacts").select("*").order("created_at", { ascending: false })
@@ -106,14 +95,8 @@ export async function getContacts() {
 }
 
 export async function getTestFeedback() {
-  const cookieStore = await cookies()
-  const supabase = createServerClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!, {
-    cookies: {
-      getAll() {
-        return cookieStore.getAll()
-      },
-    },
-  })
+  if ((await getCurrentUser())?.role !== "admin") return []
+  const supabase = createProtectedDataClient()
 
   try {
     const { data, error } = await supabase
