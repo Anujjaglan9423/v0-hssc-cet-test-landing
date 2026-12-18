@@ -19,6 +19,7 @@ import {
   AreaChart,
   Area,
   RadarChart,
+  Radar,
   PolarGrid,
   PolarAngleAxis,
   PolarRadiusAxis,
@@ -31,6 +32,7 @@ interface AnalyticsData {
   passRate: number
   completionRate: number
   totalAttempts: number
+  allTimeAttempts: number
   totalSignups: number
   totalLogins: number
   repeatedUsers: number
@@ -61,6 +63,7 @@ export default function AdminAnalyticsPage() {
       try {
         // console.log("[v0] Loading analytics...")
         setIsLoading(true)
+        setError(null)
         const analytics = await getAdminAnalytics(startDate, endDate)
         // console.log("[v0] Analytics loaded:", analytics)
         setData(analytics)
@@ -102,7 +105,7 @@ export default function AdminAnalyticsPage() {
     const escapeCsv = (value: string) => `"${value.replaceAll('"', '""')}"`
     const rows = [
       ["Name", "Email", "Mobile", "Last active date"],
-      ...data.inactiveUsers.map((user) => [user.name, user.email, user.phone || "", user.lastLogin || "Never logged in"]),
+      ...data.inactiveUsers.map((user) => [user.name, user.email, user.phone || "", user.lastLogin || "No recorded login"]),
     ]
     const csv = rows.map((row) => row.map(escapeCsv).join(",")).join("\n")
     const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }))
@@ -137,14 +140,14 @@ export default function AdminAnalyticsPage() {
           <label htmlFor="analytics-end" className="text-xs font-medium text-muted-foreground">To date</label>
           <input id="analytics-end" type="date" value={endDate} min={startDate} max={new Date().toISOString().slice(0, 10)} onChange={(event) => setEndDate(event.target.value)} className="mt-1 w-full rounded-lg border border-border bg-background px-3 py-2 text-sm" />
         </div>
-        <p className="text-xs text-muted-foreground sm:pb-2">Cards update for this range. Graphs remain on the last 30 days.</p>
+        <p className="text-xs text-muted-foreground sm:pb-2">Date-range cards use UTC dates. All-time totals, charts and recorded-login inactivity are independent of the selected range.</p>
       </div>
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 lg:gap-6">
         <StatsCard
           title="Average Score"
           value={`${Math.min(100, data.averageScore)}%`}
-          change="Based on all attempts"
+          change="Results in selected range"
           changeType="neutral"
           icon={Target}
           color="primary"
@@ -152,7 +155,7 @@ export default function AdminAnalyticsPage() {
         <StatsCard
           title="Pass Rate"
           value={`${data.passRate}%`}
-          change="Score >= 60%"
+          change="Selected results ≥ 60%"
           changeType="positive"
           icon={CheckCircle}
           color="accent"
@@ -160,14 +163,14 @@ export default function AdminAnalyticsPage() {
         <StatsCard
           title="Completion Rate"
           value={`${data.completionRate}%`}
-          change="Tests completed"
+          change="Started attempts completed · selected range"
           changeType="positive"
           icon={Award}
           color="warning"
         />
         <StatsCard
-          title="Total Attempts"
-          value={data.totalAttempts.toLocaleString()}
+          title="All-time Attempts"
+          value={data.allTimeAttempts.toLocaleString()}
           change="All time"
           changeType="neutral"
           icon={TrendingUp}
@@ -176,17 +179,17 @@ export default function AdminAnalyticsPage() {
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 lg:gap-6">
-        <StatsCard title="User Signups" value={data.totalSignups.toLocaleString()} change="All student accounts" changeType="positive" icon={UserPlus} color="accent" />
-        <StatsCard title="User Logins" value={data.totalLogins.toLocaleString()} change="Successful sessions" changeType="neutral" icon={LogIn} color="primary" />
+        <StatsCard title="User Signups" value={data.totalSignups.toLocaleString()} change="Selected date range" changeType="positive" icon={UserPlus} color="accent" />
+        <StatsCard title="User Logins" value={data.totalLogins.toLocaleString()} change="Recorded student sessions · selected range" changeType="neutral" icon={LogIn} color="primary" />
         <StatsCard title="Test Attempts" value={data.totalAttempts.toLocaleString()} change="Selected date range" changeType="neutral" icon={Users} color="warning" />
         <StatsCard title="Repeated Users" value={data.repeatedUsers.toLocaleString()} change="Users with 2+ attempts" changeType="neutral" icon={Users} color="warning" />
       </div>
 
-      <ChartCard title="Inactive Users — No Login in 10 Days">
+      <ChartCard title="Inactive Users — No Recorded Login in 10 Days">
         {data.inactiveUsers.length > 0 ? (
           <div className="flex flex-col gap-4">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-              <p className="text-sm text-muted-foreground">{data.inactiveUsers.length} users have not logged in for 10 or more days.</p>
+              <p className="text-sm text-muted-foreground">{data.inactiveUsers.length} students have no recorded login in the last 10 days.</p>
               <button type="button" onClick={exportInactiveUsers} className="inline-flex items-center justify-center gap-2 rounded-lg border border-border px-3 py-2 text-sm font-medium hover:bg-muted" aria-label="Export inactive users as CSV">
                 <Download className="h-4 w-4" aria-hidden="true" />
                 Export CSV
@@ -216,7 +219,7 @@ export default function AdminAnalyticsPage() {
                       </td>
                       <td className="px-3 py-3 text-muted-foreground">{user.phone || "Not provided"}</td>
                       <td className="px-3 py-3 text-muted-foreground">{new Date(user.signupDate).toLocaleDateString()}</td>
-                      <td className="px-3 py-3 text-muted-foreground">{user.lastLogin ? new Date(user.lastLogin).toLocaleDateString() : "Never logged in"}</td>
+                      <td className="px-3 py-3 text-muted-foreground">{user.lastLogin ? new Date(user.lastLogin).toLocaleDateString() : "No recorded login"}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -235,11 +238,11 @@ export default function AdminAnalyticsPage() {
             </div>
           </div>
         ) : (
-          <div className="flex min-h-32 items-center justify-center text-sm text-muted-foreground">No users have been inactive for 10 or more days.</div>
+          <div className="flex min-h-32 items-center justify-center text-sm text-muted-foreground">All students have a recorded login in the last 10 days.</div>
         )}
       </ChartCard>
 
-      <ChartCard title="Daily Users & Test Attempts — Last 30 Days">
+      <ChartCard title="Daily Signups, Recorded Logins & Attempts — Last 30 Days">
         <ResponsiveContainer width="100%" height={300}>
           <LineChart data={data.dailyActivity} margin={{ top: 8, right: 8, left: -16, bottom: 0 }}>
             <CartesianGrid strokeDasharray="3 3" stroke="#333" />
@@ -247,7 +250,7 @@ export default function AdminAnalyticsPage() {
             <YAxis stroke="#888" fontSize={11} allowDecimals={false} />
             <Tooltip contentStyle={{ backgroundColor: "#1a1a1a", border: "1px solid #333", borderRadius: "8px" }} />
             <Line type="monotone" dataKey="signups" name="Signups" stroke="#10b981" strokeWidth={2} dot={false} />
-            <Line type="monotone" dataKey="logins" name="Logins" stroke="#3b82f6" strokeWidth={2} dot={false} />
+            <Line type="monotone" dataKey="logins" name="Recorded logins" stroke="#3b82f6" strokeWidth={2} dot={false} />
             <Line type="monotone" dataKey="attempts" name="Test attempts" stroke="#f59e0b" strokeWidth={2} dot={false} />
           </LineChart>
         </ResponsiveContainer>
@@ -255,7 +258,7 @@ export default function AdminAnalyticsPage() {
 
       {/* Charts Row 1 */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-6">
-        <ChartCard title="Weekly Activity">
+        <ChartCard title="Result Records — Last 7 Days">
           <ResponsiveContainer width="100%" height={250}>
             <AreaChart data={data.weeklyActivity}>
               <defs>
@@ -273,7 +276,7 @@ export default function AdminAnalyticsPage() {
           </ResponsiveContainer>
         </ChartCard>
 
-        <ChartCard title="Score Distribution">
+        <ChartCard title="Score Distribution — All Time">
           <ResponsiveContainer width="100%" height={250}>
             <BarChart data={data.scoreDistribution}>
               <CartesianGrid strokeDasharray="3 3" stroke="#333" />
@@ -292,13 +295,14 @@ export default function AdminAnalyticsPage() {
 
       {/* Charts Row 2 */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-6">
-        <ChartCard title="Subject Performance Radar">
+        <ChartCard title="Subject Performance — All Time">
           {data.subjectPerformance.length > 0 ? (
             <ResponsiveContainer width="100%" height={280}>
               <RadarChart data={data.subjectPerformance}>
                 <PolarGrid stroke="#333" />
                 <PolarAngleAxis dataKey="subject" stroke="#888" fontSize={10} />
                 <PolarRadiusAxis stroke="#888" domain={[0, 100]} fontSize={10} />
+                <Radar dataKey="avgScore" name="Average score %" stroke="#10b981" fill="#10b981" fillOpacity={0.25} />
                 <Tooltip contentStyle={{ backgroundColor: "#1a1a1a", border: "1px solid #333", borderRadius: "8px" }} />
               </RadarChart>
             </ResponsiveContainer>
@@ -335,7 +339,7 @@ export default function AdminAnalyticsPage() {
         </ChartCard>
       </div>
 
-      <ChartCard title="Test Attempts by Category">
+      <ChartCard title="Result Records by Category — All Time">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 lg:gap-6">
           {data.testAttemptsByCategory.map((item, idx) => (
             <div
@@ -352,7 +356,7 @@ export default function AdminAnalyticsPage() {
               <p className="text-2xl lg:text-3xl font-bold mt-1 lg:mt-2" style={{ color: COLORS[idx] }}>
                 {item.attempts.toLocaleString()}
               </p>
-              <p className="text-xs lg:text-sm text-muted-foreground mt-1">Total Attempts</p>
+              <p className="text-xs lg:text-sm text-muted-foreground mt-1">Result records</p>
             </div>
           ))}
         </div>

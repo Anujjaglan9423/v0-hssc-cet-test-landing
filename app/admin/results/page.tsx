@@ -1,6 +1,6 @@
 "use client"
 
-import { Suspense, useEffect, useState, useCallback } from "react"
+import { Suspense, useEffect, useState } from "react"
 import { getPaginatedTestResults } from "@/lib/actions/admin"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
@@ -30,8 +30,8 @@ const PAGE_SIZE = 10
 
 function ResultsContent() {
   const [results, setResults] = useState<TestResult[]>([])
-  const [allResults, setAllResults] = useState<TestResult[]>([])
   const [loading, setLoading] = useState(true)
+  const [error, setError] = useState<string | null>(null)
   const [searchTerm, setSearchTerm] = useState("")
   const [debouncedSearchTerm, setDebouncedSearchTerm] = useState("")
   const [testTypeFilter, setTestTypeFilter] = useState("all")
@@ -40,34 +40,34 @@ function ResultsContent() {
   const [totalPages, setTotalPages] = useState(0)
   const [totalCount, setTotalCount] = useState(0)
 
-  const loadResults = useCallback(async () => {
-    setLoading(true)
-    const data = await getPaginatedTestResults(currentPage, PAGE_SIZE, {
-      searchTerm: debouncedSearchTerm || undefined,
-      testType: testTypeFilter !== "all" ? testTypeFilter : undefined,
-      sortBy: sortBy === "date" ? "created_at" : sortBy,
-    })
-    setResults(data.results)
-    setTotalPages(data.totalPages)
-    setTotalCount(data.totalCount)
-    setLoading(false)
-  }, [currentPage, debouncedSearchTerm, testTypeFilter, sortBy])
-
   useEffect(() => {
     const timeoutId = window.setTimeout(() => {
+      setCurrentPage(1)
       setDebouncedSearchTerm(searchTerm)
     }, 500)
-
     return () => window.clearTimeout(timeoutId)
   }, [searchTerm])
 
   useEffect(() => {
-    setCurrentPage(1)
-  }, [debouncedSearchTerm, testTypeFilter, sortBy])
-
-  useEffect(() => {
-    loadResults()
-  }, [loadResults])
+    let cancelled = false
+    setLoading(true)
+    setError(null)
+    getPaginatedTestResults(currentPage, PAGE_SIZE, {
+      searchTerm: debouncedSearchTerm || undefined,
+      testType: testTypeFilter !== "all" ? testTypeFilter : undefined,
+      sortBy: sortBy === "date" ? "created_at" : sortBy,
+    }).then(data => {
+      if (cancelled) return
+      setResults(data.results)
+      setTotalPages(data.totalPages)
+      setTotalCount(data.totalCount)
+    }).catch(() => {
+      if (!cancelled) setError("Unable to load test results. Please refresh and try again.")
+    }).finally(() => {
+      if (!cancelled) setLoading(false)
+    })
+    return () => { cancelled = true }
+  }, [currentPage, debouncedSearchTerm, testTypeFilter, sortBy])
 
   const hasActiveFilter = Boolean(debouncedSearchTerm.trim()) || testTypeFilter !== "all"
 
@@ -130,13 +130,19 @@ function ResultsContent() {
       formatDate(r.completedAt),
     ])
 
-    const csvContent = [headers.join(","), ...csvData.map((row) => row.join(","))].join("\n")
+    const escapeCell = (value: string | number) => {
+      const text = String(value ?? "")
+      const safe = /^[=+@-]|^[\t\r\n]/.test(text) ? "'" + text : text
+      return '"' + safe.replace(/"/g, '""') + '"'
+    }
+    const csvContent = [headers, ...csvData].map(row => row.map(escapeCell).join(",")).join("\n")
     const blob = new Blob([csvContent], { type: "text/csv" })
     const url = window.URL.createObjectURL(blob)
     const a = document.createElement("a")
     a.href = url
     a.download = `test-results-page-${currentPage}-${new Date().toISOString().split("T")[0]}.csv`
     a.click()
+    window.URL.revokeObjectURL(url)
   }
 
   // Summary stats for current page only (not exceeding 1000 attempts or showing filtered results)
@@ -146,10 +152,6 @@ function ResultsContent() {
   const pagePassCount = displayedResults.filter((r) => r.percentage >= 60).length
   const pagePassRate = pageAttempts > 0 ? Math.round((pagePassCount / pageAttempts) * 100) : 0
 
-  // Overall stats capped at 1000 for display, but actual total shown
-  const displayAttempts = Math.min(totalCount, 1000)
-  const displayMessage = totalCount > 1000 ? ` (showing 1000 of ${totalCount})` : ""
-
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
@@ -157,6 +159,8 @@ function ResultsContent() {
       </div>
     )
   }
+
+  if (error) return <p role="alert" className="py-12 text-center text-destructive">{error}</p>
 
   return (
     <>
@@ -175,9 +179,8 @@ function ResultsContent() {
                 <FileText className="w-5 h-5 text-blue-600" />
               </div>
               <div>
-                <p className="text-sm text-muted-foreground">Total Attempts</p>
-                <p className="text-2xl font-bold text-foreground">{displayAttempts}{displayMessage !== "" && displayAttempts === 1000 ? "*" : ""}</p>
-                {displayMessage && <p className="text-xs text-muted-foreground">{totalCount} total</p>}
+                <p className="text-sm text-muted-foreground">{hasActiveFilter ? "Matching Result Records" : "Total Result Records"}</p>
+                <p className="text-2xl font-bold text-foreground">{totalCount.toLocaleString()}</p>
               </div>
             </div>
           </CardContent>
@@ -243,7 +246,7 @@ function ResultsContent() {
             </div>
 
             <div className="flex gap-3 flex-wrap">
-              <Select value={testTypeFilter} onValueChange={setTestTypeFilter}>
+              <Select value={testTypeFilter} onValueChange={(value) => { setCurrentPage(1); setTestTypeFilter(value) }}>
                 <SelectTrigger className="w-[150px]">
                   <Filter className="w-4 h-4 mr-2" />
                   <SelectValue placeholder="Test Type" />
@@ -256,7 +259,7 @@ function ResultsContent() {
                 </SelectContent>
               </Select>
 
-              <Select value={sortBy} onValueChange={setSortBy}>
+              <Select value={sortBy} onValueChange={(value) => { setCurrentPage(1); setSortBy(value) }}>
                 <SelectTrigger className="w-[150px]">
                   <SelectValue placeholder="Sort By" />
                 </SelectTrigger>
@@ -270,7 +273,7 @@ function ResultsContent() {
 
               <Button variant="outline" onClick={exportToCSV}>
                 <Download className="w-4 h-4 mr-2" />
-                Export
+                Export page
               </Button>
             </div>
           </div>
@@ -281,7 +284,7 @@ function ResultsContent() {
       <Card>
         <CardHeader>
           <CardTitle className="text-base sm:text-lg">
-            Test Results {hasActiveFilter ? "(Filtered)" : `- Page ${currentPage}`} ({displayedResults.length} entries)
+            Test Results {hasActiveFilter ? "(Filtered) " : ""}— Page {currentPage} ({displayedResults.length} entries)
           </CardTitle>
         </CardHeader>
         <CardContent>
@@ -348,7 +351,7 @@ function ResultsContent() {
                 </table>
               </div>
 
-              {!hasActiveFilter && totalPages > 1 && (
+              {totalPages > 1 && (
                 <ResultsPagination
                   currentPage={currentPage}
                   totalPages={totalPages}

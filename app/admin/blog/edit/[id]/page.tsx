@@ -339,7 +339,7 @@ export default function EditBlogPage({ params }: { params: Promise<{ id: string 
                     Slug <span className="text-destructive">*</span>
                   </Label>
                   <div className="flex items-center gap-2">
-                    <span className="text-muted-foreground text-sm">/blog/</span>
+                    <span className="text-muted-foreground text-sm">{category === "Exam Alert" ? "/exam-alerts/" : "/blog/"}</span>
                     <Input
                       id="slug"
                       value={slug}
@@ -533,7 +533,7 @@ export default function EditBlogPage({ params }: { params: Promise<{ id: string 
               <CardContent>
                 <div className="p-4 bg-muted/50 rounded-lg space-y-1">
                   <p className="text-primary text-sm truncate">
-                    cettest.com/blog/{slug || "your-post-slug"}
+                    cettest.site/{category === "Exam Alert" ? "exam-alerts" : "blog"}/{slug || "your-post-slug"}
                   </p>
                   <h4 className="text-foreground font-medium truncate">
                     {metaTitle || title || "Your Blog Post Title"}

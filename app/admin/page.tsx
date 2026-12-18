@@ -115,32 +115,32 @@ export default function AdminDashboard() {
         <StatsCard
           title="Total Students"
           value={(stats?.totalStudents || 0).toLocaleString()}
-          change="+12% from last month"
-          changeType="positive"
+          change="All student accounts"
+          changeType="neutral"
           icon={Users}
           color="primary"
         />
         <StatsCard
           title="Active Students"
           value={(stats?.activeStudents || 0).toLocaleString()}
-          change="+8% from last month"
-          changeType="positive"
+          change="Unique test takers · last 30 days"
+          changeType="neutral"
           icon={Activity}
           color="accent"
         />
         <StatsCard
           title="Total Tests"
           value={stats?.totalTests || 0}
-          change="+5 new this week"
-          changeType="positive"
+          change="All test records"
+          changeType="neutral"
           icon={FileText}
           color="warning"
         />
         <StatsCard
           title="Test Attempts"
           value={(stats?.totalAttempts || 0).toLocaleString()}
-          change="+18% from last month"
-          changeType="positive"
+          change="Attempt records · all time"
+          changeType="neutral"
           icon={DollarSign}
           color="primary"
         />
@@ -165,7 +165,7 @@ export default function AdminDashboard() {
           </ResponsiveContainer>
         </ChartCard>
 
-        <ChartCard title="Test Attempts by Category">
+        <ChartCard title="Result Records by Category">
           <ResponsiveContainer width="100%" height={250}>
             <PieChart>
               <Pie
