@@ -32,8 +32,10 @@ function safeJsonLd(value: unknown) {
   return JSON.stringify(value).replace(/</g, "\\u003c")
 }
 
-export default async function ExamAlertsPage() {
-  const [alerts, user] = await Promise.all([getExamAlerts(100), getCurrentUser()])
+export default async function ExamAlertsPage({ searchParams }: { searchParams: Promise<{ authority?: string | string[] }> }) {
+  const [alerts, user, params] = await Promise.all([getExamAlerts(1000), getCurrentUser(), searchParams])
+  const requestedAuthority = typeof params.authority === "string" ? params.authority.toUpperCase() : "All"
+  const initialAuthority = alerts.some(alert => alert.authority === requestedAuthority) ? requestedAuthority : "All"
   const publicPage = !user
   const listItems = alerts.map((alert, index) => ({
     "@type": "ListItem", position: index + 1, name: alert.title, url: SITE_URL + examAlertPath(alert.slug),
@@ -77,7 +79,7 @@ export default async function ExamAlertsPage() {
             </div>
           </header>
           {/* <div className="mb-8"><PushNotificationControl /></div> */}
-          <ExamAlertsBrowser alerts={alerts} />
+          <ExamAlertsBrowser key={initialAuthority} alerts={alerts} initialAuthority={initialAuthority} />
           {publicPage && (
             <>
               <section aria-labelledby="about-exam-alerts" className="mt-14 rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">

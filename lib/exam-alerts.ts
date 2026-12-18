@@ -27,15 +27,19 @@ type AlertRow = { id: string; title: string; slug: string; description: string |
 
 function mapAlert(item: AlertRow): ExamAlert | null {
   const sourceUrl = officialNoticeUrl(item.featured_image_url)
-  if (!sourceUrl || !item.slug) return null
-  const host = new URL(sourceUrl).hostname
+  if (!item.slug) return null
+  // Keep legacy UKSSSC notices discoverable even when an old third-party portal
+  // cannot be independently verified. Never render that unverified link.
+  const isLegacyUksssc = /^UKSSSC\s*[:–-]/i.test(item.title) && Array.isArray(item.tags) && item.tags.includes("UKSSSC")
+  if (!sourceUrl && !isLegacyUksssc) return null
+  const host = sourceUrl ? new URL(sourceUrl).hostname : ""
   const source = `${item.title} ${sourceUrl} ${Array.isArray(item.tags) ? item.tags.join(" ") : ""}`.toLowerCase()
   const authority = /hpsc\.gov\.in$/.test(host) ? "HPSC" : /hssc\.gov\.in$/.test(host) ? "HSSC" : /psc\.uk\.gov\.in$/.test(host) ? "UKPSC" : /sssc\.uk\.gov\.in$|s3waas\.gov\.in$|ukssscrecruitment\.in$/.test(host) ? "UKSSSC" : /indianrailways\.gov\.in$|rrbcdg\.gov\.in$/.test(host) ? "RRB" : /ssc\.gov\.in$/.test(host) ? "SSC" : source.includes("uksssc") ? "UKSSSC" : "SSC"
   const categoryKey = authority === "HSSC" || authority === "HPSC" ? "haryana" : authority === "UKSSSC" || authority === "UKPSC" ? "uttarakhand" : authority === "RRB" ? "railway" : "ssc"
   const region = categoryKey === "haryana" ? "Haryana" : categoryKey === "uttarakhand" ? "Uttarakhand" : categoryKey === "railway" ? "Railway" : "SSC"
-  const approved = reviewedSummary(item.description, item.tags)
+  const approved = sourceUrl ? reviewedSummary(item.description, item.tags) : null
   const editorDetails = approved ? parseNoticeDetails(item.description) : null
-  const curated = reviewedNotices[sourceUrl]
+  const curated = sourceUrl ? reviewedNotices[sourceUrl] : undefined
   const details = editorDetails ?? curated?.details ?? null
   return {
     id: item.id, title: item.title, slug: item.slug, description: null, category: item.category,

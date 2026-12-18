@@ -73,7 +73,7 @@ export default async function ExamAlertDetail({ params }: Props) {
               ) : (
                 <section className="rounded-2xl border border-amber-200 bg-white p-5 sm:p-6">
                   <h2 className="text-xl font-bold">Full details are pending verification</h2>
-                  <p className="mt-3 text-slate-700 leading-7">This notice has not yet been fully reviewed. We cannot confirm its publication date, advertisement number, deadlines, eligibility, application process or examination pattern. Open the official source to check the exact information before acting.</p>
+                  <p className="mt-3 text-slate-700 leading-7">This notice has not yet been fully reviewed. We cannot confirm its publication date, advertisement number, deadlines, eligibility, application process or examination pattern. Check the exact information on the recruiting authority’s website before acting.</p>
                   <p className="mt-3 text-sm text-slate-600">Listed on CET TEST: <time dateTime={alert.createdAt}>{new Date(alert.createdAt).toLocaleDateString("en-IN", { timeZone: "Asia/Kolkata" })}</time>. This is not the official notification date.</p>
                 </section>
               )}
@@ -82,8 +82,8 @@ export default async function ExamAlertDetail({ params }: Props) {
             <aside aria-label="Official sources and preparation" className="space-y-4 lg:sticky lg:top-24">
               <section className="rounded-2xl border border-slate-200 bg-white p-5">
                 <h2 className="flex items-center gap-2 font-bold text-lg"><FileText aria-hidden="true" className="size-5 text-primary"/> Official reference</h2>
-                <p className="mt-2 text-sm leading-6 text-slate-600">Open the original notice or portal only when you need it. The file may open or download depending on your browser.</p>
-                {alert.sourceUrl && <a href={alert.sourceUrl} target="_blank" rel="noopener noreferrer" className="mt-4 flex min-h-12 items-center justify-center gap-2 rounded-xl bg-primary px-4 py-3 text-center text-sm font-semibold text-primary-foreground">{alert.sourceUrl.includes("admitcard.ukssscrecruitment.in") ? "Open official admit card portal" : "View official notice / PDF"} <ArrowUpRight className="size-4 shrink-0" aria-hidden="true"/></a>}
+                <p className="mt-2 text-sm leading-6 text-slate-600">{alert.sourceUrl ? "Open the original notice or portal only when you need it. The file may open or download depending on your browser." : "The original external link has not been independently verified. Use the recruiting authority’s official website to find this notice."}</p>
+                {alert.sourceUrl && <a href={alert.sourceUrl} target="_blank" rel="noopener noreferrer" className="mt-4 flex min-h-12 items-center justify-center gap-2 rounded-xl bg-primary px-4 py-3 text-center text-sm font-semibold text-primary-foreground">{/^https:\/\/admitcard2?\.ukssscrecruitment\.in\//.test(alert.sourceUrl) ? "Open official admit card portal" : "View official notice / PDF"} <ArrowUpRight className="size-4 shrink-0" aria-hidden="true"/></a>}
                 {alert.referenceUrl && <a href={alert.referenceUrl} target="_blank" rel="noopener noreferrer" className="mt-3 block text-sm font-semibold text-primary underline">View supporting official notice PDF</a>}
                 {authorityLinks[alert.authority] && <a href={authorityLinks[alert.authority]} target="_blank" rel="noopener noreferrer" className="mt-3 block text-center text-sm font-medium text-primary hover:underline">Visit {alert.authority} website</a>}
               </section>
