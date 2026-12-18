@@ -4,6 +4,38 @@ import type { NoticeDetails } from "./exam-alert-details"
 // attaching old facts to a different recruitment or corrigendum.
 const uk = "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/"
 export const reviewedNotices: Record<string, { details: NoticeDetails; reviewedOn: string; referenceUrl?: string }> = {
+  [uk + "20261204656404950.pdf"]: {
+    reviewedOn: "2026-12-18",
+    referenceUrl: "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/11/20261117947374675.pdf",
+    details: {
+      summary: "UKSSSC has increased the upper age limit for Forest Guard and Special Tiger Guard from 25 to 28 years under Advertisement 84/2026. The amendment applies to these two Forest Department posts, not every post in the combined uniformed recruitment. It also specifies a separate online application and correction window.",
+      notificationDate: "4 December 2026 (corrigendum); original advertisement issued 17 November 2026.",
+      advertisementNumber: "84/UKSSSC/2026; corrigendum reference 2903/2026–27.",
+      importantDates: "Age calculation date | 1 July 2026\nApplication opens | 8 December 2026\nApplication closes | 30 December 2026\nCorrection window | 31 December 2026 to 2 January 2027",
+      vacancyDetails: "Forest Guard | 171\nSpecial Tiger Guard | 75\nTotal for these two posts | 246",
+      ageLimit: "Revised age range: 18–28 years, subject to the age calculation and category rules in the notice and original advertisement. Do not apply the amendment to other posts.",
+      eligibility: "Check the original advertisement for educational qualifications, category concessions and physical standards. The corrigendum changes the age range for these two posts; the remaining conditions continue to apply.",
+      applicationProcess: "Use the application link on the UKSSSC website for Advertisement 84/2026. Select the relevant post, verify your date of birth and category, submit before the applicable closing date, and check the correction window if changes are required.",
+      examinationDetails: "The corrigendum does not announce a new examination date or change the selection scheme. Follow the written and physical-stage instructions in the original advertisement and later commission notices.",
+      nextSteps: "Candidates previously excluded only because they were over the former 25-year upper limit should recheck eligibility against the revised rule. Do not assume a new deadline for unrelated posts. Keep the application receipt and monitor UKSSSC for further instructions.",
+      faq: "Is the upper age limit of 28 applicable to all uniformed posts? | No, the amendment names Forest Guard and Special Tiger Guard.\nIs the exam date confirmed here? | No. This notice changes age and application dates.",
+    },
+  },
+  [uk + "20261203979874631.pdf"]: {
+    reviewedOn: "2026-12-18",
+    referenceUrl: "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/10/202610182140488284.pdf",
+    details: {
+      summary: "UKSSSC has scheduled the written competitive examination for Accountant, Assistant Accountant, Office Assistant Grade III and other Group C posts advertised under Advertisement 79/2026 for 17 January 2027. The earlier November examination was postponed; candidates should plan against the newly announced date.",
+      notificationDate: "December 2026 exam-date notice; original advertisement dated 21 July 2026. Consult the signed PDF for the issue date.",
+      advertisementNumber: "79/UKSSSC/2026 (21 July 2026).",
+      importantDates: "Original advertisement | 21 July 2026\nEarlier proposed examination | 1 November 2026 (postponed)\nRevised written examination | 17 January 2027\nAdmit card release | Not announced in this notice",
+      eligibility: "This is an exam-date announcement for candidates under Advertisement 79/2026. It does not introduce new eligibility criteria. Confirm post-specific qualifications and any application requirements from the original advertisement.",
+      applicationProcess: "The notice does not invite new applications or reopen registration. Existing applicants should monitor the official UKSSSC website for admit card and candidate instructions.",
+      examinationDetails: "The written competitive examination is scheduled for 17 January 2027. Reporting time, centre allocation, admit card release and any exam-day instructions must be checked in later official notices.",
+      nextSteps: "Set your revision deadline for 17 January, keep your registration details ready, and verify the admit card and reporting time directly with UKSSSC. Review the original post-specific syllabus rather than guessing the paper pattern from the date notice.",
+      faq: "Has the new written exam date been announced? | Yes, 17 January 2027.\nDoes this notice reopen applications? | No new application window is announced.",
+    },
+  },
   [uk + "202612161817547785.pdf"]: {
     reviewedOn: "2026-12-18",
     details: {

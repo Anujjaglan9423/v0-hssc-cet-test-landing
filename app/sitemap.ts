@@ -3,6 +3,11 @@ import type { MetadataRoute } from "next";
 import { staticBlogs } from "@/lib/blog-data";
 import { resources } from "@/lib/resource-catalog";
 import { canonicalUrl } from "@/lib/seo-metadata";
+import { getExamAlerts } from "@/lib/exam-alerts";
+import { examAlertPath } from "@/lib/exam-alert-details";
+
+// Include newly reviewed alerts without waiting for another code deployment.
+export const dynamic = "force-dynamic";
 import { ukSitemapEntries } from "@/lib/data/uttarakhand-current-affairs-seo";
 
 const corePublicPaths = [
@@ -34,7 +39,7 @@ const corePublicPaths = [
   "/terms-of-service",
 ];
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const publicPaths = new Set([
     ...corePublicPaths,
     ...Object.keys(batchOneSearch),
@@ -43,5 +48,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...ukSitemapEntries().map((entry) => new URL(entry.url).pathname),
   ]);
 
+  // Mirror detail-page indexability: source-only notices remain available to
+  // students, but must not be submitted as indexable search landing pages.
+  const alerts = await getExamAlerts(1000);
+  for (const alert of alerts) {
+    if (alert.details && alert.sourceUrl) publicPaths.add(examAlertPath(alert.slug));
+  }
   return Array.from(publicPaths, (path) => ({ url: canonicalUrl(path) }));
 }
