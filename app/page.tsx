@@ -1,4 +1,5 @@
 import BatchOneSearchGuide from "@/components/batch-one-search-guide";
+import GuestPracticePromo from "@/components/guest-practice-promo";
 import Navbar from "@/components/navbar";
 import HeroSection from "@/components/hero-section";
 import StatsSection from "@/components/stats-section";
@@ -163,7 +164,7 @@ async function getPublicReviews(): Promise<PublicReviews> {
 
     const ratings = allReviews
       .map((review) => Number(review.rating))
-      .filter((rating) => Number.isFinite(rating) && rating >= 1 && rating <= 5);
+      .filter((rating) => Number.isInteger(rating) && rating >= 1 && rating <= 5);
     const ratingCounts = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
     ratings.forEach((rating) => {
       ratingCounts[rating as 1 | 2 | 3 | 4 | 5] += 1;
@@ -172,7 +173,7 @@ async function getPublicReviews(): Promise<PublicReviews> {
     const testimonials = allReviews.flatMap((review): Testimonial[] => {
       const comment =
         typeof review.comments === "string" ? review.comments.trim() : "";
-      if (comment.length <= 10) return [];
+      if (comment.length <= 10 || !Number.isInteger(Number(review.rating)) || Number(review.rating) < 1 || Number(review.rating) > 5) return [];
 
       const user = getRelation(review.user);
       const test = getRelation(review.test);
@@ -185,7 +186,7 @@ async function getPublicReviews(): Promise<PublicReviews> {
           name: fullName ? fullName.trim().split(/\s+/)[0] : "CET TEST student",
           role: testTitle ? `Student review · ${testTitle}` : "CET TEST student",
           content: comment,
-          rating: Math.min(5, Math.max(1, Number(review.rating) || 5)),
+          rating: Number(review.rating),
           datePublished: String(review.created_at).slice(0, 10),
         },
       ];
@@ -231,12 +232,13 @@ export default async function Home() {
       {/* Daily top performers are shown in the hero panel instead of a popup. */}
       <HeroSection stats={stats} topStudents={dailyTopStudents} />
 
+      <GuestPracticePromo />
+
       <ExamsSection />
 
       <PreviousYearPapersPromo />
 
 
-      <ExamAlertsSection />
 
       <StatsSection />
 
@@ -246,6 +248,8 @@ export default async function Home() {
       <PreparationGuide />
 
       <TestSeriesSection />
+
+      <ExamAlertsSection />
 
       {testimonials.length > 0 && (
         <TestimonialsSection

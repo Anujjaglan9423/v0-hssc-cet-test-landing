@@ -1,3 +1,6 @@
+import { EXTRACTION_PENDING, EXTRACTION_READY, EXTRACTION_MANUAL, removeExtractionReviewNotes } from "@/lib/exam-alert-extraction-status"
+import { parseNoticeDetails } from "@/lib/exam-alert-details"
+import { officialNoticeUrl, reviewedSummary } from "@/lib/exam-alert-editorial"
 import { NextRequest, NextResponse } from "next/server"
 import { createClient } from "@/lib/supabase/server"
 import { getCurrentUser } from "@/lib/auth"
@@ -16,7 +19,7 @@ export async function GET(
       .eq("id", id)
       .single()
     
-    if (error || !blog) {
+    if (error || !blog || (blog.status !== "publish" && (await getCurrentUser())?.role !== "admin")) {
       return NextResponse.json({ error: "Blog not found" }, { status: 404 })
     }
     
@@ -63,6 +66,11 @@ export async function PUT(
       )
     }
     
+    if (category === "Exam Alert" && status === "publish" &&
+        (!officialNoticeUrl(featured_image_url) || !reviewedSummary(description, tags) || !parseNoticeDetails(description))) {
+      return NextResponse.json({ error: "Exam alerts require a government source URL, all eight notification sections and the Editorially reviewed tag before publishing." }, { status: 400 })
+    }
+
     // Check if slug already exists (excluding current blog)
     const { data: existingBlog } = await supabase
       .from("blogs")
@@ -81,12 +89,12 @@ export async function PUT(
       .update({
         title,
         slug,
-        description,
+        description: category === "Exam Alert" && status === "publish" ? removeExtractionReviewNotes(description) : description,
         status,
         meta_title: meta_title || title,
         meta_description,
         focus_keyword,
-        tags: tags || [],
+        tags: category === "Exam Alert" && status === "publish" ? tags.filter((tag: string) => ![EXTRACTION_PENDING, EXTRACTION_READY, EXTRACTION_MANUAL].includes(tag)) : tags || [],
         category,
         featured_image_url,
         updated_at: new Date().toISOString(),

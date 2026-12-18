@@ -26,10 +26,12 @@ import {
   CheckCircle2,
   AlertCircle,
 } from "lucide-react"
+import { noticeTemplate } from "@/lib/exam-alert-details"
 import { BlogEditor } from "@/components/admin/blog-editor"
 import { Badge } from "@/components/ui/badge"
 
 const CATEGORIES = [
+  "Exam Alert",
   "CET",
   "Current Affairs",
   "Study Tips",
@@ -65,6 +67,7 @@ export default function CreateBlogPage() {
   const [featuredImage, setFeaturedImage] = useState<File | null>(null)
   const [featuredImagePreview, setFeaturedImagePreview] = useState<string | null>(null)
   const [description, setDescription] = useState("")
+  const [editorVersion, setEditorVersion] = useState(0)
   const [status, setStatus] = useState("draft")
 
   // Auto-generate slug from title
@@ -127,10 +130,10 @@ export default function CreateBlogPage() {
     setLoading(true)
 
     try {
-      let featuredImageUrl = null
+      let featuredImageUrl = category === "Exam Alert" ? featuredImagePreview : null
 
       // Upload image if present
-      if (featuredImage) {
+      if (featuredImage && category !== "Exam Alert") {
         const formData = new FormData()
         formData.append("file", featuredImage)
 
@@ -171,6 +174,8 @@ export default function CreateBlogPage() {
         const data = await response.json()
         if (data.error === "Slug already exists") {
           setErrors({ slug: "This slug is already in use" })
+        } else {
+          setErrors({ description: data.error || "Unable to save post" })
         }
       }
     } catch (error) {
@@ -331,7 +336,7 @@ export default function CreateBlogPage() {
                       onChange={(e) => setTags(e.target.value)}
                       placeholder="tag1, tag2, tag3"
                     />
-                    <p className="text-xs text-muted-foreground">Separate tags with commas</p>
+                    <p className="text-xs text-muted-foreground">Separate tags with commas. For exam alerts, add Editorially reviewed only after checking the original notice and writing an original summary.</p>
                   </div>
                 </div>
               </CardContent>
@@ -340,11 +345,13 @@ export default function CreateBlogPage() {
             {/* Featured Image */}
             <Card>
               <CardHeader>
-                <CardTitle>Featured Image</CardTitle>
-                <CardDescription>Upload a cover image for your blog post</CardDescription>
+                <CardTitle>{category === "Exam Alert" ? "Official source URL" : "Featured Image"}</CardTitle>
+                <CardDescription>{category === "Exam Alert" ? "Paste the exact government notification or supported official portal link." : "Upload a cover image for your blog post"}</CardDescription>
               </CardHeader>
               <CardContent>
-                {featuredImagePreview ? (
+                {category === "Exam Alert" ? (
+                  <Input aria-label="Official source URL" type="url" value={featuredImagePreview ?? ""} placeholder="https://..." onChange={e => { setFeaturedImage(null); setFeaturedImagePreview(e.target.value) }} />
+                ) : featuredImagePreview ? (
                   <div className="relative">
                     <img
                       src={featuredImagePreview}
@@ -386,7 +393,19 @@ export default function CreateBlogPage() {
                 <CardDescription>Write your blog post content using the rich text editor</CardDescription>
               </CardHeader>
               <CardContent>
+                {category === "Exam Alert" && (
+                  <div className="mb-4 rounded-lg border p-3 text-sm">
+                    <p>Check the exact official notice. Fill the eight required headings, using “Not applicable” with a reason when a field does not apply. The extra fee, age, vacancy, selection and official links headings are optional: leave their placeholders or remove them if not applicable. For tables, enter one “Label | Value” per line; for additional official links, use “Link name | https://official-url” per line. Avoid guessing dates or eligibility. Add the Editorially reviewed tag only after checking.</p>
+                    <Button type="button" variant="outline" className="mt-3" onClick={() => {
+                      if (!description.trim() || window.confirm("Replace the current text with the notification template?")) {
+                        setDescription(noticeTemplate)
+                        setEditorVersion(v => v + 1)
+                      }
+                    }}>Insert notification template</Button>
+                  </div>
+                )}
                 <BlogEditor
+                  key={editorVersion}
                   content={description}
                   onChange={setDescription}
                   placeholder="Start writing your blog post..."

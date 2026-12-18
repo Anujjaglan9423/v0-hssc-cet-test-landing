@@ -2495,6 +2495,7 @@ export async function getTestById(testId: string) {
       )
     `)
     .eq("id", testId)
+    .eq("is_active", true)
     .maybeSingle()
 
   if (error) {

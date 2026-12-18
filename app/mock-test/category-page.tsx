@@ -45,17 +45,17 @@ async function load(key: TabKey) {
       .order("display_order");
     if (e.error || !e.data?.length) return { ...empty, categories };
     const exams = e.data;
-    const t = await db
+    // Fetch the earliest active tests per exam so the initial catalog represents different exams.
+    const previews = await Promise.all(exams.map(async (exam) => await db
       .from("tests")
       .select("id,exam_id,title,duration,total_questions,created_at")
-      .in(
-        "exam_id",
-        exams.map((x) => x.id),
-      )
+      .eq("exam_id", exam.id)
+      .eq("is_active", true)
       .order("created_at")
       .order("id")
-      .limit(12);
-    return { categories, exams, tests: t.error ? [] : (t.data ?? []) };
+      .limit(2)));
+    const tests = previews.flatMap(result => result.error ? [] : (result.data ?? []));
+    return { categories, exams, tests };
   } catch {
     return empty;
   }

@@ -27,6 +27,7 @@ import {
 import { supabase } from "@/lib/supabase"
 import FooterLinkNavbar from "@/components/footer-link-navbar"
 import FooterLinkFooter from "@/components/footer-link-footer"
+import GuestPractice from "@/components/guest-practice"
 import MockTestLearningGuide from "@/components/mock-test-learning-guide"
 
 type Category = {
@@ -266,6 +267,7 @@ export default function MockTestClient({ guide, initialCategories = [], initialK
             .from("tests")
             .select("id,exam_id,title,duration,total_questions,created_at")
             .in("exam_id", examIds)
+            .eq("is_active", true)
             .order("created_at", { ascending: true })
             .order("id", { ascending: true })
             .range(offset, offset + 499)
@@ -310,7 +312,7 @@ export default function MockTestClient({ guide, initialCategories = [], initialK
       return !query || `${item.title} ${examName}`.toLowerCase().includes(query)
     })
   }, [tests, search, selectedExamId, examLookup])
-  const shownTests = displayedTests.slice(0, visibleCount)
+  const shownTests = [...displayedTests].sort((a, b) => Number(freeTestIds.has(b.id)) - Number(freeTestIds.has(a.id))).slice(0, visibleCount)
   const retry = useCallback(() => setReload((value) => value + 1), [])
 
   return (
@@ -326,10 +328,10 @@ export default function MockTestClient({ guide, initialCategories = [], initialK
               {categoryPage ? categorySeo[activeKey].title : "Free mock tests for HSSC, UKSSSC, SSC, RRB & Banking"}
             </h1>
             <p className="mt-4 max-w-3xl text-sm leading-7 text-muted-foreground sm:text-base">
-              {categoryPage ? categorySeo[activeKey].description : "Choose your exam board, find an available test and start practicing. The first test in each exam section is free without signup; remaining tests require a free account."}
+              {categoryPage ? categorySeo[activeKey].description : "Choose your exam board, find an available test and start practicing. Try 10 guest questions without signup, or browse the full test catalog. The first available test per exam is free without signup; other tests require a free account."}
             </p>
             <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-xs font-medium text-muted-foreground sm:text-sm">
-              <span className="inline-flex items-center gap-1.5"><Check aria-hidden="true" className="h-4 w-4 text-emerald-600" /> First test free</span>
+              <span className="inline-flex items-center gap-1.5"><Check aria-hidden="true" className="h-4 w-4 text-emerald-600" /> Guest practice without login</span>
               <span className="inline-flex items-center gap-1.5"><Check aria-hidden="true" className="h-4 w-4 text-emerald-600" /> No paid subscription</span>
               <span className="inline-flex items-center gap-1.5"><Check aria-hidden="true" className="h-4 w-4 text-emerald-600" /> Mobile-friendly practice</span>
             </div>
@@ -451,6 +453,7 @@ export default function MockTestClient({ guide, initialCategories = [], initialK
   </div>
 </div>
 
+            <div className="mt-5 rounded-xl border border-primary/20 bg-primary/5 p-4"><a href="#guest-practice" className="font-semibold text-primary underline">Try 10 guest questions with explanations</a> <span className="text-sm text-muted-foreground">— no login required.</span></div>
             <section id="mock-test-results" role="tabpanel" aria-labelledby={`exam-tab-${activeKey}`} className="mt-7 rounded-2xl border border-border bg-card/60 p-4 sm:p-6">
               <div className="flex flex-col justify-between gap-3 md:flex-row md:items-start">
                 <div>
@@ -499,10 +502,10 @@ export default function MockTestClient({ guide, initialCategories = [], initialK
                 ) : categoryError ? (
                   <Notice title="Unable to load categories" message={categoryError} retry={retry} />
                 ) : categoryIds.length === 0 ? (
-                  <Notice title={`${currentTab.title} category is not available`} message="This exam category is not present in the active Supabase categories. Verify its category name and active status in the dashboard." retry={retry} />
+                  <Notice title={`${currentTab.title} category is not available`} message="No published catalog is available for this category right now. Try the guest practice below or check back later." retry={retry} />
                 ) : error ? (
                   <Notice title="Unable to load tests" message={error} retry={retry} />
-                ) : loading ? (
+                ) : loading && shownTests.length === 0 ? (
                   <LoadingCards />
                 ) : shownTests.length > 0 ? (
                   <>
@@ -600,6 +603,7 @@ export default function MockTestClient({ guide, initialCategories = [], initialK
 
         {categoryPage && <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6"><h2 className="text-xl font-bold">Preparation guide</h2><p className="mt-3 leading-7 text-muted-foreground">{categorySeo[activeKey].focus} Common preparation areas include {categorySeo[activeKey].topics}. Review incorrect answers after each practice session and repeat weak topics.</p><p className="mt-3 text-sm text-muted-foreground">Available tests are shown above; subject and post coverage depends on the current test library.</p></section>}
         {/* Retain the original educational guide: useful for learners and AdSense content depth. */}
+        <div className="mx-auto max-w-6xl px-4 sm:px-6"><GuestPractice category={activeKey} /></div>
         <MockTestLearningGuide />
 
         <section className="border-t border-border bg-muted/20 px-4 py-14 sm:px-6">

@@ -53,6 +53,7 @@ interface MainExam {
     duration: string
     link: string
     external?: boolean
+    isUpcoming?: boolean
 }
 
 interface ExamGroup {
@@ -148,8 +149,8 @@ export default function HaryanaExamSyllabusPage() {
                     shortName: "TGT Punjabi",
                     description: "Syllabus for TGT Punjabi under ROH category. Language proficiency and teaching methodology.",
                     features: ["Language Proficiency", "Teaching Methods", "Punjabi Literature"],
-                    totalQuestions: 120,
-                    duration: "120 Minutes",
+                    totalQuestions: "Check notice",
+                    duration: "Check notice",
                     link: "https://hssc.gov.in/examsyllabus",
                     external: true,
                 },
@@ -159,19 +160,20 @@ export default function HaryanaExamSyllabusPage() {
                     shortName: "TGT Posts",
                     description: "Syllabus for various TGT posts. Subject specialization and teaching aptitude.",
                     features: ["Subject Specialization", "Teaching Aptitude", "Pedagogy"],
-                    totalQuestions: 120,
-                    duration: "120 Minutes",
+                    totalQuestions: "Check notice",
+                    duration: "Check notice",
                     link: "https://hssc.gov.in/examsyllabus",
                     external: true,
                 },
                 {
                     id: "tgt-sanskrit-main",
+                    isUpcoming: true,
                     name: "TGT Sanskrit (as per future notification)",
                     shortName: "TGT Sanskrit",
                     description: "Syllabus for TGT Sanskrit posts (when notified). Sanskrit language proficiency.",
                     features: ["Sanskrit Grammar", "Literature", "Teaching Methods"],
-                    totalQuestions: 120,
-                    duration: "120 Minutes",
+                    totalQuestions: "Check notice",
+                    duration: "Check notice",
                     link: "https://hssc.gov.in/examsyllabus",
                     external: true,
                 }
@@ -182,8 +184,8 @@ export default function HaryanaExamSyllabusPage() {
                     name: "TGT Punjabi (ROH) Advt. No. 4/2023",
                     description: "Syllabus for TGT Punjabi under ROH category. Language proficiency and teaching methodology.",
                     features: ["Language Proficiency", "Teaching Methods", "Punjabi Literature"],
-                    totalQuestions: 120,
-                    duration: "120 Minutes",
+                    totalQuestions: "Check notice",
+                    duration: "Check notice",
                     link: "https://hssc.gov.in/examsyllabus",
                 },
                 {
@@ -191,8 +193,8 @@ export default function HaryanaExamSyllabusPage() {
                     name: "Various Posts Under Advt. No. 2/2023",
                     description: "Syllabus for various TGT posts. Subject specialization and teaching aptitude.",
                     features: ["Subject Specialization", "Teaching Aptitude", "Pedagogy"],
-                    totalQuestions: 120,
-                    duration: "120 Minutes",
+                    totalQuestions: "Check notice",
+                    duration: "Check notice",
                     link: "https://hssc.gov.in/examsyllabus",
                 },
                 {
@@ -200,8 +202,8 @@ export default function HaryanaExamSyllabusPage() {
                     name: "TGT Sanskrit (as per future notification)",
                     description: "Syllabus for TGT Sanskrit posts (when notified). Sanskrit language proficiency.",
                     features: ["Sanskrit Grammar", "Literature", "Teaching Methods"],
-                    totalQuestions: 120,
-                    duration: "120 Minutes",
+                    totalQuestions: "Check notice",
+                    duration: "Check notice",
                     link: "https://hssc.gov.in/examsyllabus",
                     isUpcoming: true,
                 },
@@ -210,8 +212,8 @@ export default function HaryanaExamSyllabusPage() {
                     name: "TGT Hindi (as per future notification)",
                     description: "Syllabus for TGT Hindi posts (when notified). Hindi language and literature.",
                     features: ["Hindi Grammar", "Hindi Literature", "Teaching Aptitude"],
-                    totalQuestions: 120,
-                    duration: "120 Minutes",
+                    totalQuestions: "Check notice",
+                    duration: "Check notice",
                     link: "https://hssc.gov.in/examsyllabus",
                     isUpcoming: true,
                 },
@@ -220,8 +222,8 @@ export default function HaryanaExamSyllabusPage() {
                     name: "TGT English (as per future notification)",
                     description: "Syllabus for TGT English posts (when notified). English language and literature.",
                     features: ["English Grammar", "English Literature", "Teaching Methods"],
-                    totalQuestions: 120,
-                    duration: "120 Minutes",
+                    totalQuestions: "Check notice",
+                    duration: "Check notice",
                     link: "https://hssc.gov.in/examsyllabus",
                     isUpcoming: true,
                 },
@@ -230,8 +232,8 @@ export default function HaryanaExamSyllabusPage() {
                     name: "TGT Social Studies (as per future notification)",
                     description: "Syllabus for TGT Social Studies posts. History, Geography, Civics.",
                     features: ["History", "Geography", "Civics", "Teaching Methods"],
-                    totalQuestions: 120,
-                    duration: "120 Minutes",
+                    totalQuestions: "Check notice",
+                    duration: "Check notice",
                     link: "https://hssc.gov.in/examsyllabus",
                     isUpcoming: true,
                 },
@@ -240,8 +242,8 @@ export default function HaryanaExamSyllabusPage() {
                     name: "TGT Science (as per future notification)",
                     description: "Syllabus for TGT Science posts. Physics, Chemistry, Biology.",
                     features: ["Physics", "Chemistry", "Biology", "Teaching Methods"],
-                    totalQuestions: 120,
-                    duration: "120 Minutes",
+                    totalQuestions: "Check notice",
+                    duration: "Check notice",
                     link: "https://hssc.gov.in/examsyllabus",
                     isUpcoming: true,
                 },
@@ -250,8 +252,8 @@ export default function HaryanaExamSyllabusPage() {
                     name: "TGT Mathematics (as per future notification)",
                     description: "Syllabus for TGT Mathematics posts. Algebra, Geometry, Calculus.",
                     features: ["Algebra", "Geometry", "Trigonometry", "Teaching Methods"],
-                    totalQuestions: 120,
-                    duration: "120 Minutes",
+                    totalQuestions: "Check notice",
+                    duration: "Check notice",
                     link: "https://hssc.gov.in/examsyllabus",
                     isUpcoming: true,
                 }
@@ -578,7 +580,7 @@ export default function HaryanaExamSyllabusPage() {
 
                     <div className="inline-flex items-center gap-2 mb-6 px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium backdrop-blur-sm">
                         <Sparkles className="w-4 h-4" />
-                        Haryana Staff Selection Commission (HSSC) - Official Syllabi
+                        Independent HSSC syllabus reference guide
                     </div>
 
                     <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-6">
@@ -587,7 +589,7 @@ export default function HaryanaExamSyllabusPage() {
                     </h1>
 
                     <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-3xl mx-auto mb-8">
-                        Complete syllabus guide for all Haryana government examinations including
+                        Explore syllabus references and preparation guidance for
                         <strong className="text-foreground"> CET Group C & D, TGT, Skill Tests, and other HSSC recruitment exams</strong>
                     </p>
 
@@ -598,21 +600,21 @@ export default function HaryanaExamSyllabusPage() {
                         </div>
                         <div className="flex items-center gap-2 text-sm bg-card/50 backdrop-blur-sm px-4 py-2 rounded-full border">
                             <Target className="w-4 h-4 text-primary" />
-                            <span>35+ Individual Exams</span>
+                            <span>Exam and post references</span>
                         </div>
                         <div className="flex items-center gap-2 text-sm bg-card/50 backdrop-blur-sm px-4 py-2 rounded-full border">
                             <Clock className="w-4 h-4 text-primary" />
-                            <span>Updated 2025-26</span>
+                            <span>Check latest official notice</span>
                         </div>
                     </div>
 
                     <div className="flex flex-wrap justify-center gap-4">
-                        <Link href="/signup">
+                        <Link href="/mock-test/haryana#guest-practice">
                             <Button size="lg" className="cursor-pointer gap-2">
                                 Start Free Mock Test <ChevronRight className="w-4 h-4" />
                             </Button>
                         </Link>
-                        <Link href="/mock-test">
+                        <Link href="/mock-test/haryana">
                             <Button variant="outline" size="lg" className="cursor-pointer">
                                 View All Exams
                             </Button>
@@ -686,8 +688,8 @@ export default function HaryanaExamSyllabusPage() {
                                             <div key={exam.id} className="rounded-xl border bg-card/50 p-4 hover:shadow-md transition-all">
                                                 <div className="flex items-start justify-between mb-2">
                                                     <h4 className="font-bold text-lg">{exam.name}</h4>
-                                                    {(exam as any).isUpcoming && (
-                                                        <span className="text-xs bg-yellow-100 text-yellow-700 px-2 py-0.5 rounded-full">Upcoming</span>
+                                                    {exam.isUpcoming && (
+                                                        <span className="text-xs bg-yellow-100 text-yellow-700 px-2 py-0.5 rounded-full">Awaiting confirmation</span>
                                                     )}
                                                 </div>
                                                 <p className="text-sm text-muted-foreground mb-3 line-clamp-2">{exam.description}</p>
@@ -697,13 +699,13 @@ export default function HaryanaExamSyllabusPage() {
                                                     ))}
                                                 </div>
                                                 <div className="flex items-center justify-between text-xs text-muted-foreground mb-3">
-                                                    <span>📋 {exam.totalQuestions} Qs</span>
-                                                    <span>⏱️ {exam.duration}</span>
+                                                    <span>{exam.external ? "Question count: confirm in notice" : `📋 ${exam.totalQuestions} Qs`}</span>
+                                                    <span>{exam.external ? "Duration: confirm in notice" : `⏱️ ${exam.duration}`}</span>
                                                 </div>
                                                 {exam.external ? (
                                                     <Link href={exam.link} target="_blank" rel="noopener noreferrer">
                                                         <Button size="sm" className="w-full gap-1 cursor-pointer">
-                                                            View on HSSC <ChevronRight className="w-3 h-3" />
+                                                            Open HSSC syllabus index <ChevronRight className="w-3 h-3" />
                                                         </Button>
                                                     </Link>
                                                 ) : (
@@ -749,7 +751,7 @@ export default function HaryanaExamSyllabusPage() {
                                                         <div className="flex items-start justify-between">
                                                             <h5 className="font-medium text-sm mb-1">{subExam.name}</h5>
                                                             {subExam.isUpcoming && (
-                                                                <span className="text-xs bg-yellow-100 text-yellow-700 px-2 py-0.5 rounded-full">Upcoming</span>
+                                                                <span className="text-xs bg-yellow-100 text-yellow-700 px-2 py-0.5 rounded-full">Awaiting confirmation</span>
                                                             )}
                                                         </div>
                                                         <p className="text-xs text-muted-foreground mb-2">{subExam.description}</p>
@@ -759,13 +761,13 @@ export default function HaryanaExamSyllabusPage() {
                                                             ))}
                                                         </div>
                                                         <div className="flex items-center justify-between text-xs text-muted-foreground">
-                                                            <span>{subExam.totalQuestions}</span>
-                                                            <span>{subExam.duration}</span>
+                                                            <span>Question count: confirm in notice</span>
+                                                            <span>Duration: confirm in notice</span>
                                                         </div>
-                                                        {!subExam.isUpcoming && (
+                                                        {(subExam.link) && (
                                                             <Link href={subExam.link} target="_blank" rel="noopener noreferrer">
                                                                 <Button variant="link" size="sm" className="p-0 h-auto mt-2 text-primary cursor-pointer">
-                                                                    View Details →
+                                                                    Check HSSC source →
                                                                 </Button>
                                                             </Link>
                                                         )}
@@ -784,14 +786,12 @@ export default function HaryanaExamSyllabusPage() {
             {/* SEO Footer */}
             <section className="py-12 px-4 bg-muted/30 border-t">
                 <div className="max-w-5xl mx-auto text-center">
-                    <h2 className="text-xl font-semibold mb-3">Complete Haryana Exam Syllabus Resource</h2>
+                    <h2 className="text-xl font-semibold mb-3">How to verify your syllabus and plan practice</h2>
                     <p className="text-sm text-muted-foreground leading-relaxed max-w-3xl mx-auto">
-                        This page provides comprehensive syllabus information for all Haryana government examinations conducted by
-                        Haryana Staff Selection Commission (HSSC), including CET Group C & D, TGT posts, Scientific Assistant,
-                        and over 25+ Skill Test posts. All syllabi are based on official HSSC notifications.
+                        This is an independent reference guide, not an official notification. Some references relate to previous advertisements; the exam pattern for a new recruitment may differ. Match the post, advertisement number and year on the HSSC syllabus index. Verify question count, marks, duration and negative marking in that exact notification. For an upcoming exam, treat listed subject areas as preparation suggestions, not confirmed requirements.
                     </p>
                     <p className="text-xs text-muted-foreground mt-4">
-                        © 2025 CET TEST | All exam names and syllabi are property of their respective owners.
+                        Practice one topic at a time and review errors before timing a full mock. Compare your weak topics with the applicable syllabus.
                     </p>
                 </div>
             </section>

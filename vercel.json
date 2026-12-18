@@ -5,6 +5,10 @@
       "schedule": "30 20 * * *"
     },
     {
+      "path": "/api/exam-alerts/extract",
+      "schedule": "0 21 * * *"
+    },
+    {
       "path": "/api/notifications/daily",
       "schedule": "0 8 * * *"
     }

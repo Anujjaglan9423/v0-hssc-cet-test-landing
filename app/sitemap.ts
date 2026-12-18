@@ -12,6 +12,7 @@ const corePublicPaths = [
   "/contact",
   "/current-affairs",
   "/demo",
+  "/haryana-exam-syllabus",
   "/editorial-policy",
   "/exam-alerts",
   "/exams",

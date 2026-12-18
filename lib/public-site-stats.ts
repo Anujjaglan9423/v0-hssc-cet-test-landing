@@ -10,8 +10,8 @@ export async function getPublicSiteStats(): Promise<PublicSiteStats> {
     const db = createAdminClient()
     const [tests, questions, students] = await Promise.all([
       db.from("tests").select("id", { count: "exact", head: true }).eq("is_active", true),
-      db.from("questions").select("id", { count: "exact", head: true }),
-      db.from("users").select("id", { count: "exact", head: true }),
+      db.from("questions").select("id,tests!inner(id)", { count: "exact", head: true }).eq("tests.is_active", true),
+      db.from("users").select("id", { count: "exact", head: true }).eq("role", "student"),
     ])
     return {
       tests: tests.error ? null : tests.count,

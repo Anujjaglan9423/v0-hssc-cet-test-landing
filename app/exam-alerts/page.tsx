@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import { withPageMetadata } from "@/lib/seo-metadata"
 import Link from "next/link"
 import { BellRing, ExternalLink, ShieldCheck } from "lucide-react"
+import { examAlertPath } from "@/lib/exam-alert-details"
 import { getExamAlerts } from "@/lib/exam-alerts"
 import ExamAlertsBrowser from "@/components/exam-alerts-browser"
 import ExamAlertsFaq from "@/components/exam-alerts-faq"
@@ -31,21 +32,14 @@ function safeJsonLd(value: unknown) {
   return JSON.stringify(value).replace(/</g, "\\u003c")
 }
 
-function sourceUrl(value: string | null | undefined): string | null {
-  if (!value) return null
-  try {
-    const url = new URL(value)
-    return url.protocol === "https:" || url.protocol === "http:" ? url.href : null
-  } catch { return null }
-}
-
-export default async function ExamAlertsPage() {
-  const [alerts, user] = await Promise.all([getExamAlerts(100), getCurrentUser()])
+export default async function ExamAlertsPage({ searchParams }: { searchParams: Promise<{ authority?: string | string[] }> }) {
+  const [alerts, user, params] = await Promise.all([getExamAlerts(1000), getCurrentUser(), searchParams])
+  const requestedAuthority = typeof params.authority === "string" ? params.authority.toUpperCase() : "All"
+  const initialAuthority = alerts.some(alert => alert.authority === requestedAuthority) ? requestedAuthority : "All"
   const publicPage = !user
-  const listItems = alerts.flatMap((alert, index) => {
-    const url = sourceUrl(alert.sourceUrl)
-    return url ? [{ "@type": "ListItem", position: index + 1, name: alert.title, url }] : []
-  }).map((item, index) => ({ ...item, position: index + 1 }))
+  const listItems = alerts.map((alert, index) => ({
+    "@type": "ListItem", position: index + 1, name: alert.title, url: SITE_URL + examAlertPath(alert.slug),
+  }))
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -79,13 +73,13 @@ export default async function ExamAlertsPage() {
               <div className="min-w-0">
                 <p className="text-sm font-semibold uppercase tracking-wider text-primary">Recruitment and examination updates</p>
                 <h1 className="mt-2 max-w-3xl text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">Latest Government Exam Notifications</h1>
-                <p className="mt-4 max-w-3xl text-sm leading-7 text-slate-600 sm:text-base">Browse HSSC, HPSC, SSC, Railway RRB, UKSSSC and UKPSC notices, including recruitment updates, results, admit cards and exam schedules. Open the linked source when available to confirm official details.</p>
+                <p className="mt-4 max-w-3xl text-sm leading-7 text-slate-600 sm:text-base">Browse HSSC, HPSC, SSC, Railway RRB, UKSSSC and UKPSC notices, including recruitment updates, results, admit cards and exam schedules. Source-only entries are labelled as awaiting editorial review. New automated discoveries are held for editorial review before publication. Select any notification to read its detail page. The official document is available separately on that page.</p>
                 <div className="mt-5 flex items-start gap-2 rounded-lg bg-slate-50 px-3 py-3 text-xs leading-6 text-slate-600"><ShieldCheck aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-primary" /><span>CET TEST is an independent exam preparation website, not a government agency. Notices can change. Always confirm deadlines, eligibility and instructions on the relevant recruiting authority's official website.</span></div>
               </div>
             </div>
           </header>
           {/* <div className="mb-8"><PushNotificationControl /></div> */}
-          <ExamAlertsBrowser alerts={alerts} />
+          <ExamAlertsBrowser key={initialAuthority} alerts={alerts} initialAuthority={initialAuthority} />
           {publicPage && (
             <>
               <section aria-labelledby="about-exam-alerts" className="mt-14 rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">

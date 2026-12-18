@@ -1,105 +1,10 @@
-// "use client"
-
-// import { useMemo, useState } from "react"
-// import type { ExamAlert } from "@/lib/exam-alerts"
-// import { ChevronDown } from "lucide-react"
-
-// const fallbackOrder = ["Results", "Admit Cards", "Latest Jobs", "Answer Key", "Documents", "Admission"]
-
-// function categoryName(alert: ExamAlert) {
-//   const value = alert.category?.trim()
-//   if (value && !/exam alert/i.test(value)) return value
-
-//   const title = alert.title.toLowerCase()
-//   if (/result|merit list|score card|marks|final result/.test(title)) return "Results"
-//   if (/admit card|hall ticket|exam date|city intimation|call letter/.test(title)) return "Admit Cards"
-//   if (/answer key|response sheet/.test(title)) return "Answer Key"
-//   if (/scholarship|certificate|aadhaar|aadhar|pan card|voter id|document/.test(title)) return "Documents"
-//   if (/admission|counselling|counseling|allotment/.test(title)) return "Admission"
-//   if (/online form|recruitment|vacancy|post|apply online|constable|teacher|engineer/.test(title)) return "Latest Jobs"
-//   return "Latest Jobs"
-// }
-
-// function titleFor(alert: ExamAlert) {
-//   return alert.title.replace(/^(HSSC|HPSC|UKSSSC|UKPSC|Railway|SSC)\s*[:|-]\s*/i, "")
-// }
-
-// function alertHref(alert: ExamAlert) {
-//   if (!alert.sourceUrl) return `/blog/${encodeURIComponent(alert.slug)}`
-
-//   try {
-//     const url = new URL(alert.sourceUrl)
-//     return url.protocol === "http:" || url.protocol === "https:"
-//       ? alert.sourceUrl
-//       : `/blog/${encodeURIComponent(alert.slug)}`
-//   } catch {
-//     return `/blog/${encodeURIComponent(alert.slug)}`
-//   }
-// }
-
-// function CategoryColumn({ name, alerts }: { name: string; alerts: ExamAlert[] }) {
-//   const [expanded, setExpanded] = useState(false)
-//   const visibleAlerts = expanded ? alerts : alerts.slice(0, 12)
-
-//   return (
-//     <section className="flex min-w-0 flex-col border border-primary bg-white" aria-labelledby={`category-${name}`}>
-//       <h2 id={`category-${name}`} className="bg-primary px-3 py-2 text-center text-lg font-normal text-primary-foreground sm:text-xl">
-//         {name}
-//       </h2>
-//       <div className="flex flex-1 flex-col px-5 py-4">
-//         <ul className="flex flex-col gap-4 text-[15px] leading-[1.2] text-[#0000b8] sm:text-base">
-//           {visibleAlerts.map((alert) => (
-//             <li key={alert.id} className="list-disc pl-0 marker:text-black">
-//               <a
-//                 href={alertHref(alert)}
-//                 target={alert.sourceUrl && alertHref(alert) === alert.sourceUrl ? "_blank" : undefined}
-//                 rel={alert.sourceUrl && alertHref(alert) === alert.sourceUrl ? "noopener noreferrer" : undefined}
-//                 className="underline decoration-1 underline-offset-1 hover:text-primary focus-visible:rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
-//               >
-//                 {titleFor(alert)}
-//               </a>
-//             </li>
-//           ))}
-//         </ul>
-//         {alerts.length > 12 && (
-//           <button type="button" onClick={() => setExpanded((value) => !value)} className="mt-auto self-end rounded-full bg-[#0788e8] px-5 py-2 text-sm font-semibold text-white shadow-sm hover:bg-[#006fc2] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600">
-//             {expanded ? "Show Less" : "View More"}
-//             <ChevronDown className={`ml-1 inline-block size-4 transition-transform ${expanded ? "rotate-180" : ""}`} aria-hidden="true" />
-//           </button>
-//         )}
-//       </div>
-//     </section>
-//   )
-// }
-
-// export default function ExamAlertsBrowser({ alerts }: { alerts: ExamAlert[] }) {
-//   const categories = useMemo(() => {
-//     const groups = new Map<string, ExamAlert[]>()
-//     for (const alert of alerts) {
-//       const name = categoryName(alert)
-//       groups.set(name, [...(groups.get(name) ?? []), alert])
-//     }
-//     return [...groups.entries()].sort(([a], [b]) => {
-//       const aIndex = fallbackOrder.findIndex((item) => item.toLowerCase() === a.toLowerCase())
-//       const bIndex = fallbackOrder.findIndex((item) => item.toLowerCase() === b.toLowerCase())
-//       if (aIndex === -1 && bIndex === -1) return a.localeCompare(b)
-//       if (aIndex === -1) return 1
-//       if (bIndex === -1) return -1
-//       return aIndex - bIndex
-//     })
-//   }, [alerts])
-
-//   if (!categories.length) return <p className="border border-primary bg-white p-6 text-center text-slate-700">No exam notifications are available right now.</p>
-
-//   return <div className="grid items-stretch gap-3 sm:grid-cols-2 lg:grid-cols-3">{categories.map(([name, categoryAlerts]) => <CategoryColumn key={name} name={name} alerts={categoryAlerts} />)}</div>
-// }
-
-
 "use client"
 
 import { useMemo, useState } from "react"
 import type { ExamAlert } from "@/lib/exam-alerts"
-import { ArrowUpRight, ChevronDown, Search } from "lucide-react"
+import Link from "next/link"
+import { examAlertPath } from "@/lib/exam-alert-details"
+import { ArrowRight, ChevronDown, Search } from "lucide-react"
 
 const CATEGORY_ORDER = ["Latest Jobs", "Results", "Admit Cards", "Exam Dates", "Answer Keys", "Syllabus", "Admissions", "Documents", "Other Updates"] as const
 const LIMIT = 8
@@ -115,14 +20,14 @@ function categoryName(alert: ExamAlert): string {
   if (predefined[raw]) return predefined[raw]
   if (raw && !/^(exam alerts?|general|other)$/i.test(raw)) return alert.category!.trim()
   const title = alert.title.toLowerCase()
-  if (/answer\s*keys?|response\s*sheet/.test(title)) return "Answer Keys"
-  if (/result|merit\s*list|score\s*card|scorecard|cut.?off|selection\s*list/.test(title)) return "Results"
-  if (/admit\s*card|hall\s*ticket|city\s*intimation|call\s*letter/.test(title)) return "Admit Cards"
+  if (/उत्तरकुंजी|उत्तर कुंजी|answer\s*keys?|response\s*sheet/.test(title)) return "Answer Keys"
+  if (/परिणाम|श्रेष्ठता सूची|result|merit\s*list|score\s*card|scorecard|cut.?off|selection\s*list/.test(title)) return "Results"
+  if (/प्रवेश पत्र|admit\s*card|hall\s*ticket|city\s*intimation|call\s*letter/.test(title)) return "Admit Cards"
   if (/exam\s*date|exam\s*schedule|exam\s*calendar|exam\s*postpon|reschedul/.test(title)) return "Exam Dates"
-  if (/syllabus|exam\s*pattern/.test(title)) return "Syllabus"
+  if (/पाठ्यक्रम|syllabus|exam\s*pattern/.test(title)) return "Syllabus"
   if (/admission|counsell?ing|seat\s*allotment/.test(title)) return "Admissions"
-  if (/certificate|document\s*verification|aadhaar|aadhar|pan\s*card|voter\s*id/.test(title)) return "Documents"
-  if (/recruitment|vacanc|notification|apply\s*online|online\s*form|registration|application\s*form/.test(title)) return "Latest Jobs"
+  if (/scrutiny|सन्निरीक्षा|अभिलेख|certificate|document\s*verification|aadhaar|aadhar|pan\s*card|voter\s*id/.test(title)) return "Documents"
+  if (/विज्ञापन|विज्ञप्ति|रिक्त पद|recruitment|vacanc|notification|apply\s*online|online\s*form|registration|application\s*form/.test(title)) return "Latest Jobs"
   return "Other Updates"
 }
 
@@ -130,13 +35,7 @@ function cleanTitle(alert: ExamAlert) {
   return alert.title.replace(/^(HSSC|HPSC|UKSSSC|UKPSC|Railway|SSC)\s*[:|–-]\s*/i, "").trim() || alert.title
 }
 
-function officialLink(url: string | null | undefined): string | null {
-  if (!url) return null
-  try {
-    const parsed = new URL(url)
-    return parsed.protocol === "https:" || parsed.protocol === "http:" ? parsed.href : null
-  } catch { return null }
-}
+
 
 function CategoryColumn({ name, alerts }: { name: string; alerts: ExamAlert[] }) {
   const [expanded, setExpanded] = useState(false)
@@ -150,15 +49,14 @@ function CategoryColumn({ name, alerts }: { name: string; alerts: ExamAlert[] })
       </div>
       <ul id={`${id}-list`} className="flex-1 divide-y divide-slate-100 px-5">
         {shown.map((alert) => {
-          const href = officialLink(alert.sourceUrl)
           return (
             <li key={alert.id} className="py-3.5">
-              {href ? (
-                <a href={href} target="_blank" rel="noopener noreferrer" className="group inline-flex items-start gap-2 text-sm font-medium leading-6 text-slate-800 underline-offset-4 hover:text-primary hover:underline focus-visible:rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
-                  <span>{cleanTitle(alert)}</span><ArrowUpRight aria-hidden="true" className="mt-1 size-3.5 shrink-0 text-slate-400 group-hover:text-primary" />
-                </a>
-              ) : <span className="text-sm font-medium leading-6 text-slate-700">{cleanTitle(alert)}</span>}
-              <p className="mt-1 text-xs text-slate-500">{alert.authority || "Recruitment update"} · {href ? "Source link available" : "Source link unavailable"}</p>
+              <Link href={examAlertPath(alert.slug)} className="group flex items-start gap-2 text-sm font-medium leading-6 text-slate-800 underline-offset-4 hover:text-primary hover:underline focus-visible:rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                <span className="flex-1">{cleanTitle(alert)}</span><ArrowRight aria-hidden="true" className="mt-1 size-4 shrink-0 text-slate-400 group-hover:text-primary" />
+              </Link>
+              <p className="mt-1 text-xs text-slate-500">{alert.authority} · {alert.details ? "Reviewed details" : "Details pending review"}</p>
+              {alert.editorialSummary && <p className="mt-2 line-clamp-3 text-sm leading-6 text-slate-700">{alert.editorialSummary}</p>}
+              <Link href={examAlertPath(alert.slug)} className="mt-2 inline-block text-xs font-semibold text-primary hover:underline">View notification details</Link>
             </li>
           )
         })}
@@ -172,12 +70,19 @@ function CategoryColumn({ name, alerts }: { name: string; alerts: ExamAlert[] })
   )
 }
 
-export default function ExamAlertsBrowser({ alerts }: { alerts: ExamAlert[] }) {
+export default function ExamAlertsBrowser({ alerts, initialAuthority = "All" }: { alerts: ExamAlert[]; initialAuthority?: string }) {
   const [search, setSearch] = useState("")
   const [filter, setFilter] = useState("All")
+  const [authority, setAuthority] = useState(initialAuthority)
+  const authorityCounts = useMemo(() => {
+    const counts = new Map<string, number>()
+    for (const alert of alerts) counts.set(alert.authority, (counts.get(alert.authority) ?? 0) + 1)
+    return counts
+  }, [alerts])
   const categories = useMemo(() => {
     const groups = new Map<string, ExamAlert[]>()
     for (const alert of alerts) {
+      if (authority !== "All" && alert.authority !== authority) continue
       const name = categoryName(alert)
       const group = groups.get(name)
       if (group) group.push(alert)
@@ -188,7 +93,7 @@ export default function ExamAlertsBrowser({ alerts }: { alerts: ExamAlert[] }) {
       const bi = CATEGORY_ORDER.indexOf(b as (typeof CATEGORY_ORDER)[number])
       return (ai < 0 ? 999 : ai) - (bi < 0 ? 999 : bi) || a.localeCompare(b)
     })
-  }, [alerts])
+  }, [alerts, authority])
   const visible = useMemo(() => categories.map(([name, items]) => [name, items.filter((a) => `${a.title} ${a.authority || ""}`.toLowerCase().includes(search.trim().toLowerCase()))] as const).filter(([name, items]) => items.length && (filter === "All" || name === filter)), [categories, search, filter])
 
   if (!alerts.length) return <div role="status" className="rounded-xl border border-slate-200 bg-white p-8 text-center text-slate-600">No exam notices are available right now. Check again later or visit the relevant recruiting authority's website.</div>
@@ -196,13 +101,18 @@ export default function ExamAlertsBrowser({ alerts }: { alerts: ExamAlert[] }) {
   return (
     <section aria-labelledby="alerts-list-heading">
       <div className="mb-5 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-        <div><p className="text-sm font-semibold uppercase tracking-wider text-primary">Browse updates</p><h2 id="alerts-list-heading" className="mt-1 text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl">Latest exam notices</h2><p className="mt-1 text-sm text-slate-600">{alerts.length} notices currently listed. Select a category or search by keyword.</p></div>
+        <div><p className="text-sm font-semibold uppercase tracking-wider text-primary">Browse updates</p><h2 id="alerts-list-heading" className="mt-1 text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl">Latest exam notices</h2><p className="mt-1 text-sm text-slate-600">{authority === "All" ? alerts.length : authorityCounts.get(authority) ?? 0} {authority === "All" ? "" : authority + " "}notices. Filter by recruiting authority, category or keyword.</p></div>
         <label className="relative block w-full sm:max-w-xs"><span className="sr-only">Search exam notices</span><Search aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-slate-400" /><input type="search" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search notices or authorities" className="w-full rounded-xl border border-slate-300 bg-white py-2.5 pl-10 pr-3 text-sm text-slate-900 outline-none focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/20" /></label>
+      </div>
+      <div role="group" aria-label="Filter notices by recruiting authority" className="mb-4 flex flex-wrap gap-2">
+        {["All", ...["UKSSSC", "UKPSC", "HSSC", "HPSC", "SSC", "RRB"].filter(name => authorityCounts.has(name))].map(name => (
+          <button key={name} type="button" aria-pressed={authority === name} onClick={() => { setAuthority(name); setFilter("All") }} className={`rounded-lg border px-3 py-2 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${authority === name ? "border-primary bg-primary text-primary-foreground" : "border-slate-200 bg-white text-slate-700 hover:border-primary/40"}`}>{name === "All" ? "All authorities" : name} <span className="ml-1 tabular-nums opacity-80">({name === "All" ? alerts.length : authorityCounts.get(name)})</span></button>
+        ))}
       </div>
       <div role="group" aria-label="Filter notices by category" className="mb-6 flex flex-wrap gap-2">
         {["All", ...categories.map(([name]) => name)].map((name) => <button key={name} type="button" aria-pressed={filter === name} onClick={() => setFilter(name)} className={`rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${filter === name ? "border-primary bg-primary text-primary-foreground" : "border-slate-200 bg-white text-slate-700 hover:border-primary/40"}`}>{name}</button>)}
       </div>
-      {visible.length ? <div className="grid items-stretch gap-4 md:grid-cols-2 xl:grid-cols-3">{visible.map(([name, items]) => <CategoryColumn key={name} name={name} alerts={items} />)}</div> : <p role="status" className="rounded-xl border border-slate-200 bg-white p-8 text-center text-slate-600">No notices match your search. Try another keyword or category.</p>}
+      {visible.length ? <div className="grid items-stretch gap-4 md:grid-cols-2 xl:grid-cols-3">{visible.map(([name, items]) => <CategoryColumn key={authority + name} name={name} alerts={items} />)}</div> : <p role="status" className="rounded-xl border border-slate-200 bg-white p-8 text-center text-slate-600">No notices match your search. Try another keyword or category.</p>}
     </section>
   )
 }
