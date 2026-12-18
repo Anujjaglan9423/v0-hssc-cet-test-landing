@@ -7,6 +7,8 @@ export function officialNoticeUrl(value: string | null | undefined): string | nu
     const url = new URL(value ?? "")
     if (url.protocol !== "https:" || url.username || url.password || url.port) return null
     const host = url.hostname.toLowerCase()
+    if (host === "cdnbbsr.s3waas.gov.in" && /^\/s34ffd0e19d2069412274bd3025b0e176c\/uploads\//.test(url.pathname)) return url.href
+    if (host === "admitcard.ukssscrecruitment.in" && /^\/Home\/AdmitCard\/index\/\d+$/i.test(url.pathname)) return url.href
     return officialHosts.some(domain => host === domain || host.endsWith("." + domain)) ? url.href : null
   } catch { return null }
 }

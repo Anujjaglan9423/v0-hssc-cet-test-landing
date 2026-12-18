@@ -1,3 +1,4 @@
+import { parseNoticeDetails } from "@/lib/exam-alert-details"
 import { officialNoticeUrl, reviewedSummary } from "@/lib/exam-alert-editorial"
 import { NextRequest, NextResponse } from "next/server"
 import { createClient } from "@/lib/supabase/server"
@@ -65,8 +66,8 @@ export async function PUT(
     }
     
     if (category === "Exam Alert" && status === "publish" &&
-        (!officialNoticeUrl(featured_image_url) || !reviewedSummary(description, tags))) {
-      return NextResponse.json({ error: "Exam alerts require a government source URL, a reviewed summary and the Editorially reviewed tag before publishing." }, { status: 400 })
+        (!officialNoticeUrl(featured_image_url) || !reviewedSummary(description, tags) || !parseNoticeDetails(description))) {
+      return NextResponse.json({ error: "Exam alerts require a government source URL, all eight notification sections and the Editorially reviewed tag before publishing." }, { status: 400 })
     }
 
     // Check if slug already exists (excluding current blog)

@@ -1,3 +1,4 @@
+import { noticeTemplate } from "./exam-alert-details"
 import { officialNoticeUrl } from "./exam-alert-editorial"
 import { createHash } from "node:crypto"
 import { createAdminClient } from "@/lib/supabase/server"
@@ -97,7 +98,7 @@ export async function scrapeGovernmentNotices() {
       for (const [url, noticeText] of [...notices].slice(0, 100)) {
         const [noticeTitle] = noticeText.split("\n").map((line) => line.trim()).filter(Boolean)
         if (!officialNoticeUrl(url)) continue
-        const description = "<p>Draft imported from a source link. Editorial review required: open the exact notice, record its publication date and advertisement number if stated, verify candidate actions and deadlines, and write a distinct explanatory summary before publishing.</p>"
+        const description = noticeTemplate
         const { data: exists, error: lookupError } = await supabase.from("blogs").select("id").eq("featured_image_url", url).maybeSingle()
         if (lookupError) throw new Error(`Database lookup failed: ${lookupError.message}`)
         // Do not overwrite human-edited notices, dates, summaries or publication state.
