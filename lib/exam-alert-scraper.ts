@@ -1,3 +1,4 @@
+import { initialExtractionTag } from "./exam-alert-extraction-status"
 import { noticeTemplate } from "./exam-alert-details"
 import { officialNoticeUrl } from "./exam-alert-editorial"
 import { createHash } from "node:crypto"
@@ -112,7 +113,7 @@ export async function scrapeGovernmentNotices() {
           status: "draft",
           meta_title: `${source.name}: ${noticeTitle}`,
           meta_description: "",
-          tags: [source.name, "Exam Alert", source.name.startsWith("Haryana") ? "Haryana" : source.name.startsWith("Uttarakhand") ? "Uttarakhand" : source.name],
+          tags: [source.name, "Exam Alert", initialExtractionTag(url), source.name.startsWith("Haryana") ? "Haryana" : source.name.startsWith("Uttarakhand") ? "Uttarakhand" : source.name],
         })
         if (insertError) throw new Error(`Database insert failed: ${insertError.message}`)
         inserted += 1

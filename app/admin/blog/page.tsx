@@ -37,6 +37,8 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog"
 
+import { EXTRACTION_PENDING, EXTRACTION_READY, EXTRACTION_MANUAL } from "@/lib/exam-alert-extraction-status"
+
 interface Blog {
   id: string
   title: string
@@ -215,6 +217,7 @@ export default function AdminBlogPage() {
                           {blog.category}
                         </span>
                       )}
+                      {blog.category === "Exam Alert" && blog.status === "draft" && blog.tags?.filter(tag => [EXTRACTION_PENDING, EXTRACTION_READY, EXTRACTION_MANUAL].includes(tag)).map(tag => <Badge key={tag} variant="outline">{tag}</Badge>)}
                       {blog.focus_keyword && (
                         <span className="text-primary">
                           Keyword: {blog.focus_keyword}
@@ -228,7 +231,7 @@ export default function AdminBlogPage() {
                     <Button
                       variant="outline"
                       size="sm"
-                      onClick={() => window.open(`/blog/${blog.slug}`, "_blank")}
+                      onClick={() => window.open(blog.category === "Exam Alert" ? `/exam-alerts/${blog.slug}` : `/blog/${blog.slug}`, "_blank")}
                       className="cursor-pointer"
                     >
                       <Eye className="w-4 h-4" />

@@ -1,3 +1,4 @@
+import { EXTRACTION_PENDING, EXTRACTION_READY, EXTRACTION_MANUAL, removeExtractionReviewNotes } from "@/lib/exam-alert-extraction-status"
 import { parseNoticeDetails } from "@/lib/exam-alert-details"
 import { officialNoticeUrl, reviewedSummary } from "@/lib/exam-alert-editorial"
 import { NextRequest, NextResponse } from "next/server"
@@ -21,7 +22,7 @@ export async function GET(request: NextRequest) {
     
     let query = supabase
       .from("blogs")
-      .select(selectFields)
+      .select(publicOnly ? selectFields : selectFields + ",tags")
       .order("created_at", { ascending: false })
     
     // If public, only show published posts
@@ -120,12 +121,12 @@ export async function POST(request: NextRequest) {
       .insert({
         title,
         slug,
-        description,
+        description: category === "Exam Alert" && status === "publish" ? removeExtractionReviewNotes(description) : description,
         status: status || "draft",
         meta_title: meta_title || title,
         meta_description,
         focus_keyword,
-        tags: tags || [],
+        tags: category === "Exam Alert" && status === "publish" ? tags.filter((tag: string) => ![EXTRACTION_PENDING, EXTRACTION_READY, EXTRACTION_MANUAL].includes(tag)) : tags || [],
         category,
         featured_image_url,
         created_by: user.id,

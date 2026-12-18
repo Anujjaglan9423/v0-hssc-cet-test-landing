@@ -1,3 +1,4 @@
+import { EXTRACTION_PENDING, EXTRACTION_READY, EXTRACTION_MANUAL, removeExtractionReviewNotes } from "@/lib/exam-alert-extraction-status"
 import { parseNoticeDetails } from "@/lib/exam-alert-details"
 import { officialNoticeUrl, reviewedSummary } from "@/lib/exam-alert-editorial"
 import { NextRequest, NextResponse } from "next/server"
@@ -88,12 +89,12 @@ export async function PUT(
       .update({
         title,
         slug,
-        description,
+        description: category === "Exam Alert" && status === "publish" ? removeExtractionReviewNotes(description) : description,
         status,
         meta_title: meta_title || title,
         meta_description,
         focus_keyword,
-        tags: tags || [],
+        tags: category === "Exam Alert" && status === "publish" ? tags.filter((tag: string) => ![EXTRACTION_PENDING, EXTRACTION_READY, EXTRACTION_MANUAL].includes(tag)) : tags || [],
         category,
         featured_image_url,
         updated_at: new Date().toISOString(),
