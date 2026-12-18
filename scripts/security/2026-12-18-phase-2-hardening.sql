@@ -2,7 +2,7 @@
 BEGIN;
 SET LOCAL lock_timeout = '3s';
 -- Fail closed if production no longer matches the captured rollback baseline.
-DO $
+DO $$
 DECLARE t text; r record;
 BEGIN
   IF NOT (SELECT rolbypassrls FROM pg_roles WHERE rolname='service_role') THEN
@@ -19,7 +19,7 @@ BEGIN
       RAISE EXCEPTION 'Unexpected ACL/RLS baseline for %; no changes applied',t;
     END IF;
   END LOOP;
-END $;
+END $$;
 
 ALTER TABLE public.blogs ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.exam_categories ENABLE ROW LEVEL SECURITY;
@@ -42,7 +42,7 @@ CREATE POLICY cet_catalog_active_tests ON public.tests FOR SELECT TO anon, authe
 -- Private records and all question/answer access go through guarded server functions.
 REVOKE ALL PRIVILEGES ON public.blogs, public.questions, public.study_materials, public.subjects, public.test_attempts, public.test_results, public.topics, public.user_answers FROM anon, authenticated;
 -- Validate the effective permissions before the transaction commits.
-DO $
+DO $$
 DECLARE t text; role_name text; catalog boolean; rel regclass;
 BEGIN
   FOREACH t IN ARRAY ARRAY['blogs','exam_categories','exams','questions','study_materials','subjects','test_attempts','test_results','tests','topics','user_answers'] LOOP
@@ -63,6 +63,6 @@ BEGIN
       END IF;
     END LOOP;
   END LOOP;
-END $;
+END $$;
 
 COMMIT;
