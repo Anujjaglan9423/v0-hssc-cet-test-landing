@@ -17,7 +17,7 @@ const PAGE_SIZE = 10
 interface TestResultItem {
   id: string
   test_id: string
-  attempt_id: string
+  attempt_id: string | null
   score: number
   percentage?: number
   correct_answers: number
@@ -204,12 +204,12 @@ export default function StudentResultsPage() {
                           <span className="block lg:hidden xl:block">Quick View</span>
                         </Button>
 
-                        <Button size="sm" asChild className="cursor-pointer">
+                        {result.attempt_id && <Button size="sm" asChild className="cursor-pointer">
                           <Link href={`/student/results/${result.attempt_id}`}>
                             <FileUser className="w-4 h-4 mr-1 lg:block hidden xl:hidden" />
                             <span className="block lg:hidden xl:block">View Full</span>
                           </Link>
-                        </Button>
+                        </Button>}
                       </div>
                     </div>
                   </div>

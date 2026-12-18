@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect, useCallback } from "react"
+import { useState, useEffect, useCallback, useRef } from "react"
 import { useRouter } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
@@ -61,6 +61,8 @@ export default function PracticeStartPage() {
   const [showExitDialog, setShowExitDialog] = useState(false)
   const [showAnswer, setShowAnswer] = useState(false)
   const [isSubmitting, setIsSubmitting] = useState(false)
+  const submittingRef = useRef(false)
+  const autoSubmittedRef = useRef(false)
   const [startedAt] = useState(() => Date.now())
 
   useEffect(() => {
@@ -102,22 +104,18 @@ export default function PracticeStartPage() {
     loadQuestions()
   }, [router])
 
-  // Timer
+  // Timer starts after questions have loaded.
   useEffect(() => {
-    if (settings?.timeLimit !== "timed" || timeRemaining <= 0 || showResults) return
-
-    const timer = setInterval(() => {
-      setTimeRemaining((prev) => {
-        if (prev <= 1) {
-          setShowResults(true)
-          return 0
-        }
-        return prev - 1
-      })
-    }, 1000)
-
-    return () => clearInterval(timer)
-  }, [settings, timeRemaining, showResults])
+    if (settings?.timeLimit !== "timed" || isLoading || questions.length === 0 || showResults || isSubmitting) return
+    if (timeRemaining <= 0) {
+      if (autoSubmittedRef.current) return
+      autoSubmittedRef.current = true
+      void finishPractice()
+      return
+    }
+    const timer = setTimeout(() => setTimeRemaining(prev => Math.max(0, prev - 1)), 1000)
+    return () => clearTimeout(timer)
+  }, [settings, timeRemaining, showResults, isLoading, questions.length, isSubmitting])
 
   const formatTime = useCallback((seconds: number) => {
     const mins = Math.floor(seconds / 60)
@@ -150,19 +148,27 @@ export default function PracticeStartPage() {
   }
 
   const finishPractice = async () => {
-    if (isSubmitting || questions.length === 0) return
+    if (submittingRef.current || questions.length === 0 || showResults) return
+    submittingRef.current = true
     setIsSubmitting(true)
-    const saved = await submitPracticeResult({
-      testId: questions[0].test_id,
-      questionIds: questions.map(q => q.id),
-      answers,
-      timeTaken: Math.max(0, Math.round((Date.now() - startedAt) / 1000)),
-    })
-    if (!saved.success) {
-      alert(saved.error || "Unable to save practice result")
+    try {
+      const saved = await submitPracticeResult({
+        testId: questions[0].test_id,
+        questionIds: questions.map(q => q.id),
+        answers,
+        timeTaken: Math.max(0, Math.round((Date.now() - startedAt) / 1000)),
+      })
+      if (!saved.success) {
+        alert(saved.error || "Unable to save practice result")
+        return
+      }
+      setShowResults(true)
+    } catch {
+      alert("Unable to save practice result. Please try again.")
+    } finally {
+      submittingRef.current = false
+      setIsSubmitting(false)
     }
-    setShowResults(true)
-    setIsSubmitting(false)
   }
 
   const calculateResults = () => {
@@ -321,7 +327,8 @@ export default function PracticeStartPage() {
     { key: "d", value: currentQuestion.option_d },
   ]
 
-  const progress = ((currentIndex + 1) / questions.length) * 100
+  const answeredCount = questions.filter(q => Boolean(answers[q.id])).length
+  const progress = (answeredCount / questions.length) * 100
 
   return (
     <div className="max-w-5xl mx-auto space-y-6">
@@ -347,7 +354,7 @@ export default function PracticeStartPage() {
           <span>
             Question {currentIndex + 1} of {questions.length}
           </span>
-          <span>{Math.round(progress)}% Complete</span>
+          <span>{answeredCount}/{questions.length} answered ({Math.round(progress)}%)</span>
         </div>
         <Progress value={progress} className="h-2" />
       </div>

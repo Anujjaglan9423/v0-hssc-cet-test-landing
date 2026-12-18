@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useState, useEffect, useRef } from "react"
 import { useParams, useRouter, useSearchParams } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
@@ -89,6 +89,8 @@ export default function FullscreenTestPage() {
   const [flagged, setFlagged] = useState<Set<string>>(new Set())
   const [timeLeft, setTimeLeft] = useState(0)
   const [isSubmitting, setIsSubmitting] = useState(false)
+  const submittingRef = useRef(false)
+  const autoSubmittedRef = useRef(false)
   const [showSubmitDialog, setShowSubmitDialog] = useState(false)
   const [testStarted, setTestStarted] = useState(false)
   const [isPaused, setIsPaused] = useState(false)
@@ -166,21 +168,16 @@ export default function FullscreenTestPage() {
   }, [testId, isMockTest])
 
   useEffect(() => {
-    if (!testStarted || timeLeft <= 0 || isPaused) return
-
-    const timer = setInterval(() => {
-      setTimeLeft((prev) => {
-        if (prev <= 1) {
-          clearInterval(timer)
-          handleSubmit()
-          return 0
-        }
-        return prev - 1
-      })
-    }, 1000)
-
-    return () => clearInterval(timer)
-  }, [testStarted, timeLeft, isPaused])
+    if (!testStarted || isPaused || isSubmitting || lastAttemptId) return
+    if (timeLeft <= 0) {
+      if (autoSubmittedRef.current) return
+      autoSubmittedRef.current = true
+      void handleSubmit(0)
+      return
+    }
+    const timer = setTimeout(() => setTimeLeft(prev => Math.max(0, prev - 1)), 1000)
+    return () => clearTimeout(timer)
+  }, [testStarted, timeLeft, isPaused, isSubmitting, lastAttemptId])
 
   const formatTime = (seconds: number) => {
     const mins = Math.floor(seconds / 60)
@@ -260,6 +257,7 @@ export default function FullscreenTestPage() {
       setFlagged(new Set())
       setCurrentQuestion(0)
       setTimeLeft(test.duration * 60)
+      autoSubmittedRef.current = false
       setIsPaused(false)
       setShowPauseOverlay(false)
       setShowRestartDialog(false)
@@ -285,8 +283,9 @@ export default function FullscreenTestPage() {
     setShowExitDialog(true)
   }
 
-  const handleSubmit = async () => {
-    if (!test) return
+  const handleSubmit = async (remaining = timeLeft) => {
+    if (!test || submittingRef.current || lastAttemptId) return
+    submittingRef.current = true
     setIsSubmitting(true)
 
     try {
@@ -294,7 +293,7 @@ export default function FullscreenTestPage() {
         await clearPausedTestState(testId)
       }
 
-      const result = await submitTest(testId, answers, isMockTest)
+      const result = await submitTest(testId, answers, isMockTest, test.duration * 60 - remaining)
       if (result.success) {
         setLastAttemptId(result.attemptId)
         setShowSubmitDialog(false)
@@ -303,10 +302,13 @@ export default function FullscreenTestPage() {
           await document.exitFullscreen()
         }
         setShowFeedbackModal(true)
+      } else {
+        alert(result.error || "Unable to submit test. Please try again.")
       }
     } catch (error) {
-      // console.error("Error submitting test:", error)
+      alert("Unable to submit test. Please try again.")
     } finally {
+      submittingRef.current = false
       setIsSubmitting(false)
       setShowSubmitDialog(false)
     }
@@ -890,7 +892,7 @@ export default function FullscreenTestPage() {
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Cancel</AlertDialogCancel>
-            <AlertDialogAction onClick={handleSubmit} disabled={isSubmitting}>
+            <AlertDialogAction onClick={() => handleSubmit()} disabled={isSubmitting}>
               {isSubmitting ? (
                 <>
                   <Loader2 className="w-4 h-4 mr-2 animate-spin" />
