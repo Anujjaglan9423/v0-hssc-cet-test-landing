@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect, useCallback } from "react"
+import { useState, useEffect } from "react"
 import { ChartCard } from "@/components/dashboard/chart-card"
 import { getPaginatedStudentResults, getStudentLeaderboard } from "@/lib/actions/student"
 import { Button } from "@/components/ui/button"
@@ -17,7 +17,7 @@ const PAGE_SIZE = 10
 interface TestResultItem {
   id: string
   test_id: string
-  attempt_id: string
+  attempt_id: string | null
   score: number
   percentage?: number
   correct_answers: number
@@ -25,7 +25,8 @@ interface TestResultItem {
   unanswered: number
   total_questions: number
   time_taken: number
-  rank?: number
+  rank?: number | null
+  percentile?: number | null
   created_at: string
   test: {
     title: string
@@ -36,7 +37,7 @@ interface TestResultItem {
 
 export default function StudentResultsPage() {
   const [results, setResults] = useState<TestResultItem[]>([])
-  const [allResults, setAllResults] = useState<TestResultItem[]>([])
+  const [loadError, setLoadError] = useState(false)
   const [isLoading, setIsLoading] = useState(true)
   const [selectedResult, setSelectedResult] = useState<TestResultItem | null>(null)
   const [leaderboardResult, setLeaderboardResult] = useState<TestResultItem | null>(null)
@@ -47,19 +48,25 @@ export default function StudentResultsPage() {
   const [totalPages, setTotalPages] = useState(0)
   const [totalCount, setTotalCount] = useState(0)
 
-  const loadResults = useCallback(async () => {
-    setIsLoading(true)
-    const data = await getPaginatedStudentResults(currentPage, PAGE_SIZE)
-    setResults(data.results || [])
-    setTotalPages(data.totalPages)
-    setTotalCount(data.totalCount)
-    setAllResults(data.results || [])
-    setIsLoading(false)
-  }, [currentPage])
-
   useEffect(() => {
-    loadResults()
-  }, [loadResults])
+    let cancelled = false
+    setIsLoading(true)
+    setLoadError(false)
+    const timer = setTimeout(async () => {
+      try {
+        const data = await getPaginatedStudentResults(currentPage, PAGE_SIZE, search)
+        if (cancelled) return
+        setResults(data.results || [])
+        setTotalPages(data.totalPages)
+        setTotalCount(data.totalCount)
+      } catch {
+        if (!cancelled) { setResults([]); setTotalCount(0); setTotalPages(0); setLoadError(true) }
+      } finally {
+        if (!cancelled) setIsLoading(false)
+      }
+    }, search ? 300 : 0)
+    return () => { cancelled = true; clearTimeout(timer) }
+  }, [currentPage, search])
 
   const handlePageChange = (page: number) => {
     setCurrentPage(page)
@@ -70,31 +77,17 @@ export default function StudentResultsPage() {
     setLeaderboardResult(result)
     setLeaderboard(null)
     setIsLeaderboardLoading(true)
-    const data = await getStudentLeaderboard(result.test_id)
-    setLeaderboard(data)
-    setIsLeaderboardLoading(false)
+    try {
+      const data = await getStudentLeaderboard(result.test_id)
+      setLeaderboard(data)
+    } catch { setLeaderboard(null) } finally { setIsLeaderboardLoading(false) }
   }
 
-  const filteredResults = results.filter((r) =>
-    (r.test?.title || "Unknown Test").toLowerCase().includes(search.toLowerCase())
-  )
-
-  if (isLoading) {
-    return (
-      <div className="flex items-center justify-center min-h-[400px]">
-        <Loader2 className="w-8 h-8 animate-spin text-primary" />
-      </div>
-    )
-  }
-
-  // Calculate stats for total attempts (capped at 1000 for display)
-  const displayCount = Math.min(totalCount, 1000)
-  const displayMessage = totalCount > 1000 ? ` (1000 of ${totalCount})` : ""
-
-  // Calculate stats from current page results
-  const pageAvgScore =
-    filteredResults.length > 0 ? Math.round(filteredResults.reduce((acc, r) => acc + (r.score || 0), 0) / filteredResults.length) : 0
-  const pageBestScore = filteredResults.length > 0 ? Math.max(...filteredResults.map((r) => r.score || 0)) : 0
+  const filteredResults = results
+  const displayCount = totalCount
+  const percent = (r: TestResultItem) => r.percentage ?? (r.total_questions > 0 ? r.score / r.total_questions * 100 : 0)
+  const pageAvgScore = filteredResults.length ? Math.round(filteredResults.reduce((sum, r) => sum + percent(r), 0) / filteredResults.length) : 0
+  const pageBestScore = filteredResults.length ? Math.round(Math.max(...filteredResults.map(percent))) : 0
   const pageTime = filteredResults.reduce((acc, r) => acc + (r.time_taken || 0), 0)
 
   return (
@@ -114,9 +107,9 @@ export default function StudentResultsPage() {
 
         {/* STATS */}
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4 md:gap-6">
-          <StatsCard title="Tests taken" value={`${displayCount}${displayMessage !== "" && displayCount === 1000 ? "*" : ""}`} change={displayMessage ? `${totalCount} total` : "Keep practicing"} icon={Target} color="primary" />
-          <StatsCard title="Average score" value={pageAvgScore} change="Current page" icon={TrendingUp} color="accent" />
-          <StatsCard title="Best score" value={pageBestScore} change="Current page" icon={Trophy} color="warning" />
+          <StatsCard title={search.trim() ? "Matching results" : "Tests taken"} value={displayCount} change="All history" icon={Target} color="primary" />
+          <StatsCard title="Average score" value={`${pageAvgScore}%`} change="Current page" icon={TrendingUp} color="accent" />
+          <StatsCard title="Best score" value={`${pageBestScore}%`} change="Current page" icon={Trophy} color="warning" />
           <StatsCard title="Total time" value={`${Math.floor(pageTime / 60)}m`} change="Current page" icon={Clock} color="destructive" />
         </div>
       </div>
@@ -127,16 +120,16 @@ export default function StudentResultsPage() {
             type="text"
             placeholder="Search test..."
             value={search}
-            onChange={(e) => setSearch(e.target.value)}
+            onChange={(e) => { setSearch(e.target.value); setCurrentPage(1) }}
             className="w-full md:w-80 px-4 py-2 rounded-lg border border-border bg-white text-sm focus:outline-none focus:ring-2 focus:ring-primary/40"
           />
         </div>
-        {filteredResults.length > 0 ? (
+        {isLoading ? <div className="flex justify-center py-12"><Loader2 className="size-8 animate-spin text-primary" /></div> : loadError ? <p role="alert" className="py-8 text-center text-muted-foreground">Unable to load results. Please refresh and try again.</p> : filteredResults.length > 0 ? (
           <>
             <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
               {/* CARDS */}
               {filteredResults.map((result) => {
-                const percentage = (result.score / result.total_questions) * 100
+                const percentage = percent(result)
 
                 return (
                   <div
@@ -176,14 +169,14 @@ export default function StudentResultsPage() {
                           {/* Rank */}
                           <span className="flex items-center gap-1 text-amber-500">
                             <Trophy className="w-4 h-4" />
-                            #{result.rank || "-"}
+                            {result.rank ? `#${result.rank}` : "—"}
                           </span>
                         </div>
                       </div>
 
                       {/* RIGHT ACTIONS */}
                       <div className="flex flex-wrap items-center justify-end gap-2">
-                        <Button
+                        {result.rank != null && <Button
                           variant="outline"
                           size="sm"
                           onClick={() => handleLeaderboard(result)}
@@ -192,7 +185,7 @@ export default function StudentResultsPage() {
                         >
                           <Medal className="w-4 h-4 mr-1" />
                           <span className="hidden xl:block">Leaderboard</span>
-                        </Button>
+                        </Button>}
 
                         <Button
                           variant="outline"
@@ -204,12 +197,12 @@ export default function StudentResultsPage() {
                           <span className="block lg:hidden xl:block">Quick View</span>
                         </Button>
 
-                        <Button size="sm" asChild className="cursor-pointer">
+                        {result.attempt_id && <Button size="sm" asChild className="cursor-pointer">
                           <Link href={`/student/results/${result.attempt_id}`}>
                             <FileUser className="w-4 h-4 mr-1 lg:block hidden xl:hidden" />
                             <span className="block lg:hidden xl:block">View Full</span>
                           </Link>
-                        </Button>
+                        </Button>}
                       </div>
                     </div>
                   </div>
@@ -229,7 +222,7 @@ export default function StudentResultsPage() {
           <div className="text-center py-12">
             <Target className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
             <p className="text-muted-foreground">
-              No test results yet. Take a test to see your results!
+              {search.trim() ? "No matching tests found." : "No test results yet. Take a test to see your results!"}
             </p>
             <Button className="mt-4 cursor-pointer" asChild>
               <Link href="/student/tests">Browse Tests</Link>
@@ -243,9 +236,9 @@ export default function StudentResultsPage() {
           <DialogHeader className="border-b px-6 py-5">
             <DialogTitle className="flex items-center gap-2">
               <Trophy className="text-amber-500" />
-              Top 10 Leaderboard
+              Current Leaderboard — Top 10
             </DialogTitle>
-            <p className="text-sm text-muted-foreground">{leaderboardResult?.test?.title}</p>
+            <p className="text-sm text-muted-foreground">{leaderboardResult?.test?.title} · Current ranking by score, not saved attempt rank</p>
           </DialogHeader>
           <div className="max-h-[60vh] overflow-y-auto px-6 py-5">
             {isLeaderboardLoading ? (
@@ -269,7 +262,7 @@ export default function StudentResultsPage() {
                       <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-bold text-primary-foreground">{leaderboard.currentStudent.rank}</span>
                       <div className="min-w-0 flex-1">
                         <p className="font-medium">{leaderboard.currentStudent.name || "You"} (You)</p>
-                        <p className="text-xs text-muted-foreground">Your rank</p>
+                        <p className="text-xs text-muted-foreground">Your best current rank</p>
                       </div>
                       <span className="font-semibold">{leaderboard.currentStudent.score}/{leaderboard.currentStudent.totalQuestions}</span>
                     </div>
@@ -277,7 +270,7 @@ export default function StudentResultsPage() {
                 )}
                 {!leaderboard.currentStudent && <p className="py-8 text-center text-sm text-muted-foreground">Your rank is not available for this test.</p>}
               </div>
-            ) : null}
+            ) : <p role="alert" className="py-8 text-center text-sm text-muted-foreground">Unable to load leaderboard. Please try again.</p>}
           </div>
         </DialogContent>
       </Dialog>
@@ -309,16 +302,16 @@ export default function StudentResultsPage() {
 
                   <div className="p-5 bg-yellow-50 rounded-xl text-center shadow-sm">
                     <p className="text-3xl font-bold text-yellow-600">
-                      #{selectedResult.rank || "-"}
+                      {selectedResult.rank ? `#${selectedResult.rank}` : "—"}
                     </p>
-                    <p className="text-sm text-gray-500">Rank</p>
+                    <p className="text-sm text-gray-500">Saved rank</p>
                   </div>
 
                   <div className="p-5 bg-green-50 rounded-xl text-center shadow-sm">
                     <p className="text-3xl font-bold text-green-600">
-                      {selectedResult.rank ? Math.max(0, 100 - selectedResult.rank * 10) : 0}%
+                      {selectedResult.percentile != null ? `${selectedResult.percentile}%` : "—"}
                     </p>
-                    <p className="text-sm text-gray-500">Percentile</p>
+                    <p className="text-sm text-gray-500">Estimated percentile</p>
                   </div>
                 </div>
 
@@ -419,11 +412,7 @@ export default function StudentResultsPage() {
                   <div>
                     <p className="text-sm text-gray-500">Accuracy</p>
                     <p className="font-medium">
-                      {Math.round(
-                        (selectedResult.correct_answers /
-                          (selectedResult.total_questions - selectedResult.unanswered)) *
-                        100
-                      ) || 0}
+                      {selectedResult.correct_answers + selectedResult.wrong_answers > 0 ? Math.round(selectedResult.correct_answers / (selectedResult.correct_answers + selectedResult.wrong_answers) * 100) : 0}
                       %
                     </p>
                   </div>
@@ -432,11 +421,9 @@ export default function StudentResultsPage() {
 
               {/* Footer CTA */}
               <div className="border-t px-6 py-4 bg-white">
-                <Button className="w-full">
-                  <Link href={`/student/results/${selectedResult.attempt_id}`}>
-                    View Detailed Solutions
-                  </Link>
-                </Button>
+                {selectedResult.attempt_id ? <Button asChild className="w-full">
+                  <Link href={`/student/results/${selectedResult.attempt_id}`}>View Detailed Solutions</Link>
+                </Button> : <p className="text-sm text-muted-foreground">Summary only — detailed answers are not available for this older result.</p>}
               </div>
             </>
           )}

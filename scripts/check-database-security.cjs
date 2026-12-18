@@ -74,12 +74,55 @@ async function main() {
   assert.equal(await payments.getUserSubscription("other"), null)
   assert.equal(await payments.initiatePayment("other", "sub"), null)
   assert.equal(queries.length, 0)
-  fixtures = { questions: { data: [{ id: "q1", test_id: "t1", correct_answer: "b" }], error: null }, test_results: { data: { id: "result" }, error: null } }
+  fixtures = { questions: { data: [{ id: "q1", test_id: "t1", correct_answer: "b" }], error: null }, test_results: { data: { id: "result" }, error: null }, test_attempts: { data: { id: "practice-attempt" }, error: null } }
   assert.equal((await student.submitPracticeResult({ testId: "t1", questionIds: ["q1"], answers: { q1: "a" }, timeTaken: 12 })).success, true)
   const insert = queries.find(q => q.table === "test_results").calls.find(c => c[0] === "insert")[1]
   assert.equal(insert.score, 0)
   assert.equal(insert.wrong_answers, 1)
   assert.equal(insert.user_id, user.id)
+  assert.equal(insert.attempt_id, "practice-attempt")
+  assert.equal(insert.time_taken, 12)
+  assert.equal(insert.rank, null)
+  const attemptInsert = queries.find(q => q.table === "test_attempts" && q.calls.some(c => c[0] === "insert")).calls.find(c => c[0] === "insert")[1]
+  assert.equal(attemptInsert.answers.practice_question_ids[0], "q1")
+  assert.equal(attemptInsert.status, "completed")
+  const practiceAnswers = queries.find(q => q.table === "user_answers" && q.calls.some(c => c[0] === "insert")).calls.find(c => c[0] === "insert")[1]
+  assert.equal(practiceAnswers[0].attempt_id, "practice-attempt")
+  assert.equal(practiceAnswers[0].is_correct, false)
+
+  // A saved practice session may span source tests. The review must use only
+  // the saved session's exact question IDs, including skipped questions.
+  queries = []
+  fixtures = {
+    test_attempts: { data: { id: "practice-attempt", test_id: "t1", time_taken: 12, answers: { practice_question_ids: ["q2","q1"] }, test: { title: "Practice" } } },
+    questions: { data: [{ id: "q1" }, { id: "q2" }] },
+    user_answers: { data: [{ question_id: "q1", selected_answer: "b", is_correct: true }] },
+    test_results: { data: { score: 1, percentage: 50, rank: null }, count: 1 },
+  }
+  const review = await student.getTestResult("practice-attempt")
+  assert.equal(review.questions[0].id, "q2")
+  assert.equal(review.total_questions, 2)
+  assert.equal(review.unattempted, 1)
+  assert.equal(review.rank, null)
+  assert(queries.some(q => q.table === "questions" && q.calls.some(c => c[0] === "in" && c[1] === "id")))
+  assert(queries.some(q => q.table === "test_attempts" && q.calls.some(c => c[0] === "eq" && c[1] === "user_id" && c[2] === user.id)))
+
+  // Simulate a 13 second early submission without writing to production.
+  queries = []
+  fixtures = {
+    tests: { data: { id: "t1", exam_id: "e1", duration: 90, questions: [{ id: "q1", correct_answer: "b" }] } },
+    test_attempts: { data: { id: "mock-attempt" } },
+    test_results: { data: [] },
+  }
+  // The fixture supports both the leaderboard array and success insert shape.
+  fixtures.test_results.data.id = "new-result"
+  const submitted = await student.submitTest("t1", { q1: "b" }, false, 13)
+  assert.equal(submitted.success, true)
+  const savedAttempt = queries.find(q => q.table === "test_attempts" && q.calls.some(c => c[0] === "insert")).calls.find(c => c[0] === "insert")[1]
+  const savedResult = queries.find(q => q.table === "test_results" && q.calls.some(c => c[0] === "insert")).calls.find(c => c[0] === "insert")[1]
+  assert.equal(savedAttempt.time_taken, 13)
+  assert.equal(savedResult.time_taken, 13)
+  assert.equal(savedResult.correct_answers, 1)
   const forward = fs.readFileSync("scripts/security/2026-12-18-phase-2-hardening.sql", "utf8")
   const rollback = fs.readFileSync("scripts/security/2026-12-18-phase-2-rollback.sql", "utf8")
   for (const table of ["blogs","exam_categories","exams","questions","study_materials","subjects","test_attempts","test_results","tests","topics","user_answers"]) {

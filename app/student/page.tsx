@@ -26,6 +26,7 @@ import {
 export default function StudentDashboard() {
   const [dashboardData, setDashboardData] = useState<any>(null)
   const [tests, setTests] = useState<any[]>([])
+  const [testCounts, setTestCounts] = useState<{ full: number | null; subject: number | null; topic: number | null } | null>(null)
   const [isLoading, setIsLoading] = useState(true)
 
   useEffect(() => {
@@ -35,6 +36,7 @@ export default function StudentDashboard() {
         const data = await getStudentDashboardData()
         setDashboardData(data?.dashboard ?? null)
         setTests(data?.tests ?? [])
+        setTestCounts(data?.testCounts ?? null)
       } catch (error) {
         console.error("Error loading dashboard:", error)
       } finally {
@@ -107,7 +109,7 @@ export default function StudentDashboard() {
     <div className="space-y-6 lg:space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl lg:text-3xl font-bold text-foreground">Welcome, Student!</h1>
+          <h1 className="text-2xl lg:text-3xl font-bold text-foreground">Welcome, {dashboardData?.user?.full_name || "Student"}!</h1>
           <p className="text-sm lg:text-base text-muted-foreground mt-1">Continue your preparation journey</p>
         </div>
         <Link href="/student/tests">
@@ -139,7 +141,7 @@ export default function StudentDashboard() {
         <StatsCard
           title="Study Time"
           value={stats.totalTime}
-          change="This month"
+          change="This month (UTC)"
           changeType="neutral"
           icon={Clock}
           color="primary"
@@ -150,7 +152,7 @@ export default function StudentDashboard() {
         <div className="flex flex-col gap-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
-              <p className="text-sm text-muted-foreground">Your daily practice activity</p>
+              <p className="text-sm text-muted-foreground">Your daily test activity</p>
               <p className="text-xs text-muted-foreground mt-1">
                 <span className="font-semibold text-foreground">{totalPractice}</span> practices across <span className="font-semibold text-foreground">{activeDays}</span> active days
               </p>
@@ -587,21 +589,21 @@ export default function StudentDashboard() {
             <div className="p-4 lg:p-6 rounded-xl bg-primary/10 hover:bg-primary/20 transition-all duration-300 text-center group cursor-pointer">
               <FileText className="w-6 h-6 lg:w-8 lg:h-8 text-primary mx-auto mb-2 lg:mb-3 group-hover:scale-110 transition-transform" />
               <p className="font-medium text-foreground text-sm lg:text-base">Full Mock Tests</p>
-              <p className="text-xs text-muted-foreground">{fullTests.length} Available</p>
+              <p className="text-xs text-muted-foreground">{testCounts?.full ?? fullTests.length} Available</p>
             </div>
           </Link>
           <Link href="/student/tests?tab=subject">
             <div className="p-4 lg:p-6 rounded-xl bg-accent/10 hover:bg-accent/20 transition-all duration-300 text-center group cursor-pointer">
               <BookOpen className="w-6 h-6 lg:w-8 lg:h-8 text-accent mx-auto mb-2 lg:mb-3 group-hover:scale-110 transition-transform" />
               <p className="font-medium text-foreground text-sm lg:text-base">Subject Tests</p>
-              <p className="text-xs text-muted-foreground">{subjectTests.length} Available</p>
+              <p className="text-xs text-muted-foreground">{testCounts?.subject ?? subjectTests.length} Available</p>
             </div>
           </Link>
           <Link href="/student/tests?tab=topic">
             <div className="p-4 lg:p-6 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 transition-all duration-300 text-center group cursor-pointer">
               <Target className="w-6 h-6 lg:w-8 lg:h-8 text-amber-500 mx-auto mb-2 lg:mb-3 group-hover:scale-110 transition-transform" />
               <p className="font-medium text-foreground text-sm lg:text-base">Topic Tests</p>
-              <p className="text-xs text-muted-foreground">{topicTests.length} Available</p>
+              <p className="text-xs text-muted-foreground">{testCounts?.topic ?? topicTests.length} Available</p>
             </div>
           </Link>
           <Link href="/student/practice">

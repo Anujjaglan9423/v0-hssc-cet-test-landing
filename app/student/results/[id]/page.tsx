@@ -41,7 +41,7 @@ interface ResultData {
   total_questions: number
   percentage: number
   time_taken: number
-  rank: number
+  rank: number | null
   total_participants: number
   questions: Array<{
     id: string
@@ -226,12 +226,12 @@ export default function ResultPage() {
                 Your Rank
               </p>
               <h2 className={`text-xl md:text-3xl font-extrabold ${getRankColor()}`}>
-                #{result.rank}
+                {result.rank ? `#${result.rank}` : "Unranked"}
               </h2>
               <div className="mt-3 flex items-center justify-center gap-2 text-gray-600">
                 <Users className="w-5 h-5" />
                 <span className="font-medium text-sm">
-                  of {result.total_participants}
+                  {result.rank ? `Saved rank · ${result.total_participants} ranked attempts` : "Unranked attempt"}
                 </span>
               </div>
             </div>
@@ -295,7 +295,7 @@ export default function ResultPage() {
               <div>
                 <p className="text-xs text-gray-500">Time Taken</p>
                 <p className="font-semibold text-gray-900">
-                  {Math.floor(result.time_taken / 60)} min
+                  {Math.floor(result.time_taken / 60)}m {result.time_taken % 60}s
                 </p>
               </div>
             </div>
@@ -489,13 +489,13 @@ export default function ResultPage() {
                         </div>
 
                         {/* EXPLANATION */}
-                        {q.explanation && (
+                        {(
                           <div className="mt-6 p-4 rounded-xl bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200">
                             <p className="text-sm font-semibold text-blue-700 mb-2">
                               Explanation
                             </p>
                             <BilingualText
-                              text={q.explanation}
+                              text={typeof q.explanation === "string" && q.explanation.trim() && !/^(null|undefined)$/i.test(q.explanation.trim()) ? q.explanation : "Explanation not available."}
                               className="text-sm text-gray-600"
                               separator
                             />

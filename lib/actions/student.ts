@@ -1841,6 +1841,38 @@ import { createProtectedDataClient } from "@/lib/supabase/protected-data"
 import { revalidatePath } from "next/cache"
 import { getCurrentUser } from "@/lib/auth"
 
+const STUDENT_READ_PAGE_SIZE = 1000
+async function readStudentPages<T>(readPage: (from: number, to: number) => PromiseLike<{ data: T[] | null; error: any }>): Promise<T[]> {
+  const rows: T[] = []
+  for (let from = 0; ; from += STUDENT_READ_PAGE_SIZE) {
+    const { data, error } = await readPage(from, from + STUDENT_READ_PAGE_SIZE - 1)
+    if (error) throw new Error("Unable to load student history")
+    rows.push(...(data || []))
+    if (!data || data.length < STUDENT_READ_PAGE_SIZE) return rows
+  }
+}
+
+async function getRankedCounts(supabase: ReturnType<typeof createProtectedDataClient>, testIds: string[]) {
+  const counts = new Map<string, number>()
+  const ids = [...new Set(testIds.filter(Boolean))]
+  // Bound parallel requests; exact counts do not depend on the PostgREST row cap.
+  for (let offset = 0; offset < ids.length; offset += 8) {
+    await Promise.all(ids.slice(offset, offset + 8).map(async id => {
+      const { count, error } = await supabase.from("test_results").select("id", { count: "exact", head: true })
+        .eq("test_id", id).not("rank", "is", null)
+      if (error) throw new Error("Unable to count ranked attempts")
+      counts.set(id, count ?? 0)
+    }))
+  }
+  return counts
+}
+
+function savedRankStats(rank: number | null | undefined, total: number) {
+  if (!rank || rank < 1) return { rank: null, total: 0, percentile: null }
+  return { rank, total, percentile: total >= rank ? Math.round((total - rank) / total * 1000) / 10 : null }
+}
+
+
 async function canAccessTest(testId: string, user: Awaited<ReturnType<typeof getCurrentUser>>) {
   const db = createProtectedDataClient()
   const { data: test, error } = await db.from("tests").select("id, exam_id")
@@ -1946,26 +1978,22 @@ export async function getStudentDashboardData() {
   const user = await getCurrentUser()
   if (!user) return null
 
-  const [dashboardQuery, testsQuery, userResultsQuery] = await Promise.all([
-    supabase
-      .from("test_results")
-      .select("id, score, total_questions, time_taken, created_at, test:tests(title, test_type, subject:subjects(name), topic:topics(name))")
-      .eq("user_id", user.id)
-      .order("created_at", { ascending: false })
-      .limit(100),
+  const [dashboardRows, testsQuery, fullCount, subjectCount, topicCount] = await Promise.all([
+    readStudentPages((from, to) => supabase.from("test_results")
+      .select("id, test_id, attempt_id, rank, score, percentage, total_questions, time_taken, created_at, test:tests(title, test_type, subject:subjects(name), topic:topics(name))")
+      .eq("user_id", user.id).order("created_at", { ascending: false }).order("id", { ascending: false }).range(from, to)),
     supabase
       .from("tests")
       .select("id, title, description, test_type, difficulty, duration, total_questions, created_at, exam:exams(id, name), subject:subjects(id, name), topic:topics(id, name)")
       .eq("is_active", true)
       .order("created_at", { ascending: false })
       .limit(100),
-    supabase
-      .from("test_results")
-      .select("test_id, score, total_questions, percentage, attempt_id")
-      .eq("user_id", user.id),
+    supabase.from("tests").select("id", { count: "exact", head: true }).eq("is_active", true).eq("test_type", "full"),
+    supabase.from("tests").select("id", { count: "exact", head: true }).eq("is_active", true).eq("test_type", "subject"),
+    supabase.from("tests").select("id", { count: "exact", head: true }).eq("is_active", true).eq("test_type", "topic"),
   ])
 
-  const results = dashboardQuery.data ?? []
+  const results = dashboardRows.map(result => ({ ...result, test: Array.isArray(result.test) ? result.test[0] : result.test }))
   const tests = testsQuery.data ?? []
   const testsAttempted = results.length
   const averageScore = testsAttempted
@@ -1974,7 +2002,9 @@ export async function getStudentDashboardData() {
   const bestScore = testsAttempted
     ? Math.max(...results.map((result) => result.total_questions ? (result.score / result.total_questions) * 100 : 0))
     : 0
-  const totalTime = results.reduce((sum, result) => sum + (result.time_taken || 0), 0)
+  const now = new Date()
+  const monthStart = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1)).toISOString()
+  const totalTime = results.reduce((sum, result) => sum + (result.created_at >= monthStart ? result.time_taken || 0 : 0), 0)
   const subjectScores: Record<string, { total: number; count: number }> = {}
   results.forEach((result) => {
     const subject = (result.test as any)?.subject?.name || "General"
@@ -1983,7 +2013,7 @@ export async function getStudentDashboardData() {
     subjectScores[subject].count += 1
   })
   const userResults: Record<string, any> = {}
-  userResultsQuery.data?.forEach((result) => {
+  results.forEach((result) => {
     if (!userResults[result.test_id] || result.score > userResults[result.test_id].score) userResults[result.test_id] = result
   })
 
@@ -1996,13 +2026,14 @@ export async function getStudentDashboardData() {
   return {
     dashboard: {
       user,
-      stats: { testsAttempted, averageScore, bestScore, totalTime: `${Math.floor(totalTime / 3600)}h` },
+      stats: { testsAttempted, averageScore, bestScore, totalTime: `${Math.floor(totalTime / 3600)}h ${Math.floor(totalTime % 3600 / 60)}m` },
       activityByDate,
       recentResults: results.slice(0, 3).map((result) => ({ ...result, marks: result.score, percentage: result.total_questions ? Math.round((result.score / result.total_questions) * 100) : 0 })),
       performanceTrend: results.slice(0, 7).reverse().map((result, index) => ({ test: `Test ${index + 1}`, score: result.total_questions ? Math.round((result.score / result.total_questions) * 100) : 0 })),
       subjectPerformance: Object.entries(subjectScores).map(([subject, data]) => ({ subject, score: Math.round(data.total / data.count) })),
     },
-    tests: tests.map((test) => ({ ...test, questions_count: 0, attempts_count: 0, avg_score: 0, user_attempt: userResults[test.id] || null })),
+    testCounts: { full: fullCount.count, subject: subjectCount.count, topic: topicCount.count },
+    tests: tests.map((test) => ({ ...test, questions_count: test.total_questions ?? 0, attempts_count: 0, avg_score: 0, user_attempt: userResults[test.id] ? { ...userResults[test.id], totalQuestions: userResults[test.id].total_questions } : null })),
   }
 }
 
@@ -2294,16 +2325,20 @@ export async function completeTest(attemptId: string, timeTaken: number) {
 
 // Get student's test results
 // Get paginated student results (10 per page)
-export async function getPaginatedStudentResults(page: number = 1, pageSize: number = 10) {
+export async function getPaginatedStudentResults(page: number = 1, pageSize: number = 10, searchTerm: string = "") {
   const supabase = createProtectedDataClient()
 
   const user = await getCurrentUser()
   if (!user) return { results: [], totalCount: 0, page, pageSize, totalPages: 0 }
 
+  page = Number.isSafeInteger(page) && page > 0 ? page : 1
+  pageSize = Number.isSafeInteger(pageSize) && pageSize > 0 ? Math.min(pageSize, 100) : 10
   const offset = (page - 1) * pageSize
 
+  const term = typeof searchTerm === "string" ? searchTerm.trim().slice(0, 200) : ""
+  const escapedTerm = term.replace(/[\\%_*]/g, "\\$&")
   // Selective field fetching to reduce data transfer
-  const { data: results, error, count } = await supabase
+  let query = supabase
     .from("test_results")
     .select(
       `
@@ -2319,7 +2354,7 @@ export async function getPaginatedStudentResults(page: number = 1, pageSize: num
       rank,
       percentage,
       created_at,
-      test:tests (
+      test:tests${term ? "!inner" : ""} (
         title,
         test_type,
         duration
@@ -2328,20 +2363,24 @@ export async function getPaginatedStudentResults(page: number = 1, pageSize: num
       { count: "exact" }
     )
     .eq("user_id", user.id)
-    .order("created_at", { ascending: false })
+  if (term) query = query.ilike("test.title", `%${escapedTerm}%`)
+  const { data: results, error, count } = await query
+    .order("created_at", { ascending: false }).order("id", { ascending: false })
     .range(offset, offset + pageSize - 1)
 
   if (error) {
     console.error("Error fetching paginated results:", error)
-    return { results: [], totalCount: 0, page, pageSize, totalPages: 0 }
+    throw new Error("Unable to load test results")
   }
 
+  const rankedCounts = await getRankedCounts(supabase, (results || []).filter(r => r.rank && r.attempt_id).map(r => r.test_id))
   const totalCount = count || 0
   const totalPages = Math.ceil(totalCount / pageSize)
 
   return {
     results: (results || []).map((result) => ({
       ...result,
+      ...savedRankStats(result.attempt_id ? result.rank : null, rankedCounts.get(result.test_id) ?? 0),
       test: Array.isArray(result.test) ? result.test[0] : result.test,
     })),
     totalCount,
@@ -2351,38 +2390,37 @@ export async function getPaginatedStudentResults(page: number = 1, pageSize: num
   }
 }
 
-  export async function getStudentLeaderboard(testId: string) {
+export async function getStudentLeaderboard(testId: string) {
   const supabase = createProtectedDataClient()
   const user = await getCurrentUser()
   if (!user) return { topResults: [], currentStudent: null }
-
-  const { data, error } = await supabase
-    .from("test_results")
-    .select("user_id, score, total_questions, percentage, created_at, user:users(full_name)")
-    .eq("test_id", testId)
-    .order("score", { ascending: false })
-    .order("created_at", { ascending: true })
-
-  if (error) {
-    console.error("Error fetching leaderboard:", error)
-    return { topResults: [], currentStudent: null }
-  }
-
-  const rankedResults = (data || []).map((result, index) => ({
-    rank: index + 1,
-    userId: result.user_id,
-    name: Array.isArray(result.user) ? result.user[0]?.full_name : (result.user as any)?.full_name,
-    score: result.score,
-    totalQuestions: result.total_questions,
-    percentage: result.percentage ?? (result.total_questions ? Math.round((result.score / result.total_questions) * 100) : 0),
-  }))
-
-  const currentStudent = rankedResults.find((result) => result.userId === user.id) || null
-
-  return {
-    topResults: rankedResults.slice(0, 10),
-    currentStudent,
-  }
+  const ordered = () => supabase.from("test_results")
+    .select("id, user_id, score, total_questions, percentage, created_at, user:users(full_name)")
+    .eq("test_id", testId).not("rank", "is", null)
+    .order("score", { ascending: false }).order("created_at", { ascending: true }).order("id", { ascending: true })
+  const [top, mine] = await Promise.all([ordered().limit(10), ordered().eq("user_id", user.id).limit(1).maybeSingle()])
+  if (top.error || mine.error) throw new Error("Unable to load leaderboard")
+  const toEntry = (result: any, rank: number) => ({
+    rank, userId: result.user_id,
+    name: Array.isArray(result.user) ? result.user[0]?.full_name : result.user?.full_name,
+    score: result.score, totalQuestions: result.total_questions,
+    percentage: result.percentage ?? (result.total_questions ? Math.round(result.score / result.total_questions * 100) : 0),
+  })
+  const topResults = (top.data || []).map((result, index) => toEntry(result, index + 1))
+  if (!mine.data) return { topResults, currentStudent: null }
+  const result = mine.data
+  const myTopRank = (top.data || []).findIndex(entry => entry.id === result.id)
+  if (myTopRank >= 0) return { topResults, currentStudent: toEntry(result, myTopRank + 1) }
+  const countQuery = () => supabase.from("test_results").select("id", { count: "exact", head: true })
+    .eq("test_id", testId).not("rank", "is", null)
+  const parts = await Promise.all([
+    countQuery().gt("score", result.score),
+    countQuery().eq("score", result.score).lt("created_at", result.created_at),
+    countQuery().eq("score", result.score).eq("created_at", result.created_at).lt("id", result.id),
+  ])
+  if (parts.some(part => part.error)) throw new Error("Unable to load current rank")
+  const rank = 1 + parts.reduce((sum, part) => sum + (part.count ?? 0), 0)
+  return { topResults, currentStudent: toEntry(result, rank) }
 }
 
 export async function getPracticeLeaderboard(examId?: string) {
@@ -2556,6 +2594,7 @@ export async function getTestResult(attemptId: string) {
       id,
       test_id,
       time_taken,
+      answers,
       test:tests (
         id,
         title,
@@ -2574,11 +2613,16 @@ export async function getTestResult(attemptId: string) {
   }
 
   // Get questions
-  const { data: questions } = await supabase
-    .from("questions")
-    .select("*")
-    .eq("test_id", attempt.test_id)
-    .order("created_at", { ascending: true })
+  const practiceIds = (attempt.answers as { practice_question_ids?: string[] } | null)?.practice_question_ids
+  const isPractice = Array.isArray(practiceIds) && practiceIds.length > 0
+  const questionQuery = supabase.from("questions").select("*")
+  const { data: questionRows, error: questionError } = await (isPractice
+    ? questionQuery.in("id", practiceIds)
+    : questionQuery.eq("test_id", attempt.test_id).order("created_at", { ascending: true }))
+  if (questionError) return null
+  const questions = isPractice
+    ? practiceIds.map(id => questionRows?.find(q => q.id === id)).filter(Boolean)
+    : questionRows
 
   // Get user answers
   const { data: userAnswers } = await supabase
@@ -2629,8 +2673,8 @@ export async function getTestResult(attemptId: string) {
   // Get total participants
   const { count: totalParticipants } = await supabase
     .from("test_results")
-    .select("id", { count: "exact" })
-    .eq("test_id", attempt.test_id)
+    .select("id", { count: "exact", head: true })
+    .eq("test_id", attempt.test_id).not("rank", "is", null)
 
   return {
     test: attempt.test,
@@ -2643,13 +2687,13 @@ export async function getTestResult(attemptId: string) {
     percentage: storedPercentage,
     time_taken: attempt.time_taken || 0,
     questions: questionsWithAnswers,
-    rank: resultData?.rank || 1,
-    total_participants: totalParticipants || 1,
+    rank: isPractice ? null : resultData?.rank ?? null,
+    total_participants: isPractice ? 0 : totalParticipants ?? 0,
   }
 }
 
 // Submit test
-export async function submitTest(testId: string, answers: Record<string, string>, isMockTest: boolean = false) {
+export async function submitTest(testId: string, answers: Record<string, string>, isMockTest: boolean = false, elapsedSeconds?: number) {
   try {
     const supabase = createProtectedDataClient()
 
@@ -2682,6 +2726,11 @@ export async function submitTest(testId: string, answers: Record<string, string>
       return { success: false, error: "Test not found" }
     }
 
+    const durationSeconds = Math.max(0, Number(test.duration) * 60 || 0)
+    const timeTaken = typeof elapsedSeconds === "number" && Number.isFinite(elapsedSeconds)
+      ? Math.max(0, Math.min(durationSeconds, Math.round(elapsedSeconds)))
+      : 0
+    const completedAt = new Date()
     const questions = test.questions || []
     const totalQuestions = questions.length
     const hasNegativeMarking = test.has_negative_marking || false
@@ -2727,8 +2776,9 @@ export async function submitTest(testId: string, answers: Record<string, string>
         test_id: testId,
         user_id: user?.id || null,
         status: "completed",
-        completed_at: new Date().toISOString(),
-        time_taken: test.duration * 60,
+        started_at: new Date(completedAt.getTime() - timeTaken * 1000).toISOString(),
+        completed_at: completedAt.toISOString(),
+        time_taken: timeTaken,
       })
       .select()
       .single()
@@ -2760,6 +2810,7 @@ export async function submitTest(testId: string, answers: Record<string, string>
       .from("test_results")
       .select("id, score")
       .eq("test_id", testId)
+      .not("rank", "is", null)
       .order("score", { ascending: false })
 
     // Create test result first
@@ -2775,7 +2826,7 @@ export async function submitTest(testId: string, answers: Record<string, string>
         unanswered: unattempted,
         score: score,
         percentage: percentage,
-        time_taken: test.duration * 60,
+        time_taken: timeTaken,
         rank: 1,
       })
       .select()
@@ -2816,17 +2867,17 @@ export async function getStudentAnalytics() {
   const user = await getCurrentUser()
   if (!user) return null
 
-  const { data: results } = await supabase
+  const results = await readStudentPages((from, to) => supabase
     .from("test_results")
     .select(`
-  id, test_id, attempt_id, score, percentage, correct_answers, wrong_answers, unanswered, total_questions, time_taken, created_at,
+  id, test_id, attempt_id, score, percentage, correct_answers, wrong_answers, unanswered, total_questions, time_taken, rank, created_at,
   test:tests (title, test_type, subject:subjects (name), topic:topics (name))
     `)
     .eq("user_id", user.id)
-    .order("created_at", { ascending: true })
-    .limit(500)
+    .order("created_at", { ascending: false })
+    .order("id", { ascending: false }).range(from, to))
 
-  const allResults = (results || []).map((result: any) => ({
+  const allResults = (results || []).slice().reverse().map((result: any) => ({
     ...result,
     test: Array.isArray(result.test) ? result.test[0] : result.test,
   }))
@@ -2837,38 +2888,42 @@ export async function getStudentAnalytics() {
     return attempted > 0 ? Math.round((Number(result.correct_answers ?? 0) / attempted) * 100) : 0
   }
   const attemptIds = allResults.map((result) => result.attempt_id).filter(Boolean)
-  const testIds = [...new Set(allResults.map((result) => result.test_id).filter(Boolean))]
-  const [{ data: answers }, { data: peerResults }] = await Promise.all([
-    attemptIds.length
-      ? supabase.from("user_answers").select("attempt_id, question_id, selected_answer, is_correct, time_spent, question:questions(id, question_text, correct_answer, explanation, topic:topics(name), subject:subjects(name))").in("attempt_id", attemptIds)
-      : Promise.resolve({ data: [] }),
-    testIds.length
-      ? createProtectedDataClient().from("test_results").select("test_id, score, percentage, user_id").in("test_id", testIds)
-      : Promise.resolve({ data: [] }),
+  const testIds = allResults.filter(result => result.rank && result.attempt_id).map(result => result.test_id)
+  const [answers, rankedCounts] = await Promise.all([
+    (async () => {
+      const rows: any[] = []
+      const ids = [...new Set(attemptIds)]
+      for (let offset = 0; offset < ids.length; offset += 50) {
+        rows.push(...await readStudentPages((from, to) => supabase.from("user_answers")
+          .select("attempt_id, question_id, selected_answer, is_correct, time_spent, question:questions(id, question_text, correct_answer, explanation, test:tests(topic:topics(name), subject:subjects(name)))")
+          .in("attempt_id", ids.slice(offset, offset + 50)).order("id").range(from, to)))
+      }
+      return rows
+    })(),
+    getRankedCounts(supabase, testIds),
   ])
   const answerStats = { attempted: 0, correct: 0, wrong: 0, skipped: 0 }
   // Supabase returns nested relationship records as arrays for some schemas.
   // Normalize them once so analytics never silently falls back to zeros or General.
-  const answerRows = (answers || []).map((answer: any) => ({
-    ...answer,
-    question: Array.isArray(answer.question) ? answer.question[0] : answer.question,
-  }))
+  const firstRelation = (relation: any) => Array.isArray(relation) ? relation[0] : relation
+  const answerRows = (answers || []).map((answer: any) => {
+    const question = firstRelation(answer.question)
+    const test = firstRelation(question?.test)
+    return {
+      ...answer,
+      question: question ? {
+        ...question,
+        subject: firstRelation(test?.subject),
+        topic: firstRelation(test?.topic),
+      } : null,
+    }
+  })
   ;(answerRows || []).forEach((answer) => {
     if (answer.selected_answer) {
       answerStats.attempted++
       if (answer.is_correct) answerStats.correct++
       else answerStats.wrong++
     } else answerStats.skipped++
-  })
-  const rankByAttempt = new Map<string, { rank: number; total: number; percentile: number }>()
-  allResults.forEach((result: any) => {
-    const peerScores = (peerResults || [])
-      .filter((peer: any) => peer.test_id === result.test_id)
-      .map((peer: any) => Number(peer.percentage ?? peer.score ?? 0))
-      .sort((a: number, b: number) => b - a)
-    const mine = Number(result.percentage ?? result.score ?? 0)
-    const rank = peerScores.findIndex((score: number) => score <= mine) + 1 || peerScores.length + 1
-    rankByAttempt.set(result.attempt_id, { rank, total: peerScores.length, percentile: peerScores.length ? Math.round(((peerScores.length - rank) / peerScores.length) * 1000) / 10 : 0 })
   })
   const testRankings = allResults.map((result) => ({
     test: (result.test as any)?.title || "Test",
@@ -2878,8 +2933,9 @@ export async function getStudentAnalytics() {
     date: result.created_at,
     timeTaken: result.time_taken || 0,
     score: Math.max(0, Math.min(100, Number(result.percentage ?? result.score ?? 0))),
-    ...(rankByAttempt.get(result.attempt_id) || { rank: 0, total: 0, percentile: 0 }),
+    ...savedRankStats(result.attempt_id ? result.rank : null, rankedCounts.get(result.test_id) ?? 0),
   }))
+  const attemptWithAnswers = new Set(answerRows.map(answer => answer.attempt_id))
   const totalCorrectFromAnswers = answerStats.correct
   const totalAttemptedFromAnswers = answerStats.attempted
   const totalWrongFromAnswers = answerStats.wrong
@@ -2907,53 +2963,34 @@ export async function getStudentAnalytics() {
   const resultPercentage = (r: any) => Math.max(0, Math.min(100, Number(r.percentage ?? r.score ?? 0)))
   const overallScore = Math.round(allResults.reduce((sum, r) => sum + resultPercentage(r), 0) / totalAttempts)
 
-  const totalCorrect = totalCorrectFromAnswers || allResults.reduce((sum, r) => sum + Number(r.correct_answers ?? 0), 0)
+  const totalCorrect = allResults.reduce((sum, r) => sum + Number(r.correct_answers ?? 0), 0)
   const totalQuestions = allResults.reduce((sum, r) => sum + Number(r.total_questions ?? 0), 0)
   const resultAttemptedTotal = allResults.reduce((sum, r) => sum + resultAttempted(r), 0)
-  const accuracyDenominator = totalAttemptedFromAnswers || resultAttemptedTotal
+  const accuracyDenominator = resultAttemptedTotal
   const accuracyRate = accuracyDenominator > 0 ? Math.round((totalCorrect / accuracyDenominator) * 100) : 0
   const accuracyDisplay = `${totalCorrect}/${accuracyDenominator}`
 
   const totalTime = allResults.reduce((sum, r) => sum + (r.time_taken || 0), 0)
   const resultWrongTotal = allResults.reduce((sum, r) => sum + Number(r.wrong_answers ?? 0), 0)
-  const totalWrong = totalWrongFromAnswers || resultWrongTotal
+  const totalWrong = resultWrongTotal
   const avgTimePerQuestion = accuracyDenominator > 0 ? Math.round(totalTime / accuracyDenominator) : 0
 
-  // Calculate streak
-  let currentStreak = 0
+  // Calculate streak using distinct UTC activity days.
   let bestStreak = 0
-  let tempStreak = 0
-  const today = new Date()
-  today.setHours(0, 0, 0, 0)
-
-  const sortedResults = [...allResults].sort(
-    (a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime(),
-  )
-
-  sortedResults.forEach((r, i) => {
-    const date = new Date(r.created_at)
-    date.setHours(0, 0, 0, 0)
-
-    if (i === 0) {
-      const diffDays = Math.floor((today.getTime() - date.getTime()) / (1000 * 60 * 60 * 24))
-      if (diffDays <= 1) {
-        tempStreak = 1
-        currentStreak = 1
-      }
-    } else {
-      const prevDate = new Date(sortedResults[i - 1].created_at)
-      prevDate.setHours(0, 0, 0, 0)
-      const diffDays = Math.floor((prevDate.getTime() - date.getTime()) / (1000 * 60 * 60 * 24))
-
-      if (diffDays === 1) {
-        tempStreak++
-        if (currentStreak > 0) currentStreak++
-      } else if (diffDays > 1) {
-        tempStreak = 1
-      }
-    }
-    bestStreak = Math.max(bestStreak, tempStreak)
-  })
+  let currentStreak = 0
+  let run = 0
+  let previous = Infinity
+  const dayMs = 86400000
+  const days = [...new Set(allResults.map(r => Math.floor(new Date(r.created_at).getTime() / dayMs)).filter(Number.isFinite))].sort((a, b) => b - a)
+  const today = Math.floor(Date.now() / dayMs)
+  let stillCurrent = days.length > 0 && today - days[0] <= 1 && today >= days[0]
+  for (const day of days) {
+    if (previous === Infinity || previous - day === 1) run++
+    else { run = 1; stillCurrent = false }
+    if (stillCurrent) currentStreak = run
+    bestStreak = Math.max(bestStreak, run)
+    previous = day
+  }
 
   // Performance trend (last 7 tests)
   const performanceTrend = allResults.slice(-7).map((r, i) => {
@@ -2988,7 +3025,7 @@ export async function getStudentAnalytics() {
   allResults.forEach((result: any) => {
     const subjectName = result.test?.subject?.name || "General"
     subjectScores[subjectName] ??= { correct: 0, attempted: 0, time: 0 }
-    if (subjectScores[subjectName].attempted === 0) {
+    if (!attemptWithAnswers.has(result.attempt_id)) {
       subjectScores[subjectName].correct += Number(result.correct_answers ?? 0)
       subjectScores[subjectName].attempted += resultAttempted(result)
       subjectScores[subjectName].time += Number(result.time_taken ?? 0)
@@ -3015,6 +3052,7 @@ export async function getStudentAnalytics() {
   })
 
   allResults.forEach((result: any) => {
+    if (attemptWithAnswers.has(result.attempt_id)) return
     const topicName = result.test?.topic?.name || result.test?.subject?.name || "General"
   topicScores[topicName] ??= { correct: 0, attempted: 0, wrong: 0, testId: result.test_id }
   topicScores[topicName].correct += Number(result.correct_answers ?? 0)
@@ -3043,10 +3081,10 @@ export async function getStudentAnalytics() {
       question: answer.question?.question_text || "Question from your recent test",
       selectedAnswer: answer.selected_answer,
       correctAnswer: answer.question?.correct_answer || "See solution",
-      explanation: answer.question?.explanation || "Review the solution to understand this mistake.",
+      explanation: typeof answer.question?.explanation === "string" && answer.question.explanation.trim() && !/^(null|undefined)$/i.test(answer.question.explanation.trim()) ? answer.question.explanation : "Explanation not available.",
     }))
 
-  const totalAttempted = totalAttemptedFromAnswers || resultAttemptedTotal
+  const totalAttempted = resultAttemptedTotal
   const attemptRate = totalQuestions > 0 ? Math.round((totalAttempted / totalQuestions) * 100) : 0
   const testRankingsWithDetails = testRankings.map((item) => ({
     ...item,
@@ -3054,7 +3092,7 @@ export async function getStudentAnalytics() {
       const related = answerRows.filter((answer: any) => answer.attempt_id === item.attemptId)
       const attempted = related.filter((answer: any) => answer.selected_answer !== null && answer.selected_answer !== "").length
       const correct = related.filter((answer: any) => answer.selected_answer !== null && answer.selected_answer !== "" && answer.is_correct).length
-      return attempted ? Math.round((correct / attempted) * 100) : resultAccuracy(allResults.find((result: any) => result.attempt_id === item.attemptId) || {})
+      return attempted ? Math.round((correct / attempted) * 100) : resultAccuracy(allResults.find((result: any) => result.id === item.resultId) || {})
     })(),
   }))
   
@@ -3068,7 +3106,7 @@ export async function getStudentAnalytics() {
     performanceTrend,
     subjectPerformance,
   topicStrengths,
-  testRankings: testRankingsWithDetails,
+  testRankings: testRankingsWithDetails.slice().reverse(),
   testsCompleted: totalAttempts,
   attemptRate,
   totalQuestions,
@@ -3076,12 +3114,12 @@ export async function getStudentAnalytics() {
   totalCorrect,
   totalWrong,
     totalAttempted,
-  totalSkipped: totalSkippedFromAnswers,
+  totalSkipped: Math.max(0, totalQuestions - totalAttempted),
   totalWrongFromAnswers: totalWrongFromAnswers,
   answerBreakdown: [
-    { name: "Correct", value: totalCorrectFromAnswers },
-    { name: "Wrong", value: totalWrongFromAnswers },
-    { name: "Skipped", value: totalSkippedFromAnswers },
+    { name: "Correct", value: totalCorrect },
+    { name: "Wrong", value: totalWrong },
+    { name: "Skipped", value: Math.max(0, totalQuestions - totalAttempted) },
   ],
   }
 }
@@ -3248,7 +3286,33 @@ export async function submitPracticeResult(input: {
     else wrong++
   }
   const total = questions.length
+  const timeTaken = Math.min(86400, Math.round(input.timeTaken))
+  const completedAt = new Date()
+  const { data: attempt, error: attemptError } = await supabase.from("test_attempts").insert({
+    user_id: user.id, test_id: input.testId, status: "completed",
+    started_at: new Date(completedAt.getTime() - timeTaken * 1000).toISOString(),
+    completed_at: completedAt.toISOString(), time_taken: timeTaken,
+    answers: { practice_question_ids: ids },
+  }).select("id").single()
+  if (attemptError || !attempt) return { success: false, error: "Unable to save practice attempt" }
+
+  const answerRows = questions.flatMap(q => {
+    const answer = input.answers[q.id]
+    return typeof answer === "string" && /^[a-d]$/i.test(answer) ? [{
+      attempt_id: attempt.id, question_id: q.id, selected_answer: answer.toLowerCase(),
+      is_correct: answer.toLowerCase() === q.correct_answer?.toLowerCase(), time_spent: 0,
+    }] : []
+  })
+  const cleanup = async () => {
+    await supabase.from("user_answers").delete().eq("attempt_id", attempt.id)
+    await supabase.from("test_attempts").delete().eq("id", attempt.id).eq("user_id", user.id)
+  }
+  if (answerRows.length) {
+    const { error: answerError } = await supabase.from("user_answers").insert(answerRows)
+    if (answerError) { await cleanup(); return { success: false, error: "Unable to save practice answers" } }
+  }
   const { data, error } = await supabase.from("test_results").insert({
+    attempt_id: attempt.id,
     user_id: user.id,
     test_id: input.testId,
     total_questions: total,
@@ -3257,9 +3321,11 @@ export async function submitPracticeResult(input: {
     unanswered: total - correct - wrong,
     score: correct,
     percentage: Math.round(correct / total * 100),
-    time_taken: Math.round(input.timeTaken),
+    time_taken: timeTaken,
+    rank: null,
   }).select().single()
   if (error) {
+    await cleanup()
     console.error("Error saving practice result:", error)
     return { success: false, error: "Unable to save practice result" }
   }

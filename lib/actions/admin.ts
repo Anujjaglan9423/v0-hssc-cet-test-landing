@@ -30,15 +30,31 @@ function buildMonthlySignupSeries(signups: Array<{ created_at: string }>, months
 export async function getAdminStats() {
   const supabase = await createAdminDataClient()
 
-  const [{ count: totalStudents }, { count: totalTests }, { count: totalAttempts }] =
+  const activeSince = new Date(Date.now() - 30 * 86400000).toISOString()
+  const [studentsCount, testsCount, attemptsCount, activeAttempts] =
     await Promise.all([
       supabase.from("users").select("id", { count: "exact", head: true }).eq("role", "student"),
       supabase.from("tests").select("id", { count: "exact", head: true }),
       supabase.from("test_attempts").select("id", { count: "exact", head: true }),
+      fetchAllPages<{ user_id: string | null }>((from, to) =>
+        supabase.from("test_attempts").select("user_id, user:users!inner(role)")
+          .eq("user.role", "student")
+          .gte("started_at", activeSince)
+          .order("id").range(from, to),
+      ),
     ])
+  for (const response of [studentsCount, testsCount, attemptsCount]) {
+    if (response.error) throw response.error
+  }
+  const totalStudents = studentsCount.count ?? 0
+  const totalTests = testsCount.count ?? 0
+  const totalAttempts = attemptsCount.count ?? 0
+  const activeStudents = new Set(activeAttempts.map(row => row.user_id).filter(Boolean)).size
 
   // Get monthly signups
   const sixMonthsAgo = new Date()
+  sixMonthsAgo.setDate(1)
+  sixMonthsAgo.setHours(0, 0, 0, 0)
   sixMonthsAgo.setMonth(sixMonthsAgo.getMonth() - 6)
 
   const signups = await fetchAllPages<{ created_at: string }>(async (from, to) =>
@@ -54,7 +70,7 @@ export async function getAdminStats() {
   // Group signups by year and month so months from different years are not merged.
   return {
     totalStudents: totalStudents || 0,
-    activeStudents: Math.floor((totalStudents || 0) * 0.7),
+    activeStudents,
     totalTests: totalTests || 0,
     totalAttempts: totalAttempts || 0,
     recentStudents: [],
@@ -530,7 +546,7 @@ export async function createTopic(name: string, subjectId: string) {
 
 const ADMIN_PAGE_SIZE = 1000
 
-async function fetchAllPages<T>(fetchPage: (from: number, to: number) => Promise<{ data: T[] | null; error: any }>) {
+async function fetchAllPages<T>(fetchPage: (from: number, to: number) => PromiseLike<{ data: T[] | null; error: any }>) {
   const rows: T[] = []
 
   for (let from = 0; ; from += ADMIN_PAGE_SIZE) {
@@ -566,8 +582,15 @@ function formatTimeAgo(dateString: string) {
 
 export async function getAdminAnalytics(startDate?: string, endDate?: string) {
   const supabase = await createAdminDataClient()
-  const rangeStart = startDate ? new Date(`${startDate}T00:00:00.000Z`) : null
-  const rangeEnd = endDate ? new Date(`${endDate}T23:59:59.999Z`) : null
+  const now = new Date()
+  const thirtyDaysAgo = new Date(now)
+  thirtyDaysAgo.setUTCDate(thirtyDaysAgo.getUTCDate() - 29)
+  thirtyDaysAgo.setUTCHours(0, 0, 0, 0)
+  const rangeStart = startDate ? new Date(`${startDate}T00:00:00.000Z`) : thirtyDaysAgo
+  const rangeEnd = endDate ? new Date(`${endDate}T23:59:59.999Z`) : now
+  if (!Number.isFinite(rangeStart.getTime()) || !Number.isFinite(rangeEnd.getTime()) || rangeStart > rangeEnd) {
+    throw new Error("Invalid analytics date range")
+  }
   const inRange = (value: string) => {
     const timestamp = new Date(value).getTime()
     return (!rangeStart || timestamp >= rangeStart.getTime()) && (!rangeEnd || timestamp <= rangeEnd.getTime())
@@ -589,15 +612,11 @@ export async function getAdminAnalytics(startDate?: string, endDate?: string) {
       .order("created_at", { ascending: false })
       .range(from, to),
   )
-  const totalAttempts = results.length
-
   const percentages = results.map((r) => ((r.score || 0) / (r.total_questions || 1)) * 100)
-  const averageScore = totalAttempts > 0 ? Math.round(percentages.reduce((sum, p) => sum + p, 0) / totalAttempts) : 0
-  const passRate = totalAttempts > 0 ? Math.round((percentages.filter((p) => p >= 60).length / totalAttempts) * 100) : 0
-  const completionRate =
-    totalAttempts > 0
-      ? Math.round((results.filter((r) => (r.total_questions || 0) > 0).length / totalAttempts) * 100)
-      : 0
+  const selectedScores = results.filter(r => inRange(r.created_at) && r.total_questions > 0)
+    .map(r => ((r.score || 0) / r.total_questions) * 100)
+  const averageScore = selectedScores.length ? Math.round(selectedScores.reduce((sum, p) => sum + p, 0) / selectedScores.length) : 0
+  const passRate = selectedScores.length ? Math.round(selectedScores.filter(p => p >= 60).length / selectedScores.length * 100) : 0
 
   // Weekly activity (last 7 days)
   const weekDays = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
@@ -616,14 +635,14 @@ export async function getAdminAnalytics(startDate?: string, endDate?: string) {
   // Score distribution - use percentage values
   const scoreRanges = [
     { range: "0-20%", min: 0, max: 20, count: 0 },
-    { range: "21-40%", min: 21, max: 40, count: 0 },
-    { range: "41-60%", min: 41, max: 60, count: 0 },
-    { range: "61-80%", min: 61, max: 80, count: 0 },
-    { range: "81-100%", min: 81, max: 100, count: 0 },
+    { range: ">20–40%", min: 21, max: 40, count: 0 },
+    { range: ">40–60%", min: 41, max: 60, count: 0 },
+    { range: ">60–80%", min: 61, max: 80, count: 0 },
+    { range: ">80–100%", min: 81, max: 100, count: 0 },
   ]
 
   percentages.forEach((p) => {
-    const range = scoreRanges.find((sr) => p >= sr.min && p <= sr.max)
+    const range = scoreRanges.find((sr, index) => (index === 0 ? p >= 0 : p > scoreRanges[index - 1].max) && p <= sr.max)
     if (range) range.count++
   })
 
@@ -646,6 +665,8 @@ export async function getAdminAnalytics(startDate?: string, endDate?: string) {
 
   // Monthly signups
   const monthlySignupStart = new Date()
+  monthlySignupStart.setDate(1)
+  monthlySignupStart.setHours(0, 0, 0, 0)
   monthlySignupStart.setMonth(monthlySignupStart.getMonth() - 6)
   const users = await fetchAllPages<{ created_at: string }>(async (from, to) =>
     supabase
@@ -659,18 +680,19 @@ export async function getAdminAnalytics(startDate?: string, endDate?: string) {
 
   // Date-based activity for the admin analytics view.
   // Custom auth records signups in users and successful logins in sessions.
-  const thirtyDaysAgo = new Date()
-  thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 29)
-  const activityStart = rangeStart || thirtyDaysAgo
-  const activityEnd = rangeEnd || new Date()
-  
-  const [signupEvents, loginEvents, attemptEvents, studentUsers, sessionHistory] = await Promise.all([
-    fetchAllPages(async (from, to) => supabase.from("users").select("created_at").eq("role", "student").gte("created_at", activityStart.toISOString()).lte("created_at", activityEnd.toISOString()).range(from, to)),
-    fetchAllPages(async (from, to) => supabase.from("sessions").select("created_at").gte("created_at", activityStart.toISOString()).lte("created_at", activityEnd.toISOString()).range(from, to)),
-    fetchAllPages(async (from, to) => supabase.from("test_attempts").select("started_at, user_id").gte("started_at", activityStart.toISOString()).lte("started_at", activityEnd.toISOString()).range(from, to)),
-    fetchAllPages(async (from, to) => supabase.from("users").select("id, full_name, email, phone, created_at").eq("role", "student").order("created_at", { ascending: false }).range(from, to)),
-    fetchAllPages(async (from, to) => supabase.from("sessions").select("user_id, created_at").gte("created_at", activityStart.toISOString()).lte("created_at", activityEnd.toISOString()).order("created_at", { ascending: false }).range(from, to)),
+  // Fetch the union of the selected dates and the fixed 30-day chart window.
+  const activityStart = new Date(Math.min(rangeStart.getTime(), thirtyDaysAgo.getTime()))
+  const activityEnd = new Date(Math.max(rangeEnd.getTime(), now.getTime()))
+  const [signupEvents, attemptEvents, studentUsers, sessionHistory, allAttempts] = await Promise.all([
+    fetchAllPages<{ created_at: string }>((from, to) => supabase.from("users").select("created_at").eq("role", "student").gte("created_at", activityStart.toISOString()).lte("created_at", activityEnd.toISOString()).order("id").range(from, to)),
+    fetchAllPages<{ started_at: string; user_id: string | null; status: string }>((from, to) => supabase.from("test_attempts").select("started_at, user_id, status").gte("started_at", activityStart.toISOString()).lte("started_at", activityEnd.toISOString()).order("id").range(from, to)),
+    fetchAllPages<{ id: string; full_name: string; email: string; phone: string | null; created_at: string }>((from, to) => supabase.from("users").select("id, full_name, email, phone, created_at").eq("role", "student").order("id").range(from, to)),
+    fetchAllPages<{ user_id: string; created_at: string }>((from, to) => supabase.from("sessions").select("user_id, created_at").order("created_at", { ascending: false }).order("id").range(from, to)),
+    supabase.from("test_attempts").select("id", { count: "exact", head: true }),
   ])
+  if (allAttempts.error) throw allAttempts.error
+  const studentIds = new Set(studentUsers.map(student => student.id))
+  const loginEvents = sessionHistory.filter(session => studentIds.has(session.user_id))
 
   const latestLoginByUser = sessionHistory.reduce((latest: Record<string, string>, session: any) => {
     if (session.user_id && (!latest[session.user_id] || new Date(session.created_at) > new Date(latest[session.user_id]))) {
@@ -698,7 +720,7 @@ export async function getAdminAnalytics(startDate?: string, endDate?: string) {
 
   const dailyActivity = Array.from({ length: 30 }, (_, index) => {
     const date = new Date(thirtyDaysAgo)
-    date.setDate(thirtyDaysAgo.getDate() + index)
+    date.setUTCDate(thirtyDaysAgo.getUTCDate() + index)
     const key = date.toISOString().slice(0, 10)
     const day = date.toLocaleDateString("default", { month: "short", day: "numeric" })
     const countOn = (items: any[], field: string) => items.filter((item) => String(item[field]).slice(0, 10) === key).length
@@ -714,7 +736,10 @@ export async function getAdminAnalytics(startDate?: string, endDate?: string) {
   // Test attempts by category
   const filteredSignups = signupEvents.filter((event: any) => inRange(event.created_at))
   const filteredLogins = loginEvents.filter((event: any) => inRange(event.created_at))
-  const filteredAttempts = attemptEvents.filter((event: any) => inRange(event.started_at))
+  const filteredAttempts = attemptEvents.filter(event => inRange(event.started_at))
+  const completionRate = filteredAttempts.length
+    ? Math.round(filteredAttempts.filter(event => event.status === "completed").length / filteredAttempts.length * 100)
+    : 0
   const attemptsByUser = filteredAttempts.reduce((counts: Record<string, number>, attempt: any) => {
     if (attempt.user_id) counts[attempt.user_id] = (counts[attempt.user_id] || 0) + 1
     return counts
@@ -734,6 +759,7 @@ export async function getAdminAnalytics(startDate?: string, endDate?: string) {
     passRate,
     completionRate,
     totalAttempts: filteredAttempts.length,
+    allTimeAttempts: allAttempts.count ?? 0,
     totalSignups: filteredSignups.length,
     totalLogins: filteredLogins.length,
     repeatedUsers,
@@ -903,7 +929,7 @@ export async function getPaginatedTestResults(
 ) {
   const supabase = await createAdminDataClient()
 
-  const filteredMode = Boolean(filters?.searchTerm?.trim()) || Boolean(filters?.testType && filters.testType !== "all")
+  const filteredMode = Boolean(filters?.searchTerm?.trim()) || Boolean(filters?.testType && filters.testType !== "all") || Boolean(filters?.sortBy && filters.sortBy !== "created_at")
   const selectClause = `
     id, score, total_questions, time_taken, created_at,
     user:users (id, full_name, email),
@@ -916,7 +942,7 @@ export async function getPaginatedTestResults(
   if (!filteredMode) {
     query = query.range((page - 1) * pageSize, page * pageSize - 1)
   }
-  query = query.order("created_at", { ascending: false })
+  query = query.order("created_at", { ascending: false }).order("id", { ascending: false })
 
   let rawResults: any[] = []
   if (filteredMode) {
@@ -924,11 +950,11 @@ export async function getPaginatedTestResults(
       const { data, error } = await supabase
         .from("test_results")
         .select(selectClause)
-        .order("created_at", { ascending: false })
+        .order("created_at", { ascending: false }).order("id", { ascending: false })
         .range(from, from + ADMIN_PAGE_SIZE - 1)
       if (error) {
         console.error("Error fetching filtered test results:", error)
-        return { results: [], totalCount: 0, page, pageSize, totalPages: 0 }
+        throw new Error("Unable to load test results")
       }
       rawResults.push(...(data || []))
       if (!data || data.length < ADMIN_PAGE_SIZE) break
@@ -937,7 +963,7 @@ export async function getPaginatedTestResults(
     const { data, error } = await query
     if (error) {
       console.error("Error fetching paginated test results:", error)
-      return { results: [], totalCount: 0, page, pageSize, totalPages: 0 }
+      throw new Error("Unable to load test results")
     }
     rawResults = data || []
   }
@@ -986,12 +1012,13 @@ export async function getPaginatedTestResults(
       .select("id", { count: "exact", head: true })
     if (countError) {
       console.error("Error counting test results:", countError)
+      throw new Error("Unable to count test results")
     } else {
       totalCount = count || 0
     }
   }
-  if (!filteredMode) {
-    formattedResults = formattedResults.slice(0, pageSize)
+  if (filteredMode) {
+    formattedResults = formattedResults.slice((page - 1) * pageSize, page * pageSize)
   }
   const totalPages = Math.ceil(totalCount / pageSize)
 
