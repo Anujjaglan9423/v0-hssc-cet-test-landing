@@ -141,7 +141,8 @@ export function Sidebar({ type, user }: SidebarProps) {
       {/* Navigation */}
       <nav className="flex-1 p-4 space-y-2 overflow-y-auto">
         {links.map((link) => {
-          const isActive = pathname === link.href
+          const isActive = pathname === link.href ||
+            (link.href === "/exam-alerts" && pathname.startsWith("/exam-alerts/"))
           return (
             <Link
               key={link.href}
