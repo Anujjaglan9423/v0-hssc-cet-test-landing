@@ -1,6 +1,6 @@
 "use server"
 
-import { createClient } from "@/lib/supabase/server"
+import { createAdminDataClient } from "@/lib/supabase/protected-data"
 import { revalidatePath } from "next/cache"
 import { getCurrentUser } from "@/lib/auth"
 
@@ -28,7 +28,7 @@ function buildMonthlySignupSeries(signups: Array<{ created_at: string }>, months
 
 // Get admin dashboard stats
 export async function getAdminStats() {
-  const supabase = await createClient()
+  const supabase = await createAdminDataClient()
 
   const [{ count: totalStudents }, { count: totalTests }, { count: totalAttempts }] =
     await Promise.all([
@@ -65,7 +65,7 @@ export async function getAdminStats() {
 // Fetch only the rows required by the dashboard preview. The full student
 // report intentionally remains separate because it includes every test result.
 export async function getRecentStudents() {
-  const supabase = await createClient()
+  const supabase = await createAdminDataClient()
   const { data, error } = await supabase
     .from("users")
     .select(`
@@ -106,7 +106,7 @@ export async function getRecentStudents() {
 
 // Get all students with stats
 export async function getAllStudents() {
-  const supabase = await createClient()
+  const supabase = await createAdminDataClient()
 
   let students: any[]
 
@@ -165,7 +165,7 @@ export async function getAllStudents() {
 
 // Get student details with full stats
 export async function getStudentDetails(studentId: string) {
-  const supabase = await createClient()
+  const supabase = await createAdminDataClient()
 
   const { data: student, error } = await supabase
     .from("users")
@@ -194,7 +194,7 @@ export async function getStudentDetails(studentId: string) {
 
 // Get all tests with stats
 export async function getAllTests() {
-  const supabase = await createClient()
+  const supabase = await createAdminDataClient()
 
   const { data: tests, error } = await supabase
     .from("tests")
@@ -234,7 +234,7 @@ export async function getAllTests() {
 
 // Get exams, subjects, topics, and categories for dropdowns
 export async function getExamsSubjectsTopics() {
-  const supabase = await createClient()
+  const supabase = await createAdminDataClient()
 
   const [{ data: categories }, { data: exams }, { data: subjects }, { data: topics }] = await Promise.all([
     supabase.from("exam_categories").select("*").order("display_order"),
@@ -275,7 +275,7 @@ export async function createTest(testData: {
     image_url?: string
   }>
 }) {
-  const supabase = await createClient()
+  const supabase = await createAdminDataClient()
 
   const user = await getCurrentUser()
   if (!user) {
@@ -337,7 +337,7 @@ export async function createTest(testData: {
 
 // Delete a test
 export async function deleteTest(testId: string) {
-  const supabase = await createClient()
+  const supabase = await createAdminDataClient()
 
   const { error } = await supabase.from("tests").delete().eq("id", testId)
 
@@ -352,7 +352,7 @@ export async function deleteTest(testId: string) {
 
 // Get test with questions
 export async function getTestWithQuestions(testId: string) {
-  const supabase = await createClient()
+  const supabase = await createAdminDataClient()
 
   const { data: test, error } = await supabase
     .from("tests")
@@ -376,7 +376,7 @@ export async function getTestWithQuestions(testId: string) {
 
 // Update a question
 export async function updateQuestion(questionId: string, data: Record<string, any>) {
-  const supabase = await createClient()
+  const supabase = await createAdminDataClient()
 
   const { error } = await supabase.from("questions").update(data).eq("id", questionId)
 
@@ -391,7 +391,7 @@ export async function updateQuestion(questionId: string, data: Record<string, an
 
 // Delete a question
 export async function deleteQuestion(questionId: string) {
-  const supabase = await createClient()
+  const supabase = await createAdminDataClient()
 
   const { error } = await supabase.from("questions").delete().eq("id", questionId)
 
@@ -406,7 +406,7 @@ export async function deleteQuestion(questionId: string) {
 
 // Update a test
 export async function updateTest(testId: string, data: Record<string, any>) {
-  const supabase = await createClient()
+  const supabase = await createAdminDataClient()
 
   const { error } = await supabase.from("tests").update(data).eq("id", testId)
 
@@ -434,7 +434,7 @@ export async function addQuestionsToTest(
     image_url?: string
   }>
 ) {
-  const supabase = await createClient()
+  const supabase = await createAdminDataClient()
 
   // Get the current highest order number
   const { data: existingQuestions } = await supabase
@@ -484,7 +484,7 @@ export async function addQuestionsToTest(
 
 // Create exam/subject/topic
 export async function createExam(name: string, categoryId?: string) {
-  const supabase = await createClient()
+  const supabase = await createAdminDataClient()
 
   const { data, error } = await supabase
     .from("exams")
@@ -503,7 +503,7 @@ export async function createExam(name: string, categoryId?: string) {
 }
 
 export async function createSubject(name: string, examId: string) {
-  const supabase = await createClient()
+  const supabase = await createAdminDataClient()
 
   const { data, error } = await supabase.from("subjects").insert({ name, exam_id: examId }).select().single()
 
@@ -516,7 +516,7 @@ export async function createSubject(name: string, examId: string) {
 }
 
 export async function createTopic(name: string, subjectId: string) {
-  const supabase = await createClient()
+  const supabase = await createAdminDataClient()
 
   const { data, error } = await supabase.from("topics").insert({ name, subject_id: subjectId }).select().single()
 
@@ -565,7 +565,7 @@ function formatTimeAgo(dateString: string) {
 }
 
 export async function getAdminAnalytics(startDate?: string, endDate?: string) {
-  const supabase = await createClient()
+  const supabase = await createAdminDataClient()
   const rangeStart = startDate ? new Date(`${startDate}T00:00:00.000Z`) : null
   const rangeEnd = endDate ? new Date(`${endDate}T23:59:59.999Z`) : null
   const inRange = (value: string) => {
@@ -759,7 +759,7 @@ export async function createCustomMockTest(
   hasNegativeMarking = false,
   negativeMarkingPercent = 0,
 ) {
-  const supabase = await createClient()
+  const supabase = await createAdminDataClient()
   const user = await getCurrentUser()
 
   if (!user) {
@@ -901,7 +901,7 @@ export async function getPaginatedTestResults(
     sortBy?: string
   }
 ) {
-  const supabase = await createClient()
+  const supabase = await createAdminDataClient()
 
   const filteredMode = Boolean(filters?.searchTerm?.trim()) || Boolean(filters?.testType && filters.testType !== "all")
   const selectClause = `
@@ -1005,7 +1005,7 @@ export async function getPaginatedTestResults(
 }
 
 export async function getAllTestResults() {
-  const supabase = await createClient()
+  const supabase = await createAdminDataClient()
 
   const { data: results, error } = await supabase
     .from("test_results")
@@ -1056,7 +1056,7 @@ export async function getAllTestResults() {
 
 // Exam categories management
 export async function getExamCategories() {
-  const supabase = await createClient()
+  const supabase = await createAdminDataClient()
 
   const { data, error } = await supabase.from("exam_categories").select("*").order("display_order", { ascending: true })
 
@@ -1074,7 +1074,7 @@ export async function createExamCategory(data: {
   slug: string
   image_url?: string
 }) {
-  const supabase = await createClient()
+  const supabase = await createAdminDataClient()
 
   const { data: result, error } = await supabase
     .from("exam_categories")
@@ -1105,7 +1105,7 @@ export async function updateExamCategory(
     image_url?: string
   },
 ) {
-  const supabase = await createClient()
+  const supabase = await createAdminDataClient()
 
   const { error } = await supabase.from("exam_categories").update(data).eq("id", id)
 
@@ -1118,7 +1118,7 @@ export async function updateExamCategory(
 }
 
 export async function deleteExamCategory(id: string) {
-  const supabase = await createClient()
+  const supabase = await createAdminDataClient()
 
   // First unlink any exams from this category
   await supabase.from("exams").update({ category_id: null }).eq("category_id", id)
@@ -1135,7 +1135,7 @@ export async function deleteExamCategory(id: string) {
 
 // Exams management
 export async function getAllExams() {
-  const supabase = await createClient()
+  const supabase = await createAdminDataClient()
 
   const { data, error } = await supabase
     .from("exams")
@@ -1158,7 +1158,7 @@ export async function updateExam(
     category_id?: string | null
   },
 ) {
-  const supabase = await createClient()
+  const supabase = await createAdminDataClient()
 
   const { error } = await supabase.from("exams").update(data).eq("id", id)
 
@@ -1171,7 +1171,7 @@ export async function updateExam(
 }
 
 export async function deleteExam(id: string) {
-  const supabase = await createClient()
+  const supabase = await createAdminDataClient()
 
   const { error } = await supabase.from("exams").delete().eq("id", id)
 
@@ -1185,7 +1185,7 @@ export async function deleteExam(id: string) {
 
 // Subjects management
 export async function getAllSubjects() {
-  const supabase = await createClient()
+  const supabase = await createAdminDataClient()
 
   const { data, error } = await supabase
     .from("subjects")
@@ -1207,7 +1207,7 @@ export async function updateSubject(
     exam_id?: string
   },
 ) {
-  const supabase = await createClient()
+  const supabase = await createAdminDataClient()
 
   const { error } = await supabase.from("subjects").update(data).eq("id", id)
 
@@ -1220,7 +1220,7 @@ export async function updateSubject(
 }
 
 export async function deleteSubject(id: string) {
-  const supabase = await createClient()
+  const supabase = await createAdminDataClient()
 
   const { error } = await supabase.from("subjects").delete().eq("id", id)
 
@@ -1234,7 +1234,7 @@ export async function deleteSubject(id: string) {
 
 // Topics management
 export async function getAllTopics() {
-  const supabase = await createClient()
+  const supabase = await createAdminDataClient()
 
   const { data, error } = await supabase
     .from("topics")
@@ -1256,7 +1256,7 @@ export async function updateTopic(
     subject_id?: string
   },
 ) {
-  const supabase = await createClient()
+  const supabase = await createAdminDataClient()
 
   const { error } = await supabase.from("topics").update(data).eq("id", id)
 
@@ -1269,7 +1269,7 @@ export async function updateTopic(
 }
 
 export async function deleteTopic(id: string) {
-  const supabase = await createClient()
+  const supabase = await createAdminDataClient()
 
   const { error } = await supabase.from("topics").delete().eq("id", id)
 
@@ -1283,7 +1283,7 @@ export async function deleteTopic(id: string) {
 
 // Get exams with their subjects
 export async function getExamsWithSubjects() {
-  const supabase = await createClient()
+  const supabase = await createAdminDataClient()
 
   const { data: exams, error: examsError } = await supabase
     .from("exams")
@@ -1324,7 +1324,7 @@ export async function createExamBasedMockTest(testData: {
   has_negative_marking: boolean
   negative_marking_percent: number
 }) {
-  const supabase = await createClient()
+  const supabase = await createAdminDataClient()
   const user = await getCurrentUser()
 
   if (!user) {

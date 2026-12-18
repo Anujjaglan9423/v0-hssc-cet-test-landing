@@ -1,0 +1,20 @@
+-- Restore phase 1 state before reverting the phase 2 application deployment.
+BEGIN;
+SET LOCAL lock_timeout = '3s';
+DROP POLICY IF EXISTS cet_catalog_active_categories ON public.exam_categories;
+DROP POLICY IF EXISTS cet_catalog_exams ON public.exams;
+DROP POLICY IF EXISTS cet_catalog_active_tests ON public.tests;
+GRANT INSERT, UPDATE, DELETE ON public.exam_categories, public.exams, public.tests TO anon, authenticated;
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.blogs, public.questions, public.study_materials, public.subjects, public.test_attempts, public.test_results, public.topics, public.user_answers TO anon, authenticated;
+ALTER TABLE public.blogs DISABLE ROW LEVEL SECURITY;
+ALTER TABLE public.exam_categories DISABLE ROW LEVEL SECURITY;
+ALTER TABLE public.exams DISABLE ROW LEVEL SECURITY;
+ALTER TABLE public.questions DISABLE ROW LEVEL SECURITY;
+ALTER TABLE public.study_materials DISABLE ROW LEVEL SECURITY;
+ALTER TABLE public.subjects DISABLE ROW LEVEL SECURITY;
+ALTER TABLE public.test_attempts DISABLE ROW LEVEL SECURITY;
+ALTER TABLE public.test_results DISABLE ROW LEVEL SECURITY;
+ALTER TABLE public.tests DISABLE ROW LEVEL SECURITY;
+ALTER TABLE public.topics DISABLE ROW LEVEL SECURITY;
+ALTER TABLE public.user_answers DISABLE ROW LEVEL SECURITY;
+COMMIT;

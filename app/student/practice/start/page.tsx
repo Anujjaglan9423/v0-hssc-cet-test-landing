@@ -152,13 +152,10 @@ export default function PracticeStartPage() {
   const finishPractice = async () => {
     if (isSubmitting || questions.length === 0) return
     setIsSubmitting(true)
-    const results = calculateResults()
     const saved = await submitPracticeResult({
       testId: questions[0].test_id,
-      totalQuestions: questions.length,
-      correctAnswers: results.correct,
-      wrongAnswers: results.incorrect,
-      unanswered: results.unattempted,
+      questionIds: questions.map(q => q.id),
+      answers,
       timeTaken: Math.max(0, Math.round((Date.now() - startedAt) / 1000)),
     })
     if (!saved.success) {

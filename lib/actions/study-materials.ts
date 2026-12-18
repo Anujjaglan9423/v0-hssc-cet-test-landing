@@ -1,6 +1,6 @@
 "use server"
 
-import { createClient } from "@/lib/supabase/server"
+import { createProtectedDataClient } from "@/lib/supabase/protected-data"
 import { revalidatePath } from "next/cache"
 import { getCurrentUser } from "@/lib/auth"
 
@@ -19,7 +19,7 @@ export interface StudyMaterial {
 
 // Get all active study materials (for public view)
 export async function getActiveStudyMaterials(): Promise<StudyMaterial[]> {
-  const supabase = await createClient()
+  const supabase = createProtectedDataClient()
 
   const { data, error } = await supabase
     .from("study_materials")
@@ -38,7 +38,7 @@ export async function getActiveStudyMaterials(): Promise<StudyMaterial[]> {
 
 // Get all study materials (for admin view)
 export async function getAllStudyMaterials(): Promise<StudyMaterial[]> {
-  const supabase = await createClient()
+  const supabase = createProtectedDataClient()
   const user = await getCurrentUser()
 
   if (!user || user.role !== "admin") {
@@ -62,7 +62,7 @@ export async function getAllStudyMaterials(): Promise<StudyMaterial[]> {
 export async function uploadStudyMaterial(
   material: Omit<StudyMaterial, "id" | "created_at" | "updated_at" | "created_by">,
 ) {
-  const supabase = await createClient()
+  const supabase = createProtectedDataClient()
   const user = await getCurrentUser()
 
   if (!user || user.role !== "admin") {
@@ -99,7 +99,7 @@ export async function updateStudyMaterial(
   id: string,
   updates: Partial<Omit<StudyMaterial, "id" | "created_at" | "created_by">>,
 ) {
-  const supabase = await createClient()
+  const supabase = createProtectedDataClient()
   const user = await getCurrentUser()
 
   if (!user || user.role !== "admin") {
@@ -128,7 +128,7 @@ export async function updateStudyMaterial(
 
 // Delete study material
 export async function deleteStudyMaterial(id: string) {
-  const supabase = await createClient()
+  const supabase = createProtectedDataClient()
   const user = await getCurrentUser()
 
   if (!user || user.role !== "admin") {

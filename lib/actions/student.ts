@@ -1837,13 +1837,27 @@
 
 "use server"
 
-import { createClient, createAdminClient } from "@/lib/supabase/server"
+import { createProtectedDataClient } from "@/lib/supabase/protected-data"
 import { revalidatePath } from "next/cache"
 import { getCurrentUser } from "@/lib/auth"
 
+async function canAccessTest(testId: string, user: Awaited<ReturnType<typeof getCurrentUser>>) {
+  const db = createProtectedDataClient()
+  const { data: test, error } = await db.from("tests").select("id, exam_id")
+    .eq("id", testId).eq("is_active", true).maybeSingle()
+  if (error || !test) return false
+  if (user) return true
+  if (!test.exam_id) return false
+  const { data: first, error: firstError } = await db.from("tests").select("id")
+    .eq("exam_id", test.exam_id).eq("is_active", true)
+    .order("created_at", { ascending: true }).order("id", { ascending: true })
+    .limit(1).maybeSingle()
+  return !firstError && first?.id === testId
+}
+
 // Get student dashboard data
 export async function getStudentDashboard() {
-  const supabase = await createClient()
+  const supabase = createProtectedDataClient()
 
   const user = await getCurrentUser()
   if (!user) return null
@@ -1928,7 +1942,7 @@ export async function getStudentDashboard() {
 // Load the student dashboard in one authenticated server action.
 // This avoids two separate auth lookups and lets the independent database reads run together.
 export async function getStudentDashboardData() {
-  const supabase = await createClient()
+  const supabase = createProtectedDataClient()
   const user = await getCurrentUser()
   if (!user) return null
 
@@ -1994,7 +2008,7 @@ export async function getStudentDashboardData() {
 
 // Get every wrong answer from the student's completed attempts.
 export async function getStudentMistakes() {
-  const supabase = await createClient()
+  const supabase = createProtectedDataClient()
   const user = await getCurrentUser()
   if (!user) return { mistakes: [], total: 0, tests: 0 }
 
@@ -2029,7 +2043,7 @@ export async function getStudentMistakes() {
 
 // Get all available tests for students
 export async function getAvailableTests() {
-  const supabase = await createClient()
+  const supabase = createProtectedDataClient()
   const user = await getCurrentUser()
 
   const { data: tests, error } = await supabase
@@ -2077,13 +2091,13 @@ export async function getAvailableTests() {
   }
 
   return (
-    tests?.map((test) => ({
+    tests?.map(({ test_attempts, test_results, ...test }) => ({
       ...test,
       questions_count: test.questions?.length || 0,
-      attempts_count: test.test_attempts?.length || 0,
+      attempts_count: test_attempts?.length || 0,
       avg_score:
-        test.test_results?.length > 0
-          ? Math.round(test.test_results.reduce((sum: number, r: any) => sum + r.score, 0) / test.test_results.length)
+        test_results?.length > 0
+          ? Math.round(test_results.reduce((sum: number, r: any) => sum + r.score, 0) / test_results.length)
           : 0,
       user_attempt: userResults[test.id] || null,
     })) || []
@@ -2092,12 +2106,14 @@ export async function getAvailableTests() {
 
 // Start a test attempt
 export async function startTestAttempt(testId: string) {
-  const supabase = await createClient()
+  const supabase = createProtectedDataClient()
 
   const user = await getCurrentUser()
   if (!user) {
     return { success: false, error: "Not authenticated" }
   }
+
+  if (!(await canAccessTest(testId, user))) return { success: false, error: "Test not available" }
 
   // Check for existing in-progress attempt
   const { data: existingAttempt } = await supabase
@@ -2133,10 +2149,19 @@ export async function startTestAttempt(testId: string) {
 
 // Submit answer
 export async function submitAnswer(attemptId: string, questionId: string, answer: string | null, timeSpent: number) {
-  const supabase = await createClient()
+  const supabase = createProtectedDataClient()
 
-  // Get the correct answer
-  const { data: question } = await supabase.from("questions").select("correct_answer").eq("id", questionId).single()
+  const user = await getCurrentUser()
+  if (!user) return { success: false, error: "Not authenticated" }
+  const { data: attempt } = await supabase.from("test_attempts")
+    .select("test_id").eq("id", attemptId).eq("user_id", user.id)
+    .eq("status", "in_progress").maybeSingle()
+  if (!attempt) return { success: false, error: "Attempt not found" }
+
+  // Only accept questions belonging to this student's attempt.
+  const { data: question } = await supabase.from("questions")
+    .select("correct_answer").eq("id", questionId).eq("test_id", attempt.test_id).maybeSingle()
+  if (!question) return { success: false, error: "Question not found" }
 
   const isCorrect = answer ? answer.toLowerCase() === question?.correct_answer : false
 
@@ -2184,7 +2209,7 @@ export async function submitAnswer(attemptId: string, questionId: string, answer
 
 // Complete test and calculate results
 export async function completeTest(attemptId: string, timeTaken: number) {
-  const supabase = await createClient()
+  const supabase = createProtectedDataClient()
 
   const user = await getCurrentUser()
   if (!user) {
@@ -2196,6 +2221,8 @@ export async function completeTest(attemptId: string, timeTaken: number) {
     .from("test_attempts")
     .select("*, test:tests(id)")
     .eq("id", attemptId)
+    .eq("user_id", user.id)
+    .eq("status", "in_progress")
     .single()
 
   if (!attempt) {
@@ -2268,7 +2295,7 @@ export async function completeTest(attemptId: string, timeTaken: number) {
 // Get student's test results
 // Get paginated student results (10 per page)
 export async function getPaginatedStudentResults(page: number = 1, pageSize: number = 10) {
-  const supabase = await createClient()
+  const supabase = createProtectedDataClient()
 
   const user = await getCurrentUser()
   if (!user) return { results: [], totalCount: 0, page, pageSize, totalPages: 0 }
@@ -2325,7 +2352,7 @@ export async function getPaginatedStudentResults(page: number = 1, pageSize: num
 }
 
   export async function getStudentLeaderboard(testId: string) {
-  const supabase = await createClient()
+  const supabase = createProtectedDataClient()
   const user = await getCurrentUser()
   if (!user) return { topResults: [], currentStudent: null }
 
@@ -2359,7 +2386,7 @@ export async function getPaginatedStudentResults(page: number = 1, pageSize: num
 }
 
 export async function getPracticeLeaderboard(examId?: string) {
-  const supabase = await createClient()
+  const supabase = createProtectedDataClient()
   const user = await getCurrentUser()
   if (!user) return { topResults: [], currentStudent: null, weekStart: null }
 
@@ -2412,7 +2439,7 @@ export async function getPracticeLeaderboard(examId?: string) {
 }
 
 export async function getStudentResults() {
-  const supabase = await createClient()
+  const supabase = createProtectedDataClient()
 
   const user = await getCurrentUser()
   if (!user) return []
@@ -2442,7 +2469,9 @@ export async function getStudentResults() {
 
 // Get detailed result with answers
 export async function getResultDetails(resultId: string) {
-  const supabase = await createClient()
+  const user = await getCurrentUser()
+  if (!user) return null
+  const supabase = createProtectedDataClient()
 
   const { data: result, error } = await supabase
     .from("test_results")
@@ -2459,6 +2488,7 @@ export async function getResultDetails(resultId: string) {
       )
     `)
     .eq("id", resultId)
+    .eq("user_id", user.id)
     .single()
 
   if (error) {
@@ -2471,7 +2501,8 @@ export async function getResultDetails(resultId: string) {
 
 // Get test by ID
 export async function getTestById(testId: string) {
-  const supabase = await createClient()
+  if (!(await canAccessTest(testId, await getCurrentUser()))) return null
+  const supabase = createProtectedDataClient()
 
   const { data: test, error } = await supabase
     .from("tests")
@@ -2513,7 +2544,7 @@ export async function getTestById(testId: string) {
 
 // Get detailed result with answers
 export async function getTestResult(attemptId: string) {
-  const supabase = await createClient()
+  const supabase = createProtectedDataClient()
 
   const user = await getCurrentUser()
   if (!user) return null
@@ -2620,13 +2651,15 @@ export async function getTestResult(attemptId: string) {
 // Submit test
 export async function submitTest(testId: string, answers: Record<string, string>, isMockTest: boolean = false) {
   try {
-    const supabase = await createClient()
+    const supabase = createProtectedDataClient()
 
     const user = await getCurrentUser()
     if (!user && !isMockTest) {
       console.log("[v0] User not authenticated in submitTest")
       return { success: false, error: "Not authenticated" }
     }
+
+    if (!(await canAccessTest(testId, user))) return { success: false, error: "Test not available" }
 
     if (user) {
       // console.log("[v0] User authenticated:", user.id)
@@ -2642,6 +2675,7 @@ export async function submitTest(testId: string, answers: Record<string, string>
       questions (id, correct_answer)
     `)
       .eq("id", testId)
+      .eq("is_active", true)
       .single()
 
     if (!test) {
@@ -2705,7 +2739,7 @@ export async function submitTest(testId: string, answers: Record<string, string>
     }
 
     // Save user answers
-    const userAnswersArray = Object.entries(answers).map(([questionId, answer]) => {
+    const userAnswersArray = Object.entries(answers).filter(([id, answer]) => questions.some((q: any) => q.id === id) && typeof answer === "string" && /^[a-d]$/i.test(answer)).map(([questionId, answer]) => {
       const question = questions.find((q: any) => q.id === questionId)
       const isCorrect = question && answer.toLowerCase() === question.correct_answer.toLowerCase()
       return {
@@ -2777,7 +2811,7 @@ export async function submitTest(testId: string, answers: Record<string, string>
 
 // Get student analytics
 export async function getStudentAnalytics() {
-  const supabase = await createClient()
+  const supabase = createProtectedDataClient()
 
   const user = await getCurrentUser()
   if (!user) return null
@@ -2809,7 +2843,7 @@ export async function getStudentAnalytics() {
       ? supabase.from("user_answers").select("attempt_id, question_id, selected_answer, is_correct, time_spent, question:questions(id, question_text, correct_answer, explanation, topic:topics(name), subject:subjects(name))").in("attempt_id", attemptIds)
       : Promise.resolve({ data: [] }),
     testIds.length
-      ? createAdminClient().from("test_results").select("test_id, score, percentage, user_id").in("test_id", testIds)
+      ? createProtectedDataClient().from("test_results").select("test_id, score, percentage, user_id").in("test_id", testIds)
       : Promise.resolve({ data: [] }),
   ])
   const answerStats = { attempted: 0, correct: 0, wrong: 0, skipped: 0 }
@@ -3054,7 +3088,8 @@ export async function getStudentAnalytics() {
 
 // Get subjects and topics that have questions through tests
 export async function getSubjectsAndTopics() {
-  const supabase = await createClient()
+  if (!(await getCurrentUser())) return []
+  const supabase = createProtectedDataClient()
 
   // Get subjects that have tests with questions
   const { data: testsWithQuestions } = await supabase
@@ -3069,6 +3104,7 @@ export async function getSubjectsAndTopics() {
       questions (id)
     `)
     .not("subject_id", "is", null)
+    .eq("is_active", true)
 
   if (!testsWithQuestions) return []
 
@@ -3139,10 +3175,12 @@ export async function getSubjectsAndTopics() {
 
 // Fetch questions from tests correctly
 export async function getPracticeQuestions(subjectId: string, topicIds: string[], count: number, difficulty: string) {
-  const supabase = await createClient()
+  if (!(await getCurrentUser())) return []
+  if (!Number.isInteger(count) || count < 1 || count > 100) return []
+  const supabase = createProtectedDataClient()
 
   // First get tests that match subject and optionally topics
-  let testsQuery = supabase.from("tests").select("id").eq("subject_id", subjectId)
+  let testsQuery = supabase.from("tests").select("id").eq("subject_id", subjectId).eq("is_active", true)
 
   if (topicIds.length > 0) {
     testsQuery = testsQuery.in("topic_id", topicIds)
@@ -3184,37 +3222,47 @@ export async function getPracticeQuestions(subjectId: string, topicIds: string[]
 
 export async function submitPracticeResult(input: {
   testId: string
-  totalQuestions: number
-  correctAnswers: number
-  wrongAnswers: number
-  unanswered: number
+  questionIds: string[]
+  answers: Record<string, string>
   timeTaken: number
 }) {
-  const supabase = await createClient()
   const user = await getCurrentUser()
   if (!user) return { success: false, error: "Not authenticated" }
-
-  const percentage = input.totalQuestions > 0
-    ? Math.round((input.correctAnswers / input.totalQuestions) * 100)
-    : 0
-
+  if (!Array.isArray(input.questionIds) || !input.questionIds.length || input.questionIds.length > 100 ||
+      !input.answers || !Number.isFinite(input.timeTaken) || input.timeTaken < 0) {
+    return { success: false, error: "Invalid practice result" }
+  }
+  const ids = [...new Set(input.questionIds)]
+  const supabase = createProtectedDataClient()
+  const { data: questions, error: questionError } = await supabase.from("questions")
+    .select("id,test_id,correct_answer,test:tests!inner(is_active)")
+    .in("id", ids).eq("test.is_active", true)
+  if (questionError || !questions || questions.length !== ids.length || !questions.some(q => q.test_id === input.testId)) {
+    return { success: false, error: "Practice questions unavailable" }
+  }
+  let correct = 0, wrong = 0
+  for (const q of questions) {
+    const answer = input.answers[q.id]
+    if (typeof answer !== "string" || !/^[a-d]$/i.test(answer)) continue
+    if (answer.toLowerCase() === q.correct_answer?.toLowerCase()) correct++
+    else wrong++
+  }
+  const total = questions.length
   const { data, error } = await supabase.from("test_results").insert({
     user_id: user.id,
     test_id: input.testId,
-    total_questions: input.totalQuestions,
-    correct_answers: input.correctAnswers,
-    wrong_answers: input.wrongAnswers,
-    unanswered: input.unanswered,
-    score: input.correctAnswers,
-    percentage,
-    time_taken: input.timeTaken,
+    total_questions: total,
+    correct_answers: correct,
+    wrong_answers: wrong,
+    unanswered: total - correct - wrong,
+    score: correct,
+    percentage: Math.round(correct / total * 100),
+    time_taken: Math.round(input.timeTaken),
   }).select().single()
-
   if (error) {
     console.error("Error saving practice result:", error)
-    return { success: false, error: error.message }
+    return { success: false, error: "Unable to save practice result" }
   }
-
   revalidatePath("/student/practice")
   revalidatePath("/student/results")
   return { success: true, result: data }
@@ -3228,12 +3276,14 @@ export async function saveTestProgress(
   currentQuestion: number,
   timeRemaining: number,
 ) {
-  const supabase = await createClient()
+  const supabase = createProtectedDataClient()
 
   const user = await getCurrentUser()
   if (!user) {
     return { success: false, error: "Not authenticated" }
   }
+
+  if (!(await canAccessTest(testId, user))) return { success: false, error: "Test not available" }
 
   // Check for existing paused or in_progress attempt
   const { data: existingAttempt } = await supabase
@@ -3290,7 +3340,7 @@ export async function saveTestProgress(
 
 // Get paused test state
 export async function getPausedTestState(testId: string) {
-  const supabase = await createClient()
+  const supabase = createProtectedDataClient()
 
   const user = await getCurrentUser()
   if (!user) {
@@ -3320,7 +3370,7 @@ export async function getPausedTestState(testId: string) {
 
 // Clear paused test state
 export async function clearPausedTestState(testId: string) {
-  const supabase = await createClient()
+  const supabase = createProtectedDataClient()
 
   const user = await getCurrentUser()
   if (!user) {
@@ -3334,7 +3384,7 @@ export async function clearPausedTestState(testId: string) {
 }
 
 export async function getExamCategories() {
-  const supabase = await createClient()
+  const supabase = createProtectedDataClient()
 
   const { data: categories, error } = await supabase
     .from("exam_categories")
@@ -3372,8 +3422,8 @@ export async function getExamCategories() {
  */
 export async function submitMockTest(testId: string, answers: Record<string, string>) {
   try {
-    const supabase = await createClient()
-    // console.log("[v0] Submitting mock test:", testId)
+    const supabase = createProtectedDataClient()
+    if (!(await canAccessTest(testId, null))) return { success: false, error: "Test not available" }
 
     // Get test with questions
     const { data: test, error: testError } = await supabase
@@ -3387,6 +3437,7 @@ export async function submitMockTest(testId: string, answers: Record<string, str
       `
       )
       .eq("id", testId)
+      .eq("is_active", true)
       .single()
 
     if (testError || !test) {
@@ -3442,7 +3493,7 @@ export async function submitMockTest(testId: string, answers: Record<string, str
     // console.log("[v0] Attempt created:", attempt.id)
 
     // Save user answers
-    const userAnswersArray = Object.entries(answers).map(([questionId, answer]) => {
+    const userAnswersArray = Object.entries(answers).filter(([id, answer]) => questions.some((q: any) => q.id === id) && typeof answer === "string" && /^[a-d]$/i.test(answer)).map(([questionId, answer]) => {
       const question = questions.find((q: any) => q.id === questionId)
       const isCorrect = question && answer.toLowerCase() === question.correct_answer.toLowerCase()
       return {
@@ -3504,7 +3555,7 @@ export async function submitMockTest(testId: string, answers: Record<string, str
 }
 
 export async function getTestsByExam(examId: string) {
-  const supabase = await createClient()
+  const supabase = createProtectedDataClient()
   const user = await getCurrentUser()
 
   const { data: tests, error } = await supabase
@@ -3551,10 +3602,10 @@ export async function getTestsByExam(examId: string) {
   }
 
   return (
-    tests?.map((test) => ({
+    tests?.map(({ test_attempts, ...test }) => ({
       ...test,
       questions_count: test.questions?.length || 0,
-      attempts_count: test.test_attempts?.length || 0,
+      attempts_count: test_attempts?.length || 0,
       user_attempt: userResults[test.id] || null,
     })) || []
   )
@@ -3565,7 +3616,7 @@ export async function getExamsByCategory(categorySlug: string) {
     return { category: null, exams: [] }
   }
 
-  const supabase = await createClient()
+  const supabase = createProtectedDataClient()
 
   const { data: category, error: catError } = await supabase
     .from("exam_categories")
