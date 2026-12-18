@@ -2895,7 +2895,7 @@ export async function getStudentAnalytics() {
       const ids = [...new Set(attemptIds)]
       for (let offset = 0; offset < ids.length; offset += 50) {
         rows.push(...await readStudentPages((from, to) => supabase.from("user_answers")
-          .select("attempt_id, question_id, selected_answer, is_correct, time_spent, question:questions(id, question_text, correct_answer, explanation, topic:topics(name), subject:subjects(name))")
+          .select("attempt_id, question_id, selected_answer, is_correct, time_spent, question:questions(id, question_text, correct_answer, explanation, test:tests(topic:topics(name), subject:subjects(name)))")
           .in("attempt_id", ids.slice(offset, offset + 50)).order("id").range(from, to)))
       }
       return rows
@@ -2905,10 +2905,19 @@ export async function getStudentAnalytics() {
   const answerStats = { attempted: 0, correct: 0, wrong: 0, skipped: 0 }
   // Supabase returns nested relationship records as arrays for some schemas.
   // Normalize them once so analytics never silently falls back to zeros or General.
-  const answerRows = (answers || []).map((answer: any) => ({
-    ...answer,
-    question: Array.isArray(answer.question) ? answer.question[0] : answer.question,
-  }))
+  const firstRelation = (relation: any) => Array.isArray(relation) ? relation[0] : relation
+  const answerRows = (answers || []).map((answer: any) => {
+    const question = firstRelation(answer.question)
+    const test = firstRelation(question?.test)
+    return {
+      ...answer,
+      question: question ? {
+        ...question,
+        subject: firstRelation(test?.subject),
+        topic: firstRelation(test?.topic),
+      } : null,
+    }
+  })
   ;(answerRows || []).forEach((answer) => {
     if (answer.selected_answer) {
       answerStats.attempted++

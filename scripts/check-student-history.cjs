@@ -13,10 +13,10 @@ const rows = Array.from({length: 1105}, (_, i) => ({
   test:{title:i < 12 ? "Old Forest Guard" : "New Mock",subject:{name:"Math"},topic:{name:"Arithmetic"}}
 }))
 for(let i=0;i<99;i++) rows.push({...rows[1104],id:"peer"+i,user_id:"peer"+i,rank:i+1,attempt_id:"peer-attempt"+i})
-let answered = [{id:"answer",attempt_id:"attempt",question_id:"q",selected_answer:"A",is_correct:true,time_spent:20,question:{subject:{name:"Math"},topic:{name:"Arithmetic"}}}]
+let answered = [{id:"answer",attempt_id:"attempt",question_id:"q",selected_answer:"A",is_correct:true,time_spent:20,question:{test:{subject:{name:"Math"},topic:{name:"Arithmetic"}}}}]
 class Query {
-  constructor(table){this.rows=table==="test_results"?rows.slice():table==="user_answers"?answered.slice():[];this.orders=[];this.start=0;this.end=999}
-  select(_,opts){this.head=opts?.head; return this}
+  constructor(table){this.table=table;this.rows=table==="test_results"?rows.slice():table==="user_answers"?answered.slice():[];this.orders=[];this.start=0;this.end=999}
+  select(columns,opts){if(this.table==="user_answers") assert.ok(columns.includes("test:tests(topic:topics(name), subject:subjects(name))"),"Question subject/topic must join through tests, not directly"); this.head=opts?.head; return this}
   eq(key,value){this.rows=this.rows.filter(r=>r[key]===value);return this}
   gt(key,value){this.rows=this.rows.filter(r=>r[key]>value);return this}
   lt(key,value){this.rows=this.rows.filter(r=>r[key]<value);return this}
