@@ -27,6 +27,8 @@ import {
   AlertCircle,
 } from "lucide-react"
 import { EXTRACTION_MANUAL, EXTRACTION_PENDING, EXTRACTION_READY, removeExtractionReviewNotes } from "@/lib/exam-alert-extraction-status"
+import { editorialState } from "@/lib/exam-alert-editorial-workbench"
+import { officialNoticeUrl, REVIEW_TAG } from "@/lib/exam-alert-editorial"
 import { noticeTemplate } from "@/lib/exam-alert-details"
 import { BlogEditor } from "@/components/admin/blog-editor"
 
@@ -71,6 +73,30 @@ export default function EditBlogPage({ params }: { params: Promise<{ id: string 
   const [description, setDescription] = useState("")
   const [editorVersion, setEditorVersion] = useState(0)
   const [status, setStatus] = useState("draft")
+  const [original, setOriginal] = useState<{ state: ReturnType<typeof editorialState>; updatedAt: string; source: string | null } | null>(null)
+  const [generating, setGenerating] = useState(false)
+  const [candidate, setCandidate] = useState<string | null>(null)
+  const [editorialError, setEditorialError] = useState("")
+  const [appliedDraft, setAppliedDraft] = useState(false)
+
+  async function generateEditorialDraft() {
+    if (!original || original.state !== "pdf" || generating) return
+    if (!window.confirm("Open and inspect the original PDF first. Confirm it contains no candidate names, roll numbers or other personal records and may be sent to the configured AI provider. Generate a temporary draft?")) return
+    setGenerating(true)
+    setEditorialError("")
+    setCandidate(null)
+    try {
+      const res = await fetch("/api/exam-alerts/editorial", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id, expectedUpdatedAt: original.updatedAt, confirmSourceReviewed: true }),
+      })
+      const data = await res.json()
+      if (!res.ok || typeof data.description !== "string" || data.updatedAt !== original.updatedAt) throw new Error(data.error || "Unable to generate draft")
+      setCandidate(data.description)
+    } catch (e) {
+      setEditorialError(e instanceof Error ? e.message : "Unable to generate draft")
+    } finally { setGenerating(false) }
+  }
 
   // Fetch blog data
   useEffect(() => {
@@ -91,6 +117,7 @@ export default function EditBlogPage({ params }: { params: Promise<{ id: string 
           setFeaturedImagePreview(blog.featured_image_url || null)
           setDescription(blog.description || "")
           setStatus(blog.status || "draft")
+          setOriginal({ state: editorialState(blog), updatedAt: blog.updated_at, source: officialNoticeUrl(blog.featured_image_url) })
         }
       } catch (error) {
         console.error("Error fetching blog:", error)
@@ -146,6 +173,11 @@ export default function EditBlogPage({ params }: { params: Promise<{ id: string 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
 
+    if (generating || loading) return
+    if (appliedDraft && (status !== "publish" || category !== "Exam Alert" || officialNoticeUrl(featuredImagePreview) !== original?.source || !tagList.includes(REVIEW_TAG))) {
+      setErrors({ description: "Keep this alert published with the original source and mark the verified draft editorially reviewed before saving." })
+      return
+    }
     if (!validate()) return
 
     setLoading(true)
@@ -186,6 +218,7 @@ export default function EditBlogPage({ params }: { params: Promise<{ id: string 
           tags: tags.split(",").map(t => t.trim()).filter(Boolean),
           category,
           featured_image_url: featuredImageUrl,
+          ...((original?.state === "pdf" || original?.state === "manual") && status === "publish" && category === "Exam Alert" && original.updatedAt ? { expected_updated_at: original.updatedAt } : {}),
         }),
       })
 
@@ -296,7 +329,7 @@ export default function EditBlogPage({ params }: { params: Promise<{ id: string 
               <SelectItem value="publish">Published</SelectItem>
             </SelectContent>
           </Select>
-          <Button onClick={handleSubmit} disabled={loading} className="cursor-pointer">
+          <Button onClick={handleSubmit} disabled={loading || generating} className="cursor-pointer">
             {loading ? (
               <Loader2 className="w-4 h-4 mr-2 animate-spin" />
             ) : (
@@ -436,12 +469,33 @@ export default function EditBlogPage({ params }: { params: Promise<{ id: string 
                 {category === "Exam Alert" && (
                   <div className="mb-4 rounded-lg border p-3 text-sm">
                     <p>Check the exact official notice. Fill the eight required headings, using “Not applicable” with a reason when a field does not apply. The extra fee, age, vacancy, selection and official links headings are optional: leave their placeholders or remove them if not applicable. For tables, enter one “Label | Value” per line; for additional official links, use “Link name | https://official-url” per line. Avoid guessing dates or eligibility. Add the Editorially reviewed tag only after checking.</p>
-                    {status === "draft" && (isExtractedDraft || isManualDraft || isQueuedDraft) && <div className="mt-3 space-y-2 rounded-md bg-muted p-3">
+                    {(status === "draft" || (status === "publish" && isExtractedDraft)) && (isExtractedDraft || isManualDraft || isQueuedDraft) && <div className="mt-3 space-y-2 rounded-md bg-muted p-3">
                       <p className="font-semibold">{isExtractedDraft ? "AI draft — review required" : isManualDraft ? "PDF needs manual review" : "PDF extraction queued"}</p>
                       {featuredImagePreview && /^https:\/\//.test(featuredImagePreview) && <a href={featuredImagePreview} target="_blank" rel="noopener noreferrer" className="block text-primary underline">Open original official source</a>}
                       {isExtractedDraft && <p>Compare each section with the PDF page references at the end of this draft. Correct all information before marking reviewed; the internal notes will be removed.</p>}
                       {isManualDraft && description === noticeTemplate && <Button type="button" variant="outline" size="sm" onClick={() => setTags([...tagList.filter(tag => tag !== EXTRACTION_MANUAL && tag !== EXTRACTION_PENDING), EXTRACTION_PENDING].join(", "))}>Requeue PDF extraction (save to apply)</Button>}
                       <Button type="button" variant="outline" size="sm" onClick={markReviewed}>Mark editorially reviewed</Button>
+                    </div>}
+                    {original && original.state !== "not-applicable" && original.state !== "reviewed" && <div className="mt-3 space-y-3 rounded-md border p-3">
+                      <p className="font-semibold">Published notice — editorial review</p>
+                      <p>The current public page remains live until you save verified changes. Keep its status Published.</p>
+                      {original.source && <a href={original.source} target="_blank" rel="noopener noreferrer" className="block text-primary underline">Open original official source</a>}
+                      {original.state === "pdf" && !appliedDraft && <Button type="button" variant="outline" disabled={generating || loading || !original.updatedAt || officialNoticeUrl(featuredImagePreview) !== original.source} onClick={generateEditorialDraft}>{generating ? "Generating draft…" : "Generate PDF review draft"}</Button>}
+                      {original.state === "manual" && <p>Review manually; this notice is not eligible for AI extraction.</p>}
+                      {editorialError && <p role="alert" className="text-destructive">{editorialError}</p>}
+                      {candidate && <div className="space-y-2">
+                        <p>Draft ready. Applying it replaces only the current editor text, not the live page.</p>
+                        <Button type="button" disabled={loading || generating || status !== "publish" || officialNoticeUrl(featuredImagePreview) !== original.source} onClick={() => {
+                          if (!window.confirm("Replace the current editor text (including unsaved edits) with the AI draft? Verify all facts before saving.")) return
+                          setDescription(candidate)
+                          setEditorVersion(v => v + 1)
+                          setTags([...tagList.filter(tag => ![EXTRACTION_READY, EXTRACTION_PENDING, EXTRACTION_MANUAL, REVIEW_TAG].includes(tag)), EXTRACTION_READY].join(", "))
+                          setAppliedDraft(true)
+                          setCandidate(null)
+                        }}>Use draft in editor</Button>
+                        <Button type="button" variant="ghost" onClick={() => setCandidate(null)}>Discard draft</Button>
+                      </div>}
+                      {!isExtractedDraft && <Button type="button" variant="outline" size="sm" onClick={markReviewed}>Mark editorially reviewed</Button>}
                     </div>}
                     <Button type="button" variant="outline" className="mt-3" onClick={() => {
                       if (!description.trim() || window.confirm("Replace the current text with the notification template?")) {
