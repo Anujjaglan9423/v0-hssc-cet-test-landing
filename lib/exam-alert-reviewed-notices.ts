@@ -4,6 +4,36 @@ import type { NoticeDetails } from "./exam-alert-details"
 // attaching old facts to a different recruitment or corrigendum.
 const uk = "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/"
 export const reviewedNotices: Record<string, { details: NoticeDetails; reviewedOn: string; referenceUrl?: string }> = {
+  ["https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Corrigendum_English_04122026.pdf"]: {
+    reviewedOn: "2026-12-19",
+    details: {
+      summary: "SSC extended the Grade C Stenographers Limited Departmental Competitive Examination 2026 application deadline and corrected the approved-service eligibility cutoff for Armed Forces Headquarters Stenographers Services. This is an amendment to the 17 November notice, not a fresh recruitment.",
+      notificationDate: "4 December 2026 (corrigendum); original notice issued 17 November 2026.",
+      advertisementNumber: "File No. 4/12/2026-CONF-5; no separate advertisement number is stated in this corrigendum.",
+      importantDates: "Revised online application deadline | 22 December 2026, 11 PM\nPrinted application deadline | 5 January 2027, 6 PM\nPrinted application deadline for candidates residing abroad, Andaman and Nicobar Islands or Lakshadweep | 12 January 2027, 6 PM",
+      eligibility: "For Armed Forces Headquarters Stenographers Services, the approved-service calculation date in paragraph 30 of Annexure I changes from 1 January 2026 to 1 July 2026. The corrigendum leaves other terms and conditions unchanged. Consult the original departmental eligibility requirements.",
+      applicationProcess: "Check the official SSC notice and follow the original application instructions. Submit the online application by the revised deadline and the printed application by the deadline applicable to your location. The corrigendum does not specify a new application method.",
+      examinationDetails: "No revised examination date or examination pattern is announced in this corrigendum. Other conditions of the original notice remain unchanged.",
+      nextSteps: "If applying through the named service, recalculate your approved service against 1 July 2026. Check original departmental qualifications and ensure both online and printed submissions meet the correct deadlines. Retain submission records and watch the SSC website for later corrections.",
+      faq: "Does the new service calculation date apply to all departments? | The change expressly concerns Armed Forces Headquarters Stenographers Services.\nWhat is the new online closing date? | 22 December 2026 at 11 PM.",
+    },
+  },
+  [uk + "20261204964131684.pdf"]: {
+    reviewedOn: "2026-12-19",
+    details: {
+      summary: "UKSSSC corrected the Personal Assistant vacancy table for the Commercial Tax Tribunal, Uttarakhand, under Group C Advertisement 81/2026. Two advertised vacancies for this department have become one; the remaining vacancy is reserved for Scheduled Caste. The correction does not change the other provisions of the original advertisement.",
+      notificationDate: "3 December 2026 (corrigendum); original advertisement issued 8 September 2026.",
+      advertisementNumber: "81/UKSSSC/2026; Personal Assistant post code 830/758/81/2026.",
+      importantDates: "Original advertisement | 8 September 2026\nCorrigendum | 3 December 2026\nNew application or exam dates | Not announced in the corrigendum",
+      vacancyDetails: "Commercial Tax Tribunal Personal Assistant vacancies before correction | 2\nRevised vacancies for this post | 1",
+      categoryVacancies: "Scheduled Caste | 1\nUnreserved | 0\nOther categories | 0\nTotal revised vacancies for this post | 1",
+      eligibility: "The revised table applies only to the identified Commercial Tax Tribunal Personal Assistant post. The original eligibility and reservation requirements remain applicable; the corrigendum does not replace the full recruitment conditions.",
+      applicationProcess: "No fresh application window is announced. Applicants should consult Advertisement 81/2026 and later official notices for application procedures, eligibility and deadlines.",
+      examinationDetails: "No new examination date or selection procedure is stated. The other provisions of Advertisement 81/2026 remain unchanged.",
+      nextSteps: "Check the exact post code and revised reservation table before relying on an earlier vacancy count. Candidates interested in other departments should continue using their own post-specific conditions. Monitor the official UKSSSC site for later notices.",
+      faq: "Does this revise every vacancy in Advertisement 81? | No, the stated change concerns the Commercial Tax Tribunal Personal Assistant post.\nWhat is the revised vacancy count for this post? | One, reserved for Scheduled Caste.",
+    },
+  },
   [uk + "20261204656404950.pdf"]: {
     reviewedOn: "2026-12-18",
     referenceUrl: "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/11/20261117947374675.pdf",

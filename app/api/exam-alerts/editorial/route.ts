@@ -40,6 +40,7 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
+  let stage: "notice lookup" | "official PDF fetch" | "AI generation" = "notice lookup"
   if ((await getCurrentUser())?.role !== "admin") return json({ error: "Unauthorized" }, 401)
   try {
     const body = await request.json().catch(() => null)
@@ -57,11 +58,26 @@ export async function POST(request: Request) {
     // The AI SDK resolves Vercel request-scoped OIDC itself, even when
     // process.env.VERCEL_OIDC_TOKEN is absent in a deployed function.
     // Do not reject valid deployments based on environment variables alone.
-    const description = await extractNoticeDraft(await fetchNoticePdf(row.featured_image_url!))
+    stage = "official PDF fetch"
+    const pdf = await fetchNoticePdf(row.featured_image_url!)
+    stage = "AI generation"
+    const description = await extractNoticeDraft(pdf)
     // No database writes: generated text is returned only to this admin editor.
     return json({ description, updatedAt: row.updated_at })
   } catch (error) {
-    if (error instanceof Error && error.name === "GatewayAuthenticationError") return json({ error: "AI Gateway authentication is unavailable. Use the manual template; the live notice has not changed." }, 503)
-    return json({ error: error instanceof ManualNoticeReview ? error.message : "PDF fetch or AI generation failed. Use manual review; the live notice has not changed." }, 422)
+    // Report only an allowlisted stage/error class and a numeric HTTP status.
+    // Never log URLs, PDF bytes, model output, credentials or raw error messages.
+    const kind = error instanceof Error ? error.name : "UnknownError"
+    const known = ["Error", "TypeError", "AbortError", "TimeoutError", "GatewayAuthenticationError", "GatewayForbiddenError", "GatewayRateLimitError", "GatewayModelNotFoundError", "GatewayResponseError", "AI_APICallError", "AI_NoObjectGeneratedError", "ManualNoticeReview"]
+    const statusCode = (error as { statusCode?: unknown } | null)?.statusCode
+    console.warn("[exam-alert-editorial]", stage, known.includes(kind) ? kind : "OtherError",
+      typeof statusCode === "number" ? statusCode : "")
+    if (error instanceof ManualNoticeReview) return json({ error: error.message }, 422)
+    if (stage === "official PDF fetch") return json({ error: "The server could not retrieve the official PDF. Open the original source and use the manual template; the live notice has not changed." }, 422)
+    if (stage === "AI generation") {
+      if (kind === "GatewayAuthenticationError" || kind === "GatewayForbiddenError") return json({ error: "AI Gateway authentication or permission is unavailable. Use the manual template; the live notice has not changed." }, 503)
+      return json({ error: "Official PDF retrieved, but AI draft generation failed. Use manual review; the live notice has not changed." }, 422)
+    }
+    return json({ error: "Unable to load notice for review. Reload the editor; the live notice has not changed." }, 500)
   }
 }
