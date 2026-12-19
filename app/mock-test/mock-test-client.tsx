@@ -604,7 +604,7 @@ export default function MockTestClient({ guide, initialCategories = [], initialK
         {categoryPage && <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6"><h2 className="text-xl font-bold">Preparation guide</h2><p className="mt-3 leading-7 text-muted-foreground">{categorySeo[activeKey].focus} Common preparation areas include {categorySeo[activeKey].topics}. Review incorrect answers after each practice session and repeat weak topics.</p><p className="mt-3 text-sm text-muted-foreground">Available tests are shown above; subject and post coverage depends on the current test library.</p></section>}
         {/* Retain the original educational guide: useful for learners and AdSense content depth. */}
         <div className="mx-auto max-w-6xl px-4 sm:px-6"><GuestPractice category={activeKey} /></div>
-        <MockTestLearningGuide />
+        <MockTestLearningGuide category={categoryPage ? activeKey : undefined} />
 
         <section className="border-t border-border bg-muted/20 px-4 py-14 sm:px-6">
           <div className="mx-auto max-w-3xl">
@@ -631,3 +631,4 @@ export default function MockTestClient({ guide, initialCategories = [], initialK
     </div>
   )
 }
+

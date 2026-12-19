@@ -397,6 +397,43 @@ export default function StudyMaterialsHubPage() {
 
           </section>
 
+          <section aria-labelledby="revision-workshop-heading" className="border-t border-border py-10 sm:py-14">
+            <h2 id="revision-workshop-heading" className="text-2xl font-bold tracking-tight sm:text-3xl">Build your revision notebook</h2>
+            <p className="mt-3 max-w-3xl leading-7 text-muted-foreground">Turn a chapter into notes and a short self-test. These original examples demonstrate the method; use topics from your own exam syllabus.</p>
+            <div className="mt-6 grid gap-4 md:grid-cols-2">
+              <article className="rounded-2xl border border-border bg-card p-5 sm:p-6">
+                <h3 className="text-lg font-semibold">Math: convert a formula into a question</h3>
+                <p className="mt-3 text-sm leading-7 text-muted-foreground">Write the average rule: total ÷ count. Close your notes and solve a variation.</p>
+                <p className="mt-3 font-medium">The average of five marks is 18. Four marks are 12, 16, 20 and 22. Find the fifth.</p>
+                <details className="mt-3 rounded-lg border border-border p-3 text-sm">
+                  <summary className="cursor-pointer font-semibold text-primary">Check the solution</summary>
+                  <p className="mt-2 leading-6">The total is 5 × 18 = 90. The known marks sum to 70, so the fifth mark is 20. Do not average only the four known marks.</p>
+                </details>
+                <Link href="/mock-test" className="mt-4 inline-block text-sm font-semibold text-primary underline">Practise more questions</Link>
+              </article>
+              <article className="rounded-2xl border border-border bg-card p-5 sm:p-6">
+                <h3 className="text-lg font-semibold">General knowledge: verify facts and dates</h3>
+                <p className="mt-3 text-sm leading-7 text-muted-foreground">Record each current-affairs event, organisation, date and source. In geography, record a location and why it matters rather than memorising only a place name.</p>
+                <p className="mt-3 font-medium">If two sources report different numbers for an event, which should your notebook use?</p>
+                <details className="mt-3 rounded-lg border border-border p-3 text-sm">
+                  <summary className="cursor-pointer font-semibold text-primary">Check the reasoning</summary>
+                  <p className="mt-2 leading-6">Check whether they cover the same period and definition. Prefer the relevant primary publication, note its date, and record unresolved differences rather than guessing.</p>
+                </details>
+                <Link href="/current-affairs" className="mt-4 inline-block text-sm font-semibold text-primary underline">Explore current-affairs notes</Link>
+              </article>
+            </div>
+            <div className="mt-5 rounded-xl border border-border bg-muted/30 p-5">
+              <h3 className="font-semibold">A sample 60-minute revision session</h3>
+              <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm leading-6 text-muted-foreground">
+                <li>Spend 15 minutes recalling yesterday’s topic without looking at notes.</li>
+                <li>Spend 20 minutes reading a new syllabus topic and writing three recall questions.</li>
+                <li>Spend 15 minutes solving questions from that topic; mark uncertain answers.</li>
+                <li>Use the final 10 minutes to correct mistakes and choose the next topic. Review missed questions again after two or three days.</li>
+              </ol>
+              <p className="mt-3 text-sm text-muted-foreground">Adapt this sample routine to your schedule and exam stage.</p>
+            </div>
+          </section>
+
           <section aria-labelledby="plan-heading" className="rounded-3xl border border-border bg-muted/30 px-6 py-10 sm:px-10 sm:py-12">
             <div className="max-w-3xl">
               <p className="text-xs font-semibold uppercase tracking-widest text-primary">Preparation roadmap</p>
@@ -456,3 +493,4 @@ export default function StudyMaterialsHubPage() {
     </div>
   )
 }
+
