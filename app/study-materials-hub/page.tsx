@@ -235,6 +235,7 @@ import {
 import FooterLinkNavbar from "@/components/footer-link-navbar"
 import FooterLinkFooter from "@/components/footer-link-footer"
 import AdPlacement from "@/components/ad-placement"
+import StudySourceWorkflow from "@/components/study-source-workflow"
 
 const SITE_URL = "https://cettest.site"
 const PATH = "/study-materials-hub"
@@ -396,6 +397,8 @@ export default function StudyMaterialsHubPage() {
             </div>
 
           </section>
+
+          <StudySourceWorkflow />
 
           <section aria-labelledby="revision-workshop-heading" className="border-t border-border py-10 sm:py-14">
             <h2 id="revision-workshop-heading" className="text-2xl font-bold tracking-tight sm:text-3xl">Build your revision notebook</h2>

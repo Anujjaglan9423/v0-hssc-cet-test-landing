@@ -3,6 +3,7 @@
 import FooterLinkNavbar from "@/components/footer-link-navbar";
 import FooterLinkFooter from "@/components/footer-link-footer";
 import BatchTwoRevision from "@/components/batch-two-revision";
+import { districtNames } from "@/lib/haryana-district-name-references";
 import Link from "next/link";
 import { useState } from "react";
 import {
@@ -50,8 +51,8 @@ export default function HaryanaBasicInformationPage() {
         {
             questionHindi: "'हरियाणा' नाम का क्या अर्थ है?",
             questionEnglish: "What is the meaning of the name 'Haryana'?",
-            answerHindi: "'हरियाणा' नाम का अर्थ है 'भगवान का निवास' जहाँ 'हरि' का अर्थ भगवान (भगवान विष्णु) और 'आयन' का अर्थ घर या निवास है।",
-            answerEnglish: "The name 'Haryana' means 'Abode of God' where 'Hari' refers to God (Lord Vishnu) and 'ayana' means home or abode."
+            answerHindi: "एक पारंपरिक व्याख्या के अनुसार 'हरियाणा' नाम का अर्थ है 'भगवान का निवास' जहाँ 'हरि' का अर्थ भगवान (भगवान विष्णु) और 'आयन' का अर्थ घर या निवास है।",
+            answerEnglish: "One traditional interpretation of the name 'Haryana' is 'Abode of God' where 'Hari' refers to God (Lord Vishnu) and 'ayana' means home or abode."
         },
         {
             questionHindi: "हरियाणा का राजकीय पशु और राजकीय पक्षी क्या है?",
@@ -63,7 +64,7 @@ export default function HaryanaBasicInformationPage() {
             questionHindi: "कुरुक्षेत्र क्यों प्रसिद्ध है?",
             questionEnglish: "Why is Kurukshetra famous?",
             answerHindi: "कुरुक्षेत्र का धार्मिक एवं सांस्कृतिक महत्व महाभारत परंपरा और भगवद्गीता से जुड़ा है। इसे धर्मक्षेत्र भी कहा जाता है।",
-            answerEnglish: "Kurukshetra is famous as the land of the epic Mahabharata war. It is also known as 'Dharmashetra' and 'City of Parks'."
+            answerEnglish: "Kurukshetra is culturally and religiously associated with the Mahabharata tradition and the Bhagavad Gita. It is also known as Dharmakshetra."
         },
         {
             questionHindi: "हरियाणा की राजधानी क्या है?",
@@ -112,8 +113,8 @@ export default function HaryanaBasicInformationPage() {
         northernDistrictValue: "पंचकूला",
         northernDistrictValueEn: "Panchkula",
         southernDistrictLabel: "सबसे दक्षिणी जिला",
-        southernDistrictValue: "मेवात",
-        southernDistrictValueEn: "Mewat",
+        southernDistrictValue: "नूंह (पूर्व मेवात)",
+        southernDistrictValueEn: "Nuh (formerly Mewat)",
         riversLabel: "प्रमुख नदियाँ",
         riversValue: "यमुना, घग्गर, सरस्वती, साहिबी, इंदौरी और मारकण्डा",
         riversValueEn: "Yamuna, Ghaggar, Saraswati, Sahibi, Indori and Markanda"
@@ -146,31 +147,6 @@ export default function HaryanaBasicInformationPage() {
         { labelHindi: "राज्यसभा सीटें", labelEn: "Rajya Sabha Seats", value: "5" },
         { labelHindi: "विधानसभा सीटें", labelEn: "Vidhan Sabha Seats", value: "90" },
         { labelHindi: "उच्च न्यायालय", labelEn: "High Court", value: "पंजाब एवं हरियाणा उच्च न्यायालय" }
-    ];
-
-    // District Names with bilingual etymology
-    const districtNames = [
-        { name: "फतेहाबाद", nameEn: "Fatehabad", derivedHindi: "फिरोज शाह तुगलक के पुत्र फतेह खान के नाम पर", derivedEn: "Son of Firoz Shah Tughlaq, Fateh Khan" },
-        { name: "रेवाड़ी", nameEn: "Rewari", derivedHindi: "राजा रेवत की पुत्री रेवती के नाम पर", derivedEn: "Daughter of King Rewat named Rewati" },
-        { name: "चरखी दादरी", nameEn: "Charkhi Dadri", derivedHindi: "दादर नामक झील के कारण", derivedEn: "Lake named Dadar" },
-        { name: "महेन्द्रगढ़", nameEn: "Mahendragarh", derivedHindi: "पटियाला के राजा महेन्द्र सिंह के नाम पर", derivedEn: "King of Patiala named Raja Mahendra Singh" },
-        { name: "गुरुग्राम", nameEn: "Gurugram", derivedHindi: "गुरु द्रोणाचार्य के नाम पर", derivedEn: "Guru Dronacharya" },
-        { name: "जींद", nameEn: "Jind", derivedHindi: "जैंती देवी के मंदिर के नाम पर", derivedEn: "Temple of Jainti Devi" },
-        { name: "करनाल", nameEn: "Karnal", derivedHindi: "कर्ण (महाभारत) के नाम पर", derivedEn: "Karna (Mahabharata)" },
-        { name: "कुरुक्षेत्र", nameEn: "Kurukshetra", derivedHindi: "राजा कुरु के नाम पर", derivedEn: "King Kuru" },
-        { name: "यमुनानगर", nameEn: "Yamunanagar", derivedHindi: "यमुना नदी के किनारे बसा होने के कारण", derivedEn: "Located on banks of Yamuna river" },
-        { name: "सिरसा", nameEn: "Sirsa", derivedHindi: "शश्वत ऋषि, शिरीषवन", derivedEn: "Shashwat saint, Shirishvana" },
-        { name: "कैथल", nameEn: "Kaithal", derivedHindi: "हनुमान जी की जन्मस्थली", derivedEn: "Birth place of Hanuman ji" },
-        { name: "मेवात", nameEn: "Mewat", derivedHindi: "मेव जाति की बहुलता", derivedEn: "Abundance of Meo caste" },
-        { name: "झज्जर", nameEn: "Jhajjar", derivedHindi: "छज्जू किसान के नाम पर", derivedEn: "Chhajju farmer" },
-        { name: "हिसार", nameEn: "Hisar", derivedHindi: "चार किले", derivedEn: "Four forts" },
-        { name: "पंचकूला", nameEn: "Panchkula", derivedHindi: "पाँच कुएँ", derivedEn: "Five wells" },
-        { name: "अम्बाला", nameEn: "Ambala", derivedHindi: "देवी भवानी अम्बालिका", derivedEn: "Goddess Bhawani Ambalika" },
-        { name: "पलवल", nameEn: "Palwal", derivedHindi: "पलवासुर (राक्षस)", derivedEn: "Palawasur (demon)" },
-        { name: "फरीदाबाद", nameEn: "Faridabad", derivedHindi: "शेख फरीद", derivedEn: "Sheikh Farid" },
-        { name: "रोहतक", nameEn: "Rohtak", derivedHindi: "रानी तारावती के पुत्र रोहिताश", derivedEn: "Son of Queen Taravati named Rohitas" },
-        { name: "सोनीपत", nameEn: "Sonipat", derivedHindi: "श्रवण कुमार", derivedEn: "Shravan Kumar" },
-        { name: "पानीपत", nameEn: "Panipat", derivedHindi: "पाणिनि ऋषि", derivedEn: "Panini Rishi" }
     ];
 
     // Nicknames - Bilingual
@@ -411,13 +387,15 @@ export default function HaryanaBasicInformationPage() {
                         <div className="p-2 rounded-xl bg-primary/20">
                             <MapPin className="w-5 h-5 text-primary" />
                         </div>
-                        <h2 className="text-2xl font-bold">{language === "hindi" ? "प्रमुख जिलों के नामकरण" : "Naming of Famous Districts"}</h2>
+                        <h2 className="text-2xl font-bold">{language === "hindi" ? "23 जिलों के नाम और ऐतिहासिक परिचय" : "Names and historical background of all 23 districts"}</h2>
                     </div>
+                    <p className="mb-5 text-sm leading-relaxed text-muted-foreground">{language === "hindi" ? "19 दिसंबर 2026 को जिला नामकरण के स्रोतों की समीक्षा की गई। सरकारी परिचय में भी स्थानीय मान्यताएँ और अलग-अलग मत हो सकते हैं; उन्हें प्रमाणित ऐतिहासिक तथ्य न समझें।" : "District-name references reviewed on 19 December 2026. Official profiles also record local traditions and competing explanations; these are not necessarily proven historical facts."}</p>
                     <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-                        {districtNames.map((district, idx) => (
-                            <div key={idx} className="bg-card rounded-xl p-4 border shadow-sm hover:shadow-md transition-all">
+                        {districtNames.map((district) => (
+                            <div key={district.nameEn} className="bg-card rounded-xl p-4 border shadow-sm hover:shadow-md transition-all">
                                 <h3 className="font-bold text-primary">{language === "hindi" ? district.name : district.nameEn}</h3>
                                 <p className="text-sm text-muted-foreground mt-1">{language === "hindi" ? district.derivedHindi : district.derivedEn}</p>
+                                <a href={district.source} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-sm font-medium text-primary underline underline-offset-2">{language === "hindi" ? district.name + " — सरकारी स्रोत" : district.nameEn + " — official source"}</a>
                             </div>
                         ))}
                     </div>
@@ -634,7 +612,7 @@ export default function HaryanaBasicInformationPage() {
                             : "This page provides comprehensive information about Haryana including its geography, demographics, administrative structure, district etymology, nicknames, state symbols, famous personalities, and various organizations. A complete reference for students preparing for Haryana CET, HSSC exams, and other competitive exams that include Haryana GK."}
                     </p>
                     <p className="text-xs text-muted-foreground mt-4">
-                        © 2026 CET TEST | {language === "hindi" ? "जानकारी हरियाणा सरकार के आधिकारिक प्रकाशनों से स्रोतित" : "Information sourced from official Government of Haryana publications"}
+                        © 2026 CET TEST | {language === "hindi" ? "जिला नामों और जनगणना के लिए दिए गए स्रोत देखें; अन्य पुराने नोट्स की पुनः समीक्षा बाकी है।" : "See the linked district-name and Census references; other legacy notes still need review."}
                     </p>
                 </div>
             </section>
