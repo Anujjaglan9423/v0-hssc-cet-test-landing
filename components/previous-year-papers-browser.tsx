@@ -1280,6 +1280,7 @@
 
 "use client"
 
+import { officialSourceForExam, paperCorrectionMailto } from "@/lib/previous-year-paper-sources";
 import { paperDisplayTitle, paperSearchText, paperYearLabel } from "@/lib/previous-year-paper-labels";
 
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -1711,6 +1712,13 @@ export function PreviousYearPapersBrowser({ papers }: { papers: Paper[] }) {
                 <button type="button" disabled={Boolean(busy)} onClick={() => void download(preview.paper)} className="inline-flex min-h-9 items-center gap-1.5 rounded-lg bg-primary px-3 py-2 text-xs font-semibold text-primary-foreground disabled:opacity-50"><Download aria-hidden="true" className="size-4" /> Download</button>
                 <button ref={closeButton} type="button" onClick={() => setPreview(null)} aria-label="Close PDF preview" className="rounded-lg border border-border p-2 focus-visible:ring-2 focus-visible:ring-primary"><X aria-hidden="true" className="size-4" /></button>
               </div>
+            </div>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-border px-4 py-2 text-xs">
+              {officialSourceForExam(preview.paper.exam_name) && (
+                <a href={officialSourceForExam(preview.paper.exam_name)!.url} target="_blank" rel="noopener noreferrer" className="font-semibold text-primary underline">Check official source (opens new tab)</a>
+              )}
+              <a href={paperCorrectionMailto(preview.paper)} className="font-semibold text-primary underline">Report a question or answer error</a>
+              <span className="text-muted-foreground">Not every PDF answer has been checked against an official key.</span>
             </div>
             <object data={preview.url} type="application/pdf" className="min-h-0 w-full flex-1" aria-label={`${paperDisplayTitle(preview.paper.title)} PDF preview`}>
               <div className="p-5 text-center text-sm">

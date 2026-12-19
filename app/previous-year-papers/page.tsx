@@ -1,3 +1,4 @@
+import PyqSourceGuide from "@/components/pyq-source-guide";
 import BatchOneSearchGuide from "@/components/batch-one-search-guide";
 import type { Metadata } from "next";
 import { withPageMetadata } from "@/lib/seo-metadata";
@@ -152,8 +153,11 @@ export default async function PreviousPapersPage() {
             Subject-wise and topic-wise collections may include questions from several exam years. The listed year is a catalogue label, not proof that the questions were asked in that year. Check the original exam attribution in the PDF.
             {!papers.some((paper) => paper.paper_type === "full") && " No complete shift papers are currently listed."}
           </p>
+          <a href="#verify-pyq" className="mb-4 inline-block text-sm font-semibold text-primary underline">Check official answer keys and report corrections</a>
           <PreviousYearPapersBrowser papers={papers} />
         </section>
+
+        <PyqSourceGuide />
 
         <section aria-labelledby="how-to-find-papers" className="mt-10 rounded-2xl border border-border bg-muted/30 p-5 sm:p-7">
           <h2 id="how-to-find-papers" className="text-xl font-bold tracking-tight">How to find a previous year paper</h2>
