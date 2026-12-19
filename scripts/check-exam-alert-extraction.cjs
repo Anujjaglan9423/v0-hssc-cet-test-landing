@@ -11,7 +11,7 @@ registerHooks({ resolve(specifier, context, next) {
   }
   return next(specifier, context)
 }})
-const { fetchNoticePdf, serializeExtractedNotice, MAX_NOTICE_PDF_BYTES, readEditorialPdfUpload } = require("../lib/exam-alert-extraction.ts")
+const { fetchNoticePdf, serializeExtractedNotice, parseExtractedDraftText, MAX_NOTICE_PDF_BYTES, readEditorialPdfUpload } = require("../lib/exam-alert-extraction.ts")
 const { parseNoticeDetails, noticeRows, noticeTemplate } = require("../lib/exam-alert-details.ts")
 const { initialExtractionTag, EXTRACTION_PENDING, EXTRACTION_MANUAL, removeExtractionReviewNotes, MAX_EDITORIAL_UPLOAD_BYTES } = require("../lib/exam-alert-extraction-status.ts")
 const { processNoticeExtractionQueue, EXTRACTION_BATCH_SIZE } = require("../lib/exam-alert-extraction-queue.ts")
@@ -49,6 +49,10 @@ async function main() {
     { key: "importantLinks", value: "Official | https://hssc.gov.in/application\nUnsafe | https://evil.example/link", pages: [3] },
   ] }
   const html = serializeExtractedNotice(modelOutput)
+  assert.equal(parseExtractedDraftText(JSON.stringify(modelOutput)), html)
+  assert.equal(parseExtractedDraftText("```json\n" + JSON.stringify(modelOutput) + "\n```"), html)
+  assert.throws(() => parseExtractedDraftText("Commentary: " + JSON.stringify(modelOutput)), /not valid JSON/)
+  assert.throws(() => parseExtractedDraftText(JSON.stringify({readable:true,fields:[{key:"summary",value:"Unsupported",pages:[0]}]})), /required fields/)
   const parsed = parseNoticeDetails(html)
   assert(parsed)
   assert(!html.includes("<script>"))
