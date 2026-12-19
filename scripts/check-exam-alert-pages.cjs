@@ -35,6 +35,15 @@ const rows = [
 const mock = createServer((req, res) => {
   const url = new URL(req.url, "http://localhost")
   let result = url.pathname.endsWith("/blogs") ? rows : []
+  // Fake role-bearing sessions, independent of the production database.
+  if (url.pathname.endsWith("/sessions")) {
+    const token = url.searchParams.get("token")
+    const role = token === "eq.fixture-admin-token" ? "admin" : token === "eq.fixture-student-token" ? "student" : null
+    result = role ? [{ expires_at: "2099-01-01T00:00:00Z", user: {
+      id: "fixture-" + role, email: role + "@example.test", full_name: "Fixture " + role,
+      role, avatar_url: null, phone: null, plan: "free", created_at: "2026-12-01T00:00:00Z"
+    } }] : []
+  }
   if (url.searchParams.get("status") === "eq.publish") result = result.filter(r => r.status === "publish")
   const slug = url.searchParams.get("slug")
   if (slug?.startsWith("eq.")) result = result.filter(r => r.slug === slug.slice(3))
@@ -95,7 +104,53 @@ async function main() {
     assert(/<meta name="robots" content="[^"]*noindex/.test(pendingHtml))
     const draft = await fetch(base + "/exam-alerts/fixture-draft", { headers: { "User-Agent": "Googlebot" } })
     assert.equal(draft.status, 404)
-    console.log("PASS: alert list internal links, detail sections/source, unreviewed noindex and draft 404")
+    // Public URL must never render a student/admin dashboard, even when a session exists.
+    const sessionHeaders = role => ({ Cookie: "auth_token=fixture-" + role + "-token" })
+    for (const headers of [{}, sessionHeaders("student"), sessionHeaders("admin")]) {
+      for (const path of ["/exam-alerts", "/exam-alerts/fixture-forest-guard"]) {
+        const publicResponse = await fetch(base + path, { headers, redirect: "manual" })
+        assert.equal(publicResponse.status, 200, path)
+        const publicHtml = await publicResponse.text()
+        assert(publicHtml.includes('href="/login"'), "public header must show")
+        assert(!publicHtml.includes('href="/student/analytics"'), "public route must not show student navigation")
+        assert(!publicHtml.includes('href="/admin/students"'), "public route must not show admin navigation")
+        assert(publicHtml.includes('href="/exam-alerts'), "public list and details preserve canonical links")
+      }
+    }
+    const student = await fetch(base + "/student/exam-alerts", { headers: sessionHeaders("student"), redirect: "manual" })
+    assert.equal(student.status, 200)
+    const studentHtml = await student.text()
+    assert(studentHtml.includes('href="/student/exam-alerts/fixture-forest-guard"'))
+    assert(studentHtml.includes('href="/student/analytics"'))
+    assert(!studentHtml.includes('href="/admin/students"'))
+    const studentDetail = await fetch(base + "/student/exam-alerts/fixture-forest-guard", { headers: sessionHeaders("student"), redirect: "manual" })
+    assert.equal(studentDetail.status, 200)
+    const studentDetailHtml = await studentDetail.text()
+    assert(studentDetailHtml.includes('href="/student/exam-alerts"'))
+    assert(studentDetailHtml.includes('href="/student/analytics"'))
+    const admin = await fetch(base + "/admin/alerts", { headers: sessionHeaders("admin"), redirect: "manual" })
+    assert.equal(admin.status, 200)
+    const adminHtml = await admin.text()
+    assert(adminHtml.includes('href="/admin/alerts/fixture-forest-guard"'))
+    assert(adminHtml.includes('href="/admin/students"'))
+    assert(!adminHtml.includes('href="/student/analytics"'))
+    const adminDetail = await fetch(base + "/admin/alerts/fixture-forest-guard", { headers: sessionHeaders("admin"), redirect: "manual" })
+    assert.equal(adminDetail.status, 200)
+    const adminDetailHtml = await adminDetail.text()
+    assert(adminDetailHtml.includes('href="/admin/alerts"'))
+    assert(adminDetailHtml.includes('href="/admin/students"'))
+    assert(!adminDetailHtml.includes('href="/student/analytics"'))
+    for (const [path, headers, location] of [
+      ["/student/exam-alerts", {}, "/login"],
+      ["/admin/alerts/fixture-forest-guard", {}, "/login"],
+      ["/student/exam-alerts", sessionHeaders("admin"), "/admin"],
+      ["/admin/alerts/fixture-forest-guard", sessionHeaders("student"), "/student"],
+    ]) {
+      const response = await fetch(base + path, { headers, redirect: "manual" })
+      assert([307, 308].includes(response.status), "protected route must redirect " + path)
+      assert.equal(new URL(response.headers.get("location"), base).pathname, location)
+    }
+    console.log("PASS: public/student/admin route isolation, protected role checks, correct detail links and existing editorial checks")
   } finally { child.kill(); mock.close() }
 }
 

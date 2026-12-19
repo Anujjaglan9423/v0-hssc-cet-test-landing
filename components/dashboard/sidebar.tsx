@@ -64,7 +64,7 @@ const studentLinks = [
   { href: "/student/results", icon: Trophy, label: "Results" },
   { href: "/student/mistakes", icon: NotebookPen, label: "Mistake Notebook" },
   { href: "/student/analytics", icon: BarChart3, label: "My Analytics" },
-  { href: "/exam-alerts", icon: BellRing, label: "Exam Alerts" },
+  { href: "/student/exam-alerts", icon: BellRing, label: "Exam Alerts" },
   { href: "/student/settings", icon: Settings, label: "Settings" },
 ]
 
@@ -142,7 +142,7 @@ export function Sidebar({ type, user }: SidebarProps) {
       <nav className="flex-1 p-4 space-y-2 overflow-y-auto">
         {links.map((link) => {
           const isActive = pathname === link.href ||
-            (link.href === "/exam-alerts" && pathname.startsWith("/exam-alerts/"))
+            (["/student/exam-alerts", "/admin/alerts"].includes(link.href) && pathname.startsWith(link.href + "/"))
           return (
             <Link
               key={link.href}
