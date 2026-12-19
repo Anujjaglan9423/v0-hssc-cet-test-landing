@@ -25,7 +25,6 @@ export default function ExamsSection({ layout = "carousel" }: { layout?: "carous
             <Link
               key={exam.key}
               href={`/mock-test/${exam.key}`}
-              aria-label={`Open ${exam.name} mock tests`}
               className={`cursor-pointer group block h-full rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${isGrid ? "min-w-0" : "w-max shrink-0 snap-start"}`}
             >
               <Card className="h-full gap-0 rounded-2xl py-0 transition-all hover:-translate-y-0.5 hover:border-primary hover:shadow-md"><CardContent className="flex min-h-[100px] items-center gap-3 p-4 text-left">
@@ -33,10 +32,10 @@ export default function ExamsSection({ layout = "carousel" }: { layout?: "carous
                 <AgencyLogo fallback={exam.logo} />
               </span>
               <span className="min-w-0 flex-1">
-                <span className={`block text-base font-bold text-slate-900 transition-colors group-hover:text-primary ${isGrid ? "break-words" : "whitespace-nowrap"}`}>{exam.name}</span>
-                <span className={`mt-1 block text-xs leading-5 text-slate-500 ${isGrid ? "break-words" : "whitespace-nowrap"}`}>{exam.label}</span>
+                <span className={`block text-base font-bold text-slate-900 transition-colors group-hover:text-blue-700 ${isGrid ? "break-words" : "whitespace-nowrap"}`}>{exam.name}</span>
+                <span className={`mt-1 block text-xs leading-5 text-slate-600 ${isGrid ? "break-words" : "whitespace-nowrap"}`}>{exam.label}</span>
               </span>
-              <ArrowUpRight aria-hidden="true" className="h-4 w-4 shrink-0 text-slate-400 group-hover:text-primary" />
+              <ArrowUpRight aria-hidden="true" className="h-4 w-4 shrink-0 text-slate-400 group-hover:text-blue-700" />
               </CardContent></Card>
             </Link>
           ))}
@@ -45,3 +44,4 @@ export default function ExamsSection({ layout = "carousel" }: { layout?: "carous
     </section>
   )
 }
+

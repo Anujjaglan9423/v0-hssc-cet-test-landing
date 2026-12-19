@@ -214,14 +214,14 @@ async function getPublicReviews(): Promise<PublicReviews> {
 // HOMEPAGE
 // ============================================
 export default async function Home() {
-  const [publicReviews, dailyTopStudents] = await Promise.all([
+  const [publicReviews, dailyTopStudents, stats] = await Promise.all([
     getPublicReviews(),
     getDailyTopStudents(),
+    getPublicSiteStats(),
   ]);
   const { testimonials, totalRatings, averageRating, ratingCounts } =
     publicReviews;
 
-  const stats = await getPublicSiteStats();
 
 
   return (
@@ -272,3 +272,4 @@ export default async function Home() {
     </>
   );
 }
+
