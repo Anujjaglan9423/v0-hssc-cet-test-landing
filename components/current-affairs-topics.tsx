@@ -547,12 +547,12 @@ export default function CurrentAffairsTopics() {
                     <p className="sr-only" aria-live="polite">{filteredTopics.length} matching topics</p>
                     {filteredTopics.length > 0 ? (
                         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-                            {filteredTopics.map((card, index) => (
+                            {filteredTopics.map((card) => (
                                 <Link
                                     key={card.id}
                                     href={`/current-affairs/by-topic/${card.id}`}
                                     prefetch={false}
-                                    className={`group block rounded-2xl focus:outline-none focus:ring-2 focus:ring-indigo-400 ${index >= 3 ? "max-md:[content-visibility:auto] max-md:[contain-intrinsic-block-size:auto_300px]" : ""}`}
+                                    className="group block rounded-2xl focus:outline-none focus:ring-2 focus:ring-indigo-400"
                                 >
                                     <div className="flex h-full flex-col overflow-hidden rounded-2xl border bg-card shadow-md transition-all duration-300 hover:border-indigo-300 hover:shadow-xl">
                                         <div className={`bg-gradient-to-r ${card.color} p-4 text-white`}>
