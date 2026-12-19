@@ -119,4 +119,33 @@ export const reviewedNotices: Record<string, { details: NoticeDetails; reviewedO
       nextSteps: "Open the official portal from this page, download your own admit card and check that the name, applied post and schedule are correct. Retain the official notice and monitor changes on UKSSSC.",
     },
   },
+  [uk + "202612011736894850.pdf"]: {
+    reviewedOn: "2026-12-19",
+    details: {
+      summary: "UKSSSC Advertisement 86/2026 invites online applications for 92 graduate-level Group C vacancies across several Uttarakhand departments, including Assistant Review Officer, Assistant Social Welfare Officer, Revenue Sub-Inspector and other posts. Applicants should use the individual post tables, not assume that one qualification or age range applies to all posts.",
+      notificationDate: "1 December 2026",
+      advertisementNumber: "86/UKSSSC/2026",
+      importantDates: "Online application opens | 11 December 2026\nApplication closes and fee deadline | 31 December 2026\nApplication correction | 4–6 January 2027",
+      vacancyDetails: "Total advertised vacancies | 92\nSelected posts: Assistant Social Welfare Officer | 30\nRevenue Sub-Inspector (Patwari) | 10\nRevenue Sub-Inspector (Lekhpal) | 3",
+      eligibility: "These are graduate-level posts, but requirements vary by department and post. For example, the Assistant Review Officer entry specifies a degree (or recognized equivalent) and additional computer and typing requirements. Check the relevant qualification and age table before applying.",
+      applicationProcess: "Open the commission website and find Advertisement 86/2026. Read the instructions, select the eligible post, provide the required documents, submit the application and fee by 31 December, and use the announced correction window if necessary.",
+      examinationDetails: "Selection is through a competitive examination; see the post-specific selection method and any applicable typing or physical standards in the official advertisement. Do not rely on an unconfirmed examination date; follow later commission notices.",
+      nextSteps: "Compare the individual post requirements and reservation table before choosing a post. Keep the submitted application and payment receipt, check your correction window, and monitor the commission for a confirmed examination schedule.",
+      faq: "How many posts are advertised in total? | 92.\nDoes a bachelor's degree alone guarantee eligibility for every post? | No, the post-specific requirements must also be satisfied.",
+    },
+  },
+  [uk + "202612111233926644.pdf"]: {
+    reviewedOn: "2026-12-19",
+    details: {
+      summary: "UKSSSC issued an admit-card notice for the written examination for Junior Assistant and Stenographer Grade I in Uttarakhand subordinate civil and family courts. The scheduled examination was on 13 December 2026, which has passed.",
+      notificationDate: "11 December 2026",
+      advertisementNumber: "78/UKSSSC/2026; original advertisement dated 1 July 2026",
+      importantDates: "Original advertisement | 1 July 2026\nAdmit-card notice | 11 December 2026\nWritten examination | 13 December 2026, 11 AM to 1 PM",
+      eligibility: "Applicants for the cited Junior Assistant or Stenographer Grade I recruitment who were issued an admit card. This notice does not alter the original eligibility rules.",
+      applicationProcess: "No new application was invited. Candidates were instructed to obtain the admit card from the commission website.",
+      examinationDetails: "The written examination was scheduled for 13 December 2026 from 11 AM to 1 PM. This is an archived exam notice, not a rescheduled date.",
+      nextSteps: "If you attended, retain your admit card and monitor the official commission for subsequent notices or results. If you missed the examination, do not assume a replacement date unless a later official notice confirms one.",
+      faq: "Is this a new recruitment? | No, it is an admit-card notice for Advertisement 78/2026.\nIs the scheduled date still upcoming? | No, 13 December 2026 has passed.",
+    },
+  },
 }
