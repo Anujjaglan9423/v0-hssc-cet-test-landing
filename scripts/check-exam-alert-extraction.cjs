@@ -11,15 +11,22 @@ registerHooks({ resolve(specifier, context, next) {
   }
   return next(specifier, context)
 }})
-const { fetchNoticePdf, serializeExtractedNotice, MAX_NOTICE_PDF_BYTES } = require("../lib/exam-alert-extraction.ts")
+const { fetchNoticePdf, serializeExtractedNotice, MAX_NOTICE_PDF_BYTES, readEditorialPdfUpload } = require("../lib/exam-alert-extraction.ts")
 const { parseNoticeDetails, noticeRows, noticeTemplate } = require("../lib/exam-alert-details.ts")
-const { initialExtractionTag, EXTRACTION_PENDING, EXTRACTION_MANUAL, removeExtractionReviewNotes } = require("../lib/exam-alert-extraction-status.ts")
+const { initialExtractionTag, EXTRACTION_PENDING, EXTRACTION_MANUAL, removeExtractionReviewNotes, MAX_EDITORIAL_UPLOAD_BYTES } = require("../lib/exam-alert-extraction-status.ts")
 const { processNoticeExtractionQueue, EXTRACTION_BATCH_SIZE } = require("../lib/exam-alert-extraction-queue.ts")
 const { reviewedSummary } = require("../lib/exam-alert-editorial.ts")
 
 async function main() {
   const official = "https://hssc.gov.in/file/test/notice"
   const pdf = Buffer.from("%PDF-1.7\nfixture")
+  assert.deepEqual(Buffer.from(await readEditorialPdfUpload(new Blob([pdf], { type: "application/pdf" }))), pdf)
+  await assert.rejects(readEditorialPdfUpload(new Blob(["fake"], { type: "application/pdf" })), /not a valid PDF/)
+  await assert.rejects(readEditorialPdfUpload(new Blob([pdf], { type: "text/html" })), /Choose a PDF/)
+  await assert.rejects(readEditorialPdfUpload(new Blob([])), /at most 3 MB/)
+  await assert.rejects(readEditorialPdfUpload(new Blob([new Uint8Array(MAX_EDITORIAL_UPLOAD_BYTES + 1)])), /at most 3 MB/)
+  console.log("PASS: temporary official PDF upload size, MIME and signature checks")
+
   assert.equal(initialExtractionTag(official), EXTRACTION_PENDING)
   assert.equal(initialExtractionTag("https://sssc.uk.gov.in/"), EXTRACTION_MANUAL)
   assert.deepEqual(await fetchNoticePdf(official, async () => new Response(pdf, { headers: { "content-type": "application/pdf" } })), pdf)

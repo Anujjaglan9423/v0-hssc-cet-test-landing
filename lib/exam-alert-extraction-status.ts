@@ -1,3 +1,6 @@
+// Leave room for multipart overhead below the serverless request-body limit.
+export const MAX_EDITORIAL_UPLOAD_BYTES = 3 * 1024 * 1024
+
 export const EXTRACTION_PENDING = "PDF extraction pending"
 export const EXTRACTION_READY = "AI draft - review required"
 export const EXTRACTION_MANUAL = "PDF extraction needs manual review"

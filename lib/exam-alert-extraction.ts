@@ -2,6 +2,7 @@ import { generateText, Output } from "ai"
 import { z } from "zod"
 import { detailFields, optionalDetailFields, noticeRows } from "./exam-alert-details"
 import { officialNoticeUrl } from "./exam-alert-editorial"
+import { MAX_EDITORIAL_UPLOAD_BYTES } from "./exam-alert-extraction-status"
 
 export const MAX_NOTICE_PDF_BYTES = 5 * 1024 * 1024
 const fields = [...detailFields, ...optionalDetailFields]
@@ -17,6 +18,19 @@ const extractionSchema = z.object({
 })
 
 export class ManualNoticeReview extends Error {}
+
+// Explicit admin-supplied copy, only used for a recorded official notice and
+// never persisted. Validate size and magic bytes before passing it to AI.
+export async function readEditorialPdfUpload(file: Blob): Promise<Uint8Array> {
+  if (!file.size || file.size > MAX_EDITORIAL_UPLOAD_BYTES) throw new ManualNoticeReview("Choose an official PDF of at most 3 MB")
+  if (file.type && !["application/pdf", "application/octet-stream"].includes(file.type)) throw new ManualNoticeReview("Choose a PDF file")
+  const bytes = new Uint8Array(await file.arrayBuffer())
+  if (bytes.length > MAX_EDITORIAL_UPLOAD_BYTES || !Buffer.from(bytes.subarray(0, 5)).equals(Buffer.from("%PDF-"))) {
+    throw new ManualNoticeReview("Uploaded file is not a valid PDF")
+  }
+  return bytes
+}
+
 
 // Do not fetch arbitrary URLs or follow redirects outside the verified allowlist.
 // A PDF signature check prevents HTML login pages from being sent as documents.

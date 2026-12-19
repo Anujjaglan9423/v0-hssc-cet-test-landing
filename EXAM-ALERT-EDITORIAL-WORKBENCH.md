@@ -11,7 +11,7 @@ counts for reviewed, PDF-eligible and manual-review notices (up to the latest
    list titles, unverified URLs and non-document links are routed to manual review.
 2. If eligible, confirm the source inspection and generate a single PDF draft.
    Existing AI Gateway setup is reused; no keys or settings are modified.
-   The AI SDK discovers request-scoped Vercel OIDC or an existing API key. If AI access or the PDF fails, use the manual notification template.
+   The AI SDK discovers request-scoped Vercel OIDC or an existing API key. If the server cannot retrieve a public PDF, download the exact PDF using the official link, inspect every page, and select it in the temporary upload field (maximum 3 MB). Confirm that it is the exact official document and contains no candidate-level records; the file is not stored. If AI access still fails, use the manual notification template.
 3. Explicitly apply the temporary draft to the editor. Compare every field and
    suggested page reference against the PDF; correct omissions and errors,
    add original candidate guidance, and verify links. Then mark editorially

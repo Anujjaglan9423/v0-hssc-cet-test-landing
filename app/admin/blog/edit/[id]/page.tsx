@@ -26,7 +26,7 @@ import {
   CheckCircle2,
   AlertCircle,
 } from "lucide-react"
-import { EXTRACTION_MANUAL, EXTRACTION_PENDING, EXTRACTION_READY, removeExtractionReviewNotes } from "@/lib/exam-alert-extraction-status"
+import { EXTRACTION_MANUAL, EXTRACTION_PENDING, EXTRACTION_READY, MAX_EDITORIAL_UPLOAD_BYTES, removeExtractionReviewNotes } from "@/lib/exam-alert-extraction-status"
 import { editorialState } from "@/lib/exam-alert-editorial-workbench"
 import { officialNoticeUrl, REVIEW_TAG } from "@/lib/exam-alert-editorial"
 import { noticeTemplate } from "@/lib/exam-alert-details"
@@ -75,21 +75,34 @@ export default function EditBlogPage({ params }: { params: Promise<{ id: string 
   const [status, setStatus] = useState("draft")
   const [original, setOriginal] = useState<{ state: ReturnType<typeof editorialState>; updatedAt: string; source: string | null } | null>(null)
   const [generating, setGenerating] = useState(false)
+  const [editorialPdf, setEditorialPdf] = useState<File | null>(null)
   const [candidate, setCandidate] = useState<string | null>(null)
   const [editorialError, setEditorialError] = useState("")
   const [appliedDraft, setAppliedDraft] = useState(false)
 
-  async function generateEditorialDraft() {
-    if (!original || original.state !== "pdf" || generating) return
-    if (!window.confirm("Open and inspect the original PDF first. Confirm it contains no candidate names, roll numbers or other personal records and may be sent to the configured AI provider. Generate a temporary draft?")) return
+  async function generateEditorialDraft(useUpload = false) {
+    if (!original || original.state !== "pdf" || generating || loading || officialNoticeUrl(featuredImagePreview) !== original.source) return
+    if (useUpload && (!editorialPdf || editorialPdf.size > MAX_EDITORIAL_UPLOAD_BYTES)) {
+      setEditorialError("Choose an official PDF of at most 3 MB.")
+      return
+    }
+    if (!window.confirm((useUpload ? "Confirm that the selected file is the exact PDF downloaded from the official URL for this notice. " : "Open and inspect the original PDF first. ") + "Confirm it contains no candidate names, roll numbers or other personal records and may be sent to the configured AI provider. Generate a temporary draft?")) return
     setGenerating(true)
     setEditorialError("")
     setCandidate(null)
     try {
-      const res = await fetch("/api/exam-alerts/editorial", {
-        method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ id, expectedUpdatedAt: original.updatedAt, confirmSourceReviewed: true }),
-      })
+      const payload = { id, expectedUpdatedAt: original.updatedAt, confirmSourceReviewed: true }
+      let options: RequestInit = { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) }
+      if (useUpload && editorialPdf) {
+        const form = new FormData()
+        form.set("id", id)
+        form.set("expectedUpdatedAt", original.updatedAt)
+        form.set("confirmSourceReviewed", "true")
+        form.set("confirmOfficialCopy", "true")
+        form.set("pdf", editorialPdf)
+        options = { method: "POST", body: form }
+      }
+      const res = await fetch("/api/exam-alerts/editorial", options)
       const data = await res.json()
       if (!res.ok || typeof data.description !== "string" || data.updatedAt !== original.updatedAt) throw new Error(data.error || "Unable to generate draft")
       setCandidate(data.description)
@@ -480,7 +493,21 @@ export default function EditBlogPage({ params }: { params: Promise<{ id: string 
                       <p className="font-semibold">Published notice — editorial review</p>
                       <p>The current public page remains live until you save verified changes. Keep its status Published.</p>
                       {original.source && <a href={original.source} target="_blank" rel="noopener noreferrer" className="block text-primary underline">Open original official source</a>}
-                      {original.state === "pdf" && !appliedDraft && <Button type="button" variant="outline" disabled={generating || loading || !original.updatedAt || officialNoticeUrl(featuredImagePreview) !== original.source} onClick={generateEditorialDraft}>{generating ? "Generating draft…" : "Generate PDF review draft"}</Button>}
+                      {original.state === "pdf" && !appliedDraft && <Button type="button" variant="outline" disabled={generating || loading || !original.updatedAt || officialNoticeUrl(featuredImagePreview) !== original.source} onClick={() => generateEditorialDraft()}>{generating ? "Generating draft…" : "Generate PDF review draft"}</Button>}
+                      {original.state === "pdf" && !appliedDraft && <div className="space-y-2 rounded-md border p-3">
+                        <p className="font-medium">If official PDF retrieval fails</p>
+                        <p>Download the exact PDF from the official source above, inspect it and select it here (maximum 3 MB). The file is used temporarily for AI extraction, not stored as a website upload.</p>
+                        <Label htmlFor="editorial-pdf">Official PDF copy</Label>
+                        <Input id="editorial-pdf" type="file" accept="application/pdf,.pdf" disabled={generating || loading} onChange={e => {
+                          const file = e.target.files?.[0] ?? null
+                          if (file && file.size > MAX_EDITORIAL_UPLOAD_BYTES) {
+                            setEditorialError("Choose a PDF of at most 3 MB.")
+                            setEditorialPdf(null)
+                            e.target.value = ""
+                          } else { setEditorialPdf(file); setEditorialError("") }
+                        }} />
+                        <Button type="button" variant="outline" disabled={!editorialPdf || generating || loading || !original.updatedAt || officialNoticeUrl(featuredImagePreview) !== original.source} onClick={() => generateEditorialDraft(true)}>Generate from uploaded PDF</Button>
+                      </div>}
                       {original.state === "manual" && <p>Review manually; this notice is not eligible for AI extraction.</p>}
                       {editorialError && <p role="alert" className="text-destructive">{editorialError}</p>}
                       {candidate && <div className="space-y-2">

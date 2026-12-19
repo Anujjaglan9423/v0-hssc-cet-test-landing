@@ -2,7 +2,9 @@ import { NextResponse } from "next/server"
 import { createProtectedDataClient } from "@/lib/supabase/protected-data"
 import { getCurrentUser } from "@/lib/auth"
 import { editorialState } from "@/lib/exam-alert-editorial-workbench"
-import { fetchNoticePdf, extractNoticeDraft, ManualNoticeReview } from "@/lib/exam-alert-extraction"
+import { fetchNoticePdf, extractNoticeDraft, ManualNoticeReview, readEditorialPdfUpload } from "@/lib/exam-alert-extraction"
+
+import { MAX_EDITORIAL_UPLOAD_BYTES } from "@/lib/exam-alert-extraction-status"
 
 export const runtime = "nodejs"
 export const maxDuration = 90
@@ -40,10 +42,25 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
-  let stage: "notice lookup" | "official PDF fetch" | "AI generation" = "notice lookup"
+  let stage: "notice lookup" | "official PDF fetch" | "uploaded PDF validation" | "AI generation" = "notice lookup"
   if ((await getCurrentUser())?.role !== "admin") return json({ error: "Unauthorized" }, 401)
   try {
-    const body = await request.json().catch(() => null)
+    let inputFile: File | null = null
+    let body: { id?: unknown; expectedUpdatedAt?: unknown; confirmSourceReviewed?: unknown } | null
+    if (request.headers.get("content-type")?.startsWith("multipart/form-data")) {
+      // The form is only a read-only fallback; reject large requests before parsing.
+      const length = Number(request.headers.get("content-length"))
+      if (length > MAX_EDITORIAL_UPLOAD_BYTES + 64 * 1024) return json({ error: "Choose an official PDF of at most 3 MB" }, 413)
+      const form = await request.formData().catch(() => null)
+      const file = form?.get("pdf")
+      if (!(file instanceof File) || form?.get("confirmOfficialCopy") !== "true") {
+        return json({ error: "Select the exact official PDF and confirm it has been inspected." }, 400)
+      }
+      inputFile = file
+      body = { id: form.get("id"), expectedUpdatedAt: form.get("expectedUpdatedAt"), confirmSourceReviewed: form.get("confirmSourceReviewed") === "true" }
+    } else {
+      body = await request.json().catch(() => null)
+    }
     if (!body || typeof body.id !== "string" ||
       !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(body.id) ||
       body.confirmSourceReviewed !== true || typeof body.expectedUpdatedAt !== "string") {
@@ -58,8 +75,8 @@ export async function POST(request: Request) {
     // The AI SDK resolves Vercel request-scoped OIDC itself, even when
     // process.env.VERCEL_OIDC_TOKEN is absent in a deployed function.
     // Do not reject valid deployments based on environment variables alone.
-    stage = "official PDF fetch"
-    const pdf = await fetchNoticePdf(row.featured_image_url!)
+    stage = inputFile ? "uploaded PDF validation" : "official PDF fetch"
+    const pdf = inputFile ? await readEditorialPdfUpload(inputFile) : await fetchNoticePdf(row.featured_image_url!)
     stage = "AI generation"
     const description = await extractNoticeDraft(pdf)
     // No database writes: generated text is returned only to this admin editor.
@@ -73,10 +90,11 @@ export async function POST(request: Request) {
     console.warn("[exam-alert-editorial]", stage, known.includes(kind) ? kind : "OtherError",
       typeof statusCode === "number" ? statusCode : "")
     if (error instanceof ManualNoticeReview) return json({ error: error.message }, 422)
-    if (stage === "official PDF fetch") return json({ error: "The server could not retrieve the official PDF. Open the original source and use the manual template; the live notice has not changed." }, 422)
+    if (stage === "official PDF fetch") return json({ error: "The server could not retrieve the official PDF. Download the exact official PDF and use the temporary upload option or review manually; the live notice has not changed." }, 422)
+    if (stage === "uploaded PDF validation") return json({ error: "Unable to read the uploaded official PDF. Try a valid PDF under 3 MB." }, 422)
     if (stage === "AI generation") {
       if (kind === "GatewayAuthenticationError" || kind === "GatewayForbiddenError") return json({ error: "AI Gateway authentication or permission is unavailable. Use the manual template; the live notice has not changed." }, 503)
-      return json({ error: "Official PDF retrieved, but AI draft generation failed. Use manual review; the live notice has not changed." }, 422)
+      return json({ error: "PDF available, but AI draft generation failed. Use manual review; the live notice has not changed." }, 422)
     }
     return json({ error: "Unable to load notice for review. Reload the editor; the live notice has not changed." }, 500)
   }
