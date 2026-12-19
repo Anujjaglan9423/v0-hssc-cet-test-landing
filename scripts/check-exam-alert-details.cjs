@@ -24,7 +24,7 @@ for (const url of [
 assert.equal(officialNoticeUrl("https://admitcard2.ukssscrecruitment.in.evil.example/Home/AdmitCard/index/82"), null)
 assert.equal(officialNoticeUrl("https://admitcard.ukssscrecruitment.in/Home/AdmitCard/index/74-fake"), null)
 assert.equal(officialNoticeUrl("https://objection.ssscuk.com/"), null)
-assert.equal(Object.keys(reviewedNotices).length, 12)
+assert.equal(Object.keys(reviewedNotices).length, 13)
 for (const [url, item] of Object.entries(reviewedNotices)) {
   assert.equal(officialNoticeUrl(url), url)
   if (item.referenceUrl) assert(officialNoticeUrl(item.referenceUrl))
@@ -40,7 +40,7 @@ assert.match(graduate.importantDates, /31 December 2026/)
 assert.match(graduate.vacancyDetails, /92/)
 const court = Object.entries(reviewedNotices).find(([url]) => url.endsWith("202612111233926644.pdf"))[1].details
 assert.match(court.examinationDetails, /13 December 2026/)
-console.log("PASS: structured details, placeholder rejection, safe source links and twelve reviewed notices")
+console.log("PASS: structured details, placeholder rejection, safe source links and thirteen reviewed notices")
 
 
 const steno = reviewedNotices["https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Corrigendum_English_04122026.pdf"].details
@@ -49,3 +49,8 @@ assert.match(steno.eligibility, /1 July 2026/)
 const personalAssistant = Object.entries(reviewedNotices).find(([url]) => url.endsWith("20261204964131684.pdf"))[1].details
 assert.match(personalAssistant.categoryVacancies, /Scheduled Caste \| 1/)
 assert.match(personalAssistant.vacancyDetails, /Revised vacancies for this post \| 1/)
+
+const cag = reviewedNotices["https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/notice_03122026.pdf"].details
+assert.match(cag.importantDates, /5–9 December 2026/)
+assert.match(cag.advertisementNumber, /HQ-EC033\/7\/2025-EC/)
+assert.match(cag.nextSteps, /dates have passed/)

@@ -93,7 +93,7 @@ export async function POST(request: Request) {
     if (stage === "official PDF fetch") return json({ error: "The server could not retrieve the official PDF. Download the exact official PDF and use the temporary upload option or review manually; the live notice has not changed." }, 422)
     if (stage === "uploaded PDF validation") return json({ error: "Unable to read the uploaded official PDF. Try a valid PDF under 3 MB." }, 422)
     if (stage === "AI generation") {
-      if (kind === "GatewayAuthenticationError" || kind === "GatewayForbiddenError") return json({ error: "AI Gateway authentication or permission is unavailable. Use the manual template; the live notice has not changed." }, 503)
+      if (kind === "GatewayAuthenticationError" || kind === "GatewayForbiddenError" || statusCode === 401 || statusCode === 403) return json({ error: "AI Gateway authentication or permission is unavailable. Use the manual template; the live notice has not changed." }, 503)
       return json({ error: "PDF available, but AI draft generation failed. Use manual review; the live notice has not changed." }, 422)
     }
     return json({ error: "Unable to load notice for review. Reload the editor; the live notice has not changed." }, 500)

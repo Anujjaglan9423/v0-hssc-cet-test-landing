@@ -4,6 +4,20 @@ import type { NoticeDetails } from "./exam-alert-details"
 // attaching old facts to a different recruitment or corrigendum.
 const uk = "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/"
 export const reviewedNotices: Record<string, { details: NoticeDetails; reviewedOn: string; referenceUrl?: string }> = {
+  ["https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/notice_03122026.pdf"]: {
+    reviewedOn: "2026-12-19",
+    details: {
+      summary: "SSC published the schedule for the CAG SAS/RA/I/CPD-I, II and III Examination-2 of 2026. The computer-based examination was scheduled for 5–9 December 2026. This is a historical scheduling notice, not a new recruitment advertisement.",
+      notificationDate: "3 December 2026",
+      advertisementNumber: "File No. HQ-EC033/7/2025-EC; no separate advertisement number in the scheduling notice.",
+      importantDates: "Scheduling notice | 3 December 2026\nComputer-based examination | 5–9 December 2026 (dates passed)",
+      eligibility: "This schedule concerns candidates for the named CAG departmental examinations. The notice does not set out fresh eligibility requirements; consult the applicable departmental examination rules and official communications.",
+      applicationProcess: "No new application window, fee or registration process is announced in this notice.",
+      examinationDetails: "Computer-based examination for CAG SAS/RA/I/CPD-I, II and III Examination-2 of 2026, scheduled from 5 to 9 December. The scheduling notice does not specify individual reporting times or exam centres.",
+      nextSteps: "The scheduled dates have passed. Retain any exam documents already issued and check the SSC website for subsequent notices or results. Do not treat the historical schedule as a new examination date.",
+      faq: "Was this a new recruitment advertisement? | No, it announced the examination schedule.\nWhen was the examination scheduled? | 5–9 December 2026.",
+    },
+  },
   ["https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Corrigendum_English_04122026.pdf"]: {
     reviewedOn: "2026-12-19",
     details: {
