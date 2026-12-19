@@ -1278,7 +1278,9 @@
 //   );
 // }
 
-"use client";
+"use client"
+
+import { paperDisplayTitle, paperSearchText, paperYearLabel } from "@/lib/previous-year-paper-labels";
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
@@ -1367,7 +1369,7 @@ function SelectFilter({
         >
           <option value={ALL}>{allLabel}</option>
           {values.map((item) => (
-            <option value={item} key={item}>{item}</option>
+            <option value={item} key={item}>{paperDisplayTitle(item)}</option>
           ))}
         </select>
         <ChevronDown aria-hidden="true" className="pointer-events-none absolute right-3 top-3.5 size-4 text-muted-foreground" />
@@ -1429,7 +1431,7 @@ export function PreviousYearPapersBrowser({ papers }: { papers: Paper[] }) {
   );
 
   const results = useMemo(() => {
-    const query = search.trim().toLocaleLowerCase();
+    const query = paperSearchText(search.trim());
     return afterTopic
       .filter((paper) => {
         if (year !== ALL && String(paper.exam_year) !== year) return false;
@@ -1437,13 +1439,13 @@ export function PreviousYearPapersBrowser({ papers }: { papers: Paper[] }) {
         return [
           paper.title, paper.exam_name, paper.sub_exam_name, paper.subject,
           paper.topic, paper.exam_year, paper.file_name,
-        ].some((item) => String(item ?? "").toLocaleLowerCase().includes(query));
+        ].some((item) => paperSearchText(item).includes(query));
       })
       .sort((a, b) => {
-        if (sort === "title") return a.title.localeCompare(b.title);
+        if (sort === "title") return paperDisplayTitle(a.title).localeCompare(paperDisplayTitle(b.title));
         if (sort === "recent") return b.created_at.localeCompare(a.created_at);
-        if (sort === "oldest") return a.exam_year - b.exam_year || a.title.localeCompare(b.title);
-        return b.exam_year - a.exam_year || a.title.localeCompare(b.title);
+        if (sort === "oldest") return a.exam_year - b.exam_year || paperDisplayTitle(a.title).localeCompare(paperDisplayTitle(b.title));
+        return b.exam_year - a.exam_year || paperDisplayTitle(a.title).localeCompare(paperDisplayTitle(b.title));
       });
   }, [afterTopic, search, year, sort]);
 
@@ -1610,7 +1612,7 @@ export function PreviousYearPapersBrowser({ papers }: { papers: Paper[] }) {
             {subExams.length > 0 && <SelectFilter label="Sub-exam" value={subExam} allLabel="All sub-exams" values={subExams} onChange={(value) => { setSubExam(value); setKind(ALL); setSubject(ALL); setTopic(ALL); setYear(ALL); setLimit(PAGE_SIZE); }} />}
             {kind !== "full" && subjects.length > 0 && <SelectFilter label="Subject" value={subject} allLabel="All subjects" values={subjects} onChange={(value) => { setSubject(value); setTopic(ALL); setYear(ALL); setLimit(PAGE_SIZE); }} />}
             {kind !== "full" && topics.length > 0 && <SelectFilter label="Topic" value={topic} allLabel="All topics" values={topics} onChange={(value) => { setTopic(value); setYear(ALL); setLimit(PAGE_SIZE); }} />}
-            {years.length > 0 && <SelectFilter label="Year" value={year} allLabel="All years" values={years} onChange={(value) => { setYear(value); setLimit(PAGE_SIZE); }} />}
+            {years.length > 0 && <SelectFilter label="Listed year" value={year} allLabel="All listed years" values={years} onChange={(value) => { setYear(value); setLimit(PAGE_SIZE); }} />}
           </div>
         )}
       </div>
@@ -1627,8 +1629,8 @@ export function PreviousYearPapersBrowser({ papers }: { papers: Paper[] }) {
           <label className="flex items-center gap-2 text-xs text-muted-foreground">
             Sort by
             <select value={sort} onChange={(event) => { setSort(event.target.value as SortType); setLimit(PAGE_SIZE); }} className="h-10 rounded-lg border border-border bg-background px-2 text-sm text-foreground focus-visible:ring-2 focus-visible:ring-primary">
-              <option value="newest">Newest year</option>
-              <option value="oldest">Oldest year</option>
+              <option value="newest">Newest listed year</option>
+              <option value="oldest">Oldest listed year</option>
               <option value="recent">Recently added</option>
               <option value="title">Title A–Z</option>
             </select>
@@ -1650,12 +1652,12 @@ export function PreviousYearPapersBrowser({ papers }: { papers: Paper[] }) {
               <article key={paper.id} className="flex flex-col rounded-xl border border-border bg-background p-4 transition-colors hover:border-primary/40 sm:p-5">
                 <div className="mb-2 flex flex-wrap items-center gap-2 text-xs">
                   <span className="rounded-md bg-primary/10 px-2 py-1 font-semibold text-primary">{paper.exam_name}</span>
-                  <span className="rounded-md bg-muted px-2 py-1 font-medium text-muted-foreground">{paper.exam_year}</span>
+                  <span className="rounded-md bg-muted px-2 py-1 font-medium text-muted-foreground">{paperYearLabel(paper)}</span>
                   <span className="rounded-md bg-muted px-2 py-1 text-muted-foreground">{formatLabels[paper.paper_type]}</span>
                 </div>
-                <h3 className="line-clamp-2 text-base font-semibold leading-snug text-foreground">{paper.title}</h3>
+                <h3 className="line-clamp-2 text-base font-semibold leading-snug text-foreground">{paperDisplayTitle(paper.title)}</h3>
                 <p className="mt-2 text-xs leading-5 text-muted-foreground">
-                  {[paper.sub_exam_name, paper.subject, paper.topic].filter(Boolean).join(" · ") || "Previous year question paper"}
+                  {[paper.sub_exam_name, paper.subject, paper.topic].filter(Boolean).map((item) => paperDisplayTitle(String(item))).join(" · ") || "Previous year question paper"}
                 </p>
                 <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-4">
                   <span className="inline-flex items-center gap-1 text-xs text-muted-foreground"><FileText aria-hidden="true" className="size-4" /> PDF · {fileSize(paper.file_size_bytes)}</span>
@@ -1664,7 +1666,7 @@ export function PreviousYearPapersBrowser({ papers }: { papers: Paper[] }) {
                       type="button"
                       disabled={Boolean(busy)}
                       onClick={(event) => void openPreview(paper, event.currentTarget)}
-                      aria-label={`Preview ${paper.title}`}
+                      aria-label={`Preview ${paperDisplayTitle(paper.title)}`}
                       className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-border px-3 py-2 text-xs font-semibold text-foreground hover:bg-muted focus-visible:ring-2 focus-visible:ring-primary disabled:opacity-50 sm:text-sm"
                     >
                       {busy === `preview:${paper.id}` ? <Loader2 aria-hidden="true" className="size-4 animate-spin" /> : <Eye aria-hidden="true" className="size-4" />}
@@ -1674,7 +1676,7 @@ export function PreviousYearPapersBrowser({ papers }: { papers: Paper[] }) {
                       type="button"
                       disabled={Boolean(busy)}
                       onClick={() => void download(paper)}
-                      aria-label={`Download ${paper.title}`}
+                      aria-label={`Download ${paperDisplayTitle(paper.title)}`}
                       className="inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-primary px-3 py-2 text-xs font-semibold text-primary-foreground hover:opacity-90 focus-visible:ring-2 focus-visible:ring-primary disabled:opacity-50 sm:text-sm"
                     >
                       {busy === `download:${paper.id}` ? <Loader2 aria-hidden="true" className="size-4 animate-spin" /> : <Download aria-hidden="true" className="size-4" />}
@@ -1701,8 +1703,8 @@ export function PreviousYearPapersBrowser({ papers }: { papers: Paper[] }) {
           <div role="dialog" aria-modal="true" aria-labelledby="paper-preview-heading" className="flex h-[95dvh] w-full max-w-6xl flex-col overflow-hidden rounded-xl bg-background shadow-2xl sm:h-[90dvh]">
             <div className="flex items-center justify-between gap-3 border-b border-border px-4 py-3">
               <div className="min-w-0">
-                <h2 id="paper-preview-heading" className="truncate text-sm font-semibold sm:text-base">{preview.paper.title}</h2>
-                <p className="mt-0.5 text-xs text-muted-foreground">{preview.paper.exam_name} · {preview.paper.exam_year} · PDF preview</p>
+                <h2 id="paper-preview-heading" className="truncate text-sm font-semibold sm:text-base">{paperDisplayTitle(preview.paper.title)}</h2>
+                <p className="mt-0.5 text-xs text-muted-foreground">{preview.paper.exam_name} · {paperYearLabel(preview.paper)} · PDF preview</p>
               </div>
               <div className="flex shrink-0 items-center gap-2">
                 <a href={preview.url} target="_blank" rel="noopener noreferrer" className="hidden min-h-9 items-center gap-1.5 rounded-lg border border-border px-3 py-2 text-xs font-semibold sm:inline-flex"><ExternalLink aria-hidden="true" className="size-4" /> Open</a>
@@ -1710,7 +1712,7 @@ export function PreviousYearPapersBrowser({ papers }: { papers: Paper[] }) {
                 <button ref={closeButton} type="button" onClick={() => setPreview(null)} aria-label="Close PDF preview" className="rounded-lg border border-border p-2 focus-visible:ring-2 focus-visible:ring-primary"><X aria-hidden="true" className="size-4" /></button>
               </div>
             </div>
-            <object data={preview.url} type="application/pdf" className="min-h-0 w-full flex-1" aria-label={`${preview.paper.title} PDF preview`}>
+            <object data={preview.url} type="application/pdf" className="min-h-0 w-full flex-1" aria-label={`${paperDisplayTitle(preview.paper.title)} PDF preview`}>
               <div className="p-5 text-center text-sm">
                 <p>Your browser cannot display this PDF inline.</p>
                 <a href={preview.url} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center gap-2 text-primary underline"><ExternalLink className="size-4" /> Open PDF in a new tab</a>
@@ -1725,3 +1727,4 @@ export function PreviousYearPapersBrowser({ papers }: { papers: Paper[] }) {
     </div>
   );
 }
+

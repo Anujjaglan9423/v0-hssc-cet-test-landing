@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { withPageMetadata } from "@/lib/seo-metadata";
 
 import Link from "next/link";
+import { paperDisplayTitle, paperYearLabel } from "@/lib/previous-year-paper-labels";
 import { BookOpenCheck, CheckCircle2, FileText, ShieldCheck } from "lucide-react";
 import FooterLinkNavbar from "@/components/footer-link-navbar";
 import FooterLinkFooter from "@/components/footer-link-footer";
@@ -85,11 +86,11 @@ function getStructuredData(
           position: index + 1,
           item: {
             "@type": "CreativeWork",
-            name: paper.title,
+            name: paperDisplayTitle(paper.title),
             description: [
               paper.exam_name,
               paper.sub_exam_name,
-              String(paper.exam_year),
+              paperYearLabel(paper),
               paper.paper_type === "full"
                 ? "Full exam paper"
                 : paper.paper_type === "subject"
@@ -99,6 +100,7 @@ function getStructuredData(
               paper.topic,
             ]
               .filter(Boolean)
+              .map((label) => paperDisplayTitle(String(label)))
               .join(" · "),
             fileFormat: "application/pdf",
             isAccessibleForFree: true,
@@ -135,7 +137,7 @@ export default async function PreviousPapersPage() {
           </h1>
           <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground sm:text-base">
             Search and download available Haryana HSSC and Uttarakhand UKSSSC papers.
-            Choose your exam, paper type, subject or year — and start practicing.
+            Choose your exam, paper type, subject or listed year — and start practicing.
           </p>
           <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-muted-foreground">
             <span className="inline-flex items-center gap-1.5"><ShieldCheck aria-hidden="true" className="size-4 text-primary" /> No sign-in required</span>
@@ -146,6 +148,10 @@ export default async function PreviousPapersPage() {
 
         {/* The primary task sits above all long-form educational content. */}
         <section id="browse-papers" aria-label="Find and download HSSC and UKSSSC papers" className="scroll-mt-24">
+          <p className="mb-3 text-sm leading-6 text-muted-foreground">
+            Subject-wise and topic-wise collections may include questions from several exam years. The listed year is a catalogue label, not proof that the questions were asked in that year. Check the original exam attribution in the PDF.
+            {!papers.some((paper) => paper.paper_type === "full") && " No complete shift papers are currently listed."}
+          </p>
           <PreviousYearPapersBrowser papers={papers} />
         </section>
 
@@ -234,4 +240,5 @@ export default async function PreviousPapersPage() {
     </div>
   );
 }
+
 

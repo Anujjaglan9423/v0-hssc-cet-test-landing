@@ -13,9 +13,9 @@ export default function HeroSection({ stats, topStudents }: { stats: HeroStats; 
   return (
     <section className="pt-24 pb-16 md:pt-32 md:pb-24 overflow-hidden relative">
       {/* Background Elements */}
-      <div className="absolute inset-0 -z-10">
-        <div className="absolute top-20 left-10 w-72 h-72 bg-primary/10 rounded-full blur-3xl animate-float" />
-        <div className="absolute bottom-20 right-10 w-96 h-96 bg-accent/10 rounded-full blur-3xl animate-float-delay" />
+      <div className="absolute inset-0 -z-10 hidden md:block">
+        <div className="absolute top-20 left-10 w-72 h-72 bg-primary/10 rounded-full blur-3xl" />
+        <div className="absolute bottom-20 right-10 w-96 h-96 bg-accent/10 rounded-full blur-3xl" />
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-primary/5 rounded-full blur-3xl" />
       </div>
 
@@ -23,12 +23,12 @@ export default function HeroSection({ stats, topStudents }: { stats: HeroStats; 
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           {/* Left Content */}
           <div
-            className="space-y-8 legacy-hero-entrance"
+            className="space-y-8"
           >
             {/* Badge */}
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20">
               <Sparkles className="w-4 h-4 text-primary" />
-              <span className="text-sm font-medium text-primary">Practice with a clear study plan</span>
+              <span className="text-sm font-medium text-blue-700 dark:text-blue-300">Practice with a clear study plan</span>
             </div>
 
             {/* Heading */}
@@ -56,11 +56,10 @@ export default function HeroSection({ stats, topStudents }: { stats: HeroStats; 
 
             {/* Features List */}
             <div className="flex flex-wrap gap-4">
-              {features.map((feature, index) => (
+              {features.map((feature) => (
                 <div
                   key={feature}
                   className="flex items-center gap-2 text-sm text-muted-foreground"
-                  style={{ animationDelay: `${index * 100}ms` }}
                 >
                   <CheckCircle2 className="w-5 h-5 text-accent" />
                   <span>{feature}</span>
@@ -71,7 +70,7 @@ export default function HeroSection({ stats, topStudents }: { stats: HeroStats; 
             {/* CTA Buttons */}
             <div className="flex flex-wrap gap-4">
               <Button asChild size="lg"
-                  className="bg-primary hover:bg-primary/90 text-primary-foreground px-8 group animate-pulse-glow cursor-pointer"
+                  className="bg-primary hover:bg-primary/90 text-primary-foreground px-8 group cursor-pointer"
                 ><Link href="/signup">
                   Start Practicing Free
                   <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
@@ -91,15 +90,15 @@ export default function HeroSection({ stats, topStudents }: { stats: HeroStats; 
 
           {/* Right Content - Hero Image/Illustration */}
           <div
-            className="relative legacy-hero-entrance legacy-hero-secondary"
+            className="relative"
           >
             <div className="relative">
               {/* Today&apos;s performance card */}
-              <div className="bg-card rounded-3xl shadow-2xl border border-border p-6 relative z-10">
-                <div className="rounded-2xl border border-primary/15 bg-primary/[0.03] p-5 sm:p-6">
+              <div className="bg-card rounded-3xl shadow-2xl border border-border p-4 sm:p-6 relative z-10">
+                <div className="rounded-2xl border border-primary/15 bg-primary/[0.03] p-3 sm:p-6">
                   <div className="flex items-start justify-between gap-4">
                     <div>
-                      <p className="text-sm font-semibold uppercase tracking-wider text-primary">Today&apos;s performance</p>
+                      <p className="text-sm font-semibold uppercase tracking-wider text-blue-700 dark:text-blue-300">Today&apos;s performance</p>
                       <h2 className="mt-1 text-2xl font-bold text-foreground">Top 3 performers</h2>
                       <p className="mt-1 text-sm text-muted-foreground">Correct questions from Test and Practice sections</p>
                     </div>
@@ -111,9 +110,9 @@ export default function HeroSection({ stats, topStudents }: { stats: HeroStats; 
                     <div className="mt-6 space-y-3">
                       {topStudents.map((student, index) => (
                         <div key={`${student.name}-${index}`} className="flex items-center gap-3 rounded-2xl border bg-background/80 px-3 py-3">
-                          <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-sm font-bold text-primary">{index + 1}</span>
+                          <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-sm font-bold text-blue-700 dark:text-blue-300">{index + 1}</span>
                           <p className="min-w-0 flex-1 truncate font-semibold text-foreground">{student.name}</p>
-                          <p className="shrink-0 text-sm font-bold text-emerald-600 dark:text-emerald-400">{student.correctAnswers} correct</p>
+                          <p className="shrink-0 text-sm font-bold text-emerald-800 dark:text-emerald-300">{student.correctAnswers} correct</p>
                         </div>
                       ))}
                     </div>
@@ -123,7 +122,7 @@ export default function HeroSection({ stats, topStudents }: { stats: HeroStats; 
                 </div>
 
                 {/* Floating Stats Card */}
-                <div className="absolute -bottom-6 -left-6 bg-card rounded-2xl shadow-xl border border-border p-4 animate-float">
+                <div className="mt-4 sm:mt-0 sm:absolute sm:-bottom-6 sm:-left-6 bg-card rounded-2xl shadow-xl border border-border p-4">
                   <div className="flex items-center gap-3">
                     <div className="w-12 h-12 rounded-full bg-accent/10 flex items-center justify-center">
                       <CheckCircle2 className="w-6 h-6 text-accent" />
@@ -136,7 +135,7 @@ export default function HeroSection({ stats, topStudents }: { stats: HeroStats; 
                 </div>
 
                 {/* Floating Questions Card */}
-                <div className="absolute -top-4 -right-4 bg-card rounded-2xl shadow-xl border border-border p-4 animate-float-delay">
+                <div className="mt-3 sm:mt-0 sm:absolute sm:-top-4 sm:-right-4 bg-card rounded-2xl shadow-xl border border-border p-4">
                   <div className="flex items-center gap-3">
                     <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
                       <BookOpen className="w-6 h-6 text-primary" />
@@ -155,3 +154,4 @@ export default function HeroSection({ stats, topStudents }: { stats: HeroStats; 
     </section>
   )
 }
+
