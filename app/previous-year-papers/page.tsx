@@ -167,6 +167,43 @@ export default async function PreviousPapersPage() {
           </ol>
         </section>
 
+        <section aria-labelledby="paper-analysis-heading" className="mt-10 rounded-2xl border border-border bg-card p-5 sm:p-7">
+          <h2 id="paper-analysis-heading" className="text-xl font-bold tracking-tight">How to analyse a previous-year paper after solving it</h2>
+          <p className="mt-3 text-sm leading-7 text-muted-foreground">Use the paper's original exam and year, where stated, to distinguish full shift papers from topic-wise compilations. Compare answers against a published final answer key where available; a coaching explanation is not an official key.</p>
+          <div className="mt-5 grid gap-4 md:grid-cols-2">
+            <article className="rounded-xl border border-border bg-muted/20 p-4">
+              <h3 className="font-semibold">Worked revision example: simple interest</h3>
+              <p className="mt-2 text-xs font-medium text-muted-foreground">Original teaching question — not an actual PYQ</p>
+              <p className="mt-3 text-sm font-medium">Find simple interest on ₹2,400 at 5% per year for 18 months.</p>
+              <details className="mt-3 rounded-lg border border-border bg-background p-3 text-sm">
+                <summary className="cursor-pointer font-semibold text-primary">Answer and explanation</summary>
+                <p className="mt-2 leading-6">Convert 18 months to 1.5 years. Interest = 2,400 × 5 × 1.5 ÷ 100 = ₹180. The total amount is ₹2,580. Do not use 18 as the number of years.</p>
+              </details>
+            </article>
+            <article className="rounded-xl border border-border bg-muted/20 p-4">
+              <h3 className="font-semibold">Worked revision example: logical deductions</h3>
+              <p className="mt-2 text-xs font-medium text-muted-foreground">Original teaching question — not an actual PYQ</p>
+              <p className="mt-3 text-sm font-medium">All clerks in a department are employees. Some employees work remotely. Must some clerks work remotely?</p>
+              <details className="mt-3 rounded-lg border border-border bg-background p-3 text-sm">
+                <summary className="cursor-pointer font-semibold text-primary">Answer and explanation</summary>
+                <p className="mt-2 leading-6">No. The remote employees may all be outside the clerk group. The statements do not establish an overlap between clerks and remote employees.</p>
+              </details>
+            </article>
+          </div>
+          <h3 className="mt-6 font-semibold">Record mistakes and plan your next attempt</h3>
+          <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-6 text-muted-foreground">
+            <li><strong>Forgot a formula:</strong> write it from memory and solve two variations.</li>
+            <li><strong>Misread the wording:</strong> underline the condition or unit before calculating.</li>
+            <li><strong>Ran out of time:</strong> attempt a short timed topic set; record accuracy separately from speed.</li>
+          </ul>
+          <p className="mt-4 text-sm leading-6 text-muted-foreground">Use the marking rules and duration for that exact paper. If the applicable answer key is unavailable, record a disputed answer as unverified rather than counting it as correct.</p>
+          <div className="mt-4 flex flex-wrap gap-4 text-sm font-semibold text-primary">
+            <Link href="/mock-test/haryana" className="underline">Haryana practice tests</Link>
+            <Link href="/mock-test/uttarakhand" className="underline">Uttarakhand practice tests</Link>
+            <Link href="/study-materials-hub" className="underline">Study materials</Link>
+          </div>
+        </section>
+
         <section className="mt-9" aria-labelledby="paper-questions-heading">
           <h2 id="paper-questions-heading" className="text-lg font-bold tracking-tight sm:text-xl">Frequently asked questions</h2>
           <div className="mt-3 grid gap-3 sm:grid-cols-2">
@@ -197,3 +234,4 @@ export default async function PreviousPapersPage() {
     </div>
   );
 }
+
