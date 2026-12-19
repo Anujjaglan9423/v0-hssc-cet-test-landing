@@ -3,7 +3,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { BookOpen, ArrowLeft, MapPin, Clock, Briefcase } from "lucide-react"
+import { BookOpen, ArrowLeft, Briefcase } from "lucide-react"
 import Footer from "@/components/footer"
 
 export const metadata: Metadata = withPageMetadata({
@@ -15,29 +15,21 @@ export const metadata: Metadata = withPageMetadata({
 const openings = [
   {
     title: "Content Writer - HSSC Subjects",
-    location: "Remote",
-    type: "Full-time",
     department: "Content",
     description: "Create high-quality questions and explanations for HSSC CET subjects.",
   },
   {
     title: "Frontend Developer",
-    location: "Remote / Hybrid",
-    type: "Full-time",
     department: "Engineering",
     description: "Build and improve our student-facing platform using React and Next.js.",
   },
   {
     title: "Student Success Manager",
-    location: "Remote",
-    type: "Full-time",
     department: "Support",
     description: "Help students succeed by providing guidance and resolving their queries.",
   },
   {
     title: "Marketing Intern",
-    location: "Remote",
-    type: "Internship",
     department: "Marketing",
     description: "Assist in social media management and student outreach campaigns.",
   },
@@ -75,8 +67,7 @@ export default function CareersPage() {
             Join Our <span className="text-primary">Mission</span>
           </h1>
           <p className="text-xl text-muted-foreground leading-relaxed">
-            Help us empower lakhs of HSSC CET aspirants across Haryana. We're looking for passionate individuals who
-            want to make a difference in education.
+            Help us improve study resources and practice tools for government exam candidates. The areas below describe potential contributions, not confirmed current job vacancies. Contact us to verify availability and terms.
           </p>
         </div>
       </section>
@@ -93,14 +84,6 @@ export default function CareersPage() {
                     <div>
                       <CardTitle className="text-xl text-foreground">{job.title}</CardTitle>
                       <div className="flex flex-wrap gap-4 mt-2 text-sm text-muted-foreground">
-                        <span className="flex items-center gap-1">
-                          <MapPin className="w-4 h-4" />
-                          {job.location}
-                        </span>
-                        <span className="flex items-center gap-1">
-                          <Clock className="w-4 h-4" />
-                          {job.type}
-                        </span>
                         <span className="flex items-center gap-1">
                           <Briefcase className="w-4 h-4" />
                           {job.department}
@@ -126,10 +109,10 @@ export default function CareersPage() {
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="text-2xl font-bold text-foreground mb-4">Don't see a perfect fit?</h2>
           <p className="text-muted-foreground mb-6">
-            We're always looking for talented people. Send us your resume and we'll reach out when there's a match.
+            Tell us about your skills and the area you would like to contribute to. Ask whether there is a suitable opportunity before sending personal documents.
           </p>
-          <a href="mailto:cettest.education@gmail.com?subject=General Application">
-            <Button size="lg">Send Your Resume</Button>
+          <a href="mailto:cettest.education@gmail.com?subject=Contribution enquiry">
+            <Button size="lg">Send an enquiry</Button>
           </a>
         </div>
       </section>

@@ -24,10 +24,15 @@ for (const url of [
 assert.equal(officialNoticeUrl("https://admitcard2.ukssscrecruitment.in.evil.example/Home/AdmitCard/index/82"), null)
 assert.equal(officialNoticeUrl("https://admitcard.ukssscrecruitment.in/Home/AdmitCard/index/74-fake"), null)
 assert.equal(officialNoticeUrl("https://objection.ssscuk.com/"), null)
-assert.equal(Object.keys(reviewedNotices).length, 6)
+assert.equal(Object.keys(reviewedNotices).length, 8)
 for (const [url, item] of Object.entries(reviewedNotices)) {
   assert.equal(officialNoticeUrl(url), url)
   if (item.referenceUrl) assert(officialNoticeUrl(item.referenceUrl))
   for (const [key] of detailFields) assert(item.details[key], url + " " + key)
 }
-console.log("PASS: structured details, placeholder rejection, safe source links and six reviewed notices")
+const forest = Object.entries(reviewedNotices).find(([url]) => url.endsWith("20261204656404950.pdf"))[1].details
+assert.match(forest.ageLimit, /18–28/)
+assert.match(forest.importantDates, /30 December 2026/)
+const accountant = Object.entries(reviewedNotices).find(([url]) => url.endsWith("20261203979874631.pdf"))[1].details
+assert.match(accountant.examinationDetails, /17 January 2027/)
+console.log("PASS: structured details, placeholder rejection, safe source links and eight reviewed notices")
