@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react"
 import type { ExamAlert } from "@/lib/exam-alerts"
 import Link from "next/link"
-import { examAlertPath } from "@/lib/exam-alert-details"
+import { examAlertPath, type ExamAlertMode } from "@/lib/exam-alert-details"
 import { ArrowRight, ChevronDown, Search } from "lucide-react"
 
 const CATEGORY_ORDER = ["Latest Jobs", "Results", "Admit Cards", "Exam Dates", "Answer Keys", "Syllabus", "Admissions", "Documents", "Other Updates"] as const
@@ -37,7 +37,7 @@ function cleanTitle(alert: ExamAlert) {
 
 
 
-function CategoryColumn({ name, alerts }: { name: string; alerts: ExamAlert[] }) {
+function CategoryColumn({ name, alerts, mode }: { name: string; alerts: ExamAlert[]; mode: ExamAlertMode }) {
   const [expanded, setExpanded] = useState(false)
   const shown = expanded ? alerts : alerts.slice(0, LIMIT)
   const id = `alerts-${name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`
@@ -51,12 +51,12 @@ function CategoryColumn({ name, alerts }: { name: string; alerts: ExamAlert[] })
         {shown.map((alert) => {
           return (
             <li key={alert.id} className="py-3.5">
-              <Link href={examAlertPath(alert.slug)} className="group flex items-start gap-2 text-sm font-medium leading-6 text-slate-800 underline-offset-4 hover:text-primary hover:underline focus-visible:rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+              <Link href={examAlertPath(alert.slug, mode)} className="group flex items-start gap-2 text-sm font-medium leading-6 text-slate-800 underline-offset-4 hover:text-primary hover:underline focus-visible:rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
                 <span className="flex-1">{cleanTitle(alert)}</span><ArrowRight aria-hidden="true" className="mt-1 size-4 shrink-0 text-slate-400 group-hover:text-primary" />
               </Link>
               <p className="mt-1 text-xs text-slate-500">{alert.authority} · {alert.details ? "Reviewed details" : "Details pending review"}</p>
               {alert.editorialSummary && <p className="mt-2 line-clamp-3 text-sm leading-6 text-slate-700">{alert.editorialSummary}</p>}
-              <Link href={examAlertPath(alert.slug)} className="mt-2 inline-block text-xs font-semibold text-primary hover:underline">View notification details</Link>
+              <Link href={examAlertPath(alert.slug, mode)} className="mt-2 inline-block text-xs font-semibold text-primary hover:underline">View notification details</Link>
             </li>
           )
         })}
@@ -70,7 +70,7 @@ function CategoryColumn({ name, alerts }: { name: string; alerts: ExamAlert[] })
   )
 }
 
-export default function ExamAlertsBrowser({ alerts, initialAuthority = "All" }: { alerts: ExamAlert[]; initialAuthority?: string }) {
+export default function ExamAlertsBrowser({ alerts, initialAuthority = "All", mode = "public" }: { alerts: ExamAlert[]; initialAuthority?: string; mode?: ExamAlertMode }) {
   const [search, setSearch] = useState("")
   const [filter, setFilter] = useState("All")
   const [authority, setAuthority] = useState(initialAuthority)
@@ -119,7 +119,7 @@ export default function ExamAlertsBrowser({ alerts, initialAuthority = "All" }: 
       <div role="group" aria-label="Filter notices by category" className="mb-6 flex flex-wrap gap-2">
         {["All", ...categories.map(([name]) => name)].map((name) => <button key={name} type="button" aria-pressed={filter === name} onClick={() => setFilter(name)} className={`rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${filter === name ? "border-primary bg-primary text-primary-foreground" : "border-slate-200 bg-white text-slate-700 hover:border-primary/40"}`}>{name}</button>)}
       </div>
-      {visible.length ? <div className="grid items-stretch gap-4 md:grid-cols-2 xl:grid-cols-3">{visible.map(([name, items]) => <CategoryColumn key={authority + name} name={name} alerts={items} />)}</div> : <p role="status" className="rounded-xl border border-slate-200 bg-white p-8 text-center text-slate-600">No notices match your search. Try another keyword or category.</p>}
+      {visible.length ? <div className="grid items-stretch gap-4 md:grid-cols-2 xl:grid-cols-3">{visible.map(([name, items]) => <CategoryColumn key={authority + name} name={name} alerts={items} mode={mode} />)}</div> : <p role="status" className="rounded-xl border border-slate-200 bg-white p-8 text-center text-slate-600">No notices match your search. Try another keyword or category.</p>}
     </section>
   )
 }

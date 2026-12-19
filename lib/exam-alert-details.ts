@@ -59,6 +59,12 @@ export const noticeTemplate = [...detailFields, ...optionalDetailFields].map(([,
   `<h2>${label}</h2><p>Enter verified information</p>`
 ).join("")
 
-export function examAlertPath(slug: string) {
-  return "/exam-alerts/" + encodeURIComponent(slug)
+export type ExamAlertMode = "public" | "student" | "admin"
+
+export function examAlertBasePath(mode: ExamAlertMode = "public") {
+  return mode === "student" ? "/student/exam-alerts" : mode === "admin" ? "/admin/alerts" : "/exam-alerts"
+}
+
+export function examAlertPath(slug: string, mode: ExamAlertMode = "public") {
+  return examAlertBasePath(mode) + "/" + encodeURIComponent(slug)
 }
