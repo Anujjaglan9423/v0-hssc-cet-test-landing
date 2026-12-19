@@ -123,8 +123,8 @@ export function serializeExtractedNotice(raw: unknown): string {
 
 export async function extractNoticeDraft(pdf: Uint8Array) {
   const { output } = await generateText({
-    // File/vision-capable, low-cost model on the existing Vercel AI Gateway.
-    model: "google/gemini-3.1-flash-lite",
+    // PDF/structured-output support; verified available to this project's current AI Gateway free-credit tier.
+    model: "google/gemini-2.5-flash-lite",
     output: Output.object({ schema: extractionSchema }),
     maxRetries: 0,
     maxOutputTokens: 5000,
