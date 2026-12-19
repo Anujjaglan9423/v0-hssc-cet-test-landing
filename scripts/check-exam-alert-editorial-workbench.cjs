@@ -20,9 +20,11 @@ assert.equal(editorialState({...row, status: "draft"}), "not-applicable")
 assert.equal(editorialState({...row, category: "Study Tips"}), "not-applicable")
 assert.equal(editorialState({...row, featured_image_url: "https://hssc.gov.in.evil.test/file/notice.pdf"}), "manual")
 assert.equal(editorialState({...row, featured_image_url: "https://hssc.gov.in/"}), "manual")
-for (const title of ["Merit List", "Result", "document verification", "चयन सूची", "Candidate list", "recommendation"]) {
+for (const title of ["Merit List", "Result", "document verification", "चयन सूची", "Candidate list", "recommendation", "Recommadation List", "औपबंधिक श्रेष्ठता सूची", "अभिलेख सन्निरीक्षा की तिथि", "चयन संस्तुति हेतु क्लिक करें", "अभ्यर्थन निरस्तीकरण", "Declaration of First Round of Tentative Allocation", "Candidates’ Response Sheet(s)"]) {
   assert.equal(editorialState({...row, title}), "manual")
 }
+assert.equal(editorialState({...row, title: "Notice", featured_image_url: "https://ssc.gov.in/api/attachment/result-writeup.pdf"}), "manual")
+assert.equal(editorialState({...row, title: "Corrigendum to the Notice of Grade C Stenographers", featured_image_url: "https://ssc.gov.in/api/attachment/Corrigendum_English_04122026.pdf"}), "pdf")
 const tags = ["Editorially reviewed"]
 assert.equal(editorialState({...row, tags, description: noticeTemplate}), "manual")
 const description = detailFields.map(([,label]) => "<h2>" + label + "</h2><p>Verified fixture text</p>").join("")

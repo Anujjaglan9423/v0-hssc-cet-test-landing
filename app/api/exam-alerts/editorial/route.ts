@@ -54,11 +54,14 @@ export async function POST(request: Request) {
     if (!row) return json({ error: "Published exam alert not found" }, 404)
     if (row.updated_at !== body.expectedUpdatedAt) return json({ error: "Notice changed. Reload before generating a draft." }, 409)
     if (editorialState(row) !== "pdf") return json({ error: "This notice requires manual review or is already reviewed." }, 409)
-    if (!process.env.AI_GATEWAY_API_KEY && !process.env.VERCEL_OIDC_TOKEN) return json({ error: "AI Gateway is unavailable. Use the manual template." }, 503)
+    // The AI SDK resolves Vercel request-scoped OIDC itself, even when
+    // process.env.VERCEL_OIDC_TOKEN is absent in a deployed function.
+    // Do not reject valid deployments based on environment variables alone.
     const description = await extractNoticeDraft(await fetchNoticePdf(row.featured_image_url!))
     // No database writes: generated text is returned only to this admin editor.
     return json({ description, updatedAt: row.updated_at })
   } catch (error) {
-    return json({ error: error instanceof ManualNoticeReview ? error.message : "PDF extraction failed. Use manual review; the live notice has not changed." }, 422)
+    if (error instanceof Error && error.name === "GatewayAuthenticationError") return json({ error: "AI Gateway authentication is unavailable. Use the manual template; the live notice has not changed." }, 503)
+    return json({ error: error instanceof ManualNoticeReview ? error.message : "PDF fetch or AI generation failed. Use manual review; the live notice has not changed." }, 422)
   }
 }

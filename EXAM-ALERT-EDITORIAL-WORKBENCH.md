@@ -11,7 +11,7 @@ counts for reviewed, PDF-eligible and manual-review notices (up to the latest
    list titles, unverified URLs and non-document links are routed to manual review.
 2. If eligible, confirm the source inspection and generate a single PDF draft.
    Existing AI Gateway setup is reused; no keys or settings are modified.
-   If AI access or the PDF fails, use the manual notification template.
+   The AI SDK discovers request-scoped Vercel OIDC or an existing API key. If AI access or the PDF fails, use the manual notification template.
 3. Explicitly apply the temporary draft to the editor. Compare every field and
    suggested page reference against the PDF; correct omissions and errors,
    add original candidate guidance, and verify links. Then mark editorially
@@ -21,5 +21,5 @@ counts for reviewed, PDF-eligible and manual-review notices (up to the latest
    pending queue has been reviewed. Generating a draft never changes any row.
 
 This does not run a historical bulk backfill, change the new-notice ingestion
-cron, add tables, modify Auth, or submit an AdSense review. The AI draft is
+cron schedule (the shared candidate-record exclusion is more conservative), add tables, modify Auth, or submit an AdSense review. The AI draft is
 temporary browser state; closing/reloading the editor discards it.
