@@ -84,7 +84,11 @@ export async function PUT(
     }
     
     // Update blog post
-    const { data: blog, error } = await supabase
+    const expectedUpdatedAt = body.expected_updated_at
+    if (expectedUpdatedAt !== undefined && (typeof expectedUpdatedAt !== "string" || category !== "Exam Alert" || status !== "publish")) {
+      return NextResponse.json({ error: "Invalid editorial revision" }, { status: 400 })
+    }
+    let update = supabase
       .from("blogs")
       .update({
         title,
@@ -100,9 +104,12 @@ export async function PUT(
         updated_at: new Date().toISOString(),
       })
       .eq("id", id)
-      .select()
-      .single()
-    
+    if (expectedUpdatedAt !== undefined) {
+      update = update.eq("updated_at", expectedUpdatedAt).eq("category", "Exam Alert").eq("status", "publish")
+    }
+    const { data: blog, error } = await update.select().maybeSingle()
+    if (!error && !blog) return NextResponse.json({ error: "This post changed or was removed. Reload it before saving." }, { status: 409 })
+
     if (error) {
       console.error("Error updating blog:", error)
       return NextResponse.json({ error: "Failed to update blog" }, { status: 500 })

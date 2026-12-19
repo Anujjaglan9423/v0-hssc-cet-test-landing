@@ -1,7 +1,7 @@
 import type { createAdminClient } from "@/lib/supabase/server"
 import { noticeTemplate } from "./exam-alert-details"
 import { REVIEW_TAG } from "./exam-alert-editorial"
-import { EXTRACTION_PENDING, EXTRACTION_READY, EXTRACTION_MANUAL } from "./exam-alert-extraction-status"
+import { EXTRACTION_PENDING, EXTRACTION_READY, EXTRACTION_MANUAL, isCandidateRecordNotice } from "./exam-alert-extraction-status"
 import { ManualNoticeReview, fetchNoticePdf, extractNoticeDraft } from "./exam-alert-extraction"
 
 export const EXTRACTION_BATCH_SIZE = 6
@@ -26,7 +26,7 @@ export async function processNoticeExtractionQueue(
     try {
       // Candidate-level lists are better reviewed locally rather than
       // transmitting bulk individual records to the model.
-      if (/merit list|candidate[s]? list|list of candidate|roll number list|selection list|shortlist|result|परिणाम|अभ्यर्थियों की सूची/i.test(row.title)) {
+      if (isCandidateRecordNotice(row.title, row.featured_image_url)) {
         throw new ManualNoticeReview("Candidate lists/results require manual review")
       }
       description = await readDraft(row.featured_image_url ?? "")
