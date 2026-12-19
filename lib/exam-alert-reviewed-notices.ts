@@ -136,7 +136,6 @@ export const reviewedNotices: Record<string, { details: NoticeDetails; reviewedO
   },
   [uk + "202612111233926644.pdf"]: {
     reviewedOn: "2026-12-19",
-    referenceUrl: "https://admitcard.ukssscrecruitment.in/Home/AdmitCard/index/78",
     details: {
       summary: "UKSSSC issued an admit-card notice for the written examination for Junior Assistant and Stenographer Grade I in Uttarakhand subordinate civil and family courts. The scheduled examination was on 13 December 2026, which has passed.",
       notificationDate: "11 December 2026",
