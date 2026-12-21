@@ -15,6 +15,9 @@ export function getR2Config() {
     region: "auto",
     endpoint: `https://${accountId}.r2.cloudflarestorage.com`,
     forcePathStyle: true,
+    // Presigned browser PUT has no body at signing time; do not sign the
+    // default checksum of an empty request. R2 still validates signed headers.
+    requestChecksumCalculation: "WHEN_REQUIRED",
     credentials: { accessKeyId, secretAccessKey },
   }) }
 }

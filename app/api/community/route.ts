@@ -1,3 +1,5 @@
+import { head } from "@vercel/blob"
+import { ownedPublicCommunityImage } from "@/lib/community-image"
 import { NextResponse } from "next/server"
 import { getCurrentUser } from "@/lib/auth"
 import { createAdminClient } from "@/lib/supabase/server"
@@ -40,7 +42,21 @@ export async function POST(request: Request) {
   const text = typeof body.text === "string" ? body.text.trim() : ""
   const category = typeof body.category === "string" ? body.category : "General"
   const imagePath = typeof body.imagePath === "string" ? body.imagePath : ""
-  const imageUrl = imagePath.startsWith(`community/${user.id}/`) || (imagePath.startsWith("https://") && imagePath.includes(".blob.vercel-storage.com/")) ? imagePath : typeof body.imageData === "string" && body.imageData.startsWith("data:image/") && body.imageData.length <= 2_500_000 ? body.imageData : null
+  let imageUrl: string | null = null
+  if (imagePath || body.imageData) {
+    const owned = ownedPublicCommunityImage(imagePath, user.id)
+    if (!owned) return NextResponse.json({ error: "Invalid attachment" }, { status: 400 })
+    try {
+      // Resolve the pathname using our own Blob store token, not the supplied URL.
+      const blob = await head(owned.pathname)
+      if (blob.url !== owned.url || blob.pathname !== owned.pathname ||
+          !["image/jpeg","image/png","image/webp"].includes(blob.contentType) || !blob.size || blob.size > 4 * 1024 * 1024)
+        return NextResponse.json({ error: "Invalid attachment" }, { status: 400 })
+      imageUrl = blob.url
+    } catch {
+      return NextResponse.json({ error: "Attachment could not be verified" }, { status: 400 })
+    }
+  }
   if (!text && !imageUrl) return NextResponse.json({ error: "Text or image is required" }, { status: 400 })
   const supabase = createAdminClient()
   const { data, error } = await supabase.from("community_doubts").insert({ student_id: user.id, text, category, image_url: imageUrl }).select().single()

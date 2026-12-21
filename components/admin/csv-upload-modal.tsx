@@ -394,8 +394,8 @@ export function CSVUploadModal({ open, onOpenChange, onTestCreated }: CSVUploadM
       return
     }
 
-    if (file.size > 5 * 1024 * 1024) {
-      setParseError('Image size must be less than 5MB')
+    if (file.size > 4 * 1024 * 1024) {
+      setParseError('Image size must be less than 4MB')
       return
     }
 
@@ -1199,7 +1199,7 @@ export function CSVUploadModal({ open, onOpenChange, onTestCreated }: CSVUploadM
               <input
                 ref={imageInputRef}
                 type="file"
-                accept="image/*"
+                accept="image/jpeg,image/png,image/webp"
                 className="hidden"
                 onChange={handleImageInputChange}
               />
@@ -1378,7 +1378,7 @@ export function CSVUploadModal({ open, onOpenChange, onTestCreated }: CSVUploadM
                     <div className="text-center">
                       <input
                         type="file"
-                        accept="image/*"
+                        accept="image/jpeg,image/png,image/webp"
                         className="hidden"
                         id="edit-image-input"
                         onChange={async (e) => {

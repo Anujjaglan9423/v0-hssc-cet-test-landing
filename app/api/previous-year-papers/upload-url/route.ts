@@ -10,7 +10,7 @@ export const runtime = "nodejs"
 const MAX_PDF_BYTES = 50 * 1024 * 1024
 const uploadRequestSchema = z.object({
   fileName: z.string().trim().min(1).max(255),
-  fileSizeBytes: z.number().int().positive().max(MAX_PDF_BYTES),
+  fileSizeBytes: z.number().int().min(5).max(MAX_PDF_BYTES),
 })
 
 export async function POST(request: Request) {
@@ -39,13 +39,13 @@ export async function POST(request: Request) {
     const storageKey = `previous-year-papers/${crypto.randomUUID()}.pdf`
     const uploadUrl = await getSignedUrl(
       client,
-      new PutObjectCommand({ Bucket: bucket, Key: storageKey, ContentType: "application/pdf" }),
-      { expiresIn: 600 },
+      new PutObjectCommand({ Bucket: bucket, Key: storageKey, ContentType: "application/pdf", ContentLength: parsed.data.fileSizeBytes, IfNoneMatch: "*" }),
+      { expiresIn: 600, signableHeaders: new Set(["content-type", "content-length", "if-none-match"]) },
     )
 
     return NextResponse.json({ uploadUrl, storageKey })
   } catch (error) {
-    console.error("[previous-year-papers] Could not create upload URL", error)
+    console.error("[previous-year-papers] Could not create upload URL")
     return NextResponse.json({ error: "Could not prepare the PDF upload. Check R2 server configuration and try again." }, { status: 500 })
   }
 }

@@ -219,7 +219,7 @@ export function PreviousYearPapersCsvImport({ onImported }: { onImported: () => 
             allocatedKeys.push(urlResult.storageKey)
             const response = await fetch(urlResult.uploadUrl, {
               method: "PUT",
-              headers: { "Content-Type": "application/pdf" },
+              headers: { "Content-Type": "application/pdf", "If-None-Match": "*" },
               body: row.file,
             })
             if (!response.ok) throw new Error(`Cloudflare R2 rejected ${row.file.name} (HTTP ${response.status}). Check the bucket CORS rule and R2 access.`)
@@ -238,7 +238,7 @@ export function PreviousYearPapersCsvImport({ onImported }: { onImported: () => 
           try { await cleanupUnlinkedPreviousYearPaperUploads(allocatedKeys) }
           catch (cleanupError) { console.error("Could not clean up incomplete CSV paper uploads.", cleanupError) }
         }
-        throw uploadError
+        throw new Error(String(uploadError) + " Unlinked files are retained for controlled cleanup.")
       }
 
       await savePreviousYearPapersBatch(uploadedRows.map(({ row, storage_key }) => ({

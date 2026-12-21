@@ -1,39 +1,23 @@
-import { put } from '@vercel/blob'
-import { type NextRequest, NextResponse } from 'next/server'
+import { put } from "@vercel/blob"
+import { NextResponse } from "next/server"
+import { getCurrentUser } from "@/lib/auth"
+import { InvalidUploadImage, normalizeUploadImage } from "@/lib/upload-image"
 
-export async function POST(request: NextRequest) {
+export const runtime = "nodejs"
+
+export async function POST(request: Request) {
+  const user = await getCurrentUser()
+  if (!user || user.role !== "admin") return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
   try {
-    const formData = await request.formData()
-    const file = formData.get('file') as File
-
-    if (!file) {
-      return NextResponse.json({ error: 'No file provided' }, { status: 400 })
-    }
-
-    // Validate file type
-    if (!file.type.startsWith('image/')) {
-      return NextResponse.json({ error: 'File must be an image' }, { status: 400 })
-    }
-
-    // Validate file size (max 5MB)
-    if (file.size > 5 * 1024 * 1024) {
-      return NextResponse.json({ error: 'File size must be less than 5MB' }, { status: 400 })
-    }
-
-    // Generate unique filename
-    const timestamp = Date.now()
-    const randomString = Math.random().toString(36).substring(2, 8)
-    const extension = file.name.split('.').pop() || 'jpg'
-    const filename = `question-images/${timestamp}-${randomString}.${extension}`
-
-    // Upload to Vercel Blob (public access for question images)
-    const blob = await put(filename, file, {
-      access: 'public',
+    const file = (await request.formData()).get("file")
+    const image = await normalizeUploadImage(file)
+    const blob = await put(`question-images/${crypto.randomUUID()}.${image.extension}`, image.bytes, {
+      access: "public", contentType: image.contentType, addRandomSuffix: false,
     })
-
     return NextResponse.json({ url: blob.url })
   } catch (error) {
-    console.error('Upload error:', error)
-    return NextResponse.json({ error: 'Upload failed' }, { status: 500 })
+    if (error instanceof InvalidUploadImage) return NextResponse.json({ error: error.message }, { status: error.status })
+    console.error("Question image upload failed")
+    return NextResponse.json({ error: "Upload failed" }, { status: 500 })
   }
 }

@@ -44,13 +44,13 @@ export function PreviousYearPapersManager({ initialPapers, initialDownloadTrends
       const { uploadUrl, storageKey } = uploadUrlResult
       let response: Response
       try {
-        response = await fetch(uploadUrl, { method: "PUT", headers: { "Content-Type": "application/pdf" }, body: file })
+        response = await fetch(uploadUrl, { method: "PUT", headers: { "Content-Type": "application/pdf", "If-None-Match": "*" }, body: file })
       } catch (networkError) {
         console.error("[previous-year-papers] R2 upload request could not connect", {
           origin: window.location.origin,
           message: networkError instanceof Error ? networkError.message : "Unknown network error",
         })
-        throw new Error(`Could not connect to Cloudflare R2 from ${window.location.origin}. Check that this exact origin is allowed in the bucket CORS settings for PUT requests with the Content-Type header.`)
+        throw new Error(`Could not connect to Cloudflare R2 from ${window.location.origin}. Check that this exact origin is allowed in the bucket CORS settings for PUT requests with Content-Type and If-None-Match headers.`)
       }
       if (!response.ok) {
         console.error("[previous-year-papers] R2 rejected upload", { status: response.status, origin: window.location.origin })
@@ -66,7 +66,7 @@ export function PreviousYearPapersManager({ initialPapers, initialDownloadTrends
   }
 
   async function toggleActive(paper: Paper) { try { await setPreviousYearPaperActive(paper.id, !paper.is_active); await refreshList() } catch (actionError) { setError(actionError instanceof Error ? actionError.message : "Could not update paper.") } }
-  async function removePaper(paper: Paper) { if (!window.confirm(`Delete “${paper.title}” and its PDF? This cannot be undone.`)) return; try { await deletePreviousYearPaper(paper.id); await refreshList() } catch (actionError) { setError(actionError instanceof Error ? actionError.message : "Could not delete paper.") } }
+  async function removePaper(paper: Paper) { if (!window.confirm(`Remove “${paper.title}” from the published list? The stored PDF will be retained for controlled cleanup.`)) return; try { await deletePreviousYearPaper(paper.id); await refreshList() } catch (actionError) { setError(actionError instanceof Error ? actionError.message : "Could not delete paper.") } }
 
   const totalDownloadRequests = papers.reduce((total, paper) => total + paper.download_count, 0)
   const inputClass = "mt-1 h-10 w-full rounded-lg border border-input bg-background px-3 text-sm outline-none focus:ring-2 focus:ring-ring"
