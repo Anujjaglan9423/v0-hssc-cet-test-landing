@@ -126,10 +126,10 @@ export default function AdminBlogPage() {
           <h1 className="text-2xl font-bold text-foreground">Blog Management</h1>
           <p className="text-muted-foreground mt-1">Create and manage blog posts for your website</p>
         </div>
-        <Button onClick={() => router.push("/admin/blog/create")} className="cursor-pointer">
+        <div className="flex flex-wrap gap-2"><Button variant="outline" onClick={() => router.push("/admin/blog/editorial")}>Published alert editorial review</Button><Button onClick={() => router.push("/admin/blog/create")} className="cursor-pointer">
           <Plus className="w-4 h-4 mr-2" />
           Create New Post
-        </Button>
+        </Button></div>
       </div>
 
       {/* Filters */}
