@@ -35,7 +35,7 @@ for (const url of [
 assert.equal(officialNoticeUrl("https://admitcard2.ukssscrecruitment.in.evil.example/Home/AdmitCard/index/82"), null)
 assert.equal(officialNoticeUrl("https://admitcard.ukssscrecruitment.in/Home/AdmitCard/index/74-fake"), null)
 assert.equal(officialNoticeUrl("https://objection.ssscuk.com/"), null)
-assert.equal(Object.keys(reviewedNotices).length, 19)
+assert.equal(Object.keys(reviewedNotices).length, 34)
 for (const [url, item] of Object.entries(reviewedNotices)) {
   assert.equal(officialNoticeUrl(url), url)
   if (item.referenceUrl) assert(officialNoticeUrl(item.referenceUrl))
@@ -62,4 +62,32 @@ for (const item of Object.values(reviewedNotices)) {
   const html = detailFields.map(([key, label]) => `<h2>${label}</h2><p>${item.details[key]}</p>`).join("")
   assert(parseReviewedNoticeDetails(html), item.details.summary)
 }
-console.log("PASS: structured details, placeholder rejection, safe source links and nineteen reviewed notices")
+console.log("PASS: structured details, placeholder rejection, safe source links and 34 reviewed notices")
+
+// All 15 reviewed official sources map exactly; revised MTS PDF remains unverified.
+const pendingUrls = [
+  "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/202612171372033686.pdf",
+  "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/202612112040994247.pdf",
+  "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/20261204964131684.pdf",
+  "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/notice_03122026.pdf",
+  "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/20261203115518962.pdf",
+  "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/2026120343779260.pdf",
+  "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/2026120332585193.pdf",
+  "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/11/20261130943692816.pdf",
+  "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/202612011682249489.pdf",
+  "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/11/202611301784057487.pdf",
+  "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/vacancy_27112026.pdf",
+  "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_for_re-exam_SICPO_2026_27112026.pdf",
+  "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/11/202611261020877379.pdf",
+  "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Important%20notice%20GD%20Constable%202026_25112026.pdf",
+  "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/11/202611251036354999.pdf",
+  "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/notice_23112026.pdf"
+]
+assert.equal(pendingUrls.filter(url => reviewedNotices[url]).length, 15)
+assert.equal(reviewedNotices[pendingUrls[10]], undefined, "MTS 14 December revised table not verified: retain noindex")
+assert.match(reviewedNotices[pendingUrls[2]].details.vacancyDetails, /SC 1, UR 0/)
+assert.match(reviewedNotices[pendingUrls[9]].details.importantDates, /7 January 2027/)
+assert.match(reviewedNotices[pendingUrls[14]].details.vacancyDetails, /200/)
+assert.equal(reviewedNotices[pendingUrls[0]].referenceUrl, pendingUrls[1])
+assert.equal(reviewedNotices[pendingUrls[1]].referenceUrl, pendingUrls[0])
+console.log("PASS: 15 source matches; MTS remains unreviewed")
