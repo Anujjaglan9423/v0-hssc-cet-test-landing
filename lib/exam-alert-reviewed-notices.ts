@@ -475,4 +475,20 @@ export const reviewedNotices: Record<string, { details: NoticeDetails; reviewedO
     "nextSteps": "City slip alone is not admission; verify individual venue/date on the admission certificate."
   }
 },
+  "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/vacancy_27112026.pdf": {
+  "reviewedOn": "2026-12-23",
+  "referenceUrl": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/MTS_2026_updated%20final%20vacancy%20as%20on%2014.12.2026.pdf",
+  "details": {
+    "summary": "SSC released the final vacancy table for MTS (Non-Technical) and Havaldar (CBIC/CBN) Examination 2025 on 27 November 2026. It was superseded on 14 December 2026: the total decreased from 8,859 to 8,583. Use the revised table, not the original figures, for current allocation reference.",
+    "notificationDate": "27 November 2026; updated final vacancies 14 December 2026.",
+    "advertisementNumber": "SSC MTS and Havaldar Examination 2025; vacancy statement rather than fresh advertisement.",
+    "importantDates": "Original final vacancy table | 27 November 2026\nUpdated final vacancy table | 14 December 2026\nFirst round tentative allocation announcement | 18 December 2026",
+    "vacancyDetails": "27 November total (superseded) | 8,859\nRevised MTS age 18–25 | 6,588\nRevised MTS age 18–27 | 977\nRevised Havaldar | 1,018\nRevised total | 8,583",
+    "categoryVacancies": "ST | 678\nEWS | 917\nUR | 3,930\nOBC | 2,156\nSC | 902\nTotal | 8,583",
+    "eligibility": "The tables split existing MTS 2025 examination vacancies into age groups 18–25 and 18–27 and Havaldar posts. Refer to the original advertisement for eligibility and reservation requirements; horizontal reservation figures are not additional vacancies.",
+    "applicationProcess": "No fresh registration is invited by the vacancy statement. Existing candidates should consult SSC allocation and preference notices.",
+    "examinationDetails": "The updated PDF revises vacancy totals, not the examination schedule. The separate 18 December first-round tentative allocation notice concerns this examination cycle.",
+    "nextSteps": "Check the linked 14 December revised region/state and Havaldar commissionerate tables, and the 18 December allocation notice. Haryana has 25 MTS vacancies in the 18–25 group and Uttarakhand has 70 in that group."
+  }
+},
 }
