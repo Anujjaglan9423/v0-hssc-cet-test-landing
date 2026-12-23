@@ -2,6 +2,10 @@
 const assert = require("node:assert/strict")
 const { spawn } = require("node:child_process")
 const { createServer } = require("node:http")
+const { createHash } = require("node:crypto")
+const fixtureTokens = { admin: "v2." + "a".repeat(43), student: "v2." + "b".repeat(43) }
+const testDigest = role => "eq.sha256:" + createHash("sha256").update(fixtureTokens[role]).digest("hex")
+let databaseWrites = 0
 const { setTimeout: delay } = require("node:timers/promises")
 
 const source = "https://hssc.gov.in/file/ac1f23cd-a1e2-1e66-81a2-7997e56a002c/publicNotice"
@@ -24,6 +28,8 @@ const richDescription = [
 ].map(([heading, value]) => '<h2>' + heading + '</h2><p>' + value + '</p>').join("")
 const rows = [
   { ...baseRow, id: "rich", slug: "fixture-rich", title: "HSSC: Reviewed fixture", featured_image_url: "https://hssc.gov.in/fixture-recruitment", tags: ["Editorially reviewed"], description: richDescription },
+  { ...baseRow, id: "placeholder", slug: "fixture-placeholder", title: "HSSC: Incomplete tagged draft", featured_image_url: "https://hssc.gov.in/fixture-placeholder", tags: ["Editorially reviewed"], description: richDescription.replace("See the official educational requirements", "Not stated in this notice. Confirm against the original advertisement before publishing.") },
+  { ...baseRow, id: "group25", slug: "fixture-hssc-group25", title: "HSSC: Group 25 final result", featured_image_url: "https://hssc.gov.in/file/ac1f23cd-9fda-137e-81a1-6827b6770011/result" },
   baseRow,
   { ...baseRow, slug: "fixture-pending", id: "pending", title: "HSSC: Pending notice", featured_image_url: "https://hssc.gov.in/notice-test" },
   { ...baseRow, slug: "fixture-draft", id: "draft", title: "HSSC: Draft", status: "draft" },
@@ -34,11 +40,12 @@ const rows = [
 ]
 const mock = createServer((req, res) => {
   const url = new URL(req.url, "http://localhost")
+  if (["POST", "PUT", "PATCH", "DELETE"].includes(req.method)) databaseWrites++
   let result = url.pathname.endsWith("/blogs") ? rows : []
   // Fake role-bearing sessions, independent of the production database.
   if (url.pathname.endsWith("/sessions")) {
     const token = url.searchParams.get("token")
-    const role = token === "eq.fixture-admin-token" ? "admin" : token === "eq.fixture-student-token" ? "student" : null
+    const role = token === testDigest("admin") ? "admin" : token === testDigest("student") ? "student" : null
     result = role ? [{ expires_at: "2099-01-01T00:00:00Z", user: {
       id: "fixture-" + role, email: role + "@example.test", full_name: "Fixture " + role,
       role, avatar_url: null, phone: null, plan: "free", created_at: "2026-12-01T00:00:00Z"
@@ -59,7 +66,7 @@ async function main() {
   await new Promise(resolve => mock.listen(43981, "127.0.0.1", resolve))
   const base = "http://127.0.0.1:43982"
   const child = spawn(process.execPath, [require.resolve("next/dist/bin/next"), "start", "-p", "43982", "-H", "127.0.0.1"], {
-    env: { ...process.env, NEXT_PUBLIC_SUPABASE_URL: "http://127.0.0.1:43981", NEXT_PUBLIC_SUPABASE_ANON_KEY: "fixture-key", SUPABASE_SERVICE_ROLE_KEY: "fixture-key", NEXT_TELEMETRY_DISABLED: "1" },
+    env: { ...process.env, NEXT_PUBLIC_SUPABASE_URL: "http://127.0.0.1:43981", NEXT_PUBLIC_SUPABASE_ANON_KEY: "fixture-key", SUPABASE_SERVICE_ROLE_KEY: "fixture-key", CET_ADMIN_EMAIL: "admin@example.test", NEXT_TELEMETRY_DISABLED: "1" },
     stdio: "ignore",
   })
   try {
@@ -102,10 +109,30 @@ async function main() {
     const pendingHtml = await pending.text()
     assert(pendingHtml.includes("Full details are pending verification"))
     assert(/<meta name="robots" content="[^"]*noindex/.test(pendingHtml))
+    const incomplete = await fetch(base + "/exam-alerts/fixture-placeholder", { headers: { "User-Agent": "Googlebot" } })
+    assert.equal(incomplete.status, 200, "incomplete published item stays accessible")
+    const incompleteHtml = await incomplete.text()
+    assert(incompleteHtml.includes("Full details are pending verification"))
+    assert(!incompleteHtml.includes("Confirm against the original advertisement before publishing"))
+    assert(/<meta name="robots" content="[^"]*noindex/.test(incompleteHtml))
+    assert(incompleteHtml.includes('href="https://cettest.site/exam-alerts/fixture-placeholder"'))
+    const result = await fetch(base + "/exam-alerts/fixture-hssc-group25", { headers: { "User-Agent": "Googlebot" } })
+    assert.equal(result.status, 200)
+    const resultHtml = await result.text()
+    assert(resultHtml.includes("23 October 2026"))
+    assert(resultHtml.includes("69.225"))
+    assert(!/<meta name="robots" content="[^"]*noindex/.test(resultHtml))
+    assert(resultHtml.includes('href="https://cettest.site/exam-alerts/fixture-hssc-group25"'))
+    const sitemap = await fetch(base + "/sitemap.xml")
+    assert.equal(sitemap.status, 200)
+    const xml = await sitemap.text()
+    assert(xml.includes("<loc>https://cettest.site/exam-alerts</loc>"))
+    assert(xml.includes("<loc>https://cettest.site/exam-alerts/fixture-hssc-group25</loc>"))
+    for (const slug of ["fixture-placeholder", "fixture-pending", "fixture-draft"]) assert(!xml.includes("/exam-alerts/" + slug))
     const draft = await fetch(base + "/exam-alerts/fixture-draft", { headers: { "User-Agent": "Googlebot" } })
     assert.equal(draft.status, 404)
     // Public URL must never render a student/admin dashboard, even when a session exists.
-    const sessionHeaders = role => ({ Cookie: "auth_token=fixture-" + role + "-token" })
+    const sessionHeaders = role => ({ Cookie: "auth_token=" + fixtureTokens[role] })
     for (const headers of [{}, sessionHeaders("student"), sessionHeaders("admin")]) {
       for (const path of ["/exam-alerts", "/exam-alerts/fixture-forest-guard"]) {
         const publicResponse = await fetch(base + path, { headers, redirect: "manual" })
@@ -116,6 +143,18 @@ async function main() {
         assert(!publicHtml.includes('href="/admin/students"'), "public route must not show admin navigation")
         assert(publicHtml.includes('href="/exam-alerts'), "public list and details preserve canonical links")
       }
+    }
+    // Both editorial write endpoints must reject a tagged incomplete notice
+    // before any database write; authenticated fixture only, no production data.
+    const incompleteBody = { title: "Incomplete", slug: "incomplete", category: "Exam Alert",
+      status: "publish", tags: ["Editorially reviewed"], featured_image_url: "https://hssc.gov.in/fixture-placeholder",
+      description: richDescription.replace("See the official educational requirements", "Not stated in this notice. Confirm against the original advertisement before publishing.") }
+    for (const [method, path] of [["POST", "/api/blogs"], ["PUT", "/api/blogs/fixture-placeholder"]]) {
+      const before = databaseWrites
+      const rejected = await fetch(base + path, { method, headers: { ...sessionHeaders("admin"), "Content-Type": "application/json" }, body: JSON.stringify(incompleteBody) })
+      assert.equal(rejected.status, 400, method + " " + path)
+      assert.match((await rejected.json()).error, /replace draft placeholders/)
+      assert.equal(databaseWrites, before, "validation must happen before any database write")
     }
     const student = await fetch(base + "/student/exam-alerts", { headers: sessionHeaders("student"), redirect: "manual" })
     assert.equal(student.status, 200)

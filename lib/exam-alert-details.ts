@@ -55,6 +55,26 @@ export function parseNoticeDetails(html: string | null | undefined): NoticeDetai
   return detailFields.every(([key]) => Boolean(result[key])) ? result as NoticeDetails : null
 }
 
+// Parsing a draft and approving it for public indexing are separate operations.
+// Allow notice-specific explanations that a field is inapplicable; reject the
+// extraction workflow's generic placeholders even when an editor adds the tag.
+export function parseReviewedNoticeDetails(html: string | null | undefined): NoticeDetails | null {
+  const details = parseNoticeDetails(html)
+  if (!details) return null
+  const normalized = (text: string) => text.replace(/\s+/g, " ").trim().toLowerCase()
+  const placeholder = /^(?:not stated in this notice\. confirm against the original advertisement before publishing\.?|enter verified information|not yet reviewed|pending(?: editorial)? review|tbd|to be confirmed|n\/?a|unknown|not available|[-–—]+)[.!]?$/i
+  for (const [key] of detailFields) {
+    if (placeholder.test(normalized(details[key]))) return null
+  }
+  // Repeating the same filler in several sections is not substantive coverage.
+  const values = detailFields.map(([key]) => normalized(details[key]))
+  if (values.some(value => values.filter(other => other === value).length >= 3)) return null
+  for (const [key] of optionalDetailFields) {
+    if (details[key] && placeholder.test(normalized(details[key]!))) delete details[key]
+  }
+  return details
+}
+
 export const noticeTemplate = [...detailFields, ...optionalDetailFields].map(([, label]) =>
   `<h2>${label}</h2><p>Enter verified information</p>`
 ).join("")

@@ -1,6 +1,6 @@
 import { cache } from "react"
 import { officialNoticeUrl, reviewedSummary } from "./exam-alert-editorial"
-import { parseNoticeDetails, type NoticeDetails } from "./exam-alert-details"
+import { parseReviewedNoticeDetails, type NoticeDetails } from "./exam-alert-details"
 import { reviewedNotices } from "./exam-alert-reviewed-notices"
 import { createAdminClient } from "@/lib/supabase/server"
 
@@ -38,13 +38,13 @@ function mapAlert(item: AlertRow): ExamAlert | null {
   const categoryKey = authority === "HSSC" || authority === "HPSC" ? "haryana" : authority === "UKSSSC" || authority === "UKPSC" ? "uttarakhand" : authority === "RRB" ? "railway" : "ssc"
   const region = categoryKey === "haryana" ? "Haryana" : categoryKey === "uttarakhand" ? "Uttarakhand" : categoryKey === "railway" ? "Railway" : "SSC"
   const approved = sourceUrl ? reviewedSummary(item.description, item.tags) : null
-  const editorDetails = approved ? parseNoticeDetails(item.description) : null
+  const editorDetails = approved ? parseReviewedNoticeDetails(item.description) : null
   const curated = sourceUrl ? reviewedNotices[sourceUrl] : undefined
   const details = editorDetails ?? curated?.details ?? null
   return {
     id: item.id, title: item.title, slug: item.slug, description: null, category: item.category,
     createdAt: item.created_at, sourceUrl,
-    editorialSummary: details?.summary ?? approved,
+    editorialSummary: details?.summary ?? (approved && !/<h[23]\b/i.test(item.description ?? "") ? approved : null),
     details, reviewedOn: editorDetails ? null : curated?.reviewedOn ?? null,
     referenceUrl: curated?.referenceUrl ?? null,
     authority, categoryKey, region,
