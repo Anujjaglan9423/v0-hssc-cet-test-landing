@@ -231,4 +231,43 @@ export const reviewedNotices: Record<string, { details: NoticeDetails; reviewedO
     "nextSteps": "This additional attendance date has passed. Follow any subsequent official updates for your post and candidature."
   }
 },
+  "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Corrigendum_English_04122026.pdf": {
+  "reviewedOn": "2026-12-23",
+  "details": {
+    "summary": "SSC amended the Grade C Stenographers departmental competitive examination for 2026. For Armed Forces Headquarters Stenographers Service, the approved-service calculation date moves from 1 January to 1 July 2026. SSC also extended online and printed application deadlines.",
+    "notificationDate": "4 December 2026; original notice 17 November 2026.",
+    "advertisementNumber": "F. No. 4/12/2026-CONF-5.",
+    "importantDates": "Online application deadline | 22 December 2026, 11 pm\nPrinted application deadline | 5 January 2027, 6 pm\nPrinted applications from abroad, Andaman and Nicobar Islands or Lakshadweep | 12 January 2027, 6 pm",
+    "eligibility": "The revised service calculation date applies specifically to Armed Forces Headquarters Stenographers Service in Annexure I, paragraph 30. Other eligibility rules remain those of the original departmental examination.",
+    "applicationProcess": "The online submission window specified here has ended. Applicants who submitted online should arrange the printed application according to the original instructions and the deadline applicable to their location.",
+    "examinationDetails": "This amendment changes the eligibility reference date and submission timetable, not the syllabus or test date.",
+    "nextSteps": "Do not assume the printed application deadline permits new online registrations. Verify the applicable printed-copy deadline and any later SSC amendment."
+  }
+},
+  "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Writeup_tentative_04122026.pdf": {
+  "reviewedOn": "2026-12-23",
+  "details": {
+    "summary": "SSC released provisional Paper II answer keys and individual response sheets for the 2025 Delhi Police and CAPF Sub-Inspector examination, following the computer-based test on 28 November 2026. The challenge window was limited to three days.",
+    "notificationDate": "4 December 2026",
+    "advertisementNumber": "E/13/2025-C-2 Section",
+    "importantDates": "Paper II | 28 November 2026\nChallenge window opens | 4 December 2026, 6 pm\nChallenge window closes | 7 December 2026, 6 pm",
+    "eligibility": "Candidates who appeared for Paper II of the 2025 SI examination could access their own responses using their registration details.",
+    "applicationProcess": "During the designated window, candidates could sign in through SSC and submit objections in the language used in the examination. The notice specified a charge of ₹50 per challenged question or answer.",
+    "examinationDetails": "The challenge interface may display options or questions in a different order from the exam, but records the candidate's selections. The key was provisional, not a final result.",
+    "nextSteps": "The stated challenge and response-sheet access period has ended. Follow SSC for the final key and result; saved examination material is for personal analysis only."
+  }
+},
+  "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/notice_02122026.pdf": {
+  "reviewedOn": "2026-12-23",
+  "details": {
+    "summary": "SSC Northern Region plans departmental typing and stenographer skill assessments for the 2026 examination cycle in the first week of March 2027. These tests concern departmental increments rather than a general recruitment drive.",
+    "notificationDate": "26 November 2026 (signed notice); listed 2 December 2026.",
+    "advertisementNumber": "File 1/1/2026-DE (TT/SST-2026).",
+    "importantDates": "Departmental applications must reach SSC NR | 31 December 2026, 6 pm\nTentative test | First week of March 2027",
+    "eligibility": "Eligible departmental candidates whose offices are in Delhi, Rajasthan or Uttarakhand may apply through Northern Region. Other candidates should approach their respective SSC region.",
+    "applicationProcess": "Use the attached form and submit it through the employing department. The department must verify and forward the application to SSC NR within the stipulated window.",
+    "examinationDetails": "The typing and stenographer assessments will use computers. Dictation levels are 80, 100 or 120 words per minute. Hindi typing requires Mangal font; the centre cannot be changed after submission.",
+    "nextSteps": "Check departmental eligibility, have the form verified before 31 December, and monitor SSC for the confirmed date and individual instructions."
+  }
+},
 }
