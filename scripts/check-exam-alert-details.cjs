@@ -1,10 +1,21 @@
 const assert = require("node:assert/strict")
-const { detailFields, parseNoticeDetails, noticeTemplate, examAlertPath, noticeRows } = require("../lib/exam-alert-details.ts")
+const { detailFields, parseNoticeDetails, parseReviewedNoticeDetails, noticeTemplate, examAlertPath, noticeRows } = require("../lib/exam-alert-details.ts")
 const { officialNoticeUrl } = require("../lib/exam-alert-editorial.ts")
 const { reviewedNotices } = require("../lib/exam-alert-reviewed-notices.ts")
 assert.equal(parseNoticeDetails(noticeTemplate), null)
 assert.equal(parseNoticeDetails("<h2>Summary</h2><p>One section</p>"), null)
 const sample = detailFields.map(([, label]) => `<h2>${label}</h2><p>Verified detail &amp; source</p>`).join("")
+const valid = detailFields.map(([key, label]) => `<h2>${label}</h2><p>${key}: specific verified fact</p>`).join("")
+assert(parseReviewedNoticeDetails(valid))
+assert.equal(parseReviewedNoticeDetails(sample), null, "repeated filler cannot be approved")
+const draftPlaceholder = "Not stated in this notice. Confirm against the original advertisement before publishing."
+for (const [key] of detailFields) {
+  const draft = valid.replace(key + ": specific verified fact", draftPlaceholder)
+  assert(parseNoticeDetails(draft), "draft remains editable")
+  assert.equal(parseReviewedNoticeDetails(draft), null, "placeholder blocks indexing: " + key)
+}
+assert.equal(parseReviewedNoticeDetails(valid.replace("eligibility: specific verified fact", "TBD")), null)
+assert(parseReviewedNoticeDetails(valid.replace("applicationProcess: specific verified fact", "This Forest Ranger result does not invite new applications.")))
 const parsed = parseNoticeDetails(sample)
 assert(parsed && Object.values(parsed).every(x => x === "Verified detail & source"))
 assert.equal(parseNoticeDetails(sample + "<h2>Summary</h2><p>Duplicate</p>"), null)
@@ -24,7 +35,7 @@ for (const url of [
 assert.equal(officialNoticeUrl("https://admitcard2.ukssscrecruitment.in.evil.example/Home/AdmitCard/index/82"), null)
 assert.equal(officialNoticeUrl("https://admitcard.ukssscrecruitment.in/Home/AdmitCard/index/74-fake"), null)
 assert.equal(officialNoticeUrl("https://objection.ssscuk.com/"), null)
-assert.equal(Object.keys(reviewedNotices).length, 10)
+assert.equal(Object.keys(reviewedNotices).length, 12)
 for (const [url, item] of Object.entries(reviewedNotices)) {
   assert.equal(officialNoticeUrl(url), url)
   if (item.referenceUrl) assert(officialNoticeUrl(item.referenceUrl))
@@ -40,4 +51,15 @@ assert.match(graduate.importantDates, /31 December 2026/)
 assert.match(graduate.vacancyDetails, /92/)
 const court = Object.entries(reviewedNotices).find(([url]) => url.endsWith("202612111233926644.pdf"))[1].details
 assert.match(court.examinationDetails, /13 December 2026/)
-console.log("PASS: structured details, placeholder rejection, safe source links and ten reviewed notices")
+const group25 = reviewedNotices["https://hssc.gov.in/file/ac1f23cd-9fda-137e-81a1-6827b6770011/result"].details
+assert.match(group25.notificationDate, /23 October 2026/)
+assert.match(group25.selectionProcess, /69\.225/)
+const ranger = reviewedNotices["https://hssc.gov.in/file/ac1f23cd-9fda-137e-81a1-64139825000e/result"].details
+assert.match(ranger.notificationDate, /22 October 2026/)
+assert.match(ranger.selectionProcess, /61\.425/)
+assert.match(ranger.selectionProcess, /No candidate allocated/)
+for (const item of Object.values(reviewedNotices)) {
+  const html = detailFields.map(([key, label]) => `<h2>${label}</h2><p>${item.details[key]}</p>`).join("")
+  assert(parseReviewedNoticeDetails(html), item.details.summary)
+}
+console.log("PASS: structured details, placeholder rejection, safe source links and twelve reviewed notices")
