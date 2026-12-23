@@ -136,8 +136,8 @@ async function main() {
       assert.equal(response.status, 200)
       const detail = await response.text()
       assert(detail.includes('href="https://cettest.site/exam-alerts/' + item.slug + '"'))
-      assert.equal(/<meta name="robots" content="[^"]*noindex/.test(detail), i === 10, item.slug)
-      assert.equal(xml.includes("<loc>https://cettest.site/exam-alerts/" + item.slug + "</loc>"), i !== 10, item.slug)
+      assert.equal(/<meta name="robots" content="[^"]*noindex/.test(detail), false, item.slug)
+      assert.equal(xml.includes("<loc>https://cettest.site/exam-alerts/" + item.slug + "</loc>"), true, item.slug)
     }
     const draft = await fetch(base + "/exam-alerts/fixture-draft", { headers: { "User-Agent": "Googlebot" } })
     assert.equal(draft.status, 404)
