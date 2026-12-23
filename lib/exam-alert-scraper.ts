@@ -99,6 +99,13 @@ export async function scrapeGovernmentNotices() {
       for (const [url, noticeText] of [...notices].slice(0, 100)) {
         const [noticeTitle] = noticeText.split("\n").map((line) => line.trim()).filter(Boolean)
         if (!officialNoticeUrl(url)) continue
+        const slug = slugify(`${source.name}-${url}`)
+        // Archived notices must not re-enter the discovery queue. Fail closed
+        // if the retention migration is not yet installed.
+        const { data: archived, error: archiveError } = await supabase.from("exam_alert_archive")
+          .select("alert_id").eq("source_url", url).limit(1)
+        if (archiveError) throw new Error("Exam alert archive lookup failed")
+        if (archived?.length) continue
         const description = noticeTemplate
         const { data: exists, error: lookupError } = await supabase.from("blogs").select("id").eq("featured_image_url", url).maybeSingle()
         if (lookupError) throw new Error(`Database lookup failed: ${lookupError.message}`)
@@ -106,7 +113,7 @@ export async function scrapeGovernmentNotices() {
         if (exists) continue
         const { error: insertError } = await supabase.from("blogs").insert({
           title: `${source.name}: ${noticeTitle}`,
-          slug: slugify(`${source.name}-${url}`),
+          slug,
           description,
           category: "Exam Alert",
           featured_image_url: url,

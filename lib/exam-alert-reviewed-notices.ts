@@ -178,4 +178,57 @@ export const reviewedNotices: Record<string, { details: NoticeDetails; reviewedO
       faq: "Is this the Forest Guard result? | No, it covers Forest Ranger and Deputy Ranger only.\nIs a cutoff alone proof of selection? | No, confirm your roll number and category in the published result.",
     },
   },
+
+  "https://hssc.gov.in/file/ac1f23cd-a1e2-1e66-81a2-9d7a26790033/publicNotice": {
+  "reviewedOn": "2026-12-23",
+  "details": {
+    "summary": "HSSC has released the next set of physical measurement appointments for male constable candidates under Police Advertisement 01/2026, categories 01 and 03. Candidates must identify their own appointment from the official registration-number table.",
+    "notificationDate": "22 December 2026",
+    "advertisementNumber": "01/2026, categories 01 and 03",
+    "importantDates": "Scheduled dates | 25, 26, 28, 29, 30 and 31 December 2026; 1 January 2027\nDaily reporting batches | 8 am, 10 am, noon and 2 pm; entry closes 30 minutes after each batch begins",
+    "eligibility": "This update is for previously shortlisted male General Duty and Government Railway Police constable candidates. It does not reopen recruitment.",
+    "applicationProcess": "Find your registration number in the official schedule and download your admit card via the advertisement-specific link given in the PDF.",
+    "examinationDetails": "This is a PMT appointment schedule, not a written examination. Venue and individual instructions should be confirmed from the admit card.",
+    "nextSteps": "Check the exact batch, retain the admit card and monitor the commission for revised instructions. Do not assume a batch from another candidate's registration number."
+  }
+},
+  "https://hssc.gov.in/file/ac1f23cd-a1e2-1e66-81a2-331c4689001f/publicNotice": {
+  "reviewedOn": "2026-12-23",
+  "details": {
+    "summary": "HSSC issued a tentative timetable for written and skill assessments across five advertisements, including Group D Phase 1 and several technical and health posts. Shortlisted candidate lists are to follow; the dates may change.",
+    "notificationDate": "1 December 2026",
+    "advertisementNumber": "12/2024, 02/2026, 03/2026, 04/2026 and 05/2026",
+    "importantDates": "JE Horticulture | 16 January 2027\nStaff Nurse/Sister Tutor | 17 January\nJE Civil | 23 January\nMPHW | 24 January\nTGT Physical Education | 30 January\nGroup D Phase 1 | 5–7 February\nRadiographer | 13 February\nMechanics | 14 February\nAssistant Draftsman Civil | 20 February\nDraftsman/Tracer group | 21 February\nFitter/Technical Assistant group | 28 February\nStenography skill tests | 1–20 March 2027",
+    "eligibility": "This schedule concerns applicants under the specified advertisements; post-specific eligibility and selection criteria remain those in the original notices.",
+    "applicationProcess": "No new application procedure is announced. Monitor the HSSC website for shortlisting and admit-card updates.",
+    "examinationDetails": "The timetable distinguishes written examinations from the March stenography skill tests. The April–December 2027 schedule is expected in February 2027 per this announcement.",
+    "nextSteps": "Plan revision using the tentative date for your own post and verify the final timetable before making travel arrangements."
+  }
+},
+  "https://hssc.gov.in/file/ac1f23cd-a1e2-1e66-81a2-25d4ea51001b/publicNotice": {
+  "reviewedOn": "2026-12-23",
+  "details": {
+    "summary": "HSSC announced a last physical screening opportunity for female absentee candidates for Deputy Ranger, Forester and Forest Guard. This was limited to candidates who missed the specified previous sessions.",
+    "notificationDate": "29 November 2026",
+    "advertisementNumber": "13/2024 category 03; 02/2026 category 01; 04/2026 category 12",
+    "importantDates": "Previous absentee period | 29–30 November 2026\nAdditional PST | 1 December 2026\nReporting | 7 am; entry closed 8:30 am",
+    "eligibility": "Female candidates absent during the specified prior PST period for the listed posts.",
+    "applicationProcess": "The existing admit card and an identity document were required; no new admit card or registration was announced.",
+    "examinationDetails": "The screening venue was specified on the admit card. The commission described this as the final opportunity for the covered absentees.",
+    "nextSteps": "This additional attendance date has passed. Follow any subsequent official updates for your post and candidature."
+  }
+},
+  "https://hssc.gov.in/file/ac1f23cd-a1e2-1e66-81a2-167701160013/publicNotice": {
+  "reviewedOn": "2026-12-23",
+  "details": {
+    "summary": "HSSC announced a last physical screening opportunity for male absentee candidates for Deputy Ranger, Forester and Forest Guard. This was limited to candidates who missed the specified previous sessions.",
+    "notificationDate": "26 November 2026",
+    "advertisementNumber": "13/2024 category 03; 02/2026 category 01; 04/2026 category 12",
+    "importantDates": "Previous absentee period | 23–27 November 2026\nAdditional PST | 28 November 2026\nReporting | 7 am; entry closed 8:30 am",
+    "eligibility": "Male candidates absent during the specified prior PST period for the listed posts.",
+    "applicationProcess": "The existing admit card and an identity document were required; no new admit card or registration was announced.",
+    "examinationDetails": "The screening venue was specified on the admit card. The commission described this as the final opportunity for the covered absentees.",
+    "nextSteps": "This additional attendance date has passed. Follow any subsequent official updates for your post and candidature."
+  }
+},
 }
