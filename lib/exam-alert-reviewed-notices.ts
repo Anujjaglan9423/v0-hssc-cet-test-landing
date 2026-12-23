@@ -178,4 +178,96 @@ export const reviewedNotices: Record<string, { details: NoticeDetails; reviewedO
       faq: "Is this the Forest Guard result? | No, it covers Forest Ranger and Deputy Ranger only.\nIs a cutoff alone proof of selection? | No, confirm your roll number and category in the published result.",
     },
   },
+
+  "https://hssc.gov.in/file/ac1f23cd-a1e2-1e66-81a2-9d7a26790033/publicNotice": {
+  "reviewedOn": "2026-12-23",
+  "details": {
+    "summary": "HSSC has released the next set of physical measurement appointments for male constable candidates under Police Advertisement 01/2026, categories 01 and 03. Candidates must identify their own appointment from the official registration-number table.",
+    "notificationDate": "22 December 2026",
+    "advertisementNumber": "01/2026, categories 01 and 03",
+    "importantDates": "Scheduled dates | 25, 26, 28, 29, 30 and 31 December 2026; 1 January 2027\nDaily reporting batches | 8 am, 10 am, noon and 2 pm; entry closes 30 minutes after each batch begins",
+    "eligibility": "This update is for previously shortlisted male General Duty and Government Railway Police constable candidates. It does not reopen recruitment.",
+    "applicationProcess": "Find your registration number in the official schedule and download your admit card via the advertisement-specific link given in the PDF.",
+    "examinationDetails": "This is a PMT appointment schedule, not a written examination. Venue and individual instructions should be confirmed from the admit card.",
+    "nextSteps": "Check the exact batch, retain the admit card and monitor the commission for revised instructions. Do not assume a batch from another candidate's registration number."
+  }
+},
+  "https://hssc.gov.in/file/ac1f23cd-a1e2-1e66-81a2-331c4689001f/publicNotice": {
+  "reviewedOn": "2026-12-23",
+  "details": {
+    "summary": "HSSC issued a tentative timetable for written and skill assessments across five advertisements, including Group D Phase 1 and several technical and health posts. Shortlisted candidate lists are to follow; the dates may change.",
+    "notificationDate": "1 December 2026",
+    "advertisementNumber": "12/2024, 02/2026, 03/2026, 04/2026 and 05/2026",
+    "importantDates": "JE Horticulture | 16 January 2027\nStaff Nurse/Sister Tutor | 17 January\nJE Civil | 23 January\nMPHW | 24 January\nTGT Physical Education | 30 January\nGroup D Phase 1 | 5–7 February\nRadiographer | 13 February\nMechanics | 14 February\nAssistant Draftsman Civil | 20 February\nDraftsman/Tracer group | 21 February\nFitter/Technical Assistant group | 28 February\nStenography skill tests | 1–20 March 2027",
+    "eligibility": "This schedule concerns applicants under the specified advertisements; post-specific eligibility and selection criteria remain those in the original notices.",
+    "applicationProcess": "No new application procedure is announced. Monitor the HSSC website for shortlisting and admit-card updates.",
+    "examinationDetails": "The timetable distinguishes written examinations from the March stenography skill tests. The April–December 2027 schedule is expected in February 2027 per this announcement.",
+    "nextSteps": "Plan revision using the tentative date for your own post and verify the final timetable before making travel arrangements."
+  }
+},
+  "https://hssc.gov.in/file/ac1f23cd-a1e2-1e66-81a2-25d4ea51001b/publicNotice": {
+  "reviewedOn": "2026-12-23",
+  "details": {
+    "summary": "HSSC announced a last physical screening opportunity for female absentee candidates for Deputy Ranger, Forester and Forest Guard. This was limited to candidates who missed the specified previous sessions.",
+    "notificationDate": "29 November 2026",
+    "advertisementNumber": "13/2024 category 03; 02/2026 category 01; 04/2026 category 12",
+    "importantDates": "Previous absentee period | 29–30 November 2026\nAdditional PST | 1 December 2026\nReporting | 7 am; entry closed 8:30 am",
+    "eligibility": "Female candidates absent during the specified prior PST period for the listed posts.",
+    "applicationProcess": "The existing admit card and an identity document were required; no new admit card or registration was announced.",
+    "examinationDetails": "The screening venue was specified on the admit card. The commission described this as the final opportunity for the covered absentees.",
+    "nextSteps": "This additional attendance date has passed. Follow any subsequent official updates for your post and candidature."
+  }
+},
+  "https://hssc.gov.in/file/ac1f23cd-a1e2-1e66-81a2-167701160013/publicNotice": {
+  "reviewedOn": "2026-12-23",
+  "details": {
+    "summary": "HSSC announced a last physical screening opportunity for male absentee candidates for Deputy Ranger, Forester and Forest Guard. This was limited to candidates who missed the specified previous sessions.",
+    "notificationDate": "26 November 2026",
+    "advertisementNumber": "13/2024 category 03; 02/2026 category 01; 04/2026 category 12",
+    "importantDates": "Previous absentee period | 23–27 November 2026\nAdditional PST | 28 November 2026\nReporting | 7 am; entry closed 8:30 am",
+    "eligibility": "Male candidates absent during the specified prior PST period for the listed posts.",
+    "applicationProcess": "The existing admit card and an identity document were required; no new admit card or registration was announced.",
+    "examinationDetails": "The screening venue was specified on the admit card. The commission described this as the final opportunity for the covered absentees.",
+    "nextSteps": "This additional attendance date has passed. Follow any subsequent official updates for your post and candidature."
+  }
+},
+  "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Corrigendum_English_04122026.pdf": {
+  "reviewedOn": "2026-12-23",
+  "details": {
+    "summary": "SSC amended the Grade C Stenographers departmental competitive examination for 2026. For Armed Forces Headquarters Stenographers Service, the approved-service calculation date moves from 1 January to 1 July 2026. SSC also extended online and printed application deadlines.",
+    "notificationDate": "4 December 2026; original notice 17 November 2026.",
+    "advertisementNumber": "F. No. 4/12/2026-CONF-5.",
+    "importantDates": "Online application deadline | 22 December 2026, 11 pm\nPrinted application deadline | 5 January 2027, 6 pm\nPrinted applications from abroad, Andaman and Nicobar Islands or Lakshadweep | 12 January 2027, 6 pm",
+    "eligibility": "The revised service calculation date applies specifically to Armed Forces Headquarters Stenographers Service in Annexure I, paragraph 30. Other eligibility rules remain those of the original departmental examination.",
+    "applicationProcess": "The online submission window specified here has ended. Applicants who submitted online should arrange the printed application according to the original instructions and the deadline applicable to their location.",
+    "examinationDetails": "This amendment changes the eligibility reference date and submission timetable, not the syllabus or test date.",
+    "nextSteps": "Do not assume the printed application deadline permits new online registrations. Verify the applicable printed-copy deadline and any later SSC amendment."
+  }
+},
+  "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Writeup_tentative_04122026.pdf": {
+  "reviewedOn": "2026-12-23",
+  "details": {
+    "summary": "SSC released provisional Paper II answer keys and individual response sheets for the 2025 Delhi Police and CAPF Sub-Inspector examination, following the computer-based test on 28 November 2026. The challenge window was limited to three days.",
+    "notificationDate": "4 December 2026",
+    "advertisementNumber": "E/13/2025-C-2 Section",
+    "importantDates": "Paper II | 28 November 2026\nChallenge window opens | 4 December 2026, 6 pm\nChallenge window closes | 7 December 2026, 6 pm",
+    "eligibility": "Candidates who appeared for Paper II of the 2025 SI examination could access their own responses using their registration details.",
+    "applicationProcess": "During the designated window, candidates could sign in through SSC and submit objections in the language used in the examination. The notice specified a charge of ₹50 per challenged question or answer.",
+    "examinationDetails": "The challenge interface may display options or questions in a different order from the exam, but records the candidate's selections. The key was provisional, not a final result.",
+    "nextSteps": "The stated challenge and response-sheet access period has ended. Follow SSC for the final key and result; saved examination material is for personal analysis only."
+  }
+},
+  "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/notice_02122026.pdf": {
+  "reviewedOn": "2026-12-23",
+  "details": {
+    "summary": "SSC Northern Region plans departmental typing and stenographer skill assessments for the 2026 examination cycle in the first week of March 2027. These tests concern departmental increments rather than a general recruitment drive.",
+    "notificationDate": "26 November 2026 (signed notice); listed 2 December 2026.",
+    "advertisementNumber": "File 1/1/2026-DE (TT/SST-2026).",
+    "importantDates": "Departmental applications must reach SSC NR | 31 December 2026, 6 pm\nTentative test | First week of March 2027",
+    "eligibility": "Eligible departmental candidates whose offices are in Delhi, Rajasthan or Uttarakhand may apply through Northern Region. Other candidates should approach their respective SSC region.",
+    "applicationProcess": "Use the attached form and submit it through the employing department. The department must verify and forward the application to SSC NR within the stipulated window.",
+    "examinationDetails": "The typing and stenographer assessments will use computers. Dictation levels are 80, 100 or 120 words per minute. Hindi typing requires Mangal font; the centre cannot be changed after submission.",
+    "nextSteps": "Check departmental eligibility, have the form verified before 31 December, and monitor SSC for the confirmed date and individual instructions."
+  }
+},
 }

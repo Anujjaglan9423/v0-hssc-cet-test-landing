@@ -35,7 +35,7 @@ for (const url of [
 assert.equal(officialNoticeUrl("https://admitcard2.ukssscrecruitment.in.evil.example/Home/AdmitCard/index/82"), null)
 assert.equal(officialNoticeUrl("https://admitcard.ukssscrecruitment.in/Home/AdmitCard/index/74-fake"), null)
 assert.equal(officialNoticeUrl("https://objection.ssscuk.com/"), null)
-assert.equal(Object.keys(reviewedNotices).length, 12)
+assert.equal(Object.keys(reviewedNotices).length, 19)
 for (const [url, item] of Object.entries(reviewedNotices)) {
   assert.equal(officialNoticeUrl(url), url)
   if (item.referenceUrl) assert(officialNoticeUrl(item.referenceUrl))
@@ -62,4 +62,4 @@ for (const item of Object.values(reviewedNotices)) {
   const html = detailFields.map(([key, label]) => `<h2>${label}</h2><p>${item.details[key]}</p>`).join("")
   assert(parseReviewedNoticeDetails(html), item.details.summary)
 }
-console.log("PASS: structured details, placeholder rejection, safe source links and twelve reviewed notices")
+console.log("PASS: structured details, placeholder rejection, safe source links and nineteen reviewed notices")
