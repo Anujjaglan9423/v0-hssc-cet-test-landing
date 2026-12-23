@@ -270,4 +270,225 @@ export const reviewedNotices: Record<string, { details: NoticeDetails; reviewedO
     "nextSteps": "Check departmental eligibility, have the form verified before 31 December, and monitor SSC for the confirmed date and individual instructions."
   }
 },
+  "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/202612171372033686.pdf": {
+  "reviewedOn": "2026-12-23",
+  "details": {
+    "summary": "Document scrutiny for junior cameraman, projectionist, research officer, photographer, artist, cartographer, legal assistant, lineman, psychologist, instructor and tourism officer is scheduled for 23 December.",
+    "notificationDate": "16 December 2026 (posted 17 December)",
+    "advertisementNumber": "74/2025; notice 388/2026–27",
+    "importantDates": "Written exams | 4 October–1 November 2026\nShortlist | 11 December\nScrutiny | 23 December 2026, 9:30 AM",
+    "eligibility": "Shortlisted candidates must demonstrate educational, domicile and reservation eligibility.",
+    "applicationProcess": "Report with originals, two separate self-attested document sets and six passport photos; government employees need applicable NOC documents.",
+    "examinationDetails": "Biometric verification precedes scrutiny; the list is not final selection.",
+    "nextSteps": "Check your roll number and subsequent UKSSSC selection notices."
+  },
+  "referenceUrl": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/202612112040994247.pdf"
+},
+  "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/202612112040994247.pdf": {
+  "reviewedOn": "2026-12-23",
+  "details": {
+    "summary": "Provisional document-scrutiny merit list for multi-post Group C recruitment, prepared after objections and revised answer keys.",
+    "notificationDate": "11 December 2026",
+    "advertisementNumber": "74/2025; notice 359/2026–27",
+    "importantDates": "Advertisement | 3 December 2025\nWritten tests | 4 October–1 November 2026\nLater scrutiny | 23 December 2026",
+    "eligibility": "Shortlisting is by written marks and category/subcategory vacancy ratios, not final selection.",
+    "applicationProcess": "Locate your roll number in the relevant post list; no new registration.",
+    "examinationDetails": "Final selection depends on verification of application claims against vacancies.",
+    "nextSteps": "Consult the linked scrutiny notice for reporting and documents."
+  },
+  "referenceUrl": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/202612171372033686.pdf"
+},
+  "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/20261204964131684.pdf": {
+  "reviewedOn": "2026-12-23",
+  "details": {
+    "summary": "Commercial Tax Tribunal Personal Assistant post code 830/758/81/2026 is reduced from two vacancies to one SC vacancy; the UR seat is removed.",
+    "notificationDate": "3 December 2026 (posted 4 December)",
+    "advertisementNumber": "81/2026; original 8 September 2026",
+    "importantDates": "Original notice | 8 September 2026\nDepartment letter | 8 October 2026\nCorrection | 3 December 2026",
+    "eligibility": "Other original advertisement conditions are unchanged.",
+    "applicationProcess": "No fresh application window; applicants should check the amended category.",
+    "examinationDetails": "The correction concerns vacancies, not exam dates.",
+    "nextSteps": "Do not rely on the original UR seat; check later UKSSSC notices.",
+    "vacancyDetails": "Original | 2 (SC 1, UR 1)\nRevised | 1 (SC 1, UR 0)"
+  }
+},
+  "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/notice_03122026.pdf": {
+  "reviewedOn": "2026-12-23",
+  "details": {
+    "summary": "SSC scheduled CAG SAS/RA/I/CPD-I, II and III Examination-2 of 2026 as a departmental computer-based examination.",
+    "notificationDate": "3 December 2026",
+    "advertisementNumber": "SSC HQ-EC033/7/2025-EC",
+    "importantDates": "Computer-based examination | 5–9 December 2026",
+    "eligibility": "Applies to candidates of the specified CAG departmental examination.",
+    "applicationProcess": "The schedule does not invite new applications; use departmental instructions.",
+    "examinationDetails": "Computer-based examination scheduled across 5–9 December; individual reporting instructions are separate.",
+    "nextSteps": "The period has passed; consult SSC or the department for subsequent results."
+  }
+},
+  "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/20261203115518962.pdf": {
+  "reviewedOn": "2026-12-23",
+  "details": {
+    "summary": "Computer Programmer recommendation for one post following written examination and document scrutiny.",
+    "notificationDate": "3 December 2026",
+    "advertisementNumber": "74/2025; notice 378/2026–27",
+    "importantDates": "Written test | 27 September 2026\nProvisional list | 18 October 2026\nScrutiny | 18 November 2026",
+    "eligibility": "Recommendation covers eligible candidates after credential verification.",
+    "applicationProcess": "No fresh application; consult the recommendation annexure.",
+    "examinationDetails": "Written merit and verified eligibility precede the recommendation.",
+    "nextSteps": "Await employing department appointment instructions.",
+    "vacancyDetails": "Computer Programmer | 1"
+  }
+},
+  "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/2026120343779260.pdf": {
+  "reviewedOn": "2026-12-23",
+  "details": {
+    "summary": "Adventure Sports Officer selection recommendation after the September written test and November scrutiny.",
+    "notificationDate": "3 December 2026",
+    "advertisementNumber": "74/2025; notice 377/2026–27",
+    "importantDates": "Written test | 20 September 2026\nProvisional list | 18 October 2026\nScrutiny | 18 November 2026",
+    "eligibility": "Candidates qualify under the Adventure Sports Officer advertisement and document verification.",
+    "applicationProcess": "No new registration; check your own roll number in the annexure.",
+    "examinationDetails": "Written merit and scrutiny determine recommended eligibility.",
+    "nextSteps": "Follow employing department appointment formalities."
+  }
+},
+  "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/2026120332585193.pdf": {
+  "reviewedOn": "2026-12-23",
+  "details": {
+    "summary": "One Driver/Enforcement Driver candidature was cancelled for absence at document scrutiny, not the whole recruitment.",
+    "notificationDate": "2 December 2026",
+    "advertisementNumber": "75/2026; notice 375/2026–27",
+    "importantDates": "Advertisement | 10 April 2026\nWritten test | 31 May 2026\nRemaining shortlist | 23 September 2026\nScrutiny | 29 September 2026",
+    "eligibility": "The notice names one absentee from remaining-vacancy scrutiny.",
+    "applicationProcess": "No reapplication is invited; verify affected roll number in the official document.",
+    "examinationDetails": "Written and driving proficiency marks, preference and scrutiny informed recommendations.",
+    "nextSteps": "Do not treat cancellation as a fresh vacancy advertisement.",
+    "vacancyDetails": "Advertised | 75\nPreviously recommended | 68\nRemaining shortlist | 7 (LMV 2, HMV 5)"
+  }
+},
+  "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/11/20261130943692816.pdf": {
+  "reviewedOn": "2026-12-23",
+  "details": {
+    "summary": "Third-phase Stenographer/Personal Assistant recommendation for remaining vacancies is subject to High Court cases WPSS/1162/2026 and WPSS/1239/2026.",
+    "notificationDate": "27 November 2026 (posted 30 November)",
+    "advertisementNumber": "61/2024; notice 373/2026–27",
+    "importantDates": "Original advertisement | 17 September 2024\nFourth-phase typing/shorthand | 21–23 May 2026\nThird-phase scrutiny | 23 October 2026",
+    "eligibility": "Qualifying candidates under Advertisement 61/2024 are covered; recommendation subject to stated court proceedings.",
+    "applicationProcess": "No fresh registration; inspect recommendation annexure for your roll number.",
+    "examinationDetails": "Written and skill-test merit, scrutiny and department preference determine recommendation.",
+    "nextSteps": "Await employing department communication and later court-related updates."
+  }
+},
+  "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/202612011682249489.pdf": {
+  "reviewedOn": "2026-12-23",
+  "details": {
+    "summary": "Scaler physical test candidates facing exam clashes or serious illness may request attendance on the final testing date at their assigned centre, with proof.",
+    "notificationDate": "1 December 2026",
+    "advertisementNumber": "82/2026; notice 331/2026–27",
+    "importantDates": "Advertisement | 15 September 2026\nTests begin | 23 November 2026\nAccommodation notice | 1 December 2026",
+    "eligibility": "Exam-clash candidates need competing exam admit card; seriously ill/hospitalized applicants need applicable medical, discharge and fitness certificates.",
+    "applicationProcess": "Present proof to the assigned centre nodal officer before final date; attendance is subject to authorization.",
+    "examinationDetails": "Limited physical measurement and efficiency test accommodation, not general postponement.",
+    "nextSteps": "Confirm the assigned centre's last date and later announcements."
+  }
+},
+  "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/11/202611301784057487.pdf": {
+  "reviewedOn": "2026-12-23",
+  "details": {
+    "summary": "UKSSSC advertised 186 Group C draftsman, surveyor, cartographer, technical manager and related posts with post-specific criteria.",
+    "notificationDate": "30 November 2026",
+    "advertisementNumber": "86/2026",
+    "importantDates": "Apply | 8 December 2026–7 January 2027\nCorrection | 11–13 January 2027\nTentative written test | 2 May 2027",
+    "eligibility": "Forest Surveyor requires a recognized two-year survey diploma or civil engineering diploma. Irrigation draftsman has separate drafting credentials.",
+    "applicationProcess": "Apply online; upload both sides of Aadhaar, high-school certificate, relevant reservation and experience documents where required.",
+    "examinationDetails": "Offline objective MCQ written examination planned; admit cards online rather than by post.",
+    "nextSteps": "Check exact post code, age, fees and qualification clauses in full PDF before submission.",
+    "vacancyDetails": "Total | 186\nIrrigation draftsman | 48\nForest surveyor | 31\nPWD cartographer | 29\nRural construction cartographer | 20\nForest cartographer | 17",
+    "ageLimit": "Irrigation draftsman 21–42; Forest surveyor 18–42. Other posts and relaxations differ."
+  }
+},
+  "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_for_re-exam_SICPO_2026_27112026.pdf": {
+  "reviewedOn": "2026-12-23",
+  "details": {
+    "summary": "SSC cancelled SI Delhi Police/CAPF 2026 Paper I first shift of 26 November due to repeated questions; only attendees of that shift were rescheduled.",
+    "notificationDate": "27 November 2026",
+    "advertisementNumber": "SSC HQ-EC033/7/2025-EC",
+    "importantDates": "Affected shift | 26 November 2026, shift I\nAdmit card/centre | 28 November 2026\nRe-exam | 2 December 2026",
+    "eligibility": "Only candidates who attended the affected first shift were eligible.",
+    "applicationProcess": "No new registration; use replacement admission certificate from SSC.",
+    "examinationDetails": "Replacement Paper I on 2 December, not 2025 Paper II.",
+    "nextSteps": "Date has passed; check 2026 Paper I answer-key and result updates."
+  }
+},
+  "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/11/202611261020877379.pdf": {
+  "reviewedOn": "2026-12-23",
+  "details": {
+    "summary": "Selection recommendations for remaining Stenographer/Personal Assistant posts in 2020 recruitment after second-phase skills and scrutiny.",
+    "notificationDate": "26 November 2026",
+    "advertisementNumber": "26/2020; notice 366/2026–27",
+    "importantDates": "Advertisement | 27 July 2020\nTyping/shorthand | 12–13 September 2026\nProvisional list | 28 September 2026\nScrutiny | 22 October 2026",
+    "eligibility": "Second-phase eligible candidates for remaining 45 posts are covered.",
+    "applicationProcess": "No new registration; check official annexure and roll number.",
+    "examinationDetails": "Written and skill-test scores, document scrutiny and preference informed recommendations.",
+    "nextSteps": "Await employing department instructions; distinguish from Advertisement 61/2024.",
+    "vacancyDetails": "Remaining posts | 45"
+  }
+},
+  "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Important%20notice%20GD%20Constable%202026_25112026.pdf": {
+  "reviewedOn": "2026-12-23",
+  "details": {
+    "summary": "CRPF changed the GD PET/PST centre for Kuki community candidates allotted GC CRPF Langjing, Imphal; not all GD candidates.",
+    "notificationDate": "25 November 2026",
+    "advertisementNumber": "SSC HQ-C-3007/10/2025-C-3; CRPF A.VI-1/2026-Rectt(SSB)-CT/GD-2026",
+    "importantDates": "CBE result | 12 October 2026\nPET/PST begins | 20 November 2026\nReplacement test | 3 December 2026, 6 AM",
+    "eligibility": "Applies to male and female candidates of the specified community and centre.",
+    "applicationProcess": "Existing downloaded Imphal admit card accepted; no fresh registration.",
+    "examinationDetails": "Replacement venue was STC BSF Camp Churachandpur, Manipur.",
+    "nextSteps": "Date has passed; retain admission certificate and consult later SSC/CRPF notices."
+  }
+},
+  "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/11/202611251036354999.pdf": {
+  "reviewedOn": "2026-12-23",
+  "details": {
+    "summary": "UKSSSC advertised 200 uniformed Group C vacancies including Civil Police SI, Intelligence SI, male Platoon Commander, Fire Second Officer and Excise SI.",
+    "notificationDate": "25 November 2026",
+    "advertisementNumber": "85/2026",
+    "importantDates": "Apply | 1–31 December 2026\nCorrection | 4–6 January 2027\nTentative written exam | 18 April 2027",
+    "eligibility": "Civil Police/Intelligence SI and Platoon Commander require graduation or recognized equivalent, intermediate for ex-servicemen; other posts have separate requirements.",
+    "applicationProcess": "Apply online with both sides of Aadhaar, high-school certificate, applicable reservation and hill-area certificates.",
+    "examinationDetails": "Physical standards and efficiency tests followed by written examination; download admit cards online.",
+    "nextSteps": "Verify chosen post-specific qualifications, physical standards, fees and age before submitting.",
+    "vacancyDetails": "Civil Police SI | 93\nIntelligence SI | 19\nPlatoon Commander | 81\nFire Second Officer | 5\nExcise SI | 2\nTotal | 200",
+    "ageLimit": "Platoon Commander 21–35 years; other posts and relaxations have individual clauses."
+  }
+},
+  "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/notice_23112026.pdf": {
+  "reviewedOn": "2026-12-23",
+  "details": {
+    "summary": "SSC announced CHSL 2026 Tier I city, admission certificate and own-scribe entry pass arrangements.",
+    "notificationDate": "23 November 2026",
+    "advertisementNumber": "SSC HQ-IT018/4/2024-IT (Comp 10517)",
+    "importantDates": "Tier I | 3–31 December 2026\nAdmit card | Tentatively 2–3 days before individual exam\nOwn-scribe mapping closes | 28 November 2026, 11 PM",
+    "eligibility": "Existing CHSL applicants; own-scribe users must satisfy updated SSC registration and mapping rules.",
+    "applicationProcess": "Check exam city in SSC login; download admit card and map valid scribe registration number if applicable.",
+    "examinationDetails": "Own-scribe registrations before 5 November 2025 were disposed of; fresh registration uses Aadhaar authentication. See 7 September 2026 instruction notice.",
+    "nextSteps": "City slip alone is not admission; verify individual venue/date on the admission certificate."
+  }
+},
+  "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/vacancy_27112026.pdf": {
+  "reviewedOn": "2026-12-23",
+  "referenceUrl": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/MTS_2026_updated%20final%20vacancy%20as%20on%2014.12.2026.pdf",
+  "details": {
+    "summary": "SSC released the final vacancy table for MTS (Non-Technical) and Havaldar (CBIC/CBN) Examination 2025 on 27 November 2026. It was superseded on 14 December 2026: the total decreased from 8,859 to 8,583. Use the revised table, not the original figures, for current allocation reference.",
+    "notificationDate": "27 November 2026; updated final vacancies 14 December 2026.",
+    "advertisementNumber": "SSC MTS and Havaldar Examination 2025; vacancy statement rather than fresh advertisement.",
+    "importantDates": "Original final vacancy table | 27 November 2026\nUpdated final vacancy table | 14 December 2026\nFirst round tentative allocation announcement | 18 December 2026",
+    "vacancyDetails": "27 November total (superseded) | 8,859\nRevised MTS age 18–25 | 6,588\nRevised MTS age 18–27 | 977\nRevised Havaldar | 1,018\nRevised total | 8,583",
+    "categoryVacancies": "ST | 678\nEWS | 917\nUR | 3,930\nOBC | 2,156\nSC | 902\nTotal | 8,583",
+    "eligibility": "The tables split existing MTS 2025 examination vacancies into age groups 18–25 and 18–27 and Havaldar posts. Refer to the original advertisement for eligibility and reservation requirements; horizontal reservation figures are not additional vacancies.",
+    "applicationProcess": "No fresh registration is invited by the vacancy statement. Existing candidates should consult SSC allocation and preference notices.",
+    "examinationDetails": "The updated PDF revises vacancy totals, not the examination schedule. The separate 18 December first-round tentative allocation notice concerns this examination cycle.",
+    "nextSteps": "Check the linked 14 December revised region/state and Havaldar commissionerate tables, and the 18 December allocation notice. Haryana has 25 MTS vacancies in the 18–25 group and Uttarakhand has 70 in that group."
+  }
+},
 }
