@@ -8,5 +8,10 @@
       "path": "/api/notifications/daily",
       "schedule": "0 8 * * *"
     }
-  ]
+  ],
+  "git": {
+    "deploymentEnabled": {
+      "feature/instagram-lead-crm": false
+    }
+  }
 }

@@ -29,6 +29,7 @@ import {
   BellRing,
   MessageCircle,
   Megaphone,
+  Instagram,
 } from "lucide-react"
 import { useState, useEffect } from "react"
 import { Button } from "@/components/ui/button"
@@ -52,6 +53,7 @@ const adminLinks = [
   { href: "/admin/analytics", icon: BarChart3, label: "Analytics" },
   { href: "/admin/contacts", icon: Mail, label: "Contacts" },
   { href: "/admin/campaigns", icon: Megaphone, label: "Campaigns" },
+  { href: "/admin/instagram", icon: Instagram, label: "Instagram Leads" },
   { href: "/admin/feedback", icon: MessageSquare, label: "Feedback" },
   { href: "/admin/settings", icon: Settings, label: "Settings" },
 ]
