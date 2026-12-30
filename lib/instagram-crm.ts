@@ -1,43 +1,49 @@
 import "server-only"
 import { createProtectedDataClient } from "@/lib/supabase/protected-data"
-import { dmWindow, privateWindow, requestedTest } from "@/lib/instagram-events.mjs"
+import { dmWindow, privateWindow, requestedTest, unifiedGraphUrl, assignedAccountMatches, unifiedProfile } from "@/lib/instagram-events.mjs"
 import { createHash, randomBytes } from "node:crypto"
 
 export function config() {
- const account=process.env.INSTAGRAM_ACCOUNT_ID, token=process.env.INSTAGRAM_ACCESS_TOKEN, version=process.env.INSTAGRAM_GRAPH_VERSION
- if (process.env.INSTAGRAM_CRM_ENABLED!=="true" || !account || !/^\d+$/.test(account) || !token || !version || !/^v\d+\.\d+$/.test(version) || !process.env.INSTAGRAM_APP_SECRET || !process.env.INSTAGRAM_WEBHOOK_VERIFY_TOKEN) return null
- return {account,token,version}
+ const account=process.env.INSTAGRAM_ACCOUNT_ID, token=process.env.INSTAGRAM_ACCESS_TOKEN, version=process.env.INSTAGRAM_GRAPH_VERSION, business=process.env.INSTAGRAM_BUSINESS_ID
+ if (process.env.INSTAGRAM_CRM_ENABLED!=="true" || !account || !/^\d+$/.test(account) || !business || !/^\d+$/.test(business) || !token || !version || !/^v\d+\.\d+$/.test(version) || !process.env.INSTAGRAM_APP_SECRET || !process.env.INSTAGRAM_WEBHOOK_VERIFY_TOKEN) return null
+ return {account,token,version,business}
 }
 export const db=()=>createProtectedDataClient()
 export const hash=(value:string)=>createHash("sha256").update(value).digest("hex")
 export async function graph(path:string, params?:Record<string,string>, body?:object) {
  const c=config()
  if (!c || !/^[\w/.-]+$/.test(path)) throw new Error("Instagram unavailable")
- const url=new URL("https://graph.instagram.com/"+c.version+"/"+path)
+ const url=unifiedGraphUrl(c.version,path)
  for(const [k,v] of Object.entries(params??{})) url.searchParams.set(k,v)
- const response=await fetch(url,{method:body?"POST":"GET",headers:{Authorization:"Bearer "+c.token,"Content-Type":"application/json"},body:body?JSON.stringify(body):undefined,cache:"no-store",signal:AbortSignal.timeout(8000)})
+ const response=await fetch(url,{method:body?"POST":"GET",headers:{Authorization:"Bearer "+c.token,"Content-Type":"application/json"},body:body?JSON.stringify(body):undefined,cache:"no-store",redirect:"error",signal:AbortSignal.timeout(8000)})
  if(!response.ok) return null
  return await response.json()
 }
 export async function verifyAccount(){
  const c=config()
  if(!c)return null
- const p=await graph("me",{fields:"user_id,username,followers_count,media_count"})
- if(!p || String(p.user_id??p.id)!==c.account || String(p.username).toLowerCase()!=="cet__test") return null
- return {username:String(p.username),followers:typeof p.followers_count==="number"?p.followers_count:null,media:typeof p.media_count==="number"?p.media_count:null}
+ // Unified Login /me is the business integration system user, not Instagram.
+ const [identity,assigned]=await Promise.all([
+  graph("me",{fields:"client_business_id"}),
+  graph("me/assigned_instagram_accounts",{fields:"id,username",limit:"100"}),
+ ])
+ if(!assignedAccountMatches(identity,assigned,c.business,c.account))return null
+ const p=await graph(c.account,{fields:"id,username,followers_count,media_count"})
+ return unifiedProfile(p,c.account)
 }
 export async function insights(){
  const profile=await verifyAccount()
  if(!profile)return null
  const c=config()!
- const [media,reach,messages,comments]=await Promise.all([
+ const [media,reach,messages,comments,subscriptions]=await Promise.all([
   graph(c.account+"/media",{fields:"id,like_count,comments_count",limit:"25"}),
   graph(c.account+"/insights",{metric:"reach",period:"day",metric_type:"total_value"}),
-  graph(c.account+"/conversations",{platform:"instagram",limit:"1"}),
+  graph(c.account+"/conversations",{limit:"1"}),
   graph(c.account+"/media",{fields:"id,comments.limit(1){id}",limit:"1"}),
+  graph(c.account+"/subscribed_apps"),
  ])
  const items=Array.isArray(media?.data)?media.data:[]
- return { ...profile, mediaAccess:!!media, messagesAccess:!!messages, commentsAccess:!!comments, insightsAccess:!!reach, sampledPosts:items.length, likes:media?items.reduce((n:number,x:{like_count?:number})=>n+(x.like_count??0),0):null, comments:media?items.reduce((n:number,x:{comments_count?:number})=>n+(x.comments_count??0),0):null, reach:reach?.data?.[0]?.total_value?.value??null }
+ return { ...profile, mediaAccess:!!media, messagesAccess:!!messages, commentsAccess:!!comments, insightsAccess:!!reach, subscriptionReadAccess:Array.isArray(subscriptions?.data), sampledPosts:items.length, likes:media?items.reduce((n:number,x:{like_count?:number})=>n+(x.like_count??0),0):null, comments:media?items.reduce((n:number,x:{comments_count?:number})=>n+(x.comments_count??0),0):null, reach:reach?.data?.[0]?.total_value?.value??null }
 }
 export async function issueConversionLink(leadId:string){
  const token=randomBytes(32).toString("hex")
