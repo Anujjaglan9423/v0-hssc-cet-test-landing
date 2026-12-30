@@ -4,3 +4,6 @@ export function normalizeEvents(payload:unknown, account:string):InstagramEvent[
 export function dmWindow(at:string|null, now?:number):boolean;
 export function privateWindow(at:string|null, now?:number):boolean;
 export function requestedTest(body:string|null):boolean;
+export function unifiedGraphUrl(version:string,path:string):URL;
+export function assignedAccountMatches(identity:unknown,assigned:unknown,business:string,account:string):boolean;
+export function unifiedProfile(profile:unknown,account:string):{username:string;followers:number|null;media:number|null}|null;
