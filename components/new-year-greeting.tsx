@@ -50,6 +50,7 @@ export function NewYearGreeting() {
     return () => {
       window.clearTimeout(showTimer)
       if (dismissTimer !== undefined) window.clearTimeout(dismissTimer)
+      setVisibleOn(null)
     }
   }, [pathname])
 
