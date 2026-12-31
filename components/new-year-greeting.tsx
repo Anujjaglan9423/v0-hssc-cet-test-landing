@@ -10,7 +10,9 @@ const SESSION_KEY = "cettest:new-year-2027:shown"
 
 // Restrict the greeting to browsing pages, never test attempts, auth or admin.
 const PUBLIC_PAGES = new Set([
-  "/", "/mock-test", "/mock-test/haryana", "/mock-test/uksssc",
+  "/", "/mock-test", "/mock-test/haryana", "/mock-test/uttarakhand",
+  "/mock-test/ssc", "/mock-test/railway", "/mock-test/bank",
+  "/syllabus", "/exams",
   "/haryana-gk", "/study-materials-hub", "/previous-year-papers",
   "/current-affairs", "/exam-alerts", "/blog", "/about", "/contact",
 ])
