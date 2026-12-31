@@ -358,6 +358,7 @@ import AdSenseLoader from "@/components/adsense-loader";
 import { GoogleAnalytics } from "@/components/google-analytics";
 import { WhatsAppFloat } from "@/components/whatsapp-float";
 import { InstagramFloat } from "@/components/instagram-float";
+import { NewYearGreeting } from "@/components/new-year-greeting";
 import "./globals.css";
 
 // Vendored, OFL-licensed fonts keep production builds independent of Google Fonts.
@@ -623,6 +624,7 @@ export default function RootLayout({
           }}
         />
         {children}
+        <NewYearGreeting />
         <AdSenseLoader />
         <InstagramFloat />
         <WhatsAppFloat />
