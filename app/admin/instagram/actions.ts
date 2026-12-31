@@ -1,6 +1,7 @@
 "use server"
 import { requireAdmin } from "@/lib/auth"
-import { config, db, issueConversionLink, reply, insights } from "@/lib/instagram-crm"
+import { config, db, issueConversionLink, reply, insights, graph, verifyAccount } from "@/lib/instagram-crm"
+import { recentOwnedComments } from "@/lib/instagram-events.mjs"
 import { revalidatePath } from "next/cache"
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 export async function updateLead(id:string,status:string){
@@ -50,4 +51,24 @@ export async function resolveUsername(id:string){
  const {error}=await db().from("instagram_leads").update({username:profile.username.slice(0,100)}).eq("id",id).eq("account_id",c.account)
  revalidatePath("/admin/instagram")
  return error?"Username could not be saved.":"Username updated."
+}
+
+export async function syncRecentComments(){
+ await requireAdmin()
+ const c=config()
+ if(!c)return "Instagram integration unavailable."
+ try{
+  if(!await verifyAccount())return "Instagram account could not be verified."
+  const media=await graph(c.account+"/media",{fields:"id,media_product_type,comments_count,comments.limit(10){id,from,text,timestamp,hidden}",limit:"25"})
+  if(!Array.isArray(media?.data))return "Comment sync unavailable; check Meta permissions."
+  const {events,posts,limited}=recentOwnedComments(media,c.account)
+  let added=0
+  for(const event of events){
+   const {data,error}=await db().rpc("instagram_ingest",{p_account:event.account,p_actor:event.actor,p_username:event.username,p_kind:event.kind,p_external:event.external,p_body:event.body,p_media:event.media,p_at:event.at})
+   if(error){revalidatePath("/admin/instagram");return "Sync stopped after "+added+" new comments; retry safely."}
+   if(data)added++
+  }
+  revalidatePath("/admin/instagram")
+  return "Recent comment sync: "+added+" new, "+(events.length-added)+" already recorded; "+posts+" media checked. Limited to 7 days and 10 comments per post; "+(limited?"more results may exist.":"no replies sent.")
+ }catch{return "Comment sync unavailable; check Meta permissions."}
 }
