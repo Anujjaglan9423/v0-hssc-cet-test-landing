@@ -1,6 +1,6 @@
 import assert from "node:assert/strict"
 import {createHmac} from "node:crypto"
-import {verifySignature,normalizeEvents,dmWindow,privateWindow,requestedTest,unifiedGraphUrl,assignedAccountMatches,unifiedProfile} from "../lib/instagram-events.mjs"
+import {verifySignature,normalizeEvents,dmWindow,privateWindow,requestedTest,unifiedGraphUrl,assignedAccountMatches,unifiedProfile,recentOwnedComments} from "../lib/instagram-events.mjs"
 const raw=Buffer.from("{}"),secret="test-only",signature="sha256="+createHmac("sha256",secret).update(raw).digest("hex")
 assert.equal(verifySignature(raw,signature,secret),true)
 assert.equal(verifySignature(Buffer.from("tampered"),signature,secret),false)
@@ -36,3 +36,12 @@ assert.equal(assignedAccountMatches(identity,{}, "999","123"),false);
 assert.equal(unifiedProfile({id:"123",username:"CET__TEST",followers_count:42},"123").followers,42);
 assert.equal(unifiedProfile({id:"456",username:"cet__test"},"123"),null);
 console.log("Unified Login host, business/account allowlist and comment_id fixtures passed.");
+
+const sampleComment={id:"321",from:{id:"456",username:"example"},timestamp:new Date(now-1000).toISOString(),text:"test comment"};
+const synced=recentOwnedComments({data:[{id:"789",media_product_type:"FEED",comments:{data:[sampleComment,{...sampleComment,id:"322",from:{id:"123"}},{...sampleComment,id:"323",timestamp:new Date(now-8*86400000).toISOString()},{...sampleComment,id:"324",from:{username:"no_id"}},{...sampleComment,id:"325",hidden:true}]}}]},"123",now);
+assert.equal(synced.events.length,1);
+assert.equal(synced.events[0].external,"321");
+assert.equal(synced.events[0].actor,"456");
+assert.equal(synced.events[0].kind,"comment");
+assert.equal(recentOwnedComments({data:[{id:"789",media_product_type:"AD",comments:{data:[sampleComment]}}]},"123",now).events.length,0);
+console.log("Owned-media recent comment sync checks passed.");
