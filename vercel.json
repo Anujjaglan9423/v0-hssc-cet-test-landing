@@ -11,7 +11,8 @@
   ],
   "git": {
     "deploymentEnabled": {
-      "feature/instagram-lead-crm": false
+      "feature/instagram-lead-crm": false,
+      "fix/instagram-crm-privacy-launch": false
     }
   }
 }
