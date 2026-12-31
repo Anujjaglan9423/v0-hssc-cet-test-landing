@@ -120,7 +120,7 @@ import FooterLinkNavbar from "@/components/footer-link-navbar"
 import FooterLinkFooter from "@/components/footer-link-footer"
 
 const SITE_URL = "https://cettest.site"
-const LAST_REVIEWED = "2026-10-15"
+const LAST_REVIEWED = "2026-12-31"
 
 export const metadata: Metadata = withPageMetadata(
   {
@@ -136,6 +136,7 @@ const sections = [
   { id: "overview", label: "Overview" },
   { id: "information", label: "Information we collect" },
   { id: "uses", label: "How information is used" },
+  { id: "instagram-data", label: "Instagram and data deletion" },
   { id: "notifications", label: "Exam-alert notifications" },
   { id: "cookies", label: "Cookies and advertising" },
   { id: "sharing", label: "Sharing and service providers" },
@@ -171,7 +172,7 @@ export default function PrivacyPolicyPage() {
               This policy explains what personal information may be processed when you use our website and how you can manage it.
             </p>
             <p className="mt-5 text-sm text-muted-foreground">
-              Last reviewed: <time dateTime={LAST_REVIEWED}>15 October 2026</time>
+              Last reviewed: <time dateTime={LAST_REVIEWED}>31 December 2026</time>
             </p>
           </header>
 
@@ -230,6 +231,15 @@ export default function PrivacyPolicyPage() {
                   <li>Understand aggregate website usage and improve educational content, where analytics are enabled.</li>
                   <li>Display and measure advertising if advertising services are active, subject to applicable privacy and consent requirements.</li>
                 </ul>
+              </section>
+
+              <section id="instagram-data">
+                <h2>3A. Instagram interactions and deletion requests</h2>
+                <p>When the Instagram integration is enabled, CET TEST may receive messages, comments and supported mentions sent to @cet__test through Meta's official APIs, along with scoped contact identifiers, available usernames, timestamps and aggregate engagement metrics. We use this information to respond to study-related enquiries, manage support follow-ups and understand aggregate engagement. We do not build lists of individual likers, followers or profile visitors.</p>
+                <p className="mt-3">If you choose to follow a private attribution link, sign in and confirm that you want to link your CET TEST account, we may associate your Instagram enquiry with your student account. This is optional and does not affect access to free study materials. Do not send passwords, identity documents or sensitive information in Instagram messages. If you are under 18, use public study resources and ask a parent or guardian to contact us about any personal-data processing.</p>
+                <p className="mt-3">Instagram CRM records are restricted to authorized CET TEST administrators. We aim to remove old Instagram messages and inactive enquiry records after 90 days, and to remove expired attribution links. This does not delete your CET TEST student account or content held by Instagram itself.</p>
+                <h3>How to request deletion of Instagram data</h3>
+                <p>Email <a className={externalClass} href="mailto:cettest.education@gmail.com?subject=Instagram%20data%20deletion%20request">cettest.education@gmail.com</a> with the subject “Instagram data deletion request”, your Instagram username and enough context to locate the enquiry. We may ask you to confirm ownership of the account through a message from that Instagram account. Do not share a password, login code or identity document. We will verify and process eligible requests, including removing related CRM messages, replies and attribution records, and tell you when the request is completed. For data held by Instagram itself, use Instagram's own privacy controls.</p>
               </section>
 
               <section id="notifications">
